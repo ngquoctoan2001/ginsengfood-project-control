@@ -43,16 +43,16 @@ Nếu sóng 1–2 dưới đây đạt hết: lõi 75, nối M3 90, giọng 75, 
 
 | WP | Mục tiêu | Mức | Phụ thuộc | Hạn | Giờ | Trạng thái |
 |---|---|---|---|---|---:|---|
-| K99 | Kiểm sau lên `75aa3a9c` + cấu hình bắt buộc: đọc cờ và trần, health/ready/JWKS, 32 tuyến đúng mã (`do_loi_vao.py`), đặt `PlaybackCallLimitSeconds`/`DailyBudget` nếu thiếu; Toàn nhập trần trên màn M3 (T-03) | Thường (đặt cấu hình .99: Toàn duyệt) | D-m8-163 | 28/11 sáng | 3 | SẴN SÀNG (duyệt) |
+| K99 | Kiểm sau lên `75aa3a9c` + cấu hình bắt buộc: đọc cờ và trần, health/ready/JWKS, 32 tuyến đúng mã (`do_loi_vao.py`), đặt `PlaybackCallLimitSeconds`/`DailyBudget` nếu thiếu; Toàn nhập trần trên màn M3 (T-03) | Thường (đặt cấu hình .99: Toàn duyệt) | D-m8-163 | 28/11 sáng | 3 | XONG 28/11: ngân sách ngày + 120 giây 11:13, chìa nguy hiểm 13:34, Toàn nhập trần 13:41 (1.000 cuộc / 60.000 giây), 2 bảng luật ACTIVE 14:02 |
 | E99 | Chạy lại bộ ca trên bản mới, MOCK: E01, E02, E03, E05, E06-A/B, E10, ca không nghe / sai phím / hết cửa sổ, E04, gọi lại; Toàn tự đặt 2 đơn web (E02/E03) và ký phiếu | Nguy hiểm (bật lịch trên .99, theo lượt duyệt một lần) | K99; web .99 đặt được đơn | 28/11 trong khung 08:00–21:08 | 7 | SẴN SÀNG (phiếu cũ [buoi-e07-e02-e03-e08](wp/buoi-e07-e02-e03-e08.md), [nghiem-thu-tren-99](wp/nghiem-thu-tren-99.md)) |
-| L10 | Luật gọi đầu–cuối với M3 trên .99: `IntakeMode=RULES_ALLOWED`, muối `phone_key`, nạp luật ACTIVE; M3 bật `M8_RULES` + quyền (Phúc); hết luật → hàng chờ nhân viên → xác nhận / huỷ / gọi lại | Nguy hiểm | E99; Phúc bật cờ M3 (D-lead-060) | 29/11 | 6 | CHỜ PHÚC ([luat-goi-cau-hinh](wp/luat-goi-cau-hinh.md), [theo dõi](../lead/wp/theo-doi-luat-goi.md)) |
-| DE | `dial_evidence` cho 2 tuyến GET kết quả: cột chế độ lúc quay (migration thêm cột, cho phép rỗng), đóng dấu khi bắt đầu quay, `DIALED`/`NO_DIAL_FINAL`/`UNKNOWN`, hợp đồng draft.52 (NSwag, baseline, manifest), 8 ca test; báo m34 hash mới | Nguy hiểm (migration + hợp đồng) | D-m8-164 | 29/11 | 10 + 2 cổng | ĐANG LÀM (W-0596, [phiếu](wp/DE-dial-evidence.md)) |
+| L10 | Luật gọi đầu–cuối với M3 trên .99: `IntakeMode=RULES_ALLOWED`, muối `phone_key`, nạp luật ACTIVE; M3 bật `M8_RULES` + quyền (Phúc); hết luật → hàng chờ nhân viên → xác nhận / huỷ / gọi lại | Nguy hiểm | E99; Phúc bật cờ M3 (D-lead-060) | 29/11 | 6 | MỘT PHẦN 28/11: Phúc bật nối + `M8_RULES` 14:24, m8 bật lịch 14:26 (MOCK không nghe); 0 đơn vào M8 vì M3 chặn đơn khách mới (OTP email) → chờ Phúc lên M3 `19e984c6a` |
+| DE | `dial_evidence` cho 2 tuyến GET kết quả: cột chế độ lúc quay (migration thêm cột, cho phép rỗng), đóng dấu khi bắt đầu quay, `DIALED`/`NO_DIAL_FINAL`/`UNKNOWN`, hợp đồng draft.52 (NSwag, baseline, manifest), 8 ca test; báo m34 hash mới | Nguy hiểm (migration + hợp đồng) | D-m8-164 | 29/11 | 10 + 2 cổng | **ĐẠT, ĐÃ LÊN .99 28/11 12:48** `386cd917` (draft.52 `f47bac93…`; verifier vòng 2 ĐẠT, bộ đủ xanh) ([phiếu](wp/DE-dial-evidence.md)) |
 | GIONG99 | W-0584 + W-0585 trên .99: dựng 6 cặp bank, làm nóng 3.318 cụm (đêm), bật `Variants` → Toàn nghe 0.80/1.20 trên câu có số tiền → `STORE` → kích hoạt cả bộ → đổi vùng một tỉnh; lùi bằng cờ OPTIONS | Nguy hiểm (lời nói với khách) | K99; D-m8-165 | 29/11 (làm nóng đêm 28/11) | 7 + máy | SẴN SÀNG, Toàn nghe ([checklist-go-live](wp/checklist-go-live.md) §4) |
 | H64 | Bảo trì .64 tối thứ Bảy 28/11 22:30 (đệm 29/11): preflight, `bat-log`, CDR apply/verify, đọc hạn chứng thư; RTP HOLD khi chưa có cuộc thử; chứng thư lá ARI dừng ở CSR nếu chưa rõ khoá CA | Nguy hiểm | D-m8-166; Toàn gõ sudo; Anh Tuấn nhận lịch | 28/11 | 4 | CHUẨN BỊ ([phiếu 27/11](ra-soat/2026-11-27-goi-van-hanh-64-01d-wp10-wp11.md)) |
 | VH | Vận hành: diễn tập quay lui `trien-khai.sh`, khôi phục trên schema 52 (Toàn tự làm theo phiếu), tắt khẩn lại trên bản mới, nối người nhận cảnh báo khi X-04 có | Nguy hiểm | E99 xong; X-04 | 30/11 sáng | 4 | SẴN SÀNG |
 | QUET | oasdiff draft.50→51 (sau DE: →52), gitleaks chế độ git, trivy ảnh `75aa3a9c`, gate-sweep, CI bấm tay một lần | Thường | — | 28/11 | 2 | SẴN SÀNG |
 | 07F | Hồ sơ phát hành: sinh lại board, dấu cho 18 dòng, sửa dòng cũ L-08/L-09 trong tracker lead, đưa 80 dòng cho Toàn đọc | Thường | DE xong (một người ghi register) | 30/11 | 3 | MỘT PHẦN ([phiếu](wp/ho-so-phat-hanh-07F.md)) |
-| 01D | Gọi số nội bộ thật qua worker + trunk MobiFone, 1–3 cuộc (phím 1/0/không bấm) cùng callback M3 | Nguy hiểm | X-01, X-07, H64 | khi MobiFone hẹn | 8–10 | CHẶN (X-01) |
+| 01D | Gọi số nội bộ thật qua worker + trunk MobiFone, 1–3 cuộc (phím 1/0/không bấm) cùng callback M3 | Nguy hiểm | X-01, X-07, H64 | khi MobiFone hẹn | 8–10 | **MÃ ĐẠT 28/11** (`1f82cfb9`+`b03160b7`, trunk `d50a19f2`; [WP01D](wp/M8-WP01D.md), [TRUNK64](wp/M8-TRUNK64.md)); đã lên .99 (thử TẮT) 28/11 18:46; chờ áp .64 + bật thử |
 | 08 | Đo tải: chạy lại mô phỏng 5.000 đơn trên bản hiện hành (máy Lead); đo qua nhà mạng sau 01D | Nguy hiểm | 01D cho phần nhà mạng | sau 30/11 | 4 + 6 | CHẶN phần nhà mạng ([WP08](wp/M8-WP08.md)) |
 | 02F | Lên production + bật gọi thật | Nguy hiểm | 01D, 08, X-03, cổng Nguy hiểm cuối | sau 30/11 | 12 | CHẶN ([WP02F](wp/M8-WP02F.md)) |
 
@@ -68,6 +68,8 @@ Nếu sóng 1–2 dưới đây đạt hết: lõi 75, nối M3 90, giọng 75, 
 | H64 | Biên bản từng phần GO/HOÃN; `verify` PASS sau thay đổi; 0 kênh trước/sau | `ra-soat/kich-ban-64-bao-tri/` |
 | VH | Quay lui và quay về bản cũ có health 200; khôi phục khớp bảng + 52 migration; RTO ghi lại | `docs/evidence/`, `deploy/backup/` chỉ đọc |
 | QUET | oasdiff không breaking ngoài danh sách đã duyệt; gitleaks 0 mới; trivy 0 HIGH/CRITICAL | chỉ đọc |
+
+> **Đổi 27/11 21:3x (D-m34-135, phiên m34 chuyển; m8 đồng ý thứ tự):** nối M3 → M8 trên .99 tắt tới lượt LUOT-99 của Phúc chiều 28/11, rồi M3 bật cùng `M8_RULES` cho 24/7 và Giờ Vàng, M8 vẫn MOCK và đơn lạ phải "không nghe" để rơi về hàng chờ nhân viên. Sáng 28/11: K99 + (a) chế độ luật + muối + (c) `"*"` = không nghe, lịch tắt; Toàn soạn 2 bảng luật, Phúc duyệt. Chiều: (e) bật lịch ngay sau Phúc, E99 chạy ở chế độ luật và gộp L10. (a)(c)(e) chờ m8.160.
 
 ## Sóng và đường găng tới 30/11
 
@@ -99,7 +101,7 @@ Kiểm chéo: 8/8 hạng mục dưới 90 có WP hoặc lý do (lõi: E99, L10; 
 | X-04 Kênh nhận cảnh báo + người trực | Toàn | trước bật thật | Người trực = Toàn (m8.85); kênh chưa chọn |
 | X-05 Xoay token Sheet cũ (6 repo), đổi mật khẩu sudo đã lộ, khoá CA ARI | Toàn + phiên lead | 28/11 | Chưa thấy bằng chứng; custody .99 xong 17/11 |
 | X-09 Khung bảo trì .64 28/11 22:30 + sudo | Toàn, Anh Tuấn | 28/11 | Phiếu soạn 27/11; chưa thấy Anh Tuấn nhận lịch |
-| Phúc bật `M8_RULES` + quyền `IVR.RULE.*` trên .99 | Phúc (Toàn nhắn) | 29/11 | Chưa nhắn |
+| Phúc bật `M8_RULES` + quyền `IVR.RULE.*` trên .99 | Phúc (Toàn nhắn) | 29/11 | XONG 28/11 14:24 (Toàn nhắn, Phúc bật) |
 | m34 ghim draft.52 sau DE | Toàn/phiên m34 | 29/11 | Chờ DE |
 | Anh Tuấn chụp `/data` ngoài máy; bàn giao máy thử (D-lead-065) | Anh Tuấn | 28/11 | Mở |
 | X-02 Giấy định danh (ngoại mạng) | đơn vị dịch vụ | không chặn 30/11 | Không có ngày |

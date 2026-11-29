@@ -1,7 +1,7 @@
 # Sẵn sàng — M1–M2 Operational Core
 
-Mốc: 27/11 19:3x (`/ke-hoach`, 4 scout chỉ đọc; ops-core `main` = origin = gitlab = `4bb29f8df`; `.99` chạy `d4163331c` **Development** từ 26/11 09:16
-theo sổ, chưa xác minh lại; hợp đồng `origin/main` = gitlink = `a57a11f`) · % sẵn sàng: **48** (17/11: 47 — H4 40 → 50) ·
+Mốc: 27/11 19:3x (`/ke-hoach`, 4 scout chỉ đọc; ops-core `main` = origin = gitlab = `4bb29f8df`; `.99` chạy `4bb29f8df` **Development** từ 27/11 20:08
+(D-m12-146; sửa 29/11, đọc lại 29/11 21:1x: 4 container healthy); hợp đồng `origin/main` = gitlink = `a57a11f`) · % sẵn sàng: **48** (17/11: 47 — H4 40 → 50) ·
 Kịp 30/11: **VÀNG nghiêng ĐỎ** — mã đủ cho bản tối thiểu (UAT lab 2.253 Đạt, 0 Không đạt), nhưng chưa hạng mục nào ≥ 75: `.99` chưa Production,
 0 mẻ / 0 tồn / 0 thao tác người thật, biên bản nghiệm thu 27/11 trống cả 11 dòng, chưa buổi tập huấn nào. Còn 3 ngày, mọi bước phụ thuộc người.
 Mốc cứng: ngoại lệ JWT hết **30/11 16:59Z (23:59 giờ VN)**, không gia hạn ⇒ khoá ký mới lên cùng Production (P2).
@@ -37,7 +37,7 @@ tài khoản máy M6 (có, client M6 đang tắt) / M7 (chưa có) · migration 
 | G8 Ngoài code | chưa | 3 chữ ký, tập huấn, mẻ/nguyên liệu thật, người trực, thiết bị camera (bảng dưới) |
 
 ## Gói việc (tới 30/11; phiếu `wp/` + `ra-soat/` là nguồn trạng thái)
-Đã xong phần mã và đã lên `.99` (26/11, `d4163331c`): WP12g đợt 1–1b + m12.115/116 + GTIN, WP23–WP33 (WP32 cờ TẮT qua mốc, D-m12-140), WP-UAT 0 chưa chạy, WP21 (quan sát M3).
+Đã xong phần mã và đã lên `.99` (27/11, `4bb29f8df`): WP12g đợt 1–1b + m12.115/116 + GTIN, WP23–WP33 (WP32 cờ TẮT qua mốc, D-m12-140), WP-UAT 0 chưa chạy, WP21 (quan sát M3).
 Còn mở nhưng không chặn 30/11: duyệt diff các việc Chờ review (M12-106/110/114/119/121), WP28 cổng bố cục màn mới, WP30 ảnh L1–L4, WP12g RS-2/3/4B + FRM-21 422.
 
 | WP | Mục tiêu · tiêu chí đạt | Phạm vi / tệp nóng | Mức | Phụ thuộc | Mốc | Ước lượng | Trạng thái |
@@ -67,6 +67,7 @@ Còn mở nhưng không chặn 30/11: duyệt diff các việc Chờ review (M12
 | Tập huấn GA-2711, buổi nghiệm thu, 3 chữ ký | Lan, chú Dũng, Khánh, Sang; ký Khánh/Toàn/chú Dũng | 29/11 | trống |
 | Điện thoại Android có camera + Chrome cài PWA (5 ca thiết bị) | Sang, Toàn | 28–29/11 | máy Windows không có camera |
 | Biết gián đoạn 1–2 phút ở P6; hỏi S02/S03; người trực; bên nhận webhook | Phúc | 28/11 | bên nhận tắt; người trực chưa nêu; m34 vừa lên `.99` 27/11 — tránh chồng lượt |
+| Đơn vị M3 (rủi ro auditor 29/11): M3 ghim hợp đồng `a3b4bbf84` và đọc `packaging_level` (không có trong hợp đồng); M3 hỏi tồn theo hộp nên tồn kho để nguyên thùng hiện 0 với M3 | Toàn gửi [tin Phúc lần 2](ra-soat/2026-11-28-tin-phuc-don-vi-2.md); Phúc bỏ `packaging_level`, nâng ghim `a57a11f`; Toàn quyết "Tách thùng" thật (đề xuất sau 30/11) | trước khi bật giữ hàng thật | tin chưa gửi; 30/11 M3 chỉ quan sát nên chưa chặn đơn |
 | Người trực hypercare 28/11–07/12 | Toàn, Phúc | 28/11 | chưa có tên |
 | `go m12.242` lịch giám sát | Toàn | 28/11 | chờ |
 | Cổng 80 công khai ra 400; HSTS 1 năm; commit `deploy/edge-98` | Anh Tuấn / phiên lead | sau 30/11 | chưa hẹn |

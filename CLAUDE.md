@@ -78,6 +78,10 @@ so với mốc SHA đã lưu). Mẫu sẵn sàng, phiếu gói việc, rà soát
 - Không force-push, `reset --hard`, `clean -fdx`, xoá nhánh, rebase nhánh chung, sửa lịch sử.
 - Máy chủ hiện hành: **.99** nhà máy + bán hàng (M1–M2, M3, M4, M9, app M8), **.98** marketing (M5 + M6), **.64** Asterisk. Xem [bảng máy](chung/MAY_CHU.md).
   M3 ↔ M8 kiểm trên **.99** trong lúc chờ máy thử do Anh Tuấn bàn giao (D-lead-065).
+- **Mọi trang và module hiện chỉ đang dev/test** (ginsengfood.vn, ops.ginsengfood.vn, mọi tên miền và máy của M1–M9): chưa công khai,
+  chưa marketing, chưa có khách thật (Lead chốt lần cuối 28/11, D-lead-066). Lỗi trên đó là lỗi thử, không phải sự cố khách: không đòi
+  tắt nối, rollback hay sửa "gấp", không đẩy thành câu hỏi khẩn cho Lead; sửa theo nhịp thường, việc chỉ cần khi có khách thật thì tự chọn
+  mặc định rồi ghi. Không nới các luật an toàn khác trong mục này: vẫn không gọi/nhắn khách thật, giữ bí mật, cờ production, push/deploy cần lời Lead.
 - Không push, merge, mở PR, deploy, chạy migration lên DB dùng chung hay máy chủ đang vận hành, đổi cờ production
   (`PRODUCTION_ENABLED`, `M5_M7_DISPATCH_MODE=real`, `GLOBAL_GATEWAY_STATE`…), gọi đối tác thật (Meta, VNPAY, GHN, Viettel Post,
   nhà mạng) — **trừ khi Lead nói rõ cho đúng việc đó trong phiên này**. Lời đồng ý không chuyển sang việc khác.

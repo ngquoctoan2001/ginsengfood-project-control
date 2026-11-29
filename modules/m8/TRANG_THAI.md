@@ -1,10 +1,12 @@
 # Trạng thái — m8
 
-Mốc: **27/11/2026 19:4x** (đồng hồ máy) · phiên m8 · `/ke-hoach` dựng lại [SAN_SANG.md](SAN_SANG.md) tới 30/11 (3 scout chỉ đọc + đọc .99). Bản 26/11: git history; danh sách việc chi tiết vẫn ở [KE_HOACH.md](KE_HOACH.md) §3.
+Mốc: **29/11/2026 21:1x** (đồng hồ máy) · phiên m8 · 29/11 không có việc trên máy; phiên m8 ghép báo cáo tuần Toàn kỳ 14/11–29/11 (Toàn nhờ), sửa sổ theo auditor · 27/11 `/ke-hoach` dựng lại [SAN_SANG.md](SAN_SANG.md) tới 30/11 (3 scout chỉ đọc + đọc .99). Bản 26/11: git history; danh sách việc chi tiết vẫn ở [KE_HOACH.md](KE_HOACH.md) §3.
 
 ## Máy thật (đọc 27/11 19:27, chỉ đọc)
-- `ginsengfood-ivr`: `main` = GitLab = GitHub `169a6859` (27/11 17:39, runbook .99). Trước đó 27/11: `09fb5a2b` (agent MOCK m34), `e7ce8510` (ghim gói Asterisk + gitleaks giả), `75aa3a9c` (sửa định dạng C#). Không do phiên này push.
-- **.99 chạy M8 `75aa3a9c`** (triển khai 27/11 04:08Z, 52 migration, cái cuối `W0586RegionProvinces`): có giọng/tốc độ, tỉnh–vùng, draft.51, luật gọi L-05/L-07/L-11. Lịch TẮT, `REAL_CUSTOMER_CALL_ALLOWED=NO`, `ASPNETCORE_ENVIRONMENT=SandboxM3`, 0 task trong 7 ngày, 5 callback chết cũ, 0 cuộc dở; sao lưu đêm còn chạy (bản 27/11 02:30).
+- `ginsengfood-ivr`: 28/11 17:2x HEAD local **`b03160b7`** (thêm `d50a19f2` TRUNK64, `1f82cfb9` + `b03160b7` 01D; **đã push GitLab + GitHub** D-m8-173; **.99 chạy `b03160b7` từ 18:46** D-m8-174, chế độ thử TẮT, lịch BẬT lại 19:00). Trước đó HEAD **`386cd917`** = `169a6859` + 5 commit W-0596 (`36a28a55` `dial_evidence` + draft.52 `f47bac93…`, `0b22e614` gitleaks giả, `c873bbec` vòng 2 sau verifier, `536172ae` bảng lối vào, `386cd917` chữ bằng chứng): **đã push 28/11 12:3x và ĐÃ LÊN .99 12:48** (GitLab = GitHub = .99 `386cd917`, D-m8-169; pipeline `3125911787`, trivy 0, `trien-khai.sh` 5/5, 53 migration). Verifier cổng Nguy hiểm vòng 2 ĐẠT; bộ đủ `c873bbec` unit 3239/3239, integration 1819/1820 (ca đỏ bảng lối vào sửa ở `536172ae`, chạy lại riêng nhóm đó 34/34, không có lượt đủ 1820/1820), contract 52, media 14, chaos 8; gitleaks 0, PII PASS. GitLab = GitHub `169a6859` (27/11 17:39, runbook .99). Trước đó 27/11: `09fb5a2b` (agent MOCK m34), `e7ce8510` (ghim gói Asterisk + gitleaks giả), `75aa3a9c` (sửa định dạng C#). Không do phiên này push.
+- **28/11 13:34–14:02 qua giao diện M3 (Claude in Chrome, toan.it):** trần GLOBAL 1000 cuộc / 60000 giây; luật ACTIVE: Giờ Vàng v1 (2 cuộc 0/2.5 phút, tầm xa 7, không mốc phiên), 24/7 v2 (3 cuộc 0/7.5/14.5 phút, tầm xa 17), duyệt bằng System Administrator (M8 cấm tự duyệt); toan.it có 19 quyền IVR trực tiếp. 13:33 sửa chìa tầng nguy hiểm M8 = tệp M3 (D-m8-170). **14:24 Phúc bật nối + `M8_RULES` (be vẫn ảnh `4e5d26ae`, chưa có sửa T2); 14:26:31 m8 BẬT LỊCH GỌI** (lớp phủ `compose.luot-thu.yml`; trien-khai/dat-cau-hinh sau này sẽ tắt, phải bật lại).
+- **28/11 11:13–11:14 đã đặt trên .99 (D-m8-163, D-m8-168):** ngân sách ngày bật (api + worker), trần 120 giây/cuộc, `IntakeMode=RULES_ALLOWED` + muối khoá số (api), đơn lạ MOCK = không nghe máy; lịch vẫn TẮT, trần 0 hàng, bảng luật 0. Sao lưu A `cau-hinh-20261128T041300Z-kSsK` (trước K99), B `cau-hinh-20261128T041402Z-siOa` (trước a+c).
+- (trước 28/11 12:48) **.99 chạy M8 `75aa3a9c`** (triển khai 27/11 04:08Z, 52 migration, cái cuối `W0586RegionProvinces`): có giọng/tốc độ, tỉnh–vùng, draft.51, luật gọi L-05/L-07/L-11. Lịch TẮT, `REAL_CUSTOMER_CALL_ALLOWED=NO`, `ASPNETCORE_ENVIRONMENT=SandboxM3`, 0 task trong 7 ngày, 5 callback chết cũ, 0 cuộc dở; sao lưu đêm còn chạy (bản 27/11 02:30).
 - M3 .99: be `4e5d26ae` (27/11 19:15, phiên m34 ngoại lệ một lần D-m34-120; lần sau chỉ Phúc), ghim draft.51 `abf1d485…61fd` khớp M8; đã có `IvrDialEvidenceQueryAdapter` đọc `dial_evidence` mà M8 chưa trả.
 - .64: Asterisk 22.11.0 từ 20/11; chưa RTP, chưa CDR; chứng thư lá ARI hết hạn 13/01/2027.
 
@@ -13,17 +15,25 @@ Mốc: **27/11/2026 19:4x** (đồng hồ máy) · phiên m8 · `/ke-hoach` dự
 - `production_accepted=false`, `deployable=false`.
 
 ## Kiểm
-- Bộ đủ lần hai `cebf9d1c` 26/11: unit 3235/3235, integration 1781/1781, contract 46, media 14, chaos 8, python 458 OK. Sau đó 3 commit (định dạng C#, ghim gói, tài liệu): bộ đủ CHƯA CHẠY lại.
-- **CHƯA CHẠY:** mọi ca trên bản `75aa3a9c` (ca E gần nhất trên ảnh `10f335de` 14/11 và E07/E08 17/11), oasdiff draft.50→51, gitleaks chế độ git, trivy ảnh `75aa3a9c`, gate-sweep lần hai, bank 9 cặp, làm nóng cụm, nghe tốc độ 0.80/1.20.
+- Bộ đủ gần nhất `c873bbec` 28/11 (số ở mục Máy thật). Sau đó `536172ae`…`b03160b7` (gồm 01D + TRUNK64, chỉ test lọc + verifier): bộ đủ CHƯA CHẠY. Trước đó `cebf9d1c` 26/11: unit 3235/3235, integration 1781/1781, python 458 OK.
+- **CHƯA CHẠY:** H64 bảo trì .64 (lịch tối 28/11 22:30 không chạy); 0 đơn vào M8 trên .99 từ 14/11 (E99/L10); mọi ca trên bản mới (ca E gần nhất trên ảnh `10f335de` 14/11 và E07/E08 17/11), oasdiff draft.50→51, gitleaks chế độ git, trivy ảnh `75aa3a9c`, gate-sweep lần hai, bank 9 cặp, làm nóng cụm, nghe tốc độ 0.80/1.20.
 
 ## Gói việc tới 30/11 (chi tiết [SAN_SANG.md](SAN_SANG.md))
 - Làn máy (phiên chính, Toàn duyệt): **K99** kiểm sau lên + cấu hình bắt buộc + trần → **E99** chạy lại bộ ca MOCK, Toàn tự đặt 2 đơn → **L10** luật gọi với M3 (Phúc bật cờ) → **GIONG99** bank + làm nóng + bật giọng, Toàn nghe → **VH** quay lui, khôi phục, tắt khẩn. **H64** bảo trì .64 tối 28/11 22:30.
-- Làn code: **DE** `dial_evidence` + draft.52 (cổng Nguy hiểm, báo m34 ghim). Làn sổ: **QUET**, **07F**.
+- Làn code: **DE** xong mã, commit `36a28a55` (W-0596), verifier cổng Nguy hiểm đang chạy; hộp thư m34 đã gửi hash draft.52; push + lên .99 là lượt riêng. Làn sổ: **QUET**, **07F**.
+- **Đổi thứ tự 27/11 21:3x (D-m34-135 do m34 chuyển):** nối M3 → M8 trên .99 đang TẮT tới lượt LUOT-99 của Phúc chiều 28/11. Sáng 28/11: K99 + (a) `IntakeMode=RULES_ALLOWED` + muối + (c) `"*"` = không nghe, lịch vẫn tắt; Toàn soạn 2 bảng luật, Phúc duyệt. Chiều 28/11 ngay sau khi Phúc bật nối + `M8_RULES`: (e) bật lịch thường trực, rồi E99 chạy ở chế độ luật (gộp L10). Chi tiết [wp/K99-E99-tren-99.md](wp/K99-E99-tren-99.md).
 - Chặn ngoài: **01D**, **08** phần nhà mạng, **02F** (X-01 MobiFone, X-03, X-07).
 
 ## CẦN TOÀN
 - **Đã chốt 27/11 19:4x ("ok 155-159"):** D-m8-163 chuỗi K99 + E99 trên .99 từ 08:30 28/11 (Toàn đặt 2 đơn); D-m8-164 `dial_evidence` làm ngay (W-0596); D-m8-165 bật giọng mới trên .99 coi là máy thử; D-m8-166 bảo trì .64 28/11 22:30; D-m8-167 30/11 = bản MOCK, gọi thật là mốc riêng.
 - Việc ngoài: X-01 hẹn MobiFone; nhắn Phúc bật `M8_RULES` + quyền (29/11); báo Anh Tuấn khung .64; X-04 kênh cảnh báo; X-05 xoay token Sheet, đổi mật khẩu đã lộ, khoá CA (m8.126); X-07 số nội bộ.
+- **m8.160 ĐÃ CHỐT (D-m8-168, "ok 160" 28/11):** phía M8 cho D-m34-135: (a) `IntakeMode=RULES_ALLOWED` + muối khoá số (sinh trên .99, không in), (c) `"*"` = không nghe máy, cả hai sáng 28/11 lịch vẫn tắt; (e) bật lịch gọi thường trực ngay sau khi Phúc bật nối + `M8_RULES`. Đề xuất: có.
+- **28/11 15:52–17:2x (D-m8-171/172, D-lead-066):**
+  - Đơn COD thử bị M3 chặn; KHÔNG tắt nối vì mọi trang chỉ dev/test.
+  - m8.161 = A: m34 viết SO-THU + EMAIL-STAFF (D-m34-140).
+  - m8.162 = 01D: mã ĐẠT, `1f82cfb9` + `b03160b7` (W-0597, chế độ thử nội bộ, mặc định tắt).
+  - m8.163: trunk mất vì cửa sổ L35 tự đóng sau cuộc 23/10; TRUNK64 mã ĐẠT `d50a19f2` (W-0598). Cả 3 commit đã push (D-m8-173) và lên .99 lúc 18:46 với chế độ thử TẮT (D-m8-174); lịch gọi bật lại 19:00 (MOCK); chưa áp .64.
+  - Gọi thật số thử còn chờ: SO-THU lên .99 (Phúc), 2 nhãn chính sách M3 `pilot-noi-bo-2811`, Anh Tuấn kiểm NAT, Toàn gõ sudo áp trunk .64, cấu hình pilot theo `deploy/m8/noi-m3/thu-noi-bo.md` (mã duyệt câu nói, kịch bản PRODUCTION_REAL, cờ `gh-247-prod-v4`, `IVR_PRODUCTION_TARGET_V1_FIELDS_APPROVED`), và Toàn cho đúng lượt gọi.
 - Câu cũ còn mở (giữ mặc định KE_HOACH §6): m8.124–126, m8.138–140, m8.142–144.
 
 ## Quyết định đang hiệu lực
@@ -34,4 +44,4 @@ Mốc: **27/11/2026 19:4x** (đồng hồ máy) · phiên m8 · `/ke-hoach` dự
 - Nợ nhẹ ở [cong-nguy-hiem.md](cong-nguy-hiem.md); N-12 báo động chưa đặt trần (m8.145 = C, chỉ checklist).
 - Sổ lệch đã biết: tracker lead L-08/L-09 còn "CHƯA LÀM" (đã push + đã lên .99); hồ sơ phát hành nay 579 work item (EVIDENCE_SUBMITTED 218). Sửa ở gói 07F.
 - Hộp thư chưa xử lý: [m8-2026-11-27-m3-dial-evidence.md](../../hop-thu/m8-2026-11-27-m3-dial-evidence.md) (gói DE).
-- Dirty không do phiên trong repo ivr: không còn (`m34_mock_agent*` đã vào `09fb5a2b`).
+- Dirty không do phiên trong repo ivr: không còn. Nợ: `deploy/m8/tests/test_noi_m3_lan_thu.py` 2 ca đỏ từ `169a6859` (commit của Toàn ở phiên khác, runbook 27/11 bỏ dòng test còn đòi), tới `b03160b7` chưa sửa. Sổ đăng ký ivr: W-0596 còn ghi "chưa lên .99"; W-0597/W-0598 chưa có thư mục `docs/evidence` (sửa ở 07F). 29/11 đổi số hai dòng quyết định trùng: 16:30 → D-m8-175, 16:37 → D-m8-176.

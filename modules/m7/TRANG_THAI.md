@@ -1,43 +1,49 @@
 # Trạng thái — m7
 
-Mốc: 25/11/2026 10:5x (UTC+7, thứ Tư; kiểm .63 chỉ đọc lúc 10:44) · main .63 `c9e732a` (10:41), 21 commit từ 09:00, 2 chưa push (`day-len.sh` đẩy hằng giờ) · **load .63 22–25 trên 10 nhân (quá tải)**: nhiều phiên build cùng lúc và một CI runner khác (dự án Phúc) cùng máy · CI GitLab của M7 giữ tắt.
-**Năm phiên Claude trên .63:** phiên chính `9b228a48` (lượt 08, 16 giờ 34 phút, 4 tác nhân: S11, T096, T071, T175; luồng video, nợ, Mốc 2) · phiên phụ UI `e9fe67a7` (từ 09:30) · THUVIEN `065db2d0` (từ 09:45) · SERVER `cb75faea` (từ 09:45) · KHO `88924d85` (giai đoạn 1 xong 10:14, giai đoạn 2 triển khai từ 10:46). Khoá đặc biệt `@dung-stack` khi dựng lại stack. Log `~/m7-drive/o-<TEN>.log`, `vong-lap-<ten>.log`; sổ task `~/m7-drive/trang-thai-task.md`. Tab `claude` tương tác của Toàn (pid 3832018) gắn CÙNG phiên `9b228a48`: Toàn không gõ vào đó khi lượt chạy.
-**Luật đang chạy:** D-m7-150 (luồng video THẬT trước, dữ liệu MẪU, qua UI Studio; test hạn chế, push mỗi giờ), D-lead-063/064 (một checkout, khoá tệp, kiểm theo hai mức), D-m7-110 (máy Lead đọc bản ghi, giao lượt qua ssh; không sửa mã M7). UI mở THẲNG `https://192.168.1.63:6700` cho cả LAN (D-m7-156, D-m7-157; DL-370 `f252945`): trình duyệt báo chứng chỉ tự ký; từ 10:03 CA của edge bền (volume `edge_data`, `3b20fec`), xuất chứng chỉ gốc bằng `tools/dev/dev-edge-ca.*`; RU-46 chưa sửa (SERVER giữ khoá RUNBOOK, vá sẵn `B17-ru46-runbook.py`).
-Sẵn sàng **15%** (chấm 11/11, chưa chấm lại). **Mốc 1: TRỄ, ĐỎ, đang CHẶN ở m7.273** (đóng khi T232 ra video, D-m7-101, DL-337). Mốc 2 (30/11, còn 5 ngày): ĐỎ; có mã xu hướng (T093, T094, T095, T096 đang), hàng việc Studio (T075), adapter S3 (T175 đang); chương trình 70 phút mới có thiết kế nháp (`4cc72fa`).
+Mốc: 29/11/2026 21:3x (UTC+7, Chủ nhật; bản fork máy Lead, đồng bộ từ sổ .63 `~/dev/project-control/modules/m7/TRANG_THAI.md` mốc 28/11 23:05 + kiểm .63 chỉ đọc) · main .63 = origin/main = máy Windows `2aec477` (push 29/11 21:3x, m7.277) · 250 commit 25→28/11 (25/11: 169, 26/11: 57, 27/11: 3, 28/11: 21), 0 commit 29/11 · CI GitLab M7 giữ tắt.
+Ai làm gì: mã M7 do phiên Claude trên .63 sửa (phiên A, tab c10 máy Lead qua ssh; Codex chung checkout); bản fork máy Lead là bên DUY NHẤT mở lượt Studio, giữ sổ ở đây (D-m7-083/110).
+Stack `m7-m7-*` .63: api/worker ảnh `sualuong-8ca11ad01e58`, web `ui1b-28d1b2da18f7` (UI-1B, D-m7-168), migration tới `20261127120000_L7_ReuseVariant`. Adapter THẬT: AI `claude-subscription`, VIDEO `muse-browser`, TTS `vieneu`, ASR `faster-whisper`, RENDER `ffmpeg`; pipeline `SHORT_VIDEO_KEYFRAME` v3 (TTS 1800 s). UI `https://192.168.1.63:6700` (dev-idp).
+Worker `may-dung-63` (systemd, `m7worker`): gói `2aec477f731f`, kiểm sau cài ĐẠT hết, đăng ký RENDER, ASR, TTS, VISUAL_MUSE_BROWSER. **Muse đăng nhập GIỮ ĐƯỢC từ 29/11 21:10** (`~/m7-drive/muse-dang-nhap-mot-lenh.sh`, probe `logged_in_marker:1 prompt_input:1`); máy dựng vào Facebook/Instagram/Meta lâu dài (D-m7-170).
+Sẵn sàng **15%** (chấm 11/11, CHƯA chấm lại). Mốc 30/11: ĐỎ.
 
 ## Video thật
 
-- **Video đầu** `SV-20261122-003-1343.mp4`: 93,7 giây, ASR 0,8954 → FAILED; giữ làm bản xem trước, không phát. **Video 2** `SV-20261123-001-1937.mp4` (101,3 giây, ASR 0,934) có bản sao ở `modules/m7/ra-soat/2026-11-25-video/` (đã loại khỏi git) kèm `frame-92s.png`, `contact-8.png`.
-- **m7.272 = (a), D-m7-161: XONG phần kỹ thuật.** Lượt `01a20ece` hỏng ở ASR vì DB dev mất dòng `asr.thresholds` (mặc định 0,95); đặt lại ngưỡng tạm dev 0,90; làm lại: lượt 4 `01a210b7-566c-71ee-b776-29cbb98c39d9` SUCCEEDED lúc 10:29: RENDER trùng từng byte bản 2 (sha `63644194…`), ASR 0,9341, **AUTO_CHECK 17/17 ĐẠT** với bộ luật v2 (đứng hình 0, ranh shot lệch tối đa 17 ms, karaoke trung vị 0 và p95 40 ms, -13,5 LUFS); 0 Muse/Claude/Codex; video IN_QA.
-- **BLOCKED duyệt người, câu m7.273 cho Toàn:** soát duyệt (dev-approver) thấy cảnh kêu gọi cuối (giây 88–96) có TÚI GIẤY IN RÕ LOGO "Kraft" (nhãn hiệu thật bên thứ ba, không phải bao bì SKU) → QA-V-12 KHÔNG ĐẠT; chưa duyệt, chưa ghi từ chối; ảnh `~/m7-drive/thuc/video2/moc1/kraft-logo-91s-93s.png`. Quan sát thêm: nhân vật nữ khác nhau giữa các shot (áo hoa, áo tím, áo len kem). Checklist QA-V-05 còn ghi "nhãn AI từ khung đầu, đủ ba lớp", trái DL-368: cần bản mới.
-- **Muse đã dùng 30 lượt**, hết trần (D-m7-152). Dịch vụ `m7-studio-worker` (user `m7worker`) cài 09:49 khởi động lại mỗi ~6 giây, không dùng được, không dừng được (cần sudo): phiên chính dùng worker kiểu cũ `realrun8`. Bản script sudo MỚI của phiên SERVER (`can-sudo-worker-ubuntu.sh`, bản cũ `.bak-25-11`) sửa việc này.
+- **Mốc 1: kỹ thuật xong 25/11 13:50, CHƯA ĐÓNG** vì chưa có chữ ký Toàn (D-m7-087). Video 2 lượt 6 `SV-20261123-001-1348.mp4` (101,3 s, 1080x1920) duyệt T084 bằng `dev-approver` (tác nhân, chấm theo số đo); gói T085 READY 13:48; ASR 0,9341 (ngưỡng dev 0,90), AUTO_CHECK 17/17. Lượt 4 (túi Kraft) và 5 (gói in logo) bị từ chối. DB dev sạch từ 27/11: bản ghi duyệt, gói không còn trong DB; tệp còn ở `~/m7-drive/video/`, sao lưu `~/m7-drive/luu/dev-db-1125-1606.sql.gz`.
+- **Luồng AI mới SV-20261128-003** (100 s, 2 nhân vật Thư viện): lượt 1–11 FAILED ngày 28/11 (khung hình, bao bì, nhân vật đã sửa; lượt 4–11 hỏng clip Muse, lỗi 14–20). **Lượt 12 `01a227a5-76fa-759b-afd9-85ed272cde3d`** (29/11 21:11, làm lại từ Clip cảnh 1 của lượt 11, 22/34 bước tái dùng): **clip Muse thật đầu tiên XONG 21:16**, các clip sau đang chạy; chưa ra video cuối.
 
-## Gói việc đang chạy (main .63 `c9e732a`)
+## Phiếu sửa luồng 27–28/11 (phiên A, kiểm = test lọc, không verifier)
 
-| Phiên | Đã xong (SHA) | Đang làm |
-|---|---|---|
-| Chính | T095 `6b6d7cc`, T028 E1 `58ec2a6`, V4a1 (9 đạt), S9 sửa V4c, T086 gói hết hạn, T093, T075 | T096 xu hướng, T071 đường âm thanh, T175 adapter S3, S11 |
-| UI | công cụ chụp ảnh `ui-shot.mjs` `9a3c412`; bố cục trang lượt và header `2c84253`; màn Bảng luồng `/studio/bang-luong` `b714c31`; sửa `c9e732a` (ảnh ở `~/m7-drive/ui/`) | dựng lại `m7-web` (khoá `@container-m7-web`) rồi báo |
-| THUVIEN | màn Thư viện `/thu-vien` chỉ đọc `ddb9f82` (EP-249…255, SCR-69, T239…T241, DL-371) | API và web phần còn lại |
-| SERVER | S1 CA bền `3b20fec`; S2 x11vnc/noVNC chỉ 127.0.0.1, S3 công cụ vào `/opt/m7/tools`, S5 script sudo một lần `4dd5cc8` | S4 đổi "máy để bàn" → "máy dựng", S6 khoá máy qua API (T057), S7 bảng chạy ở đâu |
-| KHO | giai đoạn 1: kế hoạch `ef91172` (`docs/04-sdlc/WP29-KHO-KE-HOACH.md`): 23 task, 130 giờ ước kịp 30/11 (khoảng 36 giờ thật, 3 luồng), 74 giờ ước hoãn; 6 đợt; EP-256…281, SCR-70…74, T242…T246, RU-47 | giai đoạn 2 từ 10:46: đợt 1 nhập ảnh, duyệt, ngừng dùng (xong dự kiến chiều tối 25/11) |
+| Lỗi | Kết quả |
+|---|---|
+| 1, 5, 9 / 6, 7 | adapter thật + Claude thuê bao, hạn 280 s `3d4d02c` / gói worker có `studio-python` `1ea371f` |
+| 2, 4 / 3 / 8 | kịch bản AI `acf0cbf` / kịch bản tay có storyboard `826c361` / bộ chọn ảnh Thư viện `e3f50bf`, "Sinh bằng AI" `9e628f0` |
+| 10, 12 / 11 / 13 | bao bì hướng C `9cc9ab8` (D-m7-166) / nút làm lại bước `fc9fa0a` / nhân vật theo ảnh gốc `8ca11ad` (D-m7-167) |
+| 14 / 18 | driver Playwright quyền 0744 `9b1a5db` (D-m7-169) / chỉ hỏng khi khung chính tới host lạ, danh sách Facebook/Meta vào gói `37c1049` (D-m7-170) |
+| 19 / 20 | chờ hết chuỗi đăng nhập Facebook, `WAITFORLOGIN` `b0f3d9b` (D-m7-171) / cửa sổ đăng nhập cùng kho cookie với Playwright, tự chẩn đoán `2aec477` (D-m7-172) |
+| UI | giao diện 1B "Mạch theo cảnh" `9f43260` `986bc71` `28d1b2d` (D-m7-168), vitest lọc 159/159 |
 
-**Kiểm trang đang chạy thật lúc 10:50:** `/studio/bang-luong` và `/thu-vien` trả 200 (web dựng lại 10:45), nhưng: (1) header vẫn hiện 4 chip "chưa rõ" (Cảnh báo, Chờ duyệt, Worker ngoại tuyến, Phiên Muse) kể cả sau khi tải xong: chưa nối dữ liệu; (2) mục "Thư viện" chưa có trong menu chính; (3) API thư viện (`/library/...`) trả 404 vì `m7-api` còn bản 08:42, chưa dựng lại; (4) Bảng luồng có sơ đồ nhưng khung hình và clip chưa có ảnh thu nhỏ (ô tối). Việc cho phiên UI nối tiếp (`p-UI2`) và THUVIEN khi họ xong.
+## Kiểm, test, cổng
 
-**LỆNH 25/11 ~11:00 (D-m7-163): "tập trung code backend và ui cho xong hết tất cả".** Việc CHƯA CÓ: 110 task, 784 giờ ước (trên 238 task, 1.711 giờ); năng lực đến 30/11 khoảng 400–600 giờ ước, nên làm THEO THỨ TỰ CỨNG và cắt từ đuôi: (0) Mốc 1 (m7.273 làm (a)), (1) L12 xu hướng (T096…T102, T107, T108, T120), (2) chương trình 70 phút L2 (T110…T115) → L3 (T037, T117…T122) → L4 (T124…T130) → L5 (T132…T135), (3) việc Studio T059, T067, T103, T106, T177, T104, T105, T191, (4) đuôi L6 (T136…T143, T155), L7 (T144…T148), L8 (T149…T154), L9 (T156…T163, T178), GĐ3 (T164…T172), GĐ4 (T173, T174). Làn: phiên chính backend, phiên UI2 (11:05) web, KHO WP29; THUVIEN và SERVER sắp kết thúc. Điểm kiểm lại 26/11 buổi trưa.
+- Bộ đủ: xanh lần cuối 17/11 (`68c9100`); đêm 21/11 (`17f165e`) 2 ĐỎ; **25→29/11 CHƯA CHẠY**. Gần nhất KIEMHEAD 26/11 `3f89b6b`: Domain 7682/7682, Contract 122/122, Architecture 1536/1542, StudioWorker 2232/2358 (126 bỏ qua), Integration lọc 1781/1789. Architecture còn 14 ca đỏ có sẵn ở HEAD.
+- Kiểm độc lập: 7 lượt verifier sáng 25/11 (0 lỗi CAO); từ 25/11 11:06 dồn về cổng cuối (D-m7-163), CHƯA chạy. Sổ cổng `docs/06-tracking/DANH_SACH_CONG.md` (`85c0593`): ĐẠT 34, CẦN SỬA 6, CHỜ 57; từ 27/11 chưa có dòng. Kiểm bù 10 task (D-m7-125) chưa làm.
+- Mốc 2: có code L2–L9, L12 nhưng adapter giả (M3 `94392a0`, M6 outbox sink giả `91bf778`); GĐ3 (8 task) + GĐ4 (2 task) chưa có; ráp master 70 phút 24:17 (ngưỡng 15:00); UAT đợt 2 T163 v0.5 bản nháp (2/9 tiêu chí BRD đạt hẳn). Còn 57 task / 401 giờ ước (25/11: 110 / 784).
 
-## Việc tay của Toàn và câu cần quyết
+## Việc của Toàn / cần quyết
 
-1. **m7.273 (chặn Mốc 1; máy Lead chọn (a) theo đề xuất từ 11:05, D-m7-163, Toàn đổi ý thì bảo):** túi Kraft ở cảnh cuối video 2. (a) 1 lượt Muse làm lại clip cảnh có túi (prompt cấm logo và nhãn hiệu thật), rồi dựng, kiểm lời, kiểm tự động lại, 0 Claude/Codex; (b) chấp nhận như bản xem trước nội bộ, không phát (QA-V-12 ghi không đạt, duyệt có lưu ý). Đề xuất của máy Lead: (a).
-2. 13 câu nhỏ ở `~/m7-drive/bao-08.md` (m7.268 chọn lại ngưỡng, EP-244 làm tại chỗ, dấu NA, cảnh khuyến cáo không phải TPBVSK, `script.narration_rules`, …) chưa trình bày; câu mới từ T028 (có tính vế RISK-AI?). KHO K.1…K.12: Lead đã chấp nhận mặc định (D-m7-162; K.1 không mở ảnh người thật, K.3 chỉ chạy thử dọn, K.5 ghép bộ cảm xúc bằng tay).
-3. Việc tay: chạy script sudo MỚI `sudo bash ~/m7-drive/can-sudo-worker-ubuntu.sh` (phiên SERVER đã cập nhật: công cụ, noVNC, khoá máy, dịch vụ) rồi `can-sudo-codex-user.sh`, đăng nhập Codex cho `m7codex`, đăng nhập Muse qua đường hầm tới noVNC; duyệt bảng khoá vận hành T237; cài chứng chỉ gốc của edge một lần (hướng dẫn trong `tools/dev/dev-edge-ca.*`) để hết cảnh báo.
-4. Giao lượt .63: không mở tiến trình thứ hai trên phiên `9b228a48`; phiên phụ nối tiếp bằng `~/m7-drive/chay-tiep.sh <TEN> <p-TEN2.txt>` (đọc mã phiên trong `<TEN>.phien`).
+1. m7.277 XONG 29/11 21:3x: push `37c1049..2aec477`, máy Windows đã pull.
+2. Chữ ký Mốc 1 (video 2 lượt 6, D-m7-087) và UAT đợt 2 (T163).
+3. `m7-claude-01` hết phiên OAuth: `dev-ai.ps1 -Login -Alias m7-claude-01`; `m7-claude-03` chạm trần tuần tới 30/11 20:00 UTC.
+4. Đổi mật khẩu tài khoản ssv và VNC trên .63 (việc an toàn, đề nghị 28/11, chưa xác nhận).
+5. Câu cũ chưa trả lời: `~/m7-drive/bao-08.md` câu 16 (ngưỡng ASR 0,95 hay giữ 0,90 có nhãn), câu 17 (RSK-26 cắt phạm vi hay dời ngày).
+- Mã câu hỏi: **m7.275 bị dùng hai lần** (DL-388 ngày 27/11 phiên Codex; câu bao bì 28/11, D-m7-165): gọi câu 28/11 là m7.275b; câu mới từ **m7.278**.
 
-## Sheet, máy và vận hành
+## Nợ (chưa làm)
 
-- Sheet (ghi ở máy Lead, .63 không có `sheet.json`): cập nhật lần cuối 19/11; **chưa ghi** các commit từ 21/11 (T227…T238, T088…T090, T093…T096, T075, T028, EP-192…195, 2 video): ghi theo `trang-thai-task.md` khi Toàn bảo.
-- Máy chạy thật M7 = .63 (máy ảo Ubuntu, 10 vCPU, 38 GB; chạy chung runner CI của dự án khác). Máy staging giống .99 do Anh Tuấn nhân bản, chưa giao: không làm gì ngoài .63.
-- Mở sau Mốc 1: T091, T074 còn lại, T044, T065 còn lại + `login_marker`, T066 vòng 3, T076b.2/.4, T076.8, T076.10, T062b, ngưỡng ASR 20 kịch bản; kiểm bù 10 task (D-m7-125) và ba cổng kiểm độc lập; WP29 phần hoãn 74 giờ ước (ảnh người thật, bộ cảm xúc Codex tự tạo, gắn nhãn tự động, Muse nhiều tài khoản, adapter API ảnh có phí, giọng theo nhân vật).
-- Báo cáo tuần: phiên m7 không tự viết (D-m7-090); phần M7 của báo cáo 14→24/11 đã trả phiên M8.
+- Shot nhiều nhân vật (storyboard một `character_ref`); Muse có thể méo chữ hộp ở shot chỉ sản phẩm; EP-255 chưa trả `library_frame_image_id`.
+- Cổng Claude không nhận "OAuth session expired"; guard bắt nhầm "còn một gói", "ngày mai".
+- `M7_MUSE__EXTRAHOSTS` theo tên đầy đủ: CDN Facebook đổi tên máy thì điều hướng khung chính vẫn hỏng (đọc `GH_MUSE_NAVIGATION_BLOCKED host=` rồi thêm).
+- UI-1B: EP-081 thiếu bước cũ và `queued_at` nên sơ đồ không đếm số lần vẽ lại.
+- Sheet: cập nhật lần cuối 19/11, chưa ghi từ 21/11 (ghi ở máy Lead theo `trang-thai-task.md` khi Toàn bảo). `SAN_SANG.md` chấm 11/11: cần `/ke-hoach` chấm lại.
+- DL-385 (27/11, bỏ Kho Media của ops-core khỏi M7) là thay đổi liên module: đã báo phiên lead (`hop-thu/lead-2026-11-29-m7-dl385.md`).
 
-Ranh giới: push chỉ theo lời Toàn từng lần; Muse thật không còn trần (D-m7-152): dữ liệu MẪU, không phát; không migration DB dùng chung, không UAT hay production nếu Lead chưa nói rõ. D-m7-067, 069…097, 099…162 vẫn hiệu lực (D-m7-152 thay phần trần Muse của các quyết định cũ).
+Ranh giới: push chỉ theo lời Toàn từng lần; dữ liệu MẪU, không phát; không migration DB dùng chung, không UAT/production nếu Lead chưa nói rõ; không dùng mật khẩu Toàn dán vào chat. D-m7-067, 069…097, 099…172 vẫn hiệu lực.

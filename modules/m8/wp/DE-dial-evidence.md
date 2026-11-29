@@ -1,6 +1,6 @@
 # DE (W-0596) — Bằng chứng đã quay số cho M3 (`dial_evidence`)
 
-Trạng thái: ĐANG LÀM · Mức: Nguy hiểm (migration + hợp đồng; cổng một vòng trước khi báo bật) · Mốc: 29/11 (D-m8-164)
+Trạng thái: ĐẠT, ĐÃ LÊN .99 `386cd917` (28/11 12:48) · Mức: Nguy hiểm (migration + hợp đồng; cổng một vòng trước khi báo bật) · Mốc: 29/11 (D-m8-164)
 Hạng mục nâng: "Nối với M3" (mở rộng `dial_evidence` 0 → 50) · Sheet: M8 (ghi khi commit) · Ước lượng: 10 giờ + 2 giờ cổng
 Chỗ làm: checkout chính `C:\Projects\ginsengfood-ivr`, nhánh `main` · Base SHA: `169a6859` · Khoá tệp: `m8/W-0596` (15 đường dẫn, `tools/khoa_tep.py xem --repo ivr`) · Kiểm: <SHA commit chấm>
 
@@ -24,8 +24,26 @@ Chỗ làm: checkout chính `C:\Projects\ginsengfood-ivr`, nhánh `main` · Base
 ## Diễn biến (mỗi vòng một dòng, mới nhất ở cuối)
 - 27/11 19:5x phiên chính: lập phiếu, khai khoá `m8/W-0596`, giao coder v1.
 
+- 27/11 21:2x coder v1: ĐẠT · 34 tệp · build 0 cảnh báo, ContractTests 52/52, unit lọc 20/20, integration lọc 32/32, lớp chạm scheduler store integration 283/283 + unit 242/242, oasdiff không breaking, 8 đột biến đỏ · báo 4 việc ngoài phạm vi.
+- 27/11 22:0x phiên chính: đọc diff mã + migration (chỉ thêm cột); sửa ngoài phạm vi: ghim hash W-0183 (self-test PASS), dời số dòng `bang-cot.md` (66) + `luot-thu.md` (13) (test tài liệu 23/23); đăng ký W-0596, NEXT W-0597, sinh lại gate-status/board/traceability/02-tables; cổng hợp đồng đều PASS; `deploy/m8/tests` 456/458 (2 đỏ `test_noi_m3_lan_thu` có sẵn từ `169a6859`, không do gói); GitNexus detect_changes: chỉ `TryClaimDueDispatchAsync`.
+- 27/11 22:1x ghép: commit `36a28a55` + `0b22e614` (7 gitleaks giả đã kiểm tay); gitleaks toàn lịch sử + đoạn mới 0; Sheet hàng 60; hộp thư m34 `hop-thu/m34-2026-11-27-m8-draft52-dial-evidence.md`; verifier cổng Nguy hiểm đang chạy.
+
+- 28/11 11:2x verifier (cổng Nguy hiểm, chấm `36a28a55`): CẦN SỬA · 1 TRUNG BÌNH: originate ARI hết giờ/mất kết nối/worker dừng (`ASTERISK_HTTP_TIMEOUT`, `ASTERISK_HTTP_UNAVAILABLE`, `ASTERISK_WORKER_STOPPING`, `started_at` rỗng) rồi job kết thúc ⇒ trả NO_DIAL_FINAL dù nhà mạng có thể đã đổ chuông (`TaskResultReadService.cs:106-112,172`); 1 nhẹ: thiếu ca HELD_ADMIN_REVIEW/CAPACITY_HELD ⇒ UNKNOWN · đột biến 4/5 đỏ (M5 gần tương đương) · build 0 cảnh báo, ContractTests 52/52, freeze PASS, unit 4/4, integration 33/33 · NSwag sinh lại giống từng byte; HEAD không đổi, đã giải khoá.
+- 28/11 11:2x phiên chính: giao coder vòng 2 (lượt `started_at` rỗng mà sự kiện thô mang mã lỗi không chứng minh được chưa quay ⇒ UNKNOWN; ca mới; ưu tiên không đổi YAML).
+
+- 28/11 11:3x coder vòng 2: ĐẠT · 4 tệp · lượt chưa `started_at` chỉ là chưa quay khi chứng minh được (`REVOKED_BEFORE_DISPATCH` hoặc có sự kiện thô không mang mã không chắc); 6 mã không chắc (3 Asterisk theo verifier + `ASTERISK_DISPATCH_TECHNICAL_FAILURE` + 2 mã MOCK); lượt không sự kiện thô ⇒ UNKNOWN; ca mới RULES-08/09/10, IT-08 (DB thật) · build 0 cảnh báo, ContractTests 52/52, unit 4/4, integration lọc 45/45, 4 đột biến đỏ · YAML không đổi.
+- 28/11 11:40 ghép vòng 2: phiên chính đọc diff, sinh lại traceability (2930), commit `c873bbec`; verifier chấm lại vòng 2.
+
+- 28/11 11:4x verifier vòng 2 (chấm `c873bbec`): **ĐẠT, chờ bộ đủ** · tập mã không chắc đủ (4 chỗ `FailAsync`); không lượt nào kẹt UNKNOWN oan · đột biến 3/3 đỏ · build 0 cảnh báo, ContractTests 52/52, freeze PASS, unit 4/4, integration 45/45 · nợ nhẹ: (N1) sự kiện thô giữ 30–90 ngày < lượt 90–365 ngày ⇒ task NO_DIAL_FINAL có thể đổi sang UNKNOWN sau khi sự kiện thô bị xoá (hướng an toàn; báo M3 chốt trong 30 ngày, sau này đóng dấu trên lượt); (N2) truy vấn sự kiện thô nên chỉ lấy 2 cột.
+- 28/11 11:4x phiên chính: giải khoá `m8/W-0596`; khai `@bo-kiem-du` chạy bộ đủ trên `c873bbec` (nền).
+
+- 28/11 12:20 bộ đủ trên `c873bbec` (dưới `@bo-kiem-du`): unit 3239/3239, integration 1819/1820, contract 52/52, media 14/14, chaos 8/8. Ca đỏ `LoiVaoMatrixTests` do gói: bảng lối vào còn ghi draft.51 ⇒ commit `536172ae` (chỉ nâng phiên bản, draft.52 không thêm tuyến), LoiVao 34/34, `test_loi_vao_do` OK.
+- 28/11 12:22 quét trước push bản nhẹ: PII Linux đỏ 2 dòng chữ trong README ("đường") ⇒ commit `386cd917` (sửa chữ), PII_SCAN_PASS 3391 tệp; gitleaks toàn lịch sử + đoạn `169a6859..386cd917` 0.
+
+- 28/11 12:3x Toàn "Push và lên .99" (D-m8-169): push `169a6859..386cd917` GitLab + GitHub; pipeline web `3125911787` `M8_FAST_DEPLOY=true` đang dựng ảnh trên may-63.
+- 28/11 12:48 lên .99: pipeline `3125911787` `publish_images_fast` 806 s (trivy 0 HIGH/CRITICAL ×4), `deploy_m8_99` bấm tay ⇒ `trien-khai.sh` 5/5, sao lưu `ivr-20261128T054722Z-75aa3a9c….dump` (384 mục), 53 migration (`W0596DialEvidence`); kiểm sau: health/ready/JWKS 200, cấu hình D-m8-163/168 còn nguyên, lịch TẮT, hàng đợi sạch. Báo m34 SHA + hash draft.52 + nợ N1; hộp thư M3 chuyển `xong/`.
 ## Bước kế tiếp chính xác
-Coder v1 làm theo Brief; xong thì phiên chính đọc diff, chạy lại test lọc, cấp hàng W-0596 trong `work-register.md`, sinh lại traceability/gate-status, commit theo đường dẫn, rồi verifier một vòng (cổng Nguy hiểm) và báo m34 hash draft.52 qua hộp thư.
+Xong gói. Còn: m34 ghim draft.52 trong bản M3 chiều 28/11; nợ N1 (đóng dấu "chắc chắn không quay" trên lượt) và N2 (truy vấn 2 cột) làm khi có gói chạm vùng này.
 
 ## Còn lại / CẦN QUYẾT
 - Push và lên .99 bản có `dial_evidence`: lượt riêng Toàn nói (D-m8-164).
