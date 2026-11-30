@@ -49,7 +49,7 @@ Nếu sóng 1–2 dưới đây đạt hết: lõi 75, nối M3 90, giọng 75, 
 | DE | `dial_evidence` cho 2 tuyến GET kết quả: cột chế độ lúc quay (migration thêm cột, cho phép rỗng), đóng dấu khi bắt đầu quay, `DIALED`/`NO_DIAL_FINAL`/`UNKNOWN`, hợp đồng draft.52 (NSwag, baseline, manifest), 8 ca test; báo m34 hash mới | Nguy hiểm (migration + hợp đồng) | D-m8-164 | 29/11 | 10 + 2 cổng | **ĐẠT, ĐÃ LÊN .99 28/11 12:48** `386cd917` (draft.52 `f47bac93…`; verifier vòng 2 ĐẠT, bộ đủ xanh) ([phiếu](wp/DE-dial-evidence.md)) |
 | GIONG99 | W-0584 + W-0585 trên .99: dựng 6 cặp bank, làm nóng 3.318 cụm (đêm), bật `Variants` → Toàn nghe 0.80/1.20 trên câu có số tiền → `STORE` → kích hoạt cả bộ → đổi vùng một tỉnh; lùi bằng cờ OPTIONS | Nguy hiểm (lời nói với khách) | K99; D-m8-165 | 29/11 (làm nóng đêm 28/11) | 7 + máy | SẴN SÀNG, Toàn nghe ([checklist-go-live](wp/checklist-go-live.md) §4) |
 | H64 | Bảo trì .64 tối thứ Bảy 28/11 22:30 (đệm 29/11): preflight, `bat-log`, CDR apply/verify, đọc hạn chứng thư; RTP HOLD khi chưa có cuộc thử; chứng thư lá ARI dừng ở CSR nếu chưa rõ khoá CA | Nguy hiểm | D-m8-166; Toàn gõ sudo; Anh Tuấn nhận lịch | 28/11 | 4 | CHUẨN BỊ ([phiếu 27/11](ra-soat/2026-11-27-goi-van-hanh-64-01d-wp10-wp11.md)) |
-| VH | Vận hành: diễn tập quay lui `trien-khai.sh`, khôi phục trên schema 52 (Toàn tự làm theo phiếu), tắt khẩn lại trên bản mới, nối người nhận cảnh báo khi X-04 có | Nguy hiểm | E99 xong; X-04 | 30/11 sáng | 4 | SẴN SÀNG |
+| VH | Vận hành: diễn tập quay lui `trien-khai.sh`, khôi phục trên schema 52 (Toàn tự làm theo phiếu), tắt khẩn lại trên bản mới, nối người nhận cảnh báo khi X-04 có | Nguy hiểm | E99 xong; X-04 | 30/11 sáng | 4 | MỘT PHẦN: diễn tập quay lui XONG 30/11 09:33 (D-m8-177, tự về `b03160b7` sau 84 giây); còn khôi phục trên schema 53, tắt khẩn trên bản mới, cảnh báo |
 | QUET | oasdiff draft.50→51 (sau DE: →52), gitleaks chế độ git, trivy ảnh `75aa3a9c`, gate-sweep, CI bấm tay một lần | Thường | — | 28/11 | 2 | SẴN SÀNG |
 | 07F | Hồ sơ phát hành: sinh lại board, dấu cho 18 dòng, sửa dòng cũ L-08/L-09 trong tracker lead, đưa 80 dòng cho Toàn đọc | Thường | DE xong (một người ghi register) | 30/11 | 3 | MỘT PHẦN ([phiếu](wp/ho-so-phat-hanh-07F.md)) |
 | 01D | Gọi số nội bộ thật qua worker + trunk MobiFone, 1–3 cuộc (phím 1/0/không bấm) cùng callback M3 | Nguy hiểm | X-01, X-07, H64 | khi MobiFone hẹn | 8–10 | **MÃ ĐẠT 28/11** (`1f82cfb9`+`b03160b7`, trunk `d50a19f2`; [WP01D](wp/M8-WP01D.md), [TRUNK64](wp/M8-TRUNK64.md)); đã lên .99 (thử TẮT) 28/11 18:46; chờ áp .64 + bật thử |
@@ -102,7 +102,7 @@ Kiểm chéo: 8/8 hạng mục dưới 90 có WP hoặc lý do (lõi: E99, L10; 
 | X-05 Xoay token Sheet cũ (6 repo), đổi mật khẩu sudo đã lộ, khoá CA ARI | Toàn + phiên lead | 28/11 | Chưa thấy bằng chứng; custody .99 xong 17/11 |
 | X-09 Khung bảo trì .64 28/11 22:30 + sudo | Toàn, Anh Tuấn | 28/11 | Phiếu soạn 27/11; chưa thấy Anh Tuấn nhận lịch |
 | Phúc bật `M8_RULES` + quyền `IVR.RULE.*` trên .99 | Phúc (Toàn nhắn) | 29/11 | XONG 28/11 14:24 (Toàn nhắn, Phúc bật) |
-| m34 ghim draft.52 sau DE | Toàn/phiên m34 | 29/11 | Chờ DE |
+| m34 ghim draft.52 sau DE | Toàn/phiên m34 | 29/11 | XONG PHẦN MÃ 30/11 09:21: `bcf862b5b` (dev = toandeptrai `34c192fb7`), ghim f47bac93…, IvrContractPinTest 8/8; chưa lên .99 (Phúc lên cùng bản mới) |
 | Anh Tuấn chụp `/data` ngoài máy; bàn giao máy thử (D-lead-065) | Anh Tuấn | 28/11 | Mở |
 | X-02 Giấy định danh (ngoại mạng) | đơn vị dịch vụ | không chặn 30/11 | Không có ngày |
 | X-08 Token GitLab `api` cho CI đêm | Toàn | — | Chưa; không có CI định kỳ |

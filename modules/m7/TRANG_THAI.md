@@ -9,7 +9,8 @@ Sẵn sàng **15%** (chấm 11/11, CHƯA chấm lại). Mốc 30/11: ĐỎ.
 ## Video thật
 
 - **Mốc 1: kỹ thuật xong 25/11 13:50, CHƯA ĐÓNG** vì chưa có chữ ký Toàn (D-m7-087). Video 2 lượt 6 `SV-20261123-001-1348.mp4` (101,3 s, 1080x1920) duyệt T084 bằng `dev-approver` (tác nhân, chấm theo số đo); gói T085 READY 13:48; ASR 0,9341 (ngưỡng dev 0,90), AUTO_CHECK 17/17. Lượt 4 (túi Kraft) và 5 (gói in logo) bị từ chối. DB dev sạch từ 27/11: bản ghi duyệt, gói không còn trong DB; tệp còn ở `~/m7-drive/video/`, sao lưu `~/m7-drive/luu/dev-db-1125-1606.sql.gz`.
-- **Luồng AI mới SV-20261128-003** (100 s, 2 nhân vật Thư viện): lượt 1–11 FAILED ngày 28/11 (khung hình, bao bì, nhân vật đã sửa; lượt 4–11 hỏng clip Muse, lỗi 14–20). **Lượt 12 `01a227a5-76fa-759b-afd9-85ed272cde3d`** (29/11 21:11, làm lại từ Clip cảnh 1 của lượt 11, 22/34 bước tái dùng): **clip Muse thật đầu tiên XONG 21:16**, các clip sau đang chạy; chưa ra video cuối.
+- **Luồng AI mới SV-20261128-003** (100 s, 2 nhân vật Thư viện): lượt 1–11 FAILED ngày 28/11 (khung hình, bao bì, nhân vật đã sửa; lượt 4–11 hỏng clip Muse, lỗi 14–20). **Lượt 12 `01a227a5-76fa-759b-afd9-85ed272cde3d`** (29/11 21:11, làm lại từ Clip cảnh 1 của lượt 11, 22/34 bước tái dùng): 9/9 clip Muse thật XONG 21:16–21:44, dựng 115,2 s, rồi **trượt kiểm lời** `GH_TRANSCRIPT_SCRIPT_MISMATCH` (máy nghe nhầm tên riêng; nghi đọc tiếng "Mẫu"); bản xem `ra-soat/2026-11-29-video/` (ngoài git). Toàn xem: nhân vật, sản phẩm không đồng bộ giữa các cảnh.
+- **Đang sửa trên .63 (song song, khoá tệp, gộp MỘT gói worker + MỘT lệnh sudo):** phiên A lỗi 21 kiểm lời (`~/m7-drive/p-SUA-LUONG-loi21-2911.txt`, không hạ ngưỡng); phiên B đồng bộ nhân vật + sản phẩm **D-m7-173** (`~/m7-drive/p-DONG-BO-NV-SP-2911.txt`: mỗi cảnh khai đủ nhân vật và dạng sản phẩm hộp/túi/viên/tô cháo, khung hình và clip Muse bắt buộc đính đủ ảnh; Thư viện: hộp 9 ảnh đã duyệt; túi cháo, viên cháo, tô cháo CHƯA có ảnh dùng được → Toàn đưa ảnh vào `ra-soat/anh-san-pham/`; m7.278 = A, D-m7-175). Phiên A đo lượt 12: 0,8877 < 0,90 (D-m7-174).
 
 ## Phiếu sửa luồng 27–28/11 (phiên A, kiểm = test lọc, không verifier)
 
@@ -34,7 +35,8 @@ Sẵn sàng **15%** (chấm 11/11, CHƯA chấm lại). Mốc 30/11: ĐỎ.
 2. Chữ ký Mốc 1 (video 2 lượt 6, D-m7-087) và UAT đợt 2 (T163).
 3. `m7-claude-01` hết phiên OAuth: `dev-ai.ps1 -Login -Alias m7-claude-01`; `m7-claude-03` chạm trần tuần tới 30/11 20:00 UTC.
 4. Đổi mật khẩu tài khoản ssv và VNC trên .63 (việc an toàn, đề nghị 28/11, chưa xác nhận).
-5. Câu cũ chưa trả lời: `~/m7-drive/bao-08.md` câu 16 (ngưỡng ASR 0,95 hay giữ 0,90 có nhãn), câu 17 (RSK-26 cắt phạm vi hay dời ngày).
+5. **Ảnh thật túi cháo, viên cháo, tô cháo đã nấu** (D-m7-173/175): bỏ vào `modules/m7/ra-soat/anh-san-pham/<dạng>/`, bản fork đưa lên .63 cho phiên B nhập Thư viện.
+6. Câu cũ chưa trả lời: `~/m7-drive/bao-08.md` câu 16 (ngưỡng ASR 0,95 hay giữ 0,90 có nhãn), câu 17 (RSK-26 cắt phạm vi hay dời ngày).
 - Mã câu hỏi: **m7.275 bị dùng hai lần** (DL-388 ngày 27/11 phiên Codex; câu bao bì 28/11, D-m7-165): gọi câu 28/11 là m7.275b; câu mới từ **m7.278**.
 
 ## Nợ (chưa làm)

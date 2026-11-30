@@ -1,50 +1,42 @@
 # Trạng thái — lead
 
-Mốc dữ liệu: 16/11/2026 20:26 (+07, thứ Hai) · tài khoản Claude mới (Toàn đổi 20:2x, `ban-giao/2026-11-16-chuyen-tai-khoan.md`) · `git_tong_quan --fetch lead` + sổ các luồng + 2 scout (Sheet, sổ Tài, PR).
-ops-core `origin/main` = gitlab `668b29e0d` (local `27b7a658a` +5 chưa push) · BP `origin/dev` `b2568a319`, local `toandeptrai` `d3d91686d` (+6 so `dev`, chưa push), `dev015` `d8202cc31`
-· module5 `origin/main` `6ee2bedc` (local sau 55) · M7 `765eaa6` · ivr `main` `680508c7` · contracts `origin/main` `a7832a4`, `origin/m12-noi-m3` `5b90c0b` (FF được) · M4-PLAN origin `fdc7e78b`.
+Mốc dữ liệu: 29/11/2026 21:3x (+07, Chủ nhật) · phiên "Phien lead báo cáo tuần toàn" · `git_tong_quan --fetch lead` (so mốc cũ 16/11 20:32) + sổ các luồng.
+Sheet, PR, sổ Tài: CHƯA ĐỌC lượt này (không giao scout).
+ops-core `main` = origin = gitlab `d9bc85b2b` (28/11; bẩn 5 + 1 chưa theo dõi, 4 worktree phụ) · BP `origin/dev` = `toandeptrai` `96322590c` (28/11), `dev015` `bf2faebe7` (29/11 05:22), `PhucApu` `662642874`
+· M4-PLAN `ebe9da565` · module5 `main` `c6d10a43` (PR #200) · M7 `2aec477f` (push 29/11 21:3x) · ivr `main` `b03160b7` · contracts `origin/main` `a57a11f` (đã FF, checkout vẫn kẹt merge 41 xung đột, +1/−126) · deploy `225c586` (2 chưa theo dõi, `edge-98`).
 
-Kế hoạch tuần: [ke-hoach-tuan/2026-11-16_2026-11-21.md](ke-hoach-tuan/2026-11-16_2026-11-21.md).
+Kế hoạch liên module: `SAN_SANG.md` (25/11, 35, chưa chấm lại).
 
 ## Tình hình
 
-- **Tài khoản mới 20:3x:** phiên lead tạo 6 phiên cùng cấp (không fork) theo lời Toàn: Phien M12, M34, M5, M6, M7, M8, mỗi phiên nhận khối bàn giao §3 + dữ kiện git 20:26 và chạy `/phien <mã>`.
-  Phiên "M7 trên .63" chưa tạo lại: Toàn đăng nhập Claude trên .63 rồi tự mở (khối §3.7). Phiên phụ cũ không mở lại.
-- ops-core: gộp nhánh chú `ea8f8d5d2` + sửa sau rà; pipeline tay #3072542878 trên `668b29e0d` xanh 13/13; **`deploy-99` chờ Toàn** (bước 1 nối M12 ↔ M3). Lab UAT tắt từ 16:31.
-- ivr: `main` `680508c7` (2 commit chú + draft.47, NSwag sinh lại); pipeline `3072568426` chưa rõ kết quả. Buổi E 16/11 dời (không có đơn thử 14:14–18:00), M8 đã trả lại, lịch TẮT.
-- BP: Phúc gộp `PhucApu` vào `dev` (+44 commit); PR #162 `dev015 → dev` (Tài) chờ Phúc, 3 check đỏ, lệch `dev` 15/19.
-  Sổ Tài: buổi sếp test M4 18–19/11 cần khung chat .99 (image build `NEXT_PUBLIC_AI_ADVISOR_WIDGET_ENABLED=false`) + trả lời Q4a–e về .99 trước chiều 17/11.
-- module5: PR #120–#126 gộp (#125 M6-042 JWT thật, #126 M5-142); không PR mở. PM Tài dự báo No-go pilot ≤ 20/11. RAM .98 3322 MiB < trần M5 3,5 GiB.
-- Nhánh chú mới sau lượt rà sáng: ops-core 1 (`ke-toan-dong-phieu-nhap…`), ivr 1 (`khung-goi-lai…`), BP 4 (m3 ×2, m4, m9 — việc Phúc).
-- Hợp đồng: PR #2 `order-channel-state` vẫn OPEN, chưa review từ 13/11 (Phúc + Tài chốt trước 17/11). Checkout contracts vẫn kẹt merge 41 xung đột.
-- lead.h1 xong 11:02 (gỡ 2 dòng cổng tạm .99). .63 chạy lại, runner `may-63` 2 job. Dọn máy 20:27: không dừng gì.
-- Sheet 20:25: 822 task; 37 Chờ review chờ Lead (Phúc 19, Tài 10, Toàn 8); 11 Bị chặn (M12-005/006/007 cũ từ 07/11); 61 task Toàn quá hạn theo cột hạn (phần lớn 60–95%, hạn chưa dời).
-- Báo cáo tuần 16–21/11: chưa có thư mục kỳ. Kỳ 9–14/11 đã có tổng hợp gửi Chú; cột "đã gửi" trên Sheet còn "Chưa gửi" cả 9 dòng.
-- Sổ Project Control: 181 mục chưa commit từ `ccb5bb7` (14/11), repo công khai.
+- **Báo cáo tuần Toàn kỳ 14/11–29/11:** phiên m8 ghép theo lời Toàn (3 auditor, dữ kiện m12, m34, m7 fork), 200 dòng, tự kiểm sạch; 21:3x phiên lead nhận lại tệp, m8 thôi sửa.
+  Tệp: `C:\Projects\bao-cao-tuan\2026-11-14_2026-11-29\bao-cao-tuan-2026-11-14_2026-11-29-Toan.md`. Lead sửa "phiên M3-4" → lời thường; 21:3x Toàn duyệt (lead.112 đúng, lead.113 B)
+  → bỏ cụm "đã lộ trong chat"; 21:5x thay số video 3 (115 giây, trượt kiểm lời) theo m7; **đã xuất Word** `…-Toan.docx` khổ dọc, 11 trang, 21 bảng. Chưa gửi Chú.
+- **Báo cáo tổng hợp kỳ 14/11–29/11 (gửi Chú):** Toàn đưa báo cáo Phúc (M3 bán hàng) + Tài (một tệp gộp M3 TT-VC, M4, M5, M6, kỳ 14–28/11) 22:4x → 3 auditor (rà Phúc, rà Tài, kiểm chéo)
+  → `bao-cao-tong-hop-2026-11-14_2026-11-29.md` + `.docx` khổ dọc 12 trang, 30 bảng; tự kiểm 0 %, 0 mã. Chưa gửi Chú, chưa ghi tab Sheet "Báo cáo tuần" (chờ Toàn chốt bản gửi).
+  Bản rà: `…-M3-ban-hang-ra-soat.md`, `…-Tai-ra-soat.md` (27/40 khớp, 7 lệch, 6 không kiểm được); kiểm chéo `ra-soat/2026-11-29-kiem-cheo-tuan.md` (M3 → M6 lệch: M3 chưa phát sự kiện).
+- .99 (m8 đọc 21:10): M1–M2 bản 27/11 20:08, M3 27/11 19:15, M8 28/11 18:46; 23 container chạy; sao lưu đêm tới 28–29/11 nhưng chỉ trên máy; HSTS 300 s; cổng 80 trả 400.
+- M1–M2: 9 lượt lên .99 trong kỳ, nghiệm thu máy thử 2.253 đạt / 0 không đạt / 5 chặn; **0 mẻ, 0 phiếu thật**; hẹn mẻ thật 30/11.
+- M3 → M8: nối + lịch gọi giả lập bật 28/11; đơn khách mới bị chặn (xác minh email), bản sửa trên `dev` chờ Phúc lên 30/11. M8 chưa cuộc gọi thật.
+- M7: Mốc 1 xong kỹ thuật 25/11, chờ Toàn ký; Muse chạy lại 29/11 21:10; video 3 lượt 12 đủ 9 clip, dựng 115 giây nhưng trượt kiểm lời (nghe nhầm tên riêng), m7 sửa kiểm lời, làm lại bước đó 30/11.
+- Hộp thư: `lead-2026-11-29-m7-dl385` → ghi D-lead-067, soát không còn chỗ M7 → Kho Media, chuyển `hop-thu/xong/`.
+- Dọn máy 21:29: dừng 16 tiến trình mồ côi (15 bash, 1 tail, cha đã chết), không đụng phiên khác.
 
-## Cần Lead quyết (bảng đầu phiên 20:3x)
+## Cần Lead quyết
 
 | Mã | Nội dung | Đề xuất | Hạn |
 |---|---|---|---|
-| lead.92 | Nâng số bảo đảm hạn giữ trong hợp đồng `m12-noi-m3` 60 phút → 26 giờ (m12 sửa, push hỏi Toàn) | có | 17/11 |
-| lead.93 | Fast-forward `main` hợp đồng lên đầu `m12-noi-m3` (sau lead.92) bằng push refspec, không đụng checkout kẹt | có | 17/11 |
-| lead.94 | `deploy-99` ops-core: Phien M12 soát trước (seed, env giữ hàng, R-BOD) rồi Toàn bấm | sáng 17/11 | 17/11 |
-| lead.95 | Giờ buổi E07 → E02 + E03 → E08 trên .99 (Toàn đặt đơn thử) | 17/11 09:00 | 17/11 |
-| lead.96 | `toandeptrai` `d3d91686d` đã lên GitHub (push 20:27, khuôn xanh); còn PR vào `dev` + gộp khi CI xanh = m34.113 | có | 17/11 |
-| lead.97 | M4 buổi sếp test: m34 soạn trả lời Q4a–e của Tài + bật cờ khung chat trên image .99 (Toàn duyệt) | có | chiều 17/11 |
-| lead.98 | Commit sổ Project Control sau quét bí mật (không push) | có | 16/11 |
-| m7.WP31 | T222/WP31 (~98 giờ) trong Mốc 1 (A) hay sau 30/11 (B) | B | 17/11 |
-| m12/m8 | Bật lại lab UAT m12 · m8.92 thêm chú vào `m8-builders.json` · m7.174 | có · có · có | 17/11 |
+| lead.112–114 | XONG 29/11 21:3x: buổi 27/11 không diễn ra (giữ CHƯA CHẠY) · B · xuất Word | — | — |
+| lead.115 | Phạm vi M6 cho 30/11: A chỉ nhập chi phí CSV + nhận sự kiện sau khi cài, nội bộ · B chờ làm đủ | A | 30/11 |
+| lead.116 | M5 cho khách ngoài: A chấp nhận chỉ nội bộ sau 30/11, Tài tìm hướng khác với Meta · B xem lại D-m5-069 (đăng ký Tech Provider) | A | 05/12 |
+| lead.117 | Bot M4 khi khách hỏi thẳng "người hay máy": A vẫn nhận là trợ lý AI (giữ như mã hiện tại, khớp trang chính sách M5) · B không nhận (J6 của Tài) — câu chat AI Nguy hiểm | A | trước khi bật chat cho khách thật |
+| lead.118 | Phúc định bỏ quy tắc "chủ hệ thống" (người duyệt khác người đề xuất, vùng phân quyền) — chưa lưu: A không đưa vào bản 30/11, cần Toàn duyệt + verifier · B để Phúc tự quyết | A | 30/11 |
+| lead.119 | Gửi Chú báo cáo tổng hợp + báo cáo Toàn (Word); rồi ghi tab Sheet "Báo cáo tuần" 9 dòng | gửi sau khi đọc | 30/11 |
 
-Không gấp: m12.100 A, m12.109 A, m5.20 giữ. Tồn từ 05/11: lead.1/45, lead.44, lead.53, lead.56, lead.64; m34.7.
-
-## Việc Toàn tự làm
-
-Dán `tools/sheet-lead/Code.gs` 1.5.2 + deploy · gửi tin Phúc (bàn giao m34), Tài (`tin/2026-11-16_tai_m5-m6-m4.md`, trả lời cờ seed), Anh Tuấn (`mkt.`) ·
-CA + cổng 8446 cho Tài · DL-230 SMK (18/11) · chọn Page Facebook thật cho pilot (18/11) · xoá 2 nhánh `chudung/m12-*` GitHub · M7 .63: đăng nhập Claude + Codex, chép 5 ảnh, duyệt T222.
+Tồn chưa kiểm lại lượt này (từ 25/11): lead.103–111 (kế hoạch liên module, HSTS, sao lưu ngoài máy, chế độ pilot). lead.92–98 (16/11) coi như đã qua, theo sổ luồng.
+Câu của luồng: m12.244 (giờ bắt đầu P0), m7 chữ ký Mốc 1 + câu 16/17 `bao-08`, m7-claude-01 đăng nhập lại, đổi mật khẩu .63; m6.21; m9.10–11 (sổ m9 dừng 18/11).
 
 ## Việc ngoài gần hạn
 
-**D-lead-057 (17/11):** cổng vào HTTPS chuyển sang bên mình — proxy Caddy trên .98, tên giữ như cũ và public hết. **Kế hoạch chuẩn một lần + checklist + tin 14 câu chốt Anh Tuấn:**
-`may-chu/2026-11-17-ke-hoach-ten-mien-public.md` (đích chạy thật 18/11, chậm nhất 19/11). **D-lead-058:** chứng chỉ wildcard Mắt Bão (Toàn mua), RAM .98 trên 8 GB, việc tự làm được không hỏi Anh Tuấn (.64, khoá tổng đài, JWT, staging, sao lưu). Tin 5 việc nhờ + Excel: Toàn gửi.
-Go/No-go M4/M5/M6 ≤ 20/11 · cổng NK-b + rà lại M3 20/11 · Phúc M3-181 21/11 · Tài M5-144 24/11 · MobiFone trunk ~24/11 · Chú: lời thoại 3 miền + 455 tên, tài liệu M9.
+Anh Tuấn: sao lưu ngoài máy M3/M8, cổng 80, RAM .98, máy thử, máy video (05/12) · MobiFone trunk + giấy định danh (quá hạn) · Chú: lời thoại 3 miền, câu công dụng M4.
+Sau khi Toàn duyệt báo cáo: `/tong-hop-tuan` cần báo cáo Phúc/Tài kỳ mới.

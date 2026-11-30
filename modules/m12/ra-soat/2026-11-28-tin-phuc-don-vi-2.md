@@ -1,4 +1,4 @@
-# Tin trả Phúc lần 2 — đơn vị tồn M12 → M3 (28/11/2026, CHƯA GỬI)
+# Tin trả Phúc lần 2 — đơn vị tồn M12 → M3 (soạn 28/11/2026, Toàn ĐÃ GỬI 30/11 sáng)
 
 Trả lời tin Phúc 28/11 chiều (4 câu: mã hợp đồng + nội dung schema, tồn theo thùng, số gói trong hộp, lọ/hũ). Toàn gửi.
 **Toàn đã chốt (D-m12-147, 28/11):** M12 không bán lọ/hũ; kho nhập thành phẩm theo CẢ hộp và thùng. Dữ liệu `.99` đọc chỉ-đọc 28/11 14:28: 0 dòng phiếu nhập kho thành phẩm, 0 dòng tồn, 0 thương phẩm lọ/hũ. Tin này đính chính câu "bên anh cũng nhập kho thành phẩm theo hộp" của tin lần 1.
@@ -8,8 +8,8 @@ Trả lời tin Phúc 28/11 chiều (4 câu: mã hợp đồng + nội dung sche
 ```text
 Phúc ơi, anh trả lời tiếp 4 chỗ nha.
 1. Mã hợp đồng em thấy là đúng: commit đó làm ngày 16/11, tới 25/11 anh mới đưa nhánh chính lên tới nó, nên hai ngày đều đúng. Mã hiện tại với nguyên nội dung file anh để trong file kèm. Lưu ý là trong đó không có trường cấp đóng gói, em suy theo đơn vị: hộp là cấp hộp, thùng là cấp thùng.
-2. Anh sửa lại câu hôm trước nha: kho bên anh nhập thành phẩm theo cả hộp lẫn thùng, vì đóng gói xong mới nhập kho. Thùng là chuyện trong kho bên anh thôi, M3 chỉ bán hộp nên em cứ hỏi theo hộp, không cần biết thùng. Hiện em hỏi hộp thì chưa thấy phần đang nằm trong thùng; cách cho phần đó ra thành hộp bán được anh đang tính, có rồi anh báo em. Trước mắt 30/11 M3 vẫn chỉ quan sát nên chưa ảnh hưởng đơn.
-3. Số gói trong hộp em cứ lấy danh sách mã khác 4 rồi gửi anh, chuyện đổi chỗ khách thấy em coi kỹ rồi báo anh sau, không gấp trước 30/11.
+2. Anh sửa lại câu hôm trước nha: kho bên anh nhập thành phẩm theo cả hộp lẫn thùng, vì đóng gói xong mới nhập kho. Thùng là chuyện trong kho bên anh thôi, M3 chỉ bán hộp nên em cứ hỏi theo hộp, không cần biết thùng. Hiện em hỏi hộp thì chưa thấy phần đang nằm trong thùng; cách cho phần đó ra thành hộp bán được anh đang tính, có rồi anh báo em. Trước mắt M3 vẫn chỉ quan sát, chưa giữ hàng thật, nên chưa ảnh hưởng đơn.
+3. Số gói trong hộp em cứ lấy danh sách mã khác 4 rồi gửi anh, chuyện đổi chỗ khách thấy em coi kỹ rồi báo anh sau, không gấp.
 4. M12 không bán lọ hay hũ, em thu hẹp lại còn hộp với thùng được nghen.
 ```
 
@@ -19,7 +19,7 @@ Gửi Phúc · 28/11/2026 · từ Toàn (M1–M2)
 Việc: đối chiếu tên trường đơn vị bán trước khi M3 nâng ghim hợp đồng; chốt đơn vị nhập kho và lọ/hũ.
 
 **1. Mã hợp đồng main hiện tại**
-- main của repo hợp đồng = `a57a11f938bb6e74a06d25370e71d0ae3d4e6a11` (`git ls-remote origin refs/heads/main`, đọc 28/11).
+- main của repo hợp đồng = `a57a11f938bb6e74a06d25370e71d0ae3d4e6a11` (`git ls-remote origin refs/heads/main`, đọc 28/11, đọc lại 30/11 08:22 vẫn vậy).
 - Commit này tạo ngày 16/11/2026 21:51 (+07), nội dung hạn giữ hàng (trần 48 giờ). Ngày 25/11 nhánh main được đẩy thẳng (fast-forward, 45 commit) từ bản cũ lên commit này — vì vậy nhật ký ghi commit 16/11 còn sổ M12 ghi "lên main 25/11"; hai chỗ không mâu thuẫn.
 - Trường `sellable_uoms` vào hợp đồng ở commit `aa980c1` (13/11, việc SKU-M12-03), đã nằm trong `a57a11f`. ops-core đang ghim đúng `a57a11f`.
 
@@ -84,7 +84,7 @@ Nội dung nguyên văn `schemas/product/sku-sellable-uom.schema.json` tại `a5
 - Hệ thống M12 cho phép phiếu nhập kho thành phẩm ghi `hộp` hoặc `thùng` (cả `lọ`, `hũ` trong tập đơn vị tồn thành phẩm); mỗi dòng tồn giữ đúng đơn vị lúc nhập, không quy đổi.
 - Chốt vận hành (D-m12-147): kho nhập thành phẩm theo CẢ `hộp` và `thùng`. Tồn `thùng` là dòng riêng; `POST /v1/availability/check` với `uom_code` = `hộp` không tính phần `thùng` (không quy đổi, không cộng lẫn).
 - M3 chỉ bán `hộp` (Toàn chốt 28/11): M3 chỉ hỏi và cam kết theo `uom_code` = `hộp`, không cần đọc hay bán `thùng`. Mục `thùng` trong `sellable_uoms` là thông tin quy cách của kho M12, M3 bỏ qua được.
-- Hiện M12 trả tồn `hộp` đúng theo sổ kho, chưa tính phần hộp còn nằm trong thùng. M12 đang làm phần quy đổi (bước đầu chỉ để xem trong M12, tắt mặc định); cách để hộp trong thùng thành tồn `hộp` bán được cho M3 sẽ báo Phúc khi chốt. Ngày 30/11 M3 ở chế độ quan sát nên không chặn đơn vì chuyện này.
+- Hiện M12 trả tồn `hộp` đúng theo sổ kho, chưa tính phần hộp còn nằm trong thùng. M12 đã có phần quy đổi chỉ để xem trong màn kho M12 (tắt mặc định, không đổi tồn trả M3); cách để hộp trong thùng thành tồn `hộp` bán được cho M3 sẽ báo Phúc khi chốt. M3 đang ở chế độ quan sát, chưa giữ hàng thật, nên chưa chặn đơn vì chuyện này.
 - .99 hiện chưa có phiếu nhập kho thành phẩm nào và chưa có dòng tồn nào (đọc 28/11 14:28).
 
 **4. Lọ, hũ**
@@ -93,6 +93,6 @@ Nội dung nguyên văn `schemas/product/sku-sellable-uom.schema.json` tại `a5
 
 **5. Số gói trong hộp**
 - Số của M12 gắn với thương phẩm HỘP của từng SKU (không theo bảng giá); trên .99 cả 19 SKU đang là 4.
-- Phúc gửi danh sách mã M3 đang để khác 4 khi có; đổi chỗ khách thấy do M3 quyết, không chặn 30/11.
+- Phúc gửi danh sách mã M3 đang để khác 4 khi có; đổi chỗ khách thấy do M3 quyết, không gấp.
 
 Cần làm (M3): 1. Bỏ đọc `packaging_level`, suy cấp từ `uom_code`. 2. Chỉ hỏi tồn theo `hộp`, bỏ qua `thùng`. 3. Nâng ghim hợp đồng lên `a57a11f` (M3-131). 4. Thu hẹp đơn vị còn `hộp`/`thùng` sau khi kiểm dữ liệu M3. 5. Gửi danh sách mã lệch số gói/hộp khi có.

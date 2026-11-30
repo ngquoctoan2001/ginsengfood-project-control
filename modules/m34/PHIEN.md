@@ -119,6 +119,10 @@ Task Phúc/Tài: chỉ W/X, giữ H/J/%, cột coder; soạn tin nháp đúng ng
 Task Lead/Nguyễn Quốc Toàn (kể cả M3-023) cập nhật đủ H/J/W và nối X theo D-lead-011: đạt phạm vi → H=Đã xong, J=Hoàn thành, W=Đạt.
 Kết luận task không thay quyền merge/deploy. `bao-cao`/`lien-module` giữ khuôn riêng.
 
+## Tệp theo dõi việc còn lại (Toàn dặn 30/11, như m8)
+
+- [VIEC_CON_LAI.md](VIEC_CON_LAI.md): mỗi lượt trả lời đều nhắc tệp này (đường dẫn) và đề xuất việc kế tiếp theo mã V; việc xong thì đổi trạng thái, chuyển lên khối XONG ở đầu bảng (giữ mã, ghi ngày + bằng chứng), sửa mục "Bước kế tiếp đề xuất"; việc mới thêm mã kế. Không ghi số điện thoại, băm số thử, email, bí mật.
+
 ## Kiểm đầu phiên
 
 - `git -C <repo> fetch --all --prune`; đầu `gitlab/dev`, `gitlab/dev015`, `gitlab/PhucApu` (và `origin/*` để so gương); commit mới mỗi nhánh từ mốc trong

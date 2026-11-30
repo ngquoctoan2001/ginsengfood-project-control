@@ -1,6 +1,12 @@
 # Trạng thái: m12
 
-Mở phiên 27/11/2026, giờ Bangkok. Phiên M1–M2 Operational Core. Quyết định tới D-m12-148. **28/11:** `d9bc85b2b` (quy đổi thùng ra hộp để xem, D-m12-148; Sheet M12-125) — đã lên GitLab 28/11 18:23 theo reflog, `origin` = `gitlab` = `d9bc85b2b` (phiên này không push), chưa lên `.99`. **29/11:** trả dữ kiện báo cáo tuần 14/11→29/11 cho phiên M8 ([dữ kiện](ra-soat/2026-11-29-du-kien-bao-cao-tuan.md): sổ UAT đếm lại 2.253/0/5/68/0; `.99` 0 mẻ/0 phiếu/0 tồn; M3 13.661 lượt kiểm tồn 48 giờ, đều 200). Tin trả Phúc về đơn vị: `ra-soat/2026-11-28-tin-phuc-don-vi-2.md` (chưa gửi). Lịch sử ở [nhật ký 26/11](nhat-ky/2026-11-26.md) và [nhật ký 27/11](nhat-ky/2026-11-27.md).
+Mở phiên 27/11/2026, giờ Bangkok. Phiên M1–M2 Operational Core. Quyết định tới D-m12-148. **28/11:** `d9bc85b2b` (quy đổi thùng ra hộp để xem, D-m12-148; Sheet M12-125) — đã lên GitLab 28/11 18:23 theo reflog, `origin` = `gitlab` = `d9bc85b2b` (phiên này không push), chưa lên `.99`. **29/11:** trả dữ kiện báo cáo tuần 14/11→29/11 cho phiên M8 ([dữ kiện](ra-soat/2026-11-29-du-kien-bao-cao-tuan.md): sổ UAT đếm lại 2.253/0/5/68/0; `.99` 0 mẻ/0 phiếu/0 tồn; M3 13.661 lượt kiểm tồn 48 giờ, đều 200). Tin trả Phúc về đơn vị: `ra-soat/2026-11-28-tin-phuc-don-vi-2.md` (Toàn đã gửi 30/11 sáng). **30/11 08:53: `.99` = `d9bc85b2b` PRODUCTION** (D-m12-149).
+- Lên bản lúc 08:50, rồi chạy P0–P7, đều ĐẠT (lượt `20261130T015254Z`).
+- Khoá JWT mới có dấu vết `af865fa2`, `SecretKeyVersion=1`.
+- M3: 401 một lần, sau đó 19 lượt 200.
+- Thư mục bằng chứng bản rõ cũ đã đổi tên thành `evidence.ban-ro-20261130T015138Z`.
+- Vẫn 0 mẻ, 0 phiếu, 0 tồn.
+- Sao lưu ngoài máy về máy Toàn chạy 29/11 23:30, đạt. Lịch sử ở [nhật ký 26/11](nhat-ky/2026-11-26.md) và [nhật ký 27/11](nhat-ky/2026-11-27.md).
 
 - **Git · 15:02:** ops-core `main` = `origin/main` = `gitlab/main` = `4bb29f8dff4ca576c756667bb9d1e003870af476`. Thêm 15 commit từ `d4163331c`: kho, dashboard, audit, PWA, đồng bộ sổ tay/catalog/Excel. `c355f22cd` sửa nghiệp vụ PWA, `8d85cd1da` sửa chuyển trang khi gặp 403 (Vitest lọc 2 Đạt), `4bb29f8df` đồng bộ 2.326 ca/626 chức năng theo sổ theo dõi. Diff commit không đổi `deploy/` và đường dẫn EF migrations. Chưa xác minh pipeline GitLab đúng SHA mới.
 - **Checkout chung:** 4 worktree phụ, index trống. 5 tệp tracked đang dở: ba tệp màn nhà cung cấp admin-web, `apps/public-trace/app/manifest.ts` và sổ theo dõi Toàn. Hai mục chưa theo dõi gồm cấu hình công cụ local và đường dẫn icon PWA. Khoá `@bo-kiem-du` vẫn thuộc `m12/uat-codex`. Dọn máy đã dừng sáu tiến trình mồ côi, gồm API lab :5200 và web lab :3204. Container PostgreSQL lab và local còn chạy.
@@ -18,6 +24,25 @@ Mở phiên 27/11/2026, giờ Bangkok. Phiên M1–M2 Operational Core. Quyết 
 
 ## Cần Toàn quyết / làm tay
 
+- **NGOẠI LỆ JWT ĐÃ ĐÓNG 30/11 09:47 (D-m12-150).**
+  - Commit `b81a08253` đã push GitHub và GitLab; verifier độc lập ĐẠT.
+  - Pipeline #3130146732: job JWT `SOURCE_DISPOSITION_ACCEPTED`. Các job khác đang chạy.
+  - Sheet: M12-005 REVIEW; M12-069 và M12-046 DONE.
+- **WP-QD (D-m12-151):** commit cục bộ `d804d4449`, chưa push, đang lên `.99`.
+  - Lần `trien-khai.sh` này tạo lại `pg-ops` theo SEC-19.
+  - Câu chữ repo hợp đồng còn phải sửa.
+- ~~m12.257 (30/11 09:0x, chờ Toàn):~~ đã trả (D-m12-150).
+  - Pipeline #3130031965 có 5 phát hiện, bộ kiểm chỉ chấp nhận 3: hai phát hiện mới là báo nhầm, là các khoá ca thử trong `pkgintake63.mjs`.
+  - Đề xuất A, làm như D-m12-072: `.gitleaksignore` bỏ qua đúng 2 dấu vân tay, kèm bản ghi quyết định và ghim băm.
+  - Cùng lượt: điền hồ sơ đóng (dấu vết `af865fa2`, thu hồi lúc 01:53:06Z, phiên bản 1) và vá `.gitlab-ci.yml`.
+  - Một verifier độc lập kiểm. Commit, push GitHub/GitLab, rồi chạy lại pipeline trước 23:59.
+  - Lời Toàn trả lời được ghi nguyên văn làm lời duyệt đóng.
+- **D-m12-149 (30/11 08:36):** Toàn duyệt m12.253, 254 và 256. Riêng 255 Toàn đổi thành "lên hết đã chốt, không đợi". Thứ tự làm hôm nay:
+  1. Lên `.99` bản `d9bc85b2b` ở Development.
+  2. Chạy P0–P7 không chờ mẻ (`--ban` = bản đang chạy).
+  3. Toàn đăng nhập GitLab, rồi chạy pipeline tay kiểm job JWT.
+  4. Sau P2: điền hồ sơ đóng JWT và commit trước 23:59.
+  5. ~~Tách thùng tay (WP-TT)~~: bỏ theo **D-m12-151** (09:2x). Phần đã code được cất ở `_wt/_luu/m12-tach-thung`. Thay bằng WP-QD: khi M3 hỏi `hộp`, M12 tự cộng thùng × số hộp/thùng. Coder (khoá `m12/quy-doi`) đang làm. Rà xong thì lên `.99`; câu mô tả hợp đồng cần sửa sau.
 - **D-m12-145/146 (27/11):** bản chạy thật `4bb29f8df` — ĐÃ lên `.99` Development 20:08; webhook M12→M3 + 3 nợ S3 dời sau 30/11; hồ sơ đóng JWT có bản nháp + script tự kiểm ĐẠT ở `_wt/_luu/m12-jwt-dong` (điền sau P2; cùng commit phải sửa `.gitlab-ci.yml` 2 dòng ghim). **Cần Toàn:** giờ P0–P7 sáng 28/11 (Phúc lên BP chiều 28/11); chạy job JWT pipeline tay trên `4bb29f8df` trước P2 để chắc gitleaks vẫn 3 phát hiện (đề xuất có). [SAN_SANG](SAN_SANG.md)
 
 - **m12.244:** Toàn duyệt kế hoạch sáng 28/11, candidate `d4163331c` và P0 chỉ đọc sau xác nhận mẻ. Chưa có giờ bắt đầu cụ thể. Hai băm compose/Caddyfile đã đối chiếu lại từ blob Git. P1–P7 chờ P0 đạt, đủ điều kiện tay và lệnh riêng.

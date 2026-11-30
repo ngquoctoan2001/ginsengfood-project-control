@@ -64,6 +64,7 @@
 - Sau vòng sửa thứ hai, còn lại chỉ là độ chặt của test hay việc không ảnh hưởng an toàn/sản phẩm → sửa tại chỗ hoặc ghép và ghi nợ; chỉ dừng báo Lead khi có lỗi an toàn/sản phẩm thật.
 - Không push chỉ để bảo trì CI/CVE/gitleaks: gom theo ngày hoặc khi có thay đổi nhìn thấy được; bảo trì dồn sang lịch chạy đêm (m8.50).
 - Báo cáo mở đầu bằng điều đã đổi trên .99 và nút thắt của lượt kiểm M3 ↔ M8 hoặc tổng đài .64. Tối đa 2 agent nền.
+- **Tệp theo dõi việc còn lại [VIEC_CON_LAI.md](VIEC_CON_LAI.md) (Toàn dặn 30/11):** mỗi lượt trả lời đều nhắc tệp này (đường dẫn) và đề xuất việc kế tiếp theo mã V; việc xong thì đổi trạng thái, chuyển lên khối XONG ở đầu bảng (giữ mã, ghi ngày + bằng chứng), sửa mục "Bước kế tiếp đề xuất"; việc mới thêm mã V tiếp theo kèm hướng dẫn ở phần dưới.
 
 ## Kiểm đầu phiên
 
