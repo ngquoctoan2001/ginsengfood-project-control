@@ -1,5 +1,7 @@
 # M3-181 phía Toàn trên .99: kế hoạch (m34 phụ soạn 14/11 13:00) · 14/11 21:25: bước 1 (.99 chạy afb6d404c, có M3-181) XONG; bước 3 cửa 8446 XONG 22:22 (từ .98: 503/403/404); bước 2 (bật token) chưa
 
+> **ĐÓNG 30/11 11:1x (V41):** bước 1 và 3 xong 14/11; bước 2 (token cửa M5 → M3) đi theo lượt mở M4 trên Page (D-m34-137, `LUOT-99.md` mục 13) và cờ M5 của Tài (V25).
+
 Nguồn: `hop-thu/m34-2026-11-13-m3-181-phia-toan.md` (mục 1–8). Rủi ro: R3 (xác thực, cổng mạng). Mỗi bước ghi máy cần Toàn duyệt riêng.
 
 ## Hiện trạng đo được (14/11 12:56–13:00, chỉ đọc)

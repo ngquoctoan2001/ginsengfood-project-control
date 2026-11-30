@@ -113,3 +113,5 @@ Gói: W-0586 `3cc84574`, W-0587 (gộp W-0588) `6e6740ce`, W-0589 `3b8c895e`, W-
 ## Cách thêm vào
 
 Gói mới chạm vùng nào thì thêm một dòng "Gói, commit, điều phải đúng" vào đúng vùng; vùng mới thì thêm mục mới. Không chạy đột biến ở từng gói.
+
+**30/11 10:45 bộ đủ XANH trên `556462a5`** (code sản phẩm = `b03160b7` đang chạy .99; V20 trong `VIEC_CON_LAI.md`): unit 3.285/3.285, contract 52, media 14, chaos 8, integration 1.828/1.828, test triển khai 18/18 tệp. Các mục ghi "ĐẠT, chờ bộ đủ" ở vùng 1, 2, 3, 3b, 3c và gói 01D/TRUNK64/W-0596 nay đã có bộ đủ trên cùng mã. Còn nợ kiểm: V18 (kiểm lại bản sửa vùng 1 sau 25/11), V19 (3 gói chưa có verifier).

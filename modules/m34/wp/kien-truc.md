@@ -1,5 +1,7 @@
 # kien-truc — `ModuleBoundaryArchitectureTest` xanh 15/15 (D-m34-079)
 
+> **ĐÓNG 30/11 11:1x (V41):** `ModuleBoundaryArchitectureTest` 15/15 xanh trên `toandeptrai` 30/11 (sau `07444a542`), mục tiêu gói đã đạt.
+
 Trạng thái: TẠM DỪNG 15/11 (nhánh chú Dũng `0f1162b9e` đã làm cùng mục tiêu, nằm trong nhánh gộp `4a8e2d1e3`; chờ phiên lead chốt gộp; tin nháp Phúc/Tài không gửi) · Rủi ro: R2 · Chế độ: A (worktree → patch → phiên chính áp + commit `toandeptrai`)
 Mốc: trước bật cờ giữ hàng NK-b (≥ 20/11), hạn 18/11 · Hạng mục nâng: cổng kiến trúc đỏ 3/15 → xanh, không nới luật · Sheet: tạo task mới khi giao · Ước lượng: 3 giờ
 Chỗ làm: `C:\Projects\_wt\m34\kien-truc` · Base SHA: commit cuối `toandeptrai` lúc giao · Patch: `C:\Projects\_wt\m34\kien-truc.patch` · Chỗ kiểm: `kiem-kien-truc`

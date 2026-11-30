@@ -1,5 +1,7 @@
 # khung-e-1811 — khung đặt đơn thử M3 → M8 trên .99 tối 18/11 (E02/E03 qua web + thử lại trong task, E05/E06-B, E06-A, E10)
 
+> **ĐÓNG 30/11 11:1x (V41):** khung dừng 18/11, không chạy lại. Đơn thử trọn vòng trên .99 theo chế độ luật làm ở V15 (2 đơn thử) và V17 (bộ tình huống).
+
 Trạng thái: DỪNG 18/11 13:4x (Toàn "tắt"; chạy sớm từ 12:37 theo D-m8-140, tới 13:48 chưa đơn nào) · làm lại hôm khác: bước `lui`/`tat` + tạo lại container do PHÚC chạy (D-m34-108), m34 báo giờ + canh đơn + đọc kết quả · Rủi ro: R3 (ghi máy chạy thật, trang đã public) · Mốc: 18/11 19:40–21:05
 Nguồn: D-m8-130 (E02/E03 qua web sau m34.130), D-m8-134 + D-m34-106 (đơn lạ: MOCK "*" = nghe máy bấm 1, m34 canh, báo Toàn), D-lead-056 (chạy lại E05, E06-A/B, gọi lại, `/result`, E10).
 Phía M8 do phiên m8 làm; phiếu này chỉ phần M3 và giờ chung.

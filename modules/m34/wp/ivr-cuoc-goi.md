@@ -1,5 +1,7 @@
 # ivr-cuoc-goi — M3 ghim hợp đồng IVR draft.48 + proxy API đo cước gọi + tab "Cước gọi" trong Báo cáo xác nhận
 
+> **ĐÓNG 30/11 11:1x (V41):** đã vào `dev` 18/11 (PR #170), Sheet M3-204 Lead Đạt. Kiểm trên .99 cùng V23.
+
 Trạng thái: ĐẠT (bộ đủ 15:4x chỉ đỏ sẵn trên base; build OK) · ĐÃ VÀO DEV (PR #170, merge `826aee599`, 18/11 15:2x) · Sheet M3-204 Hoàn thành, Lead duyệt CHỜ TOÀN (máy chặn phiên tự ghi Đạt) · lên .99 chờ Phúc · Rủi ro: R2 (chỉ đọc, không tiền, không ghi dữ liệu; thêm route quản trị cùng quyền sẵn có) · Chế độ: A (worktree tách rời → patch → phiên chính áp + commit `toandeptrai`) · Mốc: 18/11
 Nguồn: D-m8-135 (API), D-m8-141 (Toàn ở phiên m8 14:03: "bắn qua m34 làm tab cước gọi đi. cho xong luôn nhé"), hộp thư `hop-thu/m34-2026-11-18-m8-api-do-cuoc-draft48.md`.
 Chỗ làm: `C:\Projects\_wt\m34\cuoc-goi` (HEAD tách `0d941de79` = `origin/dev` = `toandeptrai`; `front-end/node_modules` là junction tới checkout chính — KHÔNG xoá, KHÔNG `npm install`) · Patch: `C:\Projects\_wt\m34\cuoc-goi.patch`

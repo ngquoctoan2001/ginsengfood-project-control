@@ -1,5 +1,7 @@
 # luat-goi-m3 — phần M3 của "luật gọi cấu hình được + hàng chờ nhân viên" (M3-01…M3-07)
 
+> **ĐÓNG 30/11 11:1x (V41):** mã M3-02…06 lên .99 27/11 (ảnh `4e5d26ae`), Phúc bật nối + `M8_RULES` 28/11 14:24; cổng Nguy hiểm 27/11 ĐẠT sau sửa T2 (`776ab3a8f`). Nợ còn lại (N2, N3, N6, gọi lại, ca Postgres 5 giây) chuyển `../VIEC_CON_LAI.md` V21; hàng M3-xx theo dõi ở `../../lead/wp/theo-doi-luat-goi.md`.
+
 Trạng thái: KẾ HOẠCH 20/11 16:0x, chờ hợp đồng draft.49 của m8 (21/11) · Rủi ro: R3 cho M3-03/M3-04 (huỷ đơn, hoàn tiền, nhả hàng, thao tác nhân viên), R2 cho phần còn lại · Chế độ: W, worktree `C:\Projects\_wt\m34\luat-goi` cắt từ `origin/dev` (không đụng checkout `toandeptrai` đang có tệp dở) · Hạn: mã xong trên `dev` 27/11, Phúc lên .99 28/11, chạy thử đầu–cuối 28–29/11.
 Nguồn: hộp thư `hop-thu/m34-2026-11-20-luat-goi-m3.md`, D-m8-143…147 (Toàn 20/11), tệp theo dõi chung `modules/lead/wp/theo-doi-luat-goi.md`, phiếu M8 `modules/m8/wp/luat-goi-cau-hinh.md`.
 

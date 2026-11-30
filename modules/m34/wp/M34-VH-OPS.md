@@ -1,5 +1,7 @@
 # M34-VH-OPS — vận hành .60: gốc sự cố tồn demo, công tắc khẩn, runbook, cảnh báo
 
+> **ĐÓNG 30/11 11:1x (V41):** công tắc khẩn + runbook đã vào nhánh (`2d083ec93`, `f9e179a45`; nhóm spx thêm sau ở `1b044e2db`). .60 thôi vận hành từ 14/11 (chuyển .99), phần cảnh báo .60 bỏ.
+
 Trạng thái: ĐANG LÀM · Rủi ro: R2 · Chế độ: A (bản sao) · Mốc: D (13/11)
 Hạng mục nâng: M34-VH (nửa ops) · Sheet: M3-120 · Ước lượng: 2 giờ
 Chỗ làm: `C:/Projects/_wt/m34/vh-ops` (repo tạm, commit `goc`, chỉ có `deploy/`, `tools/`) · Base SHA: `b15c6b0f1` (origin/dev 11/11 09:27) · Chỗ kiểm: bản sao này

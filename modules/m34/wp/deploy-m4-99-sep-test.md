@@ -1,5 +1,7 @@
 # deploy-m4-99-sep-test — đưa bản `dev` có M4 lên .99 cho buổi sếp test (18–19/11), Phúc chạy (D-m34-108)
 
+> **ĐÓNG 30/11 11:1x (V41):** Phúc đưa `d1039f46f` lên .99 18/11, buổi sếp test đã qua. Lên máy sau đó theo `LUOT-99.md`.
+
 Trạng thái: CHỜ · NGƯỜI CHẠY: PHÚC (D-m34-108, D-lead-060; phiên m34 chỉ chuẩn bị SHA, bảng cờ, kịch bản kiểm, đọc kết quả). 18/11 12:34 Phúc đã đưa `d1039f46f` lên .99 (Flyway V358–V360) · Rủi ro: R3 (ghi máy chạy thật, đổi cờ, dữ liệu giả chung CSDL) · Chế độ: lượt ssh có kịch bản · Mốc: 17/11 chiều
 Nguồn: m34.115 A (D-m34-092); runbook của Tài M4-PLAN `02_PROJECT_CONTROL/04_REPORTS/M4/SEP-TEST/RUNBOOK_60.md`; trả lời Q4 `ban-giao/2026-11-16-tra-loi-q4-tai.md`; log đọc .99 `C:\Projects\_wt\m34\doc-q4-99-20261116-2042.log`.
 

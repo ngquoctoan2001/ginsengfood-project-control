@@ -1,6 +1,6 @@
 # M8 — Theo dõi việc còn lại
 
-Cập nhật: **30/11/2026 09:54** (đồng hồ máy; V23, V29, V30 xong) · phiên m8 · nguồn: rà báo cáo tuần 14/11–29/11 + sổ m8 + đọc máy chủ .99 sáng 30/11.
+Cập nhật: **30/11/2026 10:46** (đồng hồ máy; V20 xong) · phiên m8 · nguồn: rà báo cáo tuần 14/11–29/11 + sổ m8 + đọc máy chủ .99 sáng 30/11.
 Luật tệp: việc xong chuyển lên khối **XONG** ở đầu bảng (giữ mã), ghi ngày xong và bằng chứng; mỗi lượt phiên m8 trả lời đều nhắc tệp này và đề xuất việc kế tiếp.
 Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà mạng vào tệp này.
 
@@ -9,7 +9,7 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 ## Bước kế tiếp đề xuất
 
 1. **V10** (Toàn nhắn Phúc lên bản M3 mới) và **V14** (Toàn nhắn Anh Tuấn kiểm router): hai việc này đang chặn mọi việc sau. Mốc 30/11 chỉ còn thiếu đơn đi trọn vòng (V11), và V11 chờ V10.
-2. Trong lúc chờ, m8 tự làm được, không cần ai: **V20** bộ test đủ (khoảng 1 giờ, giữ khoá `@bo-kiem-du`), rồi **V24** quét còn treo; sau V20 làm **V39** danh sách dòng chờ Toàn đọc.
+2. Trong lúc chờ, m8 tự làm được, không cần ai: **V24** quét còn treo (so khác biệt hợp đồng bản 50 → 52, quét toàn bộ cổng kiểm), rồi **V39** danh sách dòng chờ Toàn đọc (V20 đã xanh nên làm được).
 3. Phúc lên xong → **V11** Toàn đặt 2 đơn thử, m8 kiểm trọn vòng → **V13** chạy lại bộ tình huống.
 
 ## Bảng trạng thái
@@ -29,6 +29,7 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 | V23 | Sửa 2 test tài liệu triển khai đỏ | Cổng | m8 | 01/12 | **XONG** 30/11 09:53 | — | `f5be90f8`: khôi phục bảng lệnh `lan-thu.md` và dòng đếm kênh tổng đài ở `luot-thu.md` §9; `test_noi_m3_lan_thu.py` 45 OK (1 bỏ qua, trước 2 đỏ); đủ 18/18 tệp `deploy/m8/tests` đạt |
 | V29 | Hồ sơ phát hành: sửa dòng W-0596, thư mục bằng chứng W-0597/W-0598, sinh lại bảng, sửa lời diễn tập quay lui | Sổ | m8 | 03/12 | **XONG** 30/11 09:53 | — | `463ca8f0`: W-0596 ghi đã lên .99; W-0597/W-0598 sang EVIDENCE_SUBMITTED kèm README (quét PII đạt); bảng sẵn sàng 219 → 221 bằng chứng đã nộp; README §3 nói rõ lần kiểm sau khi về cũng in "cần người xem". Danh sách dòng chờ Toàn đọc tách thành V39 |
 | V30 | Dọn hộp thư cũ 10/11 | Sổ | m8 | 30/11 | **XONG** 30/11 09:3x | — | Hai tệp đã ở `09fb5a2b`, mục M3-112 trong tệp tuần đã commit; tin chuyển `hop-thu/xong/`, đã báo m34 SHA |
+| V20 | Bộ test đủ trên bản đang chạy | Cổng | m8 | 02/12 | **XONG** 30/11 10:45 | — | HEAD `556462a5` (code sản phẩm = `b03160b7` trên .99): build 0 cảnh báo 0 lỗi; unit 3.285/3.285, hợp đồng 52/52, nhận âm thanh 14/14, chịu lỗi 8/8, tích hợp 1.828/1.828 (PostgreSQL thật, 39 phút); test triển khai 18/18 tệp. Chạy tuần tự 09:59–10:45, log `C:\Projects\_wt\_luu\m8-bo-du-3011\` |
 | V10 | Phúc lên bản M3 mới (`dev` `34c192fb7`) kèm dòng số thử, giữ lớp nối M8 | Mốc 30/11 | Phúc (Toàn nhắn) | 30/11 | CHỜ | — | Chỉ Phúc lên .99 (D-lead-060). Kiểm 30/11 09:10: .99 vẫn `4e5d26ae` |
 | V11 | Đặt 2 đơn COD thử, kiểm trọn vòng M3 → M8 → gọi giả lập → kết quả về M3 → hàng chờ nhân viên | Mốc 30/11 | Toàn đặt, m8 kiểm | 30/11 | CHẶN | V10 | 0 đơn vào M8 từ 14/11 |
 | V13 | Chạy lại bộ tình huống nghiệm thu nối M3 → M8 (đang 8/10 trên bản cũ); bấm 1/0 sau khi bản gọi lại đã sửa lên máy | Mốc 30/11 | Toàn, Phúc, m8 | 01/12 | CHẶN | V10, V11 | Phiếu `wp/K99-E99-tren-99.md` |
@@ -38,7 +39,6 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 | V17 | Lượt gọi thật vào 2 số thử (MobiFone bấm 1, bấm 0; Viettel dự kiến không gọi được) | Gọi thật | Toàn cho từng lượt | 01/12 | CHẶN | V16 | Mỗi lượt Toàn nói rõ |
 | V18 | Kiểm độc lập lại phần luật gọi (bản sửa sau cổng 25/11 "cần sửa") | Cổng | m8 (verifier) | 03/12 | CHƯA LÀM | — | `cong-nguy-hiem.md` vùng 1 |
 | V19 | Kiểm độc lập 3 gói chưa ai kiểm: chốt hợp đồng bản 51, kiểm tự động 93 thao tác, nghe thử từ bản ghi sẵn | Cổng | m8 (verifier) | 03/12 | CHƯA LÀM | — | W-0595, W-0591, W-0592 |
-| V20 | Bộ test đủ trên bản đang chạy (5 commit cuối chưa qua) | Cổng | m8 | 02/12 | CHƯA LÀM | — | Khoá `@bo-kiem-du` |
 | V21 | Trả nợ đường dây MobiFone: test kiểm trước / lùi / khởi động lại; tường lửa coi LAN là an toàn; tổng đài không giới hạn số khi đường dây bật | Cổng | m8 | 03/12 | CHƯA LÀM | — | `wp/M8-TRUNK64.md` |
 | V22 | Trả nợ gọi thử và nợ cũ: tắt lịch chỉ dừng phần gọi; mẫu mã giả trong test; vượt trần N−1 khi nhiều tiến trình; "120 giây" thực chất 1–300; báo động khi quên đặt trần | Cổng | m8 | 05/12 | CHƯA LÀM | — | `wp/M8-WP01D.md`, N5, N6, N-12 |
 | V24 | Quét còn treo: so khác biệt hợp đồng bản 50 → 52, quét toàn bộ cổng kiểm | Cổng | m8 | 02/12 | CHƯA LÀM | — | Gói QUET |
@@ -54,7 +54,7 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 | V36 | Sao lưu ra ngoài máy (hiện chỉ trên chính .99) | Việc ngoài | Anh Tuấn, Toàn | 05/12 | CHỜ | — | Phiên lead theo dõi |
 | V37 | Đo tải qua nhà mạng | Sau mốc | m8 | sau 01D | CHẶN | V17, V32 | Gói 08 |
 | V38 | Lên chạy thật, gọi khách thật | Sau mốc | Toàn quyết | sau cổng cuối | CHẶN | V17–V24, V32, V34 | Gói 02F |
-| V39 | Danh sách dòng bằng chứng chờ Toàn đọc để chuyển nghiệm thu (khoảng 80 dòng sạch), sinh bằng `acceptance-batches.mjs` với gói bằng chứng test cùng commit | Sổ | m8, Toàn đọc | 03/12 | CHẶN | V20 | Script cần bộ bằng chứng test chụp cùng commit |
+| V39 | Danh sách dòng bằng chứng chờ Toàn đọc để chuyển nghiệm thu (khoảng 80 dòng sạch), sinh bằng `acceptance-batches.mjs` với gói bằng chứng test cùng commit | Sổ | m8, Toàn đọc | 03/12 | CHƯA LÀM | — | Script cần bộ bằng chứng test chụp cùng commit |
 
 ## Hướng dẫn từng việc
 
@@ -135,7 +135,7 @@ Chi tiết: `ginsengfood-ivr/deploy/m8/noi-m3/thu-noi-bo.md`, `wp/LUOT-GOI-THAT-
 2. Đọc diff, chạy lại test lọc của gói, thử đột biến trên code sản phẩm (khoá `@dot-bien`).
 3. Ghi ĐẠT / CẦN SỬA vào `cong-nguy-hiem.md`.
 
-### V20 · Bộ test đủ
+### V20 · Bộ test đủ — XONG 30/11 10:45 (xanh hết, xem bảng)
 1. Giữ khoá `@bo-kiem-du`, chạy unit, tích hợp (Postgres thật), hợp đồng, media, chaos, python trên HEAD `b03160b7`.
 2. Không chạy song song nhiều bộ Npgsql (cạn cổng gây đỏ giả); đỏ thì chạy lại riêng ca đó.
 3. Ghi số đạt / hỏng vào `TRANG_THAI.md`.

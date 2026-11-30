@@ -1,5 +1,7 @@
 # ivr-menu-kit-2711 — Quản trị IVR thành menu cấp 0 + rà lại toàn bộ màn IVR theo ui-kit-v2
 
+> **ĐÓNG 30/11 11:1x (V41):** 4 commit đã đẩy và lên .99 27/11 trong ảnh `4e5d26ae`. Còn: kiểm bằng mắt trên .99 (`../VIEC_CON_LAI.md` V23), Sheet M3-221 chờ rà (V37).
+
 Trạng thái: ĐẠT phần mã (`425192fec`, `d996fdd70`, `ef296ce59`, `4e5d26aee` trên `toandeptrai`, CHƯA đẩy) · Sheet M3-221 Chờ review · Mức: Thường (giao diện; giữ nguyên hành vi, quyền, API của các thao tác nguy hiểm) · Mốc: trước 30/11
 Hạng mục nâng: quản trị IVR (M3 → M8) — 12 màn đúng chuẩn ui-kit-v2, điều hướng bằng menu bên · Sheet: M3-197 (nối tiếp) · Ước lượng: 0,5 ngày AI
 Chỗ làm: checkout chính `C:\Projects\ginsengfood-business-platform`, nhánh `toandeptrai` · Base SHA: `425192fec` (phần menu đã commit) · Khoá tệp: `m34/ivr-kit-a`, `m34/ivr-kit-b`

@@ -17,7 +17,7 @@ Mốc: **30/11/2026 09:3x** (đồng hồ máy) · phiên m8 · 29/11 không có
 - `production_accepted=false`, `deployable=false`.
 
 ## Kiểm
-- Bộ đủ gần nhất `c873bbec` 28/11 (số ở mục Máy thật). Sau đó `536172ae`…`b03160b7` (gồm 01D + TRUNK64, chỉ test lọc + verifier): bộ đủ CHƯA CHẠY. Trước đó `cebf9d1c` 26/11: unit 3235/3235, integration 1781/1781, python 458 OK.
+- **Bộ đủ 30/11 09:59–10:45 trên HEAD `556462a5` (code sản phẩm = `b03160b7` đang chạy .99): XANH HẾT** (V20): build 0/0; unit 3.285/3.285, contract 52/52, media 14/14, chaos 8/8, integration 1.828/1.828 (PostgreSQL thật); test triển khai 18/18 tệp. Trước đó `c873bbec` 28/11. Trước đó `cebf9d1c` 26/11: unit 3235/3235, integration 1781/1781, python 458 OK.
 - **CHƯA CHẠY:** H64 bảo trì .64 (lịch tối 28/11 22:30 không chạy); 0 đơn vào M8 trên .99 từ 14/11 (E99/L10); mọi ca trên bản mới (ca E gần nhất trên ảnh `10f335de` 14/11 và E07/E08 17/11), oasdiff draft.50→51, gitleaks chế độ git, trivy ảnh `75aa3a9c`, gate-sweep lần hai, bank 9 cặp, làm nóng cụm, nghe tốc độ 0.80/1.20.
 
 ## Gói việc tới 30/11 (chi tiết [SAN_SANG.md](SAN_SANG.md))

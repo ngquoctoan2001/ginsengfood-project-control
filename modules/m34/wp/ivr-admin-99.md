@@ -1,5 +1,7 @@
 # ivr-admin-99 — chuẩn bị bật quản trị IVR (M3 → M8) trên .99 ngày 16/11: compose bật/tắt + đường lui + câu báo FE (D-m34-082)
 
+> **ĐÓNG 30/11 11:1x (V41):** quản trị IVR bật trên .99 từ 15/11 18:06. Kiểm bằng mắt các màn mới ở V23.
+
 Trạng thái: ĐÃ BẬT trên .99 15/11 18:06 (D-m34-086) · mã `024fa7430` đã push 16:22, CI xanh 16:36 · bộ đủ ĐẠT 10:24 · M8 kiểm sau ĐẠT 18:07 · bước 4 /admin/ivr ĐẠT 20:45 · chờ E07/E08 · Rủi ro: R2 · Chế độ: A (worktree tách rời → patch → phiên chính áp + commit `toandeptrai`) · Mốc: xong trước 16/11 sáng
 Hạng mục nâng: quản trị IVR từ "tắt cứng, FE báo lỗi chung" → "bật/tắt bằng một lệnh có đường lui, FE báo đúng" · Sheet: M3-023 (nối M3 → M8) · Ước lượng: 3 giờ
 Chỗ làm: `C:\Projects\_wt\m34\ivr-admin-99` · Base SHA: `09c13eefb` · Patch: `C:\Projects\_wt\m34\ivr-admin-99.patch` · Chỗ kiểm: cùng worktree

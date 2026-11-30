@@ -1,5 +1,7 @@
 # cau-hinh — chặn cờ Giờ Vàng NK-c, nối cờ vòng đời + allowlist host, id tương quan ở log lỗi (M3-135, M3-149, M3-159, M3-126)
 
+> **ĐÓNG 30/11 11:1x (V41):** phần mã xong 15/11; phần còn lại nằm trong gói NK-b (`SUA-SAU-RA-SOAT-NKB.md`, V27).
+
 Trạng thái: XONG PHẦN MÃ (bộ đủ xanh 15/11; 4 task còn phần .99/tài liệu/E2E ở gói 8/9/11) · Rủi ro: R2 · Chế độ: A (worktree tách rời → patch → phiên chính áp + commit `toandeptrai`) · Mốc: 17/11
 Hạng mục nâng: cấu hình nối M12 trên .99 bật được đúng cách, không có cờ mở nhầm chặn Giờ Vàng · Sheet: M3-135, M3-149, M3-159, M3-126 · Ước lượng: 2 giờ
 Chỗ làm: `C:\Projects\_wt\m34\cau-hinh` · Base SHA: `afb6d404c` · Patch: `C:\Projects\_wt\m34\cau-hinh.patch` · Chỗ kiểm: `kiem-cau-hinh`

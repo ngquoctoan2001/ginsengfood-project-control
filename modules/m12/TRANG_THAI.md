@@ -28,9 +28,12 @@ Mở phiên 27/11/2026, giờ Bangkok. Phiên M1–M2 Operational Core. Quyết 
   - Commit `b81a08253` đã push GitHub và GitLab; verifier độc lập ĐẠT.
   - Pipeline #3130146732: job JWT `SOURCE_DISPOSITION_ACCEPTED`. Các job khác đang chạy.
   - Sheet: M12-005 REVIEW; M12-069 và M12-046 DONE.
-- **WP-QD (D-m12-151):** commit cục bộ `d804d4449`, chưa push, đang lên `.99`.
-  - Lần `trien-khai.sh` này tạo lại `pg-ops` theo SEC-19.
-  - Câu chữ repo hợp đồng còn phải sửa.
+- **WP-TPCN (D-m12-152):** đang làm ở phiên gốc, phiếu [wp/WP-TPCN.md](wp/WP-TPCN.md). Bốn thực phẩm chức năng thành "thành phẩm nhập ngoài" với nguồn tồn EXTERNAL. Khoá `m12/tpcn`, gốc từ `d804d4449`.
+- **WP-QD (D-m12-151):** `d804d4449`, chưa push; Sheet M12-126 REVIEW.
+  - **Đã lên `.99` Production lúc 09:56.**
+  - `pg-ops` được tạo lại theo SEC-19 (read_only); dữ liệu giữ nguyên; thử sao lưu PASS.
+  - M3 19/19 lượt trả 200.
+  - Còn hai việc: câu chữ repo hợp đồng (đã gửi `hop-thu/lead-2026-11-30-m12-hop-dong-quy-doi-hop.md`), và tự mở thùng khi giữ hàng (làm cùng NK-b, trước khi bật giữ hàng thật).
 - ~~m12.257 (30/11 09:0x, chờ Toàn):~~ đã trả (D-m12-150).
   - Pipeline #3130031965 có 5 phát hiện, bộ kiểm chỉ chấp nhận 3: hai phát hiện mới là báo nhầm, là các khoá ca thử trong `pkgintake63.mjs`.
   - Đề xuất A, làm như D-m12-072: `.gitleaksignore` bỏ qua đúng 2 dấu vân tay, kèm bản ghi quyết định và ghim băm.

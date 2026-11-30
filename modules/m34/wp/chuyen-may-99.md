@@ -1,5 +1,7 @@
 # CHUYEN-MAY-99: chuyển ~/m34 (M3 + M4 + M9) từ .60 sang 192.168.1.99
 
+> **ĐÓNG 30/11 11:1x (V41):** chuyển máy xong 14/11; .99 vận hành từ đó. Lượt lên máy sau theo `LUOT-99.md`.
+
 Trạng thái: ĐANG LÀM (PHA B XONG 14/11 07:36: M3/M4/M9 trên .99, dữ liệu + tệp khớp, sao lưu + cron; M3 ↔ M8 .99 ĐẠT trọn vòng 08:49 (đơn 577 CONFIRMED, callback qua cầu 172.24.2.1); CORS có tên miền; .60 dừng web giữ dữ liệu; chờ Anh Tuấn trỏ cổng vào → pha C → pha D) · Rủi ro: R3 · Chế độ: W · Mốc: D
 Hạng mục nâng: hạ tầng chạy M3/M4 lên máy chính thức (D-lead-035/036) · Sheet: M3-190 · Phiên phụ của phiên `lead`
 Chỗ làm: worktree tách rời `C:/Projects/_wt/m34/chuyen-may-99` (đã gỡ) → áp vào checkout `toandeptrai`; kịch bản cắt: `modules/m34/wp/chuyen-may-99/`

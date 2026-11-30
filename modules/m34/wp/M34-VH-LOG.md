@@ -1,5 +1,7 @@
 # M34-VH-LOG — mã truy vết (correlation-id) vào log của be
 
+> **ĐÓNG 30/11 11:1x (V41):** mã truy vết vào log be đã vào nhánh (`f28f1f803`, M3-120). Việc nginx chuyển `X-Request-Id` không làm tiếp; xét lại khi có khách thật.
+
 Trạng thái: ĐANG LÀM · Rủi ro: R3 (filter chạy trên mọi request) · Chế độ: A (bản sao) · Mốc: D (13/11)
 Hạng mục nâng: M34-VH (nửa log) · Sheet: M3-120 (chung với M34-VH-OPS) · Ước lượng: 1,5 giờ
 Chỗ làm: `C:/Projects/_wt/m34/vh-log` (repo tạm, commit `goc`, chỉ có `back-end/`) · Base SHA: `b15c6b0f1` · Chỗ kiểm: bản sao này

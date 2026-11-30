@@ -41,7 +41,7 @@ Tính: (15·50 + 10·40 + 10·40 + 10·40 + 15·50 + 10·50 + 15·50 + 10·50 + 
 ## Gói việc tới 30/11
 
 Làn: **L1** Toàn qua phiên m34 (code M3 → M8, tài liệu, chuẩn bị yêu cầu cho Phúc; không ghi .99) · **L2** Phúc (mã M3, lên .99) · **L3** Tài (thanh toán, vận chuyển, M4).
-Phiếu cũ còn mở (`luat-goi-m3`, `GOI-LENH-NOI-M8-THAT`, `ivr-menu-kit-2711`, `ivr-cuoc-goi`, `ivr-admin-99`, `khung-e-1811`, `M34-VH-OPS`, `M34-VH-LOG`, `chuyen-may-99`, `M3-181-phia-toan-99`, `deploy-m4-99-sep-test`, `M3M8-WP0910`, `NM3-12b`, `NM3-17`, `SUA-SAU-RA-SOAT-NKB`, `kien-truc`, `cau-hinh`) và WP 10/11 (WP09-DONG, UI-DONG, WP10-TAI, M3M8-WMS, M34-RS2, M34-LIEN, P-XII-SUA, P-CTV): đóng, gộp vào gói dưới hoặc dời sau 30/11 trong NT-99.
+Phiếu cũ: ĐÓNG 30/11 (V41, dòng ĐÓNG ở đầu mỗi phiếu): `luat-goi-m3`, `ivr-menu-kit-2711`, `ivr-cuoc-goi`, `ivr-admin-99`, `khung-e-1811`, `M34-VH-OPS`, `M34-VH-LOG`, `NM3-12b`, `NM3-17`, `chuyen-may-99`, `M3-181-phia-toan-99`, `deploy-m4-99-sep-test`, `M3M8-WP0910`, `kien-truc`, `cau-hinh`. Giữ: `GOI-LENH-NOI-M8-THAT` (hướng dẫn kiểm M3 ↔ M8 hiện hành), `SUA-SAU-RA-SOAT-NKB` (gói NK-b, chờ Toàn lệnh). WP 10/11 (WP09-DONG, UI-DONG, WP10-TAI, M3M8-WMS, M34-RS2, M34-LIEN, P-XII-SUA, P-CTV): dời sau 30/11, không có phiếu riêng.
 
 | WP | Mục tiêu → tiêu chí đạt | Làn | Mức | Tệp nóng | Phụ thuộc | Hạn | Ước | Trạng thái |
 |---|---|---|---|---|---|---|---|---|
