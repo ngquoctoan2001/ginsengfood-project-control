@@ -1,6 +1,6 @@
 # WP-TPCN — 4 thực phẩm chức năng nhập kho M12 làm "thành phẩm nhập ngoài" để M3 bán
 
-**Trạng thái:** ĐANG LÀM, giao coder 30/11 11:0x (khoá `m12/tpcn`).
+**Trạng thái:** ĐÃ LÊN `.99` bản `dc670ab5f` (30/11 19:33, Production; gồm đợt 1 `623a7f51b`, đợt 2 `aae753fd9`, nghiệm thu `6be7813b1`, khoá bán B `dc670ab5f`). Nghiệm thu M3 cục bộ 25/25 + 25/25. Chưa nạp số thử (Toàn chạy script). Sheet M12-127.
 **Căn cứ:** D-m12-152 (Toàn trả m12.258–265) · phân tích `ra-soat/2026-11-30-tpcn-phan-tich.md`.
 **Mức kiểm:** Thường khi code. Verifier độc lập chấm một lần trước khi mở bán thật, vì gói này đụng cổng bán và có migration.
 **Gốc:** ops-core `main` @ `d804d4449` (đã có D-m12-151: hỏi hộp thì cộng thêm thùng × số hộp/thùng).
@@ -37,3 +37,17 @@
 
 ## Bước kế tiếp
 Coder làm phần 1–6, kèm test lọc và script cho phần 7 → phiên chính đọc diff, commit theo đường dẫn → báo fork m12 trước khi lên `.99` → lên `.99` → chạy script nạp số thử → soạn tin và tệp kỹ thuật cho Phúc (4 mã, UUID, đơn vị hộp, liên kết qua `nap-link.sh`, nguồn M2, không đánh dấu MANUAL).
+
+## Đợt 2 — cho 4 mã TPCN đi với M3 giống hệt 19 SKU (Toàn 30/11 chiều: "phần này phải giống với 19 sku")
+Rà chỉ đọc @ `623a7f51b`: M3 thật gọi `service-tokens`, `warehouses`, `skus`, `skus/{id}`, `availability/check` (luôn có `warehouse_id` + `uom_code`), `stock-balances`, `allocations` POST/GET, `allocations/release`. Danh mục, hỏi tồn, tồn, giữ/gia hạn/nhả/tự hết hạn/CONFIRMED đã chạy như 19 SKU. Còn khác:
+1. `/v1/inventory/ledger` trả 500 cho MỌI SKU sau phiếu nhập hàng ngoài đầu tiên (mapper ném lỗi với loại hàng lạ; `sku_id` null) ⇒ sửa TRƯỚC khi nạp số thử (đã dừng script).
+2. Màn "Xuất bán theo phân bổ" lọc cứng `FINISHED_GOODS_UNIT` ⇒ phân bổ TPCN không xuất ISSUED được, treo giữ, chạm trần 80%.
+3. `tools/ops/kiem-link-m3.sh` ghim 19 mã ⇒ 4 link TPCN không PASS; giám sát tỷ lệ giữ bỏ dòng ngoài.
+4. Không tạo được khoá bán / thu hồi cấp SKU cho EXTERNAL (ảnh chụp phạm vi chỉ suy từ mẻ).
+5. Cảnh báo tồn / nhu cầu sản xuất sai cho EXTERNAL (kích hoạt tự tạo mức cảnh báo; bộ đánh giá chỉ đọc FINISHED_GOODS_UNIT ⇒ STOCKOUT giả + tự sinh nhu cầu SX); tạo nhu cầu SX tay không chặn SKU không sản xuất.
+6. Outbox không phát `inventory-available-changed` cho EXTERNAL (webhook đang tắt, làm cho đủ).
+7. Quản trị chưa nhận lô ngoài: giữ hàng tay, cách ly + nhả cách ly, hàng trả về, huỷ/hết hạn (lô TPCN hết hạn không huỷ được), sổ kho thành phẩm, đối soát sổ↔tồn.
+8. Bộ nghiệm thu M3 chưa có ca EXTERNAL (S08–S14).
+9. SOP 25-11 + runbook nối M3 còn câu "điều chỉnh tồn không bao giờ bán được qua M3".
+Giao 30/11: coder A (backend + tools + tài liệu, khoá `m12/tpcn2-be`) mục 1, 3–6, 7 phần máy chủ, 8, 9; coder B (admin-web, khoá `m12/tpcn2-fe`) mục 2, 7 phần màn.
+- D-m12-153 (30/11): khoá bán hồ sơ không mẻ theo phương án B; lên `.99` chung một lượt sau nghiệm thu M3 EXTERNAL đạt.

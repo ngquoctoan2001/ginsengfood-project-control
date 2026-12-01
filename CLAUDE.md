@@ -134,3 +134,12 @@ gần gũi như nhắn Zalo thường ngày ("dạ", "nha", "nghen", "hen", "đ�
 Xưng hô: Anh Tuấn — em/anh, giọng nhờ; Tài, Phúc — anh/em, Toàn là lead nên chốt việc dứt khoát; chú Dũng — con/chú.
 Trong tin **không** dán đường dẫn tệp, mã commit, tên biến, dòng code hay bảng dài: tin chỉ nói việc gì, hạn, ai làm, rồi
 "chi tiết anh để trong file". Phần kỹ thuật viết trong tệp `.md` gửi kèm (mẫu `chung/MAU.md` §3).
+
+## 8. Đồ thị code (graphify) và ponytail
+
+Thay GitNexus (gỡ 01/12, D-lead-068). Mỗi repo module có đồ thị code dựng trên máy (chỉ AST, không gọi LLM, không vào git):
+`C:\Projects\<repo>\graphify-out\graph.json`; đồ thị gộp mọi repo: `C:\Users\Administrator\.graphify\global-graph.json` (tag m12, m34, m56, m7, m8, lead).
+- Câu hỏi về code: chạy `graphify query "<câu hỏi>" --graph <repo>\graphify-out\graph.json` trước khi grep/đọc tràn; quan hệ `graphify path "A" "B" --graph …`;
+  trước khi sửa symbol dùng chung `graphify affected "X" --graph …`; liên module dùng đồ thị gộp. Ghi luật này vào brief mọi subagent đọc code.
+- Sau khi sửa code: `graphify update C:\Projects\<repo>` (chỉ AST). Không chạy `graphify extract` với backend LLM (tốn tiền, gửi tài liệu ra ngoài).
+- Plugin **ponytail** bật sẵn ở cấp người dùng (mọi phiên): viết ít mã nhất đủ dùng. Luật repo đích và mục 3–4 ở trên vẫn thắng ponytail.

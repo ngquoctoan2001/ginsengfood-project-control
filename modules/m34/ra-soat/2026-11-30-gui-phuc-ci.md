@@ -6,6 +6,14 @@ Phúc ơi, từ giờ tụi anh không chạy CI trên GitLab nữa nha, chỉ m
 
 Sáng nay anh đẩy một lần mà nó chạy hai pipeline, mỗi cái hơn 1 tiếng trên máy .63, còn GitLab báo hết phút máy nên khâu dựng ảnh đỏ luôn. Em cho khâu dựng ảnh chạy trên máy mình nghen. Nhớ sửa luôn bài test kiểm file CI cho khớp. Chi tiết anh để trong file.
 
+## Cập nhật 30/11 14:5x (D-m34-144)
+
+Phúc mới tắt tự chạy ở `toandeptrai` (`342adc7dc`), đẩy `dev` vẫn chạy ⇒ Toàn "tắt đi": m34 huỷ pipeline #3130660225 + #3130715790 và sửa `workflow.rules` chỉ còn `web` + `schedule` (`b26bbcc16`, test khuôn 35/35). Việc 1, 2 bên dưới coi như xong ở mức workflow; Phúc còn: dọn rule push/MR thừa trong nhóm luật job (tuỳ), 3 ca đỏ.
+
+Tin nháp gửi Phúc (chưa gửi):
+
+> Phúc ơi, anh tắt luôn CI tự chạy khi đẩy dev với khi có MR rồi nha, giờ pipeline chỉ chạy khi em bấm tay thôi. Lên .99 thì em bấm chạy tay dựng ảnh như cũ nghen. Mấy luật đẩy dev còn sót trong file CI giờ không còn tác dụng, em rảnh thì dọn, với sửa 3 ca test đỏ hồi sáng giùm anh. Chi tiết anh để trong file.
+
 ## Chi tiết kỹ thuật (gửi kèm)
 
 **Quyết định:** D-m34-143 (Toàn 30/11): CI repo `ginsengfood-business-platform` chỉ Phúc chạy (bấm tay), dựng ảnh và đẩy lên kho. Toàn/m34 vẫn đẩy GitLab `dev` và `toandeptrai` như cũ (D-m34-117), nhưng lần đẩy đó không được tự chạy pipeline.

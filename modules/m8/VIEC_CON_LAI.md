@@ -1,6 +1,6 @@
 # M8 — Theo dõi việc còn lại
 
-Cập nhật: **30/11/2026 10:46** (đồng hồ máy; V20 xong) · phiên m8 · nguồn: rà báo cáo tuần 14/11–29/11 + sổ m8 + đọc máy chủ .99 sáng 30/11.
+Cập nhật: **01/12 08:55/2026** (đồng hồ máy; mở V45–V47, D-m8-180) · phiên m8 · nguồn: rà báo cáo tuần 14/11–29/11 + sổ m8 + đọc máy chủ .99 sáng 30/11.
 Luật tệp: việc xong chuyển lên khối **XONG** ở đầu bảng (giữ mã), ghi ngày xong và bằng chứng; mỗi lượt phiên m8 trả lời đều nhắc tệp này và đề xuất việc kế tiếp.
 Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà mạng vào tệp này.
 
@@ -9,7 +9,7 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 ## Bước kế tiếp đề xuất
 
 1. **V10** (Toàn nhắn Phúc lên bản M3 mới) và **V14** (Toàn nhắn Anh Tuấn kiểm router): hai việc này đang chặn mọi việc sau. Mốc 30/11 chỉ còn thiếu đơn đi trọn vòng (V11), và V11 chờ V10.
-2. Trong lúc chờ, m8 tự làm được, không cần ai: **V24** quét còn treo (so khác biệt hợp đồng bản 50 → 52, quét toàn bộ cổng kiểm), rồi **V39** danh sách dòng chờ Toàn đọc (V20 đã xanh nên làm được).
+2. m8 không còn việc tự làm ngay trong bảng: các việc còn lại chờ Toàn (V41, V42/m8.165, V27, V28, V25 nghe giọng, V26 khôi phục), Phúc (V10), Anh Tuấn (V14) hoặc nối tiếp sau các việc đó.
 3. Phúc lên xong → **V11** Toàn đặt 2 đơn thử, m8 kiểm trọn vòng → **V13** chạy lại bộ tình huống.
 
 ## Bảng trạng thái
@@ -30,6 +30,16 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 | V29 | Hồ sơ phát hành: sửa dòng W-0596, thư mục bằng chứng W-0597/W-0598, sinh lại bảng, sửa lời diễn tập quay lui | Sổ | m8 | 03/12 | **XONG** 30/11 09:53 | — | `463ca8f0`: W-0596 ghi đã lên .99; W-0597/W-0598 sang EVIDENCE_SUBMITTED kèm README (quét PII đạt); bảng sẵn sàng 219 → 221 bằng chứng đã nộp; README §3 nói rõ lần kiểm sau khi về cũng in "cần người xem". Danh sách dòng chờ Toàn đọc tách thành V39 |
 | V30 | Dọn hộp thư cũ 10/11 | Sổ | m8 | 30/11 | **XONG** 30/11 09:3x | — | Hai tệp đã ở `09fb5a2b`, mục M3-112 trong tệp tuần đã commit; tin chuyển `hop-thu/xong/`, đã báo m34 SHA |
 | V20 | Bộ test đủ trên bản đang chạy | Cổng | m8 | 02/12 | **XONG** 30/11 10:45 | — | HEAD `556462a5` (code sản phẩm = `b03160b7` trên .99): build 0 cảnh báo 0 lỗi; unit 3.285/3.285, hợp đồng 52/52, nhận âm thanh 14/14, chịu lỗi 8/8, tích hợp 1.828/1.828 (PostgreSQL thật, 39 phút); test triển khai 18/18 tệp. Chạy tuần tự 09:59–10:45, log `C:\Projects\_wt\_luu\m8-bo-du-3011\` |
+| V24 | Quét còn treo: so khác biệt hợp đồng, quét toàn bộ cổng kiểm | Cổng | m8 | 02/12 | **XONG** 30/11 14:13 | — | oasdiff (ảnh ghim v1.26.1): bản 50 → 52 và 51 → 52 không phá tương thích, hợp đồng kết quả không đổi, tự kiểm đạt. gate-sweep 49/52; 2 cổng lệch ghim dấu băm tệp nhận đơn (sót từ gói gọi thử 28/11) ghim lại `18e862b9`, chạy lại đạt; quét dữ liệu cá nhân quá giờ trên Windows, chạy trong Linux đạt 3.393 tệp. Log `C:\Projects\_wt\_luu\m8-quet-3011\` |
+| V39 | Danh sách dòng bằng chứng chờ Toàn đọc để nghiệm thu | Sổ | m8 | 03/12 | **XONG** 30/11 14:39 | — | [wp/V39-danh-sach-nghiem-thu.md](wp/V39-danh-sach-nghiem-thu.md): 222 dòng ứng viên trên HEAD `3629c434` = A 2 gần sạch + B 149 còn ghi chú cần đọc + C 71 hồ sơ cần sửa (lỗi cách ghi, không phải test hỏng). Chưa dòng nào đủ 4 điều vì gói kết quả test của công cụ phải chụp trong Linux (V40) |
+| V18 | Kiểm độc lập lại phần luật gọi (bản sửa sau cổng 25/11) | Cổng | m8 (verifier) | 03/12 | **XONG** 30/11 16:05 | — | ĐẠT: verifier chấm đúng `30ceb19c` + `a8612283` trên HEAD `d126b5da`; 2 lỗi trung bình cũ (T1 đơn đêm tầm xa ngắn, T2 chữ hợp đồng) và nợ N1, N2, N4 đã đóng; không hồi quy đường v4; 431/431 test lọc; 5/5 đột biến đỏ. Bộ đủ V20 đã gồm hai commit. Nợ nhẹ mới L1, L2 → V22 |
+| V19 | Kiểm độc lập 3 gói chưa ai kiểm: nghe thử từ bản ghi sẵn, kiểm tự động 93 thao tác, chốt chữ hợp đồng bản 51 | Cổng | m8 (verifier) | 03/12 | **XONG** 30/11 16:2x | — | Cả ba ĐẠT trên HEAD `d126b5da`: W-0592 `af342cd0`, W-0591 `934cbfc5`, W-0595 `74c4b9b0`; unit 285/285, hợp đồng 52/52, tích hợp 17/17 + 24/24 (PostgreSQL, gồm ma trận 93 thao tác); 5/5 đột biến đỏ. Nợ nhẹ N-a…N-d ghi ở `cong-nguy-hiem.md` |
+| V21 | Trả nợ đường dây MobiFone | Cổng | m8 | 03/12 | **XONG** 30/11 16:25 | — | `ca1cdd94`: 7 test (kiểm trước tường lửa, bước dừng khi lùi, khởi động lại có/không đường dây, container lạ), 44 ca đạt. Nợ (2) tường lửa nguồn LAN: kiểm cùng V14/V15; nợ (3) chặn số ở tổng đài: V42 |
+| V22 | Trả nợ gọi thử và nợ cũ | Cổng | m8 | 05/12 | **XONG** 30/11 16:25 | — | `5f5f22d3`: ghim ngưỡng chặn 120 giây cho api + worker (L1), `thu-noi-bo.md` §8 ghi rõ tắt lịch không dừng nhận đơn. Không cần sửa: mẫu mã giả trong test, L2 (đã chạy trong bộ đủ), N6 (chỉ cách gọi), N-12 (m8.145 = C). N5 chuyển vào cổng V38 |
+| V40 | Làm cho danh sách nghiệm thu chấm được đủ: sửa hồ sơ 71 dòng nhóm C (48 chưa khai mã test, 11 mã test đổi tên, 10 cổng tự kiểm không được nhắc, 1 thiếu thư mục bằng chứng) và chụp gói kết quả test + quét cổng trong Linux | Sổ | m8 | 05/12 | **XONG** 30/11 18:28 | — | Bước 1 `d126b5da`: sửa hồ sơ 71 dòng. Bước 2: gói chụp trong Linux trên `d126b5da` (test 5.187, quét cổng 52/52) → **2 ĐẠT, 201 XEM, 0 KHÔNG ĐẠT, 19 CHƯA KIỂM**. Bước 3: 8/8 cổng mở rộng đạt trên `b303bb5c` (4 trong container, 3 trên Windows, oasdiff ở V24); gói chung cho 19 dòng phải chụp trên runner CI (container thiếu buildx và gắn thư mục con), không chặn Toàn đọc |
+| V25 | Giọng mới trên .99, phần bật cờ | Giọng | m8 | 02/12 | **XONG** 30/11 18:35 | — | D-m8-179: bật `Ivr:Voice:ProfileSource=STORE`, `RegionSource=STORE` (api + worker), `Variants:Enabled=true` (worker) qua dat-cau-hinh.sh (sao lưu `cau-hinh-20261130T113402Z-Fc0Z`); health/ready 200, 34 tỉnh đọc từ kho, lịch bật lại 18:35. Làm nóng cụm đã có sẵn (3.321 READY). Chưa có hồ sơ giọng nào nên cuộc gọi chưa đổi gì; phần còn lại: V43 (Toàn), V44 (m8.166) |
+| V45 | Ảnh phát hành `backup`/`postgres`: nâng ảnh gốc `postgres:16-alpine`, hết lỗ hổng HIGH | Cổng | m8 | 03/12 | **XONG** 01/12 09:05 | — | W-0599 `847dee8b`: ảnh gốc `f2f98726` (18/11, PostgreSQL 16.16, `krb5-libs 1.22.3-r0`), openssl `3.5.9-r1`, thêm `libxml2 2.13.9-r5`; dựng lại 2 ảnh, trivy 19 → 0 HIGH/CRITICAL; chỉ bộ dựng bản phát hành dùng, .99 không đổi |
+| V46 | Nợ nhẹ verifier V19: N-a chữ README, N-b test tắt tổng hợp khi còn hàng chờ, N-d bỏ nhánh mã chết | Cổng | m8 (coder) | 03/12 | **XONG** 01/12 09:14 | — | W-0600 `8e2c3d9e`: test mới `IT-VOICE-PREVIEW-OFF-SWITCH-01`, bảng truy vết sinh lại; unit lọc 121/121, tích hợp lọc 46/46; N-c (chữ hợp đồng) gom lần đổi hợp đồng sau. Review `/ponytail-review` bắt được bảng truy vết chưa sinh lại, đã sửa trước commit |
 | V10 | Phúc lên bản M3 mới (`dev` `34c192fb7`) kèm dòng số thử, giữ lớp nối M8 | Mốc 30/11 | Phúc (Toàn nhắn) | 30/11 | CHỜ | — | Chỉ Phúc lên .99 (D-lead-060). Kiểm 30/11 09:10: .99 vẫn `4e5d26ae` |
 | V11 | Đặt 2 đơn COD thử, kiểm trọn vòng M3 → M8 → gọi giả lập → kết quả về M3 → hàng chờ nhân viên | Mốc 30/11 | Toàn đặt, m8 kiểm | 30/11 | CHẶN | V10 | 0 đơn vào M8 từ 14/11 |
 | V13 | Chạy lại bộ tình huống nghiệm thu nối M3 → M8 (đang 8/10 trên bản cũ); bấm 1/0 sau khi bản gọi lại đã sửa lên máy | Mốc 30/11 | Toàn, Phúc, m8 | 01/12 | CHẶN | V10, V11 | Phiếu `wp/K99-E99-tren-99.md` |
@@ -37,12 +47,6 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 | V15 | Bật đường dây MobiFone trên máy tổng đài + bảo trì (ghi cước tổng đài, bật nhật ký) | Gọi thật | Toàn gõ sudo, m8 soạn | 01/12 | CHẶN | V14 | Lịch bảo trì tối 28/11 chưa chạy |
 | V16 | Bật chế độ gọi thử nội bộ trên .99 | Gọi thật | m8, Toàn duyệt | 01/12 | CHẶN | V10, V15 | `deploy/m8/noi-m3/thu-noi-bo.md` |
 | V17 | Lượt gọi thật vào 2 số thử (MobiFone bấm 1, bấm 0; Viettel dự kiến không gọi được) | Gọi thật | Toàn cho từng lượt | 01/12 | CHẶN | V16 | Mỗi lượt Toàn nói rõ |
-| V18 | Kiểm độc lập lại phần luật gọi (bản sửa sau cổng 25/11 "cần sửa") | Cổng | m8 (verifier) | 03/12 | CHƯA LÀM | — | `cong-nguy-hiem.md` vùng 1 |
-| V19 | Kiểm độc lập 3 gói chưa ai kiểm: chốt hợp đồng bản 51, kiểm tự động 93 thao tác, nghe thử từ bản ghi sẵn | Cổng | m8 (verifier) | 03/12 | CHƯA LÀM | — | W-0595, W-0591, W-0592 |
-| V21 | Trả nợ đường dây MobiFone: test kiểm trước / lùi / khởi động lại; tường lửa coi LAN là an toàn; tổng đài không giới hạn số khi đường dây bật | Cổng | m8 | 03/12 | CHƯA LÀM | — | `wp/M8-TRUNK64.md` |
-| V22 | Trả nợ gọi thử và nợ cũ: tắt lịch chỉ dừng phần gọi; mẫu mã giả trong test; vượt trần N−1 khi nhiều tiến trình; "120 giây" thực chất 1–300; báo động khi quên đặt trần | Cổng | m8 | 05/12 | CHƯA LÀM | — | `wp/M8-WP01D.md`, N5, N6, N-12 |
-| V24 | Quét còn treo: so khác biệt hợp đồng bản 50 → 52, quét toàn bộ cổng kiểm | Cổng | m8 | 02/12 | CHƯA LÀM | — | Gói QUET |
-| V25 | Giọng mới trên .99: dựng bộ giọng 6 cặp, làm nóng 3.318 cụm, Toàn nghe 0,80 / 1,20, bật | Giọng | m8, Toàn nghe | 02/12 | CHƯA LÀM | — | Gói GIONG99, D-m8-165 |
 | V26 | Vận hành: khôi phục dữ liệu trên bản mới, tắt khẩn thử lại trên bản mới | Vận hành | m8, Toàn | 03/12 | CHƯA LÀM | — | Gói VH |
 | V27 | Kênh nhận cảnh báo (người trực = Toàn) | Vận hành | Toàn chọn | 03/12 | CHƯA LÀM | — | X-04 |
 | V28 | Lịch kiểm tự động hằng đêm | Vận hành | Toàn cấp khoá GitLab, m8 tạo lịch | 03/12 | CHỜ | — | X-08 |
@@ -54,7 +58,11 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 | V36 | Sao lưu ra ngoài máy (hiện chỉ trên chính .99) | Việc ngoài | Anh Tuấn, Toàn | 05/12 | CHỜ | — | Phiên lead theo dõi |
 | V37 | Đo tải qua nhà mạng | Sau mốc | m8 | sau 01D | CHẶN | V17, V32 | Gói 08 |
 | V38 | Lên chạy thật, gọi khách thật | Sau mốc | Toàn quyết | sau cổng cuối | CHẶN | V17–V24, V32, V34 | Gói 02F |
-| V39 | Danh sách dòng bằng chứng chờ Toàn đọc để chuyển nghiệm thu (khoảng 80 dòng sạch), sinh bằng `acceptance-batches.mjs` với gói bằng chứng test cùng commit | Sổ | m8, Toàn đọc | 03/12 | CHƯA LÀM | — | Script cần bộ bằng chứng test chụp cùng commit |
+| V41 | Toàn đọc danh sách V39: nhóm A 2 dòng ĐẠT đủ 4 điều (W-0587, W-0589) trước, rồi 201 dòng XEM; báo m8 dòng nào chuyển nghiệm thu | Sổ | Toàn | 05/12 | CHỜ | — | m8 đổi trạng thái khi Toàn nói |
+| V42 | Giới hạn số được gọi ngay tại tổng đài khi đường dây MobiFone bật (hiện chỉ chặn ở M8 + MobiFone chỉ cho nội mạng) | Cổng | Toàn quyết (m8.165), m8 làm | trước gọi khách thật | CHỜ | — | M8 gọi thẳng vào đường dây qua ARI nên bỏ qua bảng quay số của tổng đài; muốn chặn ở tổng đài phải đổi cách gọi trong code M8 |
+| V43 | Toàn nghe tốc độ đọc trên màn M3, chọn tốc độ từng vùng, kích hoạt hồ sơ giọng; tuỳ chọn đổi vùng một tỉnh | Giọng | Toàn | 03/12 | CHỜ | — | Màn Quản trị IVR → Giọng đọc; xem hướng dẫn V43 |
+| V44 | Đổi giọng giữa các vùng: dựng bộ giọng 9 cặp (6 cặp mới), Toàn nghe duyệt toàn bộ, đổi ghim trên .99 | Giọng | Toàn quyết (m8.166), m8 làm | khi cần | CHỜ | — | Bộ giọng .99 là bộ lab 522 câu; dựng bộ mới cần bộ đọc VieNeu chế độ dựng bộ, kế hoạch clip, và nghe duyệt lại cả bộ |
+| V47 | Chụp gói kết quả kiểm có lượt mở rộng (`collect-acceptance-evidence.mjs --extended`) để 19 dòng nghiệm thu CHƯA KIỂM chấm được | Sổ | m8 | 03/12 | CHẶN | cây sạch | Bộ chụp đòi `git status` rỗng; repo ivr còn thay đổi gỡ GitNexus (6 tệp skill, `CLAUDE.md`, `AGENTS.md`, `.gitignore`, 08:54–08:58, cũng có ở ops-core) là của phiên lead (D-lead-068 gỡ GitNexus, khoá `lead/go-gitnexus`); phiên lead commit khi Toàn cho, rồi báo m8 chạy |
 
 ## Hướng dẫn từng việc
 
@@ -157,12 +165,14 @@ Chi tiết: `ginsengfood-ivr/deploy/m8/noi-m3/thu-noi-bo.md`, `wp/LUOT-GOI-THAT-
 1. Đọc `deploy/m8/tests/test_noi_m3_lan_thu.py`: hai dòng hướng dẫn mà test còn đòi đã bị bỏ ở bản hướng dẫn 27/11 (`169a6859`).
 2. Sửa test hoặc thêm lại dòng hướng dẫn cho khớp thực tế; chạy lại bộ `deploy/m8/tests`.
 
-### V24 · Quét còn treo
+### V24 · Quét còn treo — XONG 30/11 14:13 (xem bảng)
+Lưu ý khi chạy lại: `scan-pii.sh` phải chạy trong Linux từ cây commit (`git archive HEAD`) với tham số `docs/evidence`; trên Windows nó quá 10 phút.
 1. oasdiff bản 50 → 52 (chỉ thêm, không phá).
 2. Quét toàn bộ cổng kiểm (gate-sweep), gitleaks chế độ git đã chạy lúc đẩy 28/11.
 3. Ghi kết quả vào `TRANG_THAI.md`.
 
-### V25 · Giọng mới trên .99
+### V25 · Giọng mới trên .99 — phần bật cờ XONG 30/11 18:35
+Đã bật cờ (xem bảng). Bước nghe và chọn chuyển sang V43; đổi giọng giữa vùng chuyển sang V44. Hướng dẫn cũ bên dưới giữ để tham khảo.
 1. Dựng bộ giọng 6 cặp còn thiếu trên .99 (cần dịch vụ tổng hợp giọng thật).
 2. Làm nóng 3.318 cụm tên địa bàn (chạy đêm).
 3. Bật `Variants`; Toàn nghe tốc độ 0,80 và 1,20 trên câu có số tiền.
@@ -218,9 +228,41 @@ Phiên lead giục Anh Tuấn xác nhận chụp thư mục dữ liệu; chưa c
 Sau V17 và V32: chạy lại mô phỏng 5.000 đơn trên bản hiện hành, rồi đo qua đường dây thật theo `wp/M8-WP08.md`.
 
 ### V38 · Lên chạy thật
+Thêm vào cổng (30/11): N5 nhiều tiến trình gọi cùng vượt trần (thêm test đua, kiểm trần và nhận việc cùng giao dịch) trước khi chạy hơn 1 tiến trình gọi; V42 chặn số ở tổng đài.
 Sau cổng cuối (V17–V24 đạt, V32, V34 xong): theo `wp/M8-WP02F.md`, mỗi bước Toàn duyệt; `REAL_CUSTOMER_CALL_ALLOWED` chỉ đổi khi Toàn quyết riêng.
 
-### V39 · Danh sách dòng chờ Toàn đọc
+### V39 · Danh sách dòng chờ Toàn đọc — XONG 30/11 (xem bảng và tệp danh sách)
+Đã chạy bước 1 không có gói bằng chứng (gói phải chụp trong Linux, chuyển sang V40); danh sách ở `wp/V39-danh-sach-nghiem-thu.md`.
 1. Sau V20: chụp gói bằng chứng test cùng commit (`--evidence`), chạy `node deploy/ci/scripts/acceptance-batches.mjs` (đọc từ HEAD, chỉ đọc, không tự chuyển ACCEPTED).
 2. Xuất danh sách theo lô vào `ra-soat/` (không đưa số liệu cá nhân), gửi Toàn đọc từng lô.
 3. Toàn đọc xong lô nào thì m8 chuyển các dòng đó sang ACCEPTED trong sổ đăng ký, sinh lại gate-status.
+
+### V40 · Làm cho danh sách nghiệm thu chấm được đủ — XONG 30/11 18:28 (xem bảng)
+Ghi chú khi chụp lại gói có lượt mở rộng: cần máy có docker buildx và chạy gate trên đúng đường dẫn mà daemon thấy (runner CI), container dotnet/sdk + docker CLI qua socket không đủ.
+1. Nhóm C trong `wp/V39-danh-sach-nghiem-thu.md`: với mỗi dòng, thêm mã test đúng định dạng vào cột bằng chứng của sổ đăng ký hoặc README (mã phải có trong `docs/traceability-tests.md`), thay mã đã đổi tên, nhắc tên cổng tự kiểm đã khai, tạo thư mục bằng chứng còn thiếu (W-0507).
+2. Chụp gói bằng chứng trong Linux: chạy `tools/dev/collect-acceptance-evidence.mjs --out <thư mục mới>` trên checkout sạch trong container có dotnet + node + Docker (hoặc runner .63 qua pipeline bấm tay), vì trên Windows cổng quét dữ liệu cá nhân quá 600 giây.
+3. Chạy lại `acceptance-batches.mjs --evidence <acceptance-run.json>`, sinh lại danh sách V39.
+
+### V41 · Toàn đọc danh sách nghiệm thu
+Đọc `docs/evidence/<Work ID>/README.md` theo thứ tự nhóm A rồi B trong `wp/V39-danh-sach-nghiem-thu.md`; báo m8 các Work ID đồng ý. m8 đổi sang `ACCEPTED`, sinh lại gate-status, commit.
+
+### V42 · Giới hạn số được gọi ngay tại tổng đài (m8.165)
+Hiện trạng: M8 gọi `PJSIP/<đường dây>/<số>` thẳng qua ARI, nên bảng quay số của Asterisk không được dùng; chặn số chỉ có ở M8 (chỉ di động trong nước, danh sách số thử duyệt bốn mắt, trần ngày, 120 giây) và MobiFone chỉ cho gọi nội mạng.
+- **A.** M8 gọi qua kênh nội bộ của tổng đài (`Local/<số>@ra-nha-mang`); bối cảnh đó chỉ cho số di động trong nước rồi mới ra đường dây. Chặn hai lớp. Phải sửa code gọi của M8 (mức Nguy hiểm, kiểm độc lập) + cấu hình tổng đài + test; khoảng 1 ngày.
+- **B.** Giữ như hiện tại cho lượt thử 2 số nội bộ: bật đường dây sát lượt, lùi ngay sau; làm A trước khi gọi khách thật (gộp vào cổng V38).
+- Đề xuất: **B bây giờ, A trước gọi khách thật.**
+
+### V43 · Toàn nghe và chọn tốc độ, kích hoạt hồ sơ giọng (trên màn M3)
+1. Vào **Quản trị IVR → Giọng đọc**. Mỗi vùng có giọng cấu hình (Bắc Ngọc Linh, Trung Ngọc Trân, Nam Mỹ Duyên).
+2. **Nghe thử** một cụm tên địa bàn của vùng ở 0,80 / 1,00 / 1,20 (nghe thử dựng từ clip có sẵn, không tổng hợp mới). Câu cố định (lời chào, số tiền) chưa nghe thử được khi tắt tổng hợp: nghe ở bước 4.
+3. Chọn tốc độ cho từng vùng (khuyến nghị 0,90 đến 1,10) → **Tạo bản nháp** hồ sơ giọng (cùng giọng, tốc độ đã chọn).
+4. Bấm **Kiểm sẵn sàng**: worker tự sinh bản dẫn xuất của bộ giọng và cụm tên ở tốc độ đó (vài phút). Khi đủ, nghe lại câu có số tiền ở tốc độ đã chọn nếu màn có nút nghe bản dẫn xuất; chưa có thì báo m8 xuất vài câu để nghe.
+5. **Kích hoạt cả bộ** (cần quyền kích hoạt, ghi lý do). Đơn nhận sau lúc đó dùng tốc độ mới; đơn cũ giữ bản chụp cũ.
+6. Tuỳ chọn: **Tỉnh–Vùng** → đổi vùng một tỉnh → làm nóng cụm của tỉnh đó ở vùng mới → áp dụng.
+7. Lùi bất kỳ lúc nào: **Quay lại** hồ sơ trước trên màn, hoặc m8 đặt lại cờ `OPTIONS` (bản sao lưu `cau-hinh-20261130T113402Z-Fc0Z`).
+
+### V44 · Đổi giọng giữa các vùng: bộ giọng 9 cặp (m8.166)
+Hiện trạng: bộ giọng trên .99 là bộ lab 522 câu (manifest `61f796c0…`, ngày 15/10), mỗi vùng một giọng; bộ chủ đã duyệt W-0457 (510 câu) chưa đưa lên. Đổi giọng giữa vùng cần bộ có cả 9 cặp vùng × giọng.
+- **A.** Dựng bộ 9 cặp: lập kế hoạch clip (`tools/dev/ClipPlan`), chạy bộ đọc VieNeu ở chế độ dựng bộ (không phải chế độ đọc cụm đang chạy trên .99), dựng khoảng 1.500 clip, máy kiểm chất lượng, **Toàn nghe và ký duyệt đúng dấu băm bộ mới**, qua cổng, đưa lên .99, đổi ghim cho api + worker + bộ nhận âm thanh. Ước 1 ngày máy + Toàn nghe 1–2 giờ.
+- **B.** Hoãn tới khi thật sự cần đổi giọng giữa vùng; vẫn đổi được tốc độ và tỉnh–vùng (V43).
+- Đề xuất: **B.**

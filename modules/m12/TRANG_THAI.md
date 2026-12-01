@@ -29,7 +29,8 @@ Mở phiên 27/11/2026, giờ Bangkok. Phiên M1–M2 Operational Core. Quyết 
   - Pipeline #3130146732: job JWT `SOURCE_DISPOSITION_ACCEPTED`. Các job khác đang chạy.
   - Sheet: M12-005 REVIEW; M12-069 và M12-046 DONE.
 - **WP-TPCN (D-m12-152):** đang làm ở phiên gốc, phiếu [wp/WP-TPCN.md](wp/WP-TPCN.md). Bốn thực phẩm chức năng thành "thành phẩm nhập ngoài" với nguồn tồn EXTERNAL. Khoá `m12/tpcn`, gốc từ `d804d4449`.
-- **WP-QD (D-m12-151):** `d804d4449`, chưa push; Sheet M12-126 REVIEW.
+- **.99 = `dc670ab5f` Production từ 30/11 19:33** (WP-TPCN đợt 1+2 + khoá bán B; nghiệm thu M3 cục bộ 25/25 cho 19 SKU và 25/25 cho SKU EXTERNAL); số thử chưa nạp. Theo phiên gốc: sao lưu trước PASS (5.237.485 byte), không có migration mới, `pg-ops` giữ id 2775e0f1c5c6, live/ready 200, 19 SKU, 2 kho. Đường lui `623a7f51b`.
+- **WP-QD (D-m12-151):** `d804d4449` đã lên GitHub + GitLab (GitLab nhận lúc 11:19 bằng push từ máy này, không phải fork đẩy; ghi SHA, không coi là bất thường); Sheet M12-126 REVIEW.
   - **Đã lên `.99` Production lúc 09:56.**
   - `pg-ops` được tạo lại theo SEC-19 (read_only); dữ liệu giữ nguyên; thử sao lưu PASS.
   - M3 19/19 lượt trả 200.
