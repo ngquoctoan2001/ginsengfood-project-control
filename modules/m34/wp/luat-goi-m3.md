@@ -133,6 +133,7 @@ Không lỗi cao. Lệnh nhanh BE 875 ca 0 hỏng; 16 luồng thật trên `JpaT
 - Ở M3 (`OrderIvrRecallService`): `MAX_STOCK_HOLD` = 48 giờ từ lần giữ đầu ở M2 (`stockHoldCeiling`); chế độ cũ kẹp hạn giữ đơn về đó; chế độ `M8_RULES` (M3-03, `keepStock` dòng ~1249–1254) giữ hàng M2 tới ĐÚNG trần của M2, quá mốc mà M2 đã nhả hoặc hết hàng thì `stockLapsed` → `onStockLost`: một cảnh báo "mất hàng", không huỷ đơn, kiểm lại sau `STOCK_LOST_RECHECK`.
 - Hệ quả: đơn chờ nhân viên "không hạn" thực tế chỉ giữ hàng tối đa 48 giờ; sau đó đơn vẫn chờ nhưng hàng không còn giữ. Trần giữ đơn của M8 (`IVR_RULES_HOLD_CEILING` PT48H, tính từ giờ gọi đầu) trùng tầm 48 giờ này.
 - Patch abcd/e KHÔNG đụng các tệp giữ hàng M2 (`OpsCore*`, `OrderStockHold*`, `OrderIvrRecallProperties`): không sửa M2/M12, không đổi mã M3.
+- **01/12 14:10 Toàn ĐẢO (m8.164 → D-m34-153, thay D-m34-111): bỏ mốc 48 giờ, đơn `M8_RULES` đang chờ được giữ hàng tới khi có kết quả**, áp cả 24/7 và Giờ Vàng ở M12; Phúc làm (V31, D-m8-176). Hai dòng dưới là lịch sử.
 - **Toàn chốt A 21/11 (qua m8; D-m8-149, D-m34-111): GIỮ 016.** Hành vi ở trên là hành vi chốt. Chỉ đổi nếu Toàn đổi ý: giữ hàng quá 48 giờ phải sửa M2/M12 (luật của chú Dũng) trước, tự huỷ hoặc báo khác khi mất hàng thì sửa `stockLapsed`/`onStockLost` (M3-03).
 ## 6. Kiểm
 - R3 (M3-03, M3-04): coder + verifier độc lập (đột biến) + bộ `ci-unit` ivr + order + `deploy/m34` tests; đối chiếu đỏ sẵn đã biết (3 ca BE hoa hồng, FE `proxy.test` + `legal-hold`).

@@ -1,4 +1,4 @@
-# Tin nháp 01/12 — Phúc, Tài (sau bộ đủ trên `5a5bc08dc`) · CHƯA GỬI
+# Tin nháp 01/12 — Phúc, Tài (sau bộ đủ trên `5a5bc08dc`) · THAY BỞI `2026-12-01-phuc-tai-tin-nhan-nhap.md` (01/12 chiều), KHÔNG GỬI BẢN NÀY
 
 Chi tiết kỹ thuật: `2026-12-01-bo-du-do.md` (cùng thư mục).
 

@@ -20,7 +20,7 @@
 ## Quyết định đang áp dụng
 
 - D-m5-067: trong khung thử được giao, sự kiện người ngoài vào thì đếm; dừng khi gửi ra ngoài danh sách thử hoặc trả lời công khai lộ giá/dữ liệu cá nhân. Không giữ câu cũ tự dừng chỉ vì nhận sự kiện.
-- D-m5-069/070: không đăng ký Tech Provider; Tài tự làm các bước Meta/App Review trên Page pilot. Chưa được Meta duyệt tới30/11 thì phạm vi nội bộ theo quyết định, không suy quyền khách thật.
+- D-m5-070/071 (01/12, thay D-m5-069): đăng ký Tech Provider + xin Advanced Access `pages_messaging` để AI M4 trả lời Messenger (không có CSKH trả lời tay); Tài tự làm các bước Meta, khai đúng sự thật; lỗi #10 kiểm trước bước không huỷ được. Chưa được Meta duyệt thì AI Messenger chỉ với người có vai trò, khách thật chờ Toàn duyệt.
 - D-m5-059/060/061: ngoại lệ YouTube thử bằng bình luận nhân viên đã chốt, Page ngoài Hub không chốt đơn; docs phải nhập lại, không hỏi Lead lần nữa.
 - D-m5-065/DL250: JWT M5 tự ký từ đăng nhập mail, không tiếp tục chờ nguồn token Tuấn cũ. Duyệt diff R3 vẫn cần receipt.
 - DL217 đã ký; không dùng thiếu chữ ký cũ để chặn141. DL236 có hiệu lực nhưng cột7 lớp a10/a11 vẫn chờ xác nhận rõ.

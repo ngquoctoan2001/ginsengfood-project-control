@@ -28,7 +28,7 @@ Kế hoạch liên module: `SAN_SANG.md` (25/11, 35, chưa chấm lại).
 |---|---|---|---|
 | lead.112–114 | XONG 29/11 21:3x: buổi 27/11 không diễn ra (giữ CHƯA CHẠY) · B · xuất Word | — | — |
 | lead.115 | Phạm vi M6 cho 30/11: A chỉ nhập chi phí CSV + nhận sự kiện sau khi cài, nội bộ · B chờ làm đủ | A | 30/11 |
-| lead.116 | M5 cho khách ngoài: A chấp nhận chỉ nội bộ sau 30/11, Tài tìm hướng khác với Meta · B xem lại D-m5-069 (đăng ký Tech Provider) | A | 05/12 |
+| lead.116 | XONG 01/12 12:36: Toàn chốt **B** (D-m5-071 thay D-m5-069) — Tài làm Tech Provider + Advanced Access `pages_messaging` từ 01/12; bấm đăng ký sau khi Tài gửi nguyên văn lỗi #10; khách thật vẫn chờ Toàn duyệt (D-lead-066) | — | — |
 | lead.117 | Bot M4 khi khách hỏi thẳng "người hay máy": A vẫn nhận là trợ lý AI (giữ như mã hiện tại, khớp trang chính sách M5) · B không nhận (J6 của Tài) — câu chat AI Nguy hiểm | A | trước khi bật chat cho khách thật |
 | lead.118 | Phúc định bỏ quy tắc "chủ hệ thống" (người duyệt khác người đề xuất, vùng phân quyền) — chưa lưu: A không đưa vào bản 30/11, cần Toàn duyệt + verifier · B để Phúc tự quyết | A | 30/11 |
 | lead.119 | Gửi Chú báo cáo tổng hợp + báo cáo Toàn (Word); rồi ghi tab Sheet "Báo cáo tuần" 9 dòng | gửi sau khi đọc | 30/11 |

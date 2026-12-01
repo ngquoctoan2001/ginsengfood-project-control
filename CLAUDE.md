@@ -138,8 +138,8 @@ Trong tin **không** dán đường dẫn tệp, mã commit, tên biến, dòng 
 ## 8. Đồ thị code (graphify) và ponytail
 
 Thay GitNexus (gỡ 01/12, D-lead-068). Mỗi repo module có đồ thị code dựng trên máy (chỉ AST, không gọi LLM, không vào git):
-`C:\Projects\<repo>\graphify-out\graph.json`; đồ thị gộp mọi repo: `C:\Users\Administrator\.graphify\global-graph.json` (tag m12, m34, m56, m7, m8, lead).
+`C:\Projects\<repo>\graphify-out\graph.json` (ops-core, repo bán hàng, module5, M7, ivr, Project Control). Không dựng đồ thị gộp mọi repo (01/12 thử: hơn 1 GB, quá nặng cho máy Lead).
 - Câu hỏi về code: chạy `graphify query "<câu hỏi>" --graph <repo>\graphify-out\graph.json` trước khi grep/đọc tràn; quan hệ `graphify path "A" "B" --graph …`;
-  trước khi sửa symbol dùng chung `graphify affected "X" --graph …`; liên module dùng đồ thị gộp. Ghi luật này vào brief mọi subagent đọc code.
+  trước khi sửa symbol dùng chung `graphify affected "X" --graph …`; đồ thị lớn (ops-core, bán hàng) mỗi câu mất khoảng 20 giây. Ghi luật này vào brief mọi subagent đọc code.
 - Sau khi sửa code: `graphify update C:\Projects\<repo>` (chỉ AST). Không chạy `graphify extract` với backend LLM (tốn tiền, gửi tài liệu ra ngoài).
 - Plugin **ponytail** bật sẵn ở cấp người dùng (mọi phiên): viết ít mã nhất đủ dùng. Luật repo đích và mục 3–4 ở trên vẫn thắng ponytail.

@@ -28,7 +28,7 @@ Triển khai .98 (D-m5-044/046): deploy key chỉ đọc, đóng image trên .98
 Đăng nhập UI (D-m5-065, thay D-m5-052): đăng nhập bằng mã một lần gửi về mail @ssavigroup.com trong danh sách Toàn duyệt (kèm vai); M5 tự ký JWT 8 giờ (`iat`, `jti`, vai)
 bằng khoá riêng trên .98 (không vào repo/sổ); M6 dùng chung JWT, kiểm bằng khoá công khai (D-m5-045). Phiên này code (làn UI quản trị), R3, Toàn duyệt diff. Tạm thời phát mã tay 8 giờ bằng cùng khoá.
 Pilot (D-m5-063): có URL chính sách thì Tài phát hành app Meta, gắn Page pilot + token thật, nộp App Review song song; trước Go/No-go chỉ người có vai trò trên app thử.
-Kênh CSKH + cảnh báo thật: Telegram, một bot hai nhóm (D-m5-066).
+Kênh cảnh báo CSKH + vận hành thật: chỉ mail (sink mail, D-m5-073, thay Telegram của D-m5-066).
 M3 + M4 chạy trên .99 từ 14/11 07:36; M5 gọi M4 `/advise` và M3 by-code qua cửa TLS nội bộ trên .99 (cổng riêng, chỉ .98, CA nội bộ; Lead/m34 gửi cổng + CA),
 không gọi `http://192.168.1.99:80` (`http-m4-advisor.ts:83-84` bắt https). Bảng máy: `chung/MAY_CHU.md`. Nhắc .60 chỉ khi nói đường lui hoặc M7.
 D-m5-018 (05/11, DL-200/DL-194 module5): giữ pilot 14/11; App Review nộp khi đủ HTTPS `mkt.` trên .98 + token Page + M5-101; Meta chưa duyệt thì pilot

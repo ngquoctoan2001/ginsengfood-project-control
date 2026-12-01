@@ -23,12 +23,22 @@ Quyết định mới nhất đã đọc: D-m5-070 (25/11). Mốc chạy thật 
 - Repro mới P2:165 audit sai vai cũ khi sửa đồng thời;168 refresh đến muộn phục hồi state/token UI sau logout.
   Hai ca dùng source thật và dữ liệu giả; chưa kết luận lỗi phân quyền backend từ repro UI.
 
+## Cần bạn quyết (01/12)
+
+- 12:36 Toàn chốt m5.57 (= lead.116) = **B** → **D-m5-071** (thay D-m5-069): làm Tech Provider + Advanced Access `pages_messaging` từ 01/12 (không CSKH nên bỏ A);
+  bước bấm đăng ký sau khi Tài gửi nguyên văn lỗi #10 trong ngày (tài liệu Meta: Page của mình không cần xét duyệt). Tin `ra-soat/2026-12-01-tin-tai-meta-messenger.md` **đã gửi 12:51**.
+- 13:1x Tài báo: lỗi #10 không do khung giờ/cấu hình; đã đăng ký Tech Provider (không ô khai sai); hồ sơ App Review nháp. 13:18 Toàn duyệt **m5.58–63 → D-m5-072**: bên xử lý (khai Anthropic, sửa
+  trang chính sách mục 2) · nhà nước (a) Không (b) "Không phương án nào" · quyền (5 quyền đã gọi thử, bỏ business_management) · Tài quay video · tài khoản Facebook mới đứng tên
+  người thật, vai Người dùng thử, chỉ Page pilot, mật khẩu chỉ nhập form.
+  13:20 **D-m5-073**: cảnh báo chỉ qua mail, không Telegram (đã sửa tin). Tin `ra-soat/2026-12-01-tin-tai-app-review.md` **đã gửi 13:22**. Sau đó: Toàn đọc câu khai AI mới trên trang chính sách trước khi Tài đăng.
+
+- 13:39 Toàn "ok 64" → **D-m5-074**: câu khai AI trang chính sách 1.1 (Tài gửi 01/12): duyệt kèm 2 sửa — "câu mẫu đã duyệt" ghi rõ trên Trang Facebook (YouTube sẽ có câu AI, D-m5-055); dòng Anthropic mục 6 thêm "việc che có thể bỏ sót". Tin `ra-soat/2026-12-01-tin-tai-chinh-sach-ai.md` **đã gửi 13:43**; sau đó Tài đăng trang + nộp App Review.
 ## Việc chặn và bước tiếp
 
 - Tài sửa165/168, thêm test race; hoàn tất luật cảnh báo081, diễn tập cờ dừng083, backup ngoài máy/cảnh báo092.
 - M5-110: Sheet còn SMK.98 ngày24/11 =1 PASS/14 FAIL/1 NOT_RUN; cần bộ nghiệm thu đúng ứng viên.
 - M5-114 Go/No-go còn DRAFT, mốc20/11/HTTPS/sink lỗi thời; điều kiện dừng phải áp D-m5-067.
-- Meta: áp D-m5-069/070. Không Tech Provider; Tài tự xử lý/nộp App Review trên Page pilot, không hỏi từng bước.
+- Meta: áp D-m5-070/071. Tài làm Tech Provider + App Review `pages_messaging` từ 01/12, tự xử lý từng bước; khai đúng sự thật.
   Tới30/11 chưa được Meta duyệt thì chỉ phạm vi nội bộ theo quyết định đã có; task102 chưa có receipt mới trong nguồn đã kiểm.
 - Policy101/169: nhãn code mới và policy lệch; DL-257/cách trả lời người hay máy cần chốt trung thực. Pháp chế103 chưa có receipt gửi/kết luận.
 - YouTube 154–161 vẫn Chưa bắt đầu trên Sheet; phần152/153 chưa chứng minh đủ luồng bình luận. Nhập D-m5-059/060/061 đã chốt vào sổ.

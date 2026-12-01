@@ -1,8 +1,11 @@
 # Trạng thái — m8
 
-Mốc: **30/11/2026 09:3x** (đồng hồ máy) · phiên m8 · 29/11 không có việc trên máy; phiên m8 ghép báo cáo tuần Toàn kỳ 14/11–29/11 (Toàn nhờ), sửa sổ theo auditor · 27/11 `/ke-hoach` dựng lại [SAN_SANG.md](SAN_SANG.md) tới 30/11 (3 scout chỉ đọc + đọc .99). Bản 26/11: git history; danh sách việc chi tiết vẫn ở [KE_HOACH.md](KE_HOACH.md) §3.
+Mốc: **01/12/2026 16:01** (đồng hồ máy) · phiên m8 · 01/12: V45–V47, V10–V11, V14–V17; **cuộc gọi thật đầu tiên qua M8 thành công 15:58** (chi tiết `nhat-ky/2026-12-01.md`, `VIEC_CON_LAI.md`)
 
 ## Máy thật (đọc 27/11 19:27, chỉ đọc)
+- **01/12 15:58 CUỘC GỌI THẬT ĐẦU TIÊN (V17):** đơn M3 610 số thử MobiFone → M8 `769b28a0` chế độ thử nội bộ (PRODUCTION_REAL, kênh `SIM-INTERNAL-PILOT-001`) → trunk .64 → nghe máy sau 22 giây, phím 0 (người giữ máy bấm nhầm) → `IVR_CUSTOMER_CANCELLED` → callback M3 200 `ACCEPTED`. Người nghe báo câu đọc rõ. **16:15 lượt bấm 1** (số người nhà Toàn, đơn 611): `IVR_CONFIRMED` → M3 trả `REVIEW_REQUIRED` (phía M3 xem). V17 xong cả hai phím.
+- **.99 hiện tại (01/12 16:00):** M8 `769b28a0` (W-0605) + lớp phủ thử nội bộ THƯỜNG TRỰC (D-m8-183: lịch BẬT, ngắt quay số TẮT, cờ pilot rev 6; chỉ số trong danh sách dấu đã duyệt đổ chuông, số khác về hàng chờ nhân viên; `REAL_CUSTOMER_CALL_ALLOWED=NO`). M3 `2890157ac` + dòng số thử + OTP 50/ngày tạm (Phúc gỡ khi xong đợt). .64 release `67ca3fb2` có trunk MobiFone (V15), CDR tối giản, UFW chỉ nhà mạng.
+- **01/12 repo ivr:** đã push tới `769b28a0` (GitLab = GitHub): W-0599…W-0605. Dừng gọi: `~/v17_ngat.py bat` trên .99.
 - **01/12 repo ivr (D-m8-180, local, chưa push):** V45 W-0599 `847dee8b` ảnh phát hành backup/postgres hết HIGH (ảnh gốc `f2f98726`); V46 W-0600 `8e2c3d9e` nợ nhẹ V19 (N-a, N-b, N-d); nhật ký tuần `b213a219`. V47 CHẶN: cây còn thay đổi gỡ GitNexus của người khác. .99 không đổi. Việc còn lại: [VIEC_CON_LAI.md](VIEC_CON_LAI.md).
 - **30/11 18:35 V25 (D-m8-179):** .99 bật `Ivr:Voice:ProfileSource=STORE`, `RegionSource=STORE` (api+worker), `Variants:Enabled=true` (worker); 0 hồ sơ giọng nên cuộc gọi chưa đổi; 34 tỉnh, 3.321 cụm READY; lịch bật lại 18:35. Sao lưu `cau-hinh-20261130T113402Z-Fc0Z`. Việc còn lại: [VIEC_CON_LAI.md](VIEC_CON_LAI.md) (V43 Toàn chọn tốc độ, V44 bộ giọng 9 cặp m8.166).
 - **30/11 09:30–09:33 V12 diễn tập quay lui XONG (D-m8-177):** `trien-khai.sh 386cd917` kiểm hỏng có chủ ý → tự về `b03160b7` sau 84 giây, health/ready/JWKS 200, cấu hình K99 còn, lịch bật lại 09:33. M3 .99 vẫn `4e5d26ae` (chờ Phúc, V10). Theo dõi việc còn lại: [VIEC_CON_LAI.md](VIEC_CON_LAI.md).

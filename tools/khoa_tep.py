@@ -7,7 +7,8 @@
   python tools/khoa_tep.py gio  [--tuoi 12]                                         # khoá cũ hơn N giờ (chỉ liệt kê)
 
 --tep: đường dẫn tương đối so với gốc repo, tệp hoặc thư mục (thư mục khoá cả cây dưới nó). Hai khoá chồng nhau khi
-trùng, hoặc cái này nằm trong thư mục của cái kia. Khai lại cùng --chu thì thay khoá cũ (mở rộng/thu hẹp phạm vi).
+trùng, hoặc cái này nằm trong thư mục của cái kia. Khai thêm cùng --chu thì CỘNG DỒN vào khoá cũ (cập nhật giờ);
+muốn thu hẹp thì `giai` rồi khai lại. --repo nhận tên hoặc đường dẫn, tự chuẩn hoá (C:/Projects/ginsengfood-ops-core = ops-core).
 
 Khoá đặc biệt (một lúc chỉ một chủ giữ MỘT trong ba, mỗi repo; không chồng với khoá tệp thường):
   @bo-kiem-du  chạy bộ kiểm đủ/integration/e2e/DB (tránh cạn cổng, cây đổi giữa chừng)
@@ -24,8 +25,14 @@ import time
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
-KHO = Path(r"C:\Projects\Project Control\khoa-tep")
+KHO = Path(os.environ.get("KHOA_TEP_KHO", r"C:\Projects\Project Control\khoa-tep"))
 DAC_BIET = {"@bo-kiem-du", "@dot-bien", "@dong-bo"}
+
+
+def ten_repo(r: str) -> str:
+    """Một repo một kho: 'ops-core', 'C:/Projects/ginsengfood-ops-core', 'Projectsginsengfood-ops-core' (Git Bash nuốt \\) → 'ops-core'."""
+    r = r.replace("\\", "/").rstrip("/").split("/")[-1].strip().lower().replace(" ", "-")
+    return r.split("ginsengfood-")[-1]
 
 
 def chuan(p: str) -> str:
@@ -133,6 +140,7 @@ def main() -> int:
         if ten == "gio":
             p.add_argument("--tuoi", type=float, default=12.0)
     a = ap.parse_args()
+    a.repo = ten_repo(a.repo) if a.repo else a.repo
 
     if a.lenh in ("xem", "gio"):
         repos = [a.repo] if a.repo else sorted(p.stem for p in KHO.glob("*.json")) if KHO.exists() else []
@@ -161,10 +169,12 @@ def main() -> int:
             if xs:
                 in_xung_dot(xs)
                 return 2
+            cu = next((k for k in ds if k["chu"] == a.chu), {})
+            tep = sorted(set(cu.get("tep", [])) | {chuan(t) for t in a.tep})
             ds = [k for k in ds if k["chu"] != a.chu]
-            ds.append({"chu": a.chu, "tep": [chuan(t) for t in a.tep], "ghi_chu": a.ghi_chu, "luc": time.strftime("%d/%m %H:%M"), "luc_ts": time.time()})
+            ds.append({"chu": a.chu, "tep": tep, "ghi_chu": a.ghi_chu or cu.get("ghi_chu", ""), "luc": time.strftime("%d/%m %H:%M"), "luc_ts": time.time()})
             kho.ghi(ds)
-            print(f"Đã khai khoá cho {a.chu}: {len(a.tep)} đường dẫn.")
+            print(f"Đã khai khoá cho {a.chu}: {len(tep)} đường dẫn (thêm {len(tep) - len(cu.get('tep', []))}).")
             return 0
         if a.lenh == "giai":
             truoc = len(ds)
