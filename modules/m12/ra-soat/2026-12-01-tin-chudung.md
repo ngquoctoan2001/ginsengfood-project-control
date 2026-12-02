@@ -1,29 +1,38 @@
-# Tin nháp Toàn gửi chú Dũng · 01/12/2026 (CHƯA GỬI)
+# Tin nháp Toàn gửi chú Dũng · soạn lại 02/12/2026 (CHƯA GỬI)
 
-Căn cứ: rà nhánh chú lần 5 (`2026-12-01-chudung-m12-lan5.md`, gộp `a620a96c1`, D-m12-157), phân tích + thiết kế "theo mẻ"
-(`2026-12-01-san-xuat-theo-me-phan-tich.md`, `2026-12-01-thiet-ke-san-xuat-theo-me.md`), quyết định D-m12-154…161 (Toàn duyệt mặc định 9 câu).
-Gửi kèm nếu chú muốn xem kỹ: tệp thiết kế (mục 6 = 9 câu).
+Căn cứ: nhánh chú lần 5 gộp `a620a96c1` + sửa `f0a5457b6` (D-m12-157); gói "sản xuất theo mẻ" `f69052341` … `a891c9f5b` (D-m12-154…161,
+9 mặc định Toàn duyệt ở D-m12-161); đã lên `.99` Production 01/12 19:04 (`c8977cfe0`, 167 migration, seed 21 PASS); HDSD + giáo án theo mẻ
+`b88006b5a`; `.99` chưa có công thức duyệt chính thức ⇒ mẻ đầu phải là mẻ chạy thử (`SAN_SANG.md` 01/12, WP-ME2). Số thương phẩm hiện có trên
+`.99`: hộp 4 gói, thùng 6 hộp (Phúc từng hỏi 6 hay 12).
+Gửi kèm nếu chú muốn xem kỹ: `ra-soat/2026-12-01-thiet-ke-san-xuat-theo-me.md` (mục 6 = 9 chỗ tạm chọn) hoặc sổ tay HDSD bản 1.1 mục 8, 13, 20.
 
 ---
 
-Dạ chú, phiếu bảo dưỡng, vệ sinh thiết bị chú làm hôm qua con rà rồi, gộp vô nhánh chính rồi nha. Nghiệp vụ đúng ý chú, con chỉ sửa thêm phần kỹ thuật cho máy kiểm tra qua được, lịch sử phiếu khoá không cho sửa xoá, kết quả vệ sinh lưu riêng Đạt/Chưa đạt để sau lọc được.
+Dạ chú, phiếu bảo dưỡng với vệ sinh thiết bị của chú con rà xong, gộp vô bản chính rồi, tối qua con đưa lên máy luôn rồi nha. Nghiệp vụ con giữ đúng ý chú, chỉ sửa thêm phần kỹ thuật: lịch sử phiếu khoá không cho sửa xoá, kết quả vệ sinh lưu riêng Đạt/Chưa đạt để sau lọc được.
 
-Bộ phiếu theo mẻ chú gửi chiều qua con đọc kỹ rồi, hôm nay con làm xong phần mềm rồi nha, chưa đưa lên máy chạy thử. Kế hoạch giờ lập theo mẻ: số mẻ, kg gạo mỗi mẻ, số hộp chỉ để tham khảo, mỗi mẻ một lệnh. Chốt pilot xong thì mỗi công thức có sản lượng chuẩn, MRP tự nhân theo số mẻ. Đóng gói cấp 2 có ghi gói lẻ lưu mẫu. Có thêm phiếu quyết toán mẻ như mẫu của chú: gói không cân thì chưa ký được, mẻ nào lệch quá thì phải giải trình và có người khác duyệt mới phát hành được.
+Bộ phiếu theo mẻ chú gửi con cũng làm xong và lên máy chung đợt đó luôn. Giờ kế hoạch lập theo mẻ: số mẻ, kg gạo mỗi mẻ, mỗi mẻ một lệnh, số hộp chỉ để tham khảo. MRP tự nhân theo số mẻ. Đóng gói cấp 2 có ghi gói lẻ lưu mẫu. Có phiếu quyết toán mẻ như mẫu của chú: gói đếm không khớp thì chưa ký được, mẻ nào lệch sản lượng quá thì phải giải trình và có người khác duyệt mới phát hành được. Sổ hướng dẫn với giáo án tập huấn con cũng sửa theo luôn rồi.
 
-Mấy chỗ con tạm chọn như vầy, chú thấy khác thì nói con sửa liền nghen:
+Trên máy hiện chưa có công thức nào chốt chính thức, nên mẻ đầu mình chạy mẻ chạy thử chú nghen. Chạy xong, chú với con chốt sản lượng chuẩn của công thức đó, rồi mới lập kế hoạch sản xuất thật được.
+
+Mấy chỗ con tạm chọn như vầy, chú thấy khác thì nói con sửa liền:
 1. So sản lượng theo số gói đạt, không theo hộp (hộp làm tròn nên mẻ nhỏ dễ lệch giả), vẫn hiện cả hai.
-2. Mốc so là kg gạo theo lệnh.
-3. Lệch cho phép cộng trừ 5%, thừa cũng phải giải trình. Chú muốn mỗi sản phẩm một mức khác thì chú cho con số.
-4. Mẫu QC tính theo gói, lấy nguyên hộp thì quy ra gói.
-5. Số gói cân không khớp (hộp nhân số gói mỗi hộp cộng gói lẻ, mẫu QC, hủy) thì chưa cho ký quyết toán.
+2. Mốc so là kg gạo ghi trên lệnh.
+3. Lệch cho phép cộng trừ 5%, thừa cũng phải giải trình. Chú muốn mỗi sản phẩm một mức khác thì cho con số.
+4. Mẫu kiểm tính theo gói, lấy nguyên hộp thì quy ra gói.
+5. Số gói không khớp (hộp nhân số gói mỗi hộp, cộng gói lẻ, mẫu kiểm, hủy) thì chưa cho ký quyết toán.
 6. Hoàn trả cuối ca chỉ ghi số, chưa làm phiếu trả kho.
 7. Mẻ chạy thử cũng phải ký quyết toán rồi mới phát hành, nhưng không xét mức lệch.
 8. Một kế hoạch tối đa 20 mẻ, cùng một cỡ gạo; khác cỡ thì lập kế hoạch khác.
 9. Gói lẻ lưu mẫu chỉ ghi theo mẻ, không vô sổ kho; nhập kho chỉ tính hộp nguyên.
 
-Con hỏi thêm chú 3 chuyện bên phiếu thiết bị:
-- Số phiếu bảo dưỡng với vệ sinh đang dùng chung một dãy nên mỗi loại sẽ nhảy số. Chú có cần mỗi loại một dãy riêng không?
-- Danh sách 31 thiết bị đang cố định, thêm thiết bị thứ 32 phải nhờ con. Chú có cần màn tự thêm thiết bị không?
-- Giờ chỉ con với chú được duyệt và ghi xử lý, anh Sang báo sự cố được mà không ghi được bắt đầu/xong xử lý. Chú có muốn cho Sang ghi xử lý luôn không?
+Để chạy được mẻ đầu, con nhờ chú mấy việc:
+- Chốt giùm con một hộp mấy gói, một thùng mấy hộp. Trên máy đang để hộp 4 gói, thùng 6 hộp, đúng chưa chú?
+- Nhà cung cấp, nguyên liệu với bao bì thật cho mẻ chạy thử, chú với Lan chuẩn bị giúp con.
+- Chú coi ngày nào tiện để con hẹn buổi tập huấn với chạy mẻ thử luôn một lần.
 
-Chi tiết con để trong file.
+Con hỏi thêm chú 3 chuyện bên phiếu thiết bị:
+- Số phiếu bảo dưỡng với vệ sinh đang chung một dãy nên mỗi loại sẽ nhảy số. Chú có cần mỗi loại một dãy riêng không?
+- Danh sách 31 thiết bị đang cố định, thêm cái thứ 32 phải nhờ con. Chú có cần màn tự thêm thiết bị không?
+- Giờ chỉ con với chú được duyệt và ghi xử lý, Sang báo sự cố được mà chưa ghi được bắt đầu/xong xử lý. Chú có muốn cho Sang ghi xử lý luôn không?
+
+Chi tiết con để trong file nha chú.

@@ -1,86 +1,89 @@
 # Sẵn sàng — M1–M2 Operational Core
 
-Mốc: 27/11 19:3x (`/ke-hoach`, 4 scout chỉ đọc; ops-core `main` = origin = gitlab = `4bb29f8df`; `.99` chạy `4bb29f8df` **Development** từ 27/11 20:08
-(D-m12-146; sửa 29/11, đọc lại 29/11 21:1x: 4 container healthy); hợp đồng `origin/main` = gitlink = `a57a11f`) · % sẵn sàng: **48** (17/11: 47 — H4 40 → 50) ·
-Kịp 30/11: **VÀNG nghiêng ĐỎ** — mã đủ cho bản tối thiểu (UAT lab 2.253 Đạt, 0 Không đạt), nhưng chưa hạng mục nào ≥ 75: `.99` chưa Production,
-0 mẻ / 0 tồn / 0 thao tác người thật, biên bản nghiệm thu 27/11 trống cả 11 dòng, chưa buổi tập huấn nào. Còn 3 ngày, mọi bước phụ thuộc người.
-Mốc cứng: ngoại lệ JWT hết **30/11 16:59Z (23:59 giờ VN)**, không gia hạn ⇒ khoá ký mới lên cùng Production (P2).
+Mốc: 01/12 20:3x (`/ke-hoach`, 4 scout chỉ đọc + phiên chính đọc DB `.99` chỉ đọc; ops-core `main` = origin = `3d2042f14`; `.99` **Production** chạy
+`c8977cfe0` từ 01/12 19:04, 167 migration) · % sẵn sàng: **48** (27/11: 48 — mã theo mẻ thêm vào H1–H5 ở bậc 50, chưa hạng mục nào lên 75) ·
+Chạy thật 30/11: **ĐỎ (trễ)** — hạ tầng Production đã chạy (HTTPS, khoá JWT mới, sao lưu đêm, M3 gọi kiểm bán được liên tục), nhưng xưởng chưa
+chạy: `.99` có 0 lệnh SX, 0 phiếu vận hành, 0 phiếu nhập NL, 0 công thức duyệt chính thức; chỉ có 8 lô TPCN số THỬ và 3 giữ hàng của ca S15–S17.
+Chưa giám sát, chưa người trực, chưa tập huấn, biên bản M12-010 0/11. Hypercare (theo sổ) tới 07/12.
 
 ## Hạng mục lõi (tổng trọng số 100; giữ trọng số từ 31/10)
 | Hạng mục | TL | Bậc | Bằng chứng | Lên bậc kế cần |
 |---|---|---|---|---|
-| H1 Dữ liệu gốc, công thức G1/G2+ | 10 | 50 | UAT lab A 50/50, B 311/311; test lọc `d4163331c`: Unit 10.766, Governance 1.130 (`nhat-ky/2026-11-26.md:4`) | người thật nhập NCC, kho/vị trí, ca, công thức trên `.99` (WP-ME) |
-| H2 Lệnh SX, xuất NL, công đoạn, app xưởng | 15 | 50 | UAT E 297/298, N 45/46; Vitest PWA 1.455, admin 5.661 (`932b727bb`) | mẻ thật trên `.99` qua điện thoại Sang (WP-ME); N07-F02-T01 cần camera |
-| H3 QC, phát hành mẻ | 10 | 50 | UAT G 75/75; D-m12-135 giữ đường FRM-21 → phê duyệt | QC + phát hành mẻ thật (biên bản dòng 6) |
-| H4 Đóng gói, QR, nhập bao bì (in tem tại xưởng hoãn) | 10 | 50 | UAT D 306/306, F 132 + 43 KAD (in tem, D-m12-002/103); GTIN-13 `2508575d7` | đóng gói/QR mẻ thật |
-| H5 Kho, điều chỉnh tồn, C37 | 10 | 50 | UAT H 142 + 10 KAD, I 15/15; luật chú (kho cộng tồn khi QC đạt, giá theo vai) có test; `.99` 15:21: 0 phiếu nhập TP, 19/19 SKU chưa tồn | FRM-22 + tồn bán được thật (biên bản dòng 7) |
-| H6 Truy xuất, thu hồi, trang công khai | 10 | 50 | UAT J 29/33 (4 BC thiết bị), K 200/200; `trace.` HTTPS 200 | quét QR bằng điện thoại thật, cài PWA (dòng 8, 5 ca thiết bị) |
-| H7 Cầu nối MISA (hoãn, D-m12-002) | 5 | 30 | UAT L 73/73, M 42/42 (lab); chỉ `FailClosedMisaProductionAdapter` | hoãn sau 30/11 |
-| H8 Kết nối M3 | 10 | 50 | `.99`: principal SVC-M3 ACTIVE, M3 lấy token + gọi `availability` 627 lượt/24h đều 200, danh mục SKU 19/19, chế độ quan sát bật (các chỗ này đạt 75 riêng); bộ M3 cục bộ 25/25; S01–S18 0/18 trên `.99`; mọi câu trả lời "không bán được" vì 0 tồn ([hồ sơ](ra-soat/2026-11-27-noi-m3-thuc-hien.md)) | S02/S03 khi có tồn (WP-ME); NK-b giữ/nhả thật + ENFORCE sau 30/11 |
-| H9 Cổng phát hành, bảo mật | 10 | 50 | gói Production qua verifier lượt 3 "ĐẠT có điều kiện", bộ bash 725/0/1, cổng Nguy hiểm 7 vùng ĐẠT ([tổng hợp](ra-soat/2026-11-25-cong-nguy-hiem-tong-hop-cho-toan.md)); HTTPS + XFF `/32` chạy `.99` | P0–P7 + P7 kiểm tay đạt (WP17b) |
-| H10 Triển khai, sao lưu, vận hành, đào tạo | 10 | 40 | nhiều lượt lên `.99` có sao lưu trước (gần nhất 26/11 PASS); sao lưu đêm + kéo ngoài máy 14 đêm liền PASS (13–26/11); khôi phục thử bản 24/11 khớp số dòng (Sheet M12-019); chưa giám sát ngoài M3, chưa tập huấn, chưa người trực | WP-HYP, WP-NT |
+| H1 Dữ liệu gốc, công thức, chốt pilot | 10 | 50 | UAT B 311/311; chốt pilot `f69052341` (unit 211, integration 42, SchemaSmoke 248, vitest 141); `.99`: 0 công thức `official_approved_at` | nhập tay NCC, vị trí kho, ca, kích hoạt SKU; 1 mẻ PILOT rồi đề nghị chốt (WP-ME2) |
+| H2 Kế hoạch theo mẻ, MRP × mẻ, lệnh SX, công đoạn, app xưởng | 15 | 50 | UAT E 297/298, N 45/46; kế hoạch mẻ `41dd53c81`+`b36573233` (unit 452, integration 18), MRP `930922b09` (unit 1206, integration 11) | kế hoạch PILOT 1 mẻ → lệnh → công đoạn trên điện thoại Sang |
+| H3 QC, QTM, phát hành mẻ | 10 | 50 | UAT G 75/75 (trước QTM); QTM `97e537bfc`+`c3e415a53`+`a891c9f5b`: verifier lượt 1–2 CẦN SỬA, đã sửa; đột biến băm phiên chính bắt được (không có verifier lượt 3) | Khánh KCS, ký QTM (Trưởng ngày + Kế toán kho), phát hành R-QA-REL trên mẻ thật |
+| H4 Đóng gói, QR, bao bì, gói lẻ FRM-19 | 10 | 50 | UAT D 306/306, F 132 + 43 KAD; FRM-19 `71bc7503e`; đề nghị bao bì tay `fff233963` (sửa POST luôn 409); fixture 'khay' `c8977cfe0` 38 đỏ → 0 | nhập bao bì thật, đóng gói/QR mẻ thật |
+| H5 Kho, điều chỉnh tồn, TPCN lô ngoài | 10 | 50 | UAT H 142 + 10 KAD, I 15/15; TPCN: 8 phiếu APPLIED, 320 hộp số THỬ trên `.99` (nhánh này có bằng chứng 75, chưa điều chỉnh giảm); FRM-22 từ mẻ 0 lần | FRM-22 + tồn bán được từ mẻ thật |
+| H6 Truy xuất, thu hồi, trang công khai | 10 | 50 | UAT J 29/33 (4 ca camera), K 200/200; icon PWA giữ chờ logo (D-m12-166) | 5 ca thiết bị trên Android (Sang) |
+| H7 Cầu nối MISA (hoãn, D-m12-002) | 5 | 30 | UAT L 73/73, M 42/42 lab; `FailClosedMisaProductionAdapter` | hoãn |
+| H8 Kết nối M3 | 10 | 50 | token SVC-M3 + kiểm bán được 75 riêng (401 một lần 30/11 rồi 200; 76 lượt/10 phút sau lên bản 01/12, 0 lỗi); giữ hàng S15–S18 4/4 PASS `.99` 01/12 13:35; S01–S14 chưa theo phiếu trên `.99`; ENFORCE, webhook tắt | S02/S03 khi có tồn; M3 nối 4 TPCN (m34 V43); xử lý trần 48 giờ (m12.275) |
+| H9 Cổng phát hành, bảo mật | 10 | 50 | Production P0–P7 phần máy ĐẠT 30/11 (D-m12-149); ngoại lệ JWT đóng `b81a08253`, verifier ĐẠT (D-m12-150); không còn ngoại lệ hẹn giờ trong `tools/ci` | 4 việc tay P7 (cookie Secure, OTP mail, tải ảnh + khởi động lại), cất khoá bằng chứng ngoài máy (WP-P7T) |
+| H10 Triển khai, sao lưu, vận hành, đào tạo | 10 | 40 | `trien-khai.sh` nhiều lượt có sao lưu trước (gần nhất 01/12 5.505.091 byte); sao lưu đêm `.99` + kéo về máy Lead 15→30/11 đủ đêm; chưa giám sát, chưa người trực, chưa khôi phục thử trên `.99`, chưa tập huấn | WP-HYP2, WP-DR, WP-NT2 |
 | **Tổng** | 100 | **48** | | |
 
-Hạng mục mở rộng (không tính %): in tem tại xưởng, MISA thật (hoãn) · quét image/SBOM/DAST (D-m12-090) · app ngoại tuyến, tạo NCC trên app ·
-tài khoản máy M6 (có, client M6 đang tắt) / M7 (chưa có) · migration bỏ enum chết · WAL/PITR (D-m12-095, chưa làm).
+Mở rộng (không tính %): in tem tại xưởng, MISA thật (hoãn) · quét image/SBOM/DAST (D-m12-090) · WAL/PITR (D-m12-095, m12.277) · phiếu thiết bị
+BD/VS (gộp `a620a96c1`, 3 migration + 31 thiết bị trên `.99`, chưa ai lập phiếu) · principal SVC-M7 (chưa có, m7 WP46 cần) · M6 client tắt.
 
 ## Cổng G1–G8
 | Cổng | Trạng thái | Thiếu gì |
 |---|---|---|
-| G1 Chức năng lõi | chưa | H1–H6 ở 50; UAT lab 2.253 Đạt / 5 Bị chặn (đều thiết bị) / 68 KAD trên 2.326 ca — chạy ở lab, chỉ 457 ca ghi SHA `d4163331c`; chưa ca nào người thật chạy trên `.99`; không có sóng hồi quy UAT sau WP30–33 |
-| G2 Liên module | một phần | M3 quan sát chạy `.99` (đúng quyết định D-m12-054/093/136/140); S01–S18 0/18 trên `.99`; NK-b NO-GO tạm; webhook M12 → M3 chưa POST lần nào, bên nhận M3 đang tắt; M3 ghim hợp đồng cũ `a3b4bbf84` (M3-131); M6/M7/M8/M9 không chặn 30/11 |
-| G3 Bảo mật | một phần | HTTPS 443 qua `.98` (Sectigo tới 03/06/2027), XFF `/32`; khoá JWT mới chỉ sinh ở P2 (chưa chạy); hồ sơ đóng ngoại lệ JWT (`tools/ci/historical-jwt-rotation-20261201.json` + quyết định đóng) chưa có ⇒ job quét CI đỏ sau 30/11 16:59Z (deploy không qua CI); allowlist `/v1` chưa đặt; token Sheet còn trong lịch sử (SEC-11 sau 30/11); 3 nợ S3 cổng Nguy hiểm (seed gỡ quyền không xoay `token_version` ⇒ quyền cũ sống ≤ 12 giờ; khoá hộp thư 24 giờ do người lạ; tệp `*.uploading` làm quét khởi động báo bẩn); 1 ảnh `avt.png` bản rõ trong kho bằng chứng (P0 25/11 HỎNG) |
-| G4 Dữ liệu | một phần | DB `ginsengfood_ops_production` sạch từ 20/11, 160 migration, candidate → HEAD 0 tệp migration/db/deploy; sao lưu đêm + ngoài máy PASS; khôi phục thử bản 24/11 đạt (máy Lead, không phải trên `.99`); chưa có dữ liệu vận hành thật; khoá mã hoá bằng chứng chỉ 1 bản trên `.99` (chưa xác nhận cất ngoài máy); chưa WAL/PITR (mất tới ~24 giờ) |
-| G5 Triển khai | chưa | `.99` Development; P0–P7 chưa chạy trên candidate; deploy không qua CI (D-m12-133, D-lead-064: dựng ảnh máy Lead + `trien-khai.sh`); HEAD hơn candidate 15 commit (29 tệp `services/`, 31 `apps/`), chưa lên máy; deploy contract chưa ghi ngoại lệ M1–M2 |
-| G6 Vận hành | một phần | có log JSON, mã tương quan, `/health`, runbook Production + `lui.sh` (chưa chạy thật), cờ tắt khẩn; lịch giám sát 15 phút chờ `go m12.242` (chỉ phần M3); không giám sát sống/chết, đĩa, sao lưu, chứng chỉ; người trực chưa có tên |
-| G7 Kiểm thử | chưa | pipeline đủ xanh gần nhất `3e84ab68b` 20/11; không pipeline cho `d4163331c`/`4bb29f8df`; CI đêm có luật nhưng chưa tạo lịch (chờ quyền); test lọc candidate đạt; HEAD chỉ Vitest lọc 2 ca; thử tải chưa |
-| G8 Ngoài code | chưa | 3 chữ ký, tập huấn, mẻ/nguyên liệu thật, người trực, thiết bị camera (bảng dưới) |
+| G1 Chức năng lõi | chưa | H1–H6 ở 50; 0 mẻ thật; ~130–170 ca UAT lỗi thời vì luồng theo mẻ (nhu cầu/FRM-01/02/04, lập lệnh, phát hành); catalog + HDSD chưa có chốt pilot, kế hoạch mẻ, QTM, TPCN |
+| G2 Liên module | một phần | M3 quan sát chạy; giữ hàng M12 4/4; M3 chưa link TPCN; ENFORCE/webhook tắt; **xung đột trần 48 giờ** (D-m34-153/D-m8-182 bỏ trần, mã + hợp đồng `a57a11f` M12 còn 48 giờ); M3 ghim `a3b4bbf84`; M7 chưa có principal; M8/M9 không chặn |
+| G3 Bảo mật | một phần | JWT xong; còn 4 việc tay P7, khoá bằng chứng ngoài máy, `.env.truoc-*` chưa dọn, allowlist `/v1` chưa đọc lại, 3 nợ S3 (D-m12-145), SEC-11, cổng 80/HSTS (Anh Tuấn), quét image |
+| G4 Dữ liệu | một phần | sao lưu đêm + ngoài máy đạt (1 bản ngoài máy, không gồm `evidence/`, `secrets/`); khôi phục thử chỉ 24/11 trên máy Lead; chưa WAL/PITR (RPO ~24 giờ) |
+| G5 Triển khai | một phần | Production chạy; quy trình tay D-m12-133 ổn (lượt 01/12 rc=0, 5/5 ảnh khớp); pipeline đủ xanh gần nhất `3e84ab68b` 20/11; chưa pipeline cho `c8977cfe0`; deploy contract chưa ghi ngoại lệ M1–M2 |
+| G6 Vận hành | chưa | log/health/cờ tắt đạt; không giám sát sống/chết, đĩa, sao lưu, chứng chỉ (`go m12.242` chưa có); người trực chưa tên; `lui.sh`/khôi phục DB chưa diễn tập |
+| G7 Kiểm thử | chưa | UAT lab 2.253/0/5/68 (27/11, 461 ca ghi `d4163331c`); chưa hồi quy sau theo mẻ; CI đêm chưa lịch; thử tải chưa |
+| G8 Ngoài code | chưa | biên bản 0/11, tập huấn 0, chữ ký 0/3, dữ liệu nền chưa nhập, Android chưa có, tin chú Dũng/Phúc chưa gửi |
 
-## Gói việc (tới 30/11; phiếu `wp/` + `ra-soat/` là nguồn trạng thái)
-Đã xong phần mã và đã lên `.99` (27/11, `4bb29f8df`): WP12g đợt 1–1b + m12.115/116 + GTIN, WP23–WP33 (WP32 cờ TẮT qua mốc, D-m12-140), WP-UAT 0 chưa chạy, WP21 (quan sát M3).
-Còn mở nhưng không chặn 30/11: duyệt diff các việc Chờ review (M12-106/110/114/119/121), WP28 cổng bố cục màn mới, WP30 ảnh L1–L4, WP12g RS-2/3/4B + FRM-21 422.
-
-| WP | Mục tiêu · tiêu chí đạt | Phạm vi / tệp nóng | Mức | Phụ thuộc | Mốc | Ước lượng | Trạng thái |
+## Gói việc
+| WP | Mục tiêu · tiêu chí đạt | Phạm vi / tệp nóng | Mức | Phụ thuộc | Hạn đề xuất | Ước lượng | Trạng thái |
 |---|---|---|---|---|---|---|---|
-| WP-HEAD | (m12.249 A, D-m12-145) Lên `.99` bản `4bb29f8df` ở Development TRƯỚC mẻ thật: dựng 5 ảnh từ HEAD, `trien-khai.sh`, sao lưu trước, smoke; UAT lab chạy lại mẫu ca 15 commit đụng (nhập kho, sổ kho, phát hành mẻ, dashboard 14 ngày A04-F04-T01, PWA). Đạt: health ready, 3 trang 200, M3 19/19 200, mẫu UAT đạt | `.99` (không sửa repo); sổ UAT | Thường (không đổi DB/deploy/quyền) | Toàn lệnh deploy riêng; tránh chồng lượt m34 lên `.99` | tối 27/11 – sáng 28/11 | 2–3 giờ | **XONG phần máy 27/11 20:08** (D-m12-146; live/ready 200, M3 13/13 lượt 200, 0 lỗi, Sheet M12-124); mẫu UAT lab chưa chạy lại |
-| WP-ME | Mẻ thật đầu tiên trên `.99`: nhập NCC, nguyên liệu, kho/vị trí, ca, kích hoạt SKU → nhận NL (kế toán nhập giá) → QC → lệnh SX → công đoạn trên điện thoại Sang → QC TP → phát hành → FRM-22 nhập kho → tồn bán được; M3 S02 (1 hộp) / S03 (Q+1) ở chế độ quan sát. Đạt: biên bản dòng 7 + 9 có số, S02/S03 khớp | dữ liệu `.99` qua giao diện (D-m12-092) | Nguy hiểm (dữ liệu thật) | Lan, chú Dũng, Khánh, Sang thao tác; Toàn xác nhận; Phúc hỏi S02/S03 | 28/11 (P0 chờ xác nhận mẻ, D-m12-144) | 1 ngày xưởng | CHƯA (0 mẻ lúc 15:21) |
-| WP17b | Production `.99` theo [phiếu 28/11](ra-soat/2026-11-26-chot-27-28-11.md): P0 kiểm chỉ đọc → P1 sao lưu → P2 khoá JWT + khoá ký webhook → P3 `.env` → P4 compose/Caddyfile (2 băm, giống hệt ở HEAD) → P5 kiểm → P6 tạo lại API (M3 gián đoạn 1–2 phút, tự `lui.sh` khi lỗi) → P7 kiểm sau (Production, cookie `Secure`, M3 ≥ 1 lượt 200, quên mật khẩu TẮT, đăng nhập tay, tải 1 ảnh + khởi động lại). Đạt: P7 đủ, M3 xin lại token đúng 1 lần (S01/S17) | `.99`, `deploy/m12/chuyen-production-99/` | Nguy hiểm | Toàn lệnh P0 và P1–P7, cửa sổ xưởng ngừng ghi, xác nhận JWT khác khoá lịch sử, cách ly `avt.png`, cất khoá bằng chứng ngoài máy; báo Phúc | 28/11 | ≤ 45 phút + P0 | **XONG phần máy 30/11 08:53 (D-m12-149)**: `d9bc85b2b` Production, P0–P7 đều ĐẠT, dấu vết JWT `af865fa2`. Việc tay còn lại: Toàn đăng nhập (cookie Secure), mã OTP mail, tải 1 ảnh bằng chứng + `p7 --thu-khoi-dong-lai`, cất khoá bằng chứng ngoài máy |
-| WP-JWT | (m12.251 A, D-m12-145) Hồ sơ đóng ngoại lệ JWT sau P2 (bản nháp + script điền/kiểm soạn trước ở `_wt/_luu/m12-jwt-dong`): `tools/ci/historical-jwt-rotation-20261201.json` + `docs/decisions/24-11-19-00-historical-jwt-key-rotation-closure-decision.md` đúng khuôn verifier `d20dd1bbe`; Toàn ký ngày thật. Đạt: `verify_historical_jwt_source_disposition.py` + test Python xanh sau mốc giả lập | `tools/ci/**` (2 tệp mới), `docs/decisions/`, `.gitlab-ci.yml` (2 dòng ghim + `--expected-rotation-decision-sha256`, bắt buộc cùng commit) | Nguy hiểm (bằng chứng bảo mật), verifier ở cổng | P2 xong; lời duyệt Toàn; commit lên `main` trước 16:59Z | trước 30/11 16:59Z | 1 giờ sau P2 | **XONG 30/11 09:47 (D-m12-150).** `b81a08253` đã push. Kèm bỏ qua 2 báo nhầm gitleaks; verifier ĐẠT; job JWT pipeline #3130146732 SUCCESS. |
-| WP-NT | Nghiệm thu M12-010 trên `.99` Production ([biên bản](wp/M12-010-bien-ban-27-11.md)): 11 dòng có kết quả, tập huấn GA-2711 (Lan, chú Dũng, Khánh, Sang), 5 ca thiết bị (điện thoại Android Sang: 4 ca quét + cài trang truy xuất), 3 chữ ký (Khánh, Toàn, chú Dũng); go/no-go | biên bản, HDSD (`6a104b28e`, `8a721b2b7`) | Nguy hiểm (người thật, máy thật) | WP17b, WP-ME; tin mời (nháp 24/11 chưa gửi) | 28–29/11 | 0,5 ngày soạn + buổi | CHƯA |
-| WP-HYP | Hypercare 28/11–07/12: người trực hai phía (Toàn + Phúc), `go m12.242` (lịch giám sát 15 phút M3), thêm kiểm sống/chết + đĩa + sao lưu + chứng chỉ vào cùng lịch, phiếu trực 28–30/11, Sheet M12-057/059/060. Đạt: lịch chạy, cảnh báo thử nhận được, phiếu trực có tên | `tools/ops/giam-sat*`, máy Lead (lịch Windows) | Thường | Toàn `go`, Phúc tên người trực | 28/11 | 0,5 ngày | CHƯA |
-| WP-TPCN | (D-m12-152) 4 thực phẩm chức năng thành "thành phẩm nhập ngoài": SKU nguồn tồn EXTERNAL, lô ngoài (số lô/NSX/HSD), phiếu điều chỉnh tăng/giảm có lý do (bán kênh khác, tặng), nhánh EXTERNAL ở cổng bán/tồn/giữ hàng, màn quản trị, script nạp số THỬ. Đạt: M3 hỏi hộp của 4 mã ra số đúng theo lô còn HSD; điều chỉnh giảm làm số giảm. [Phiếu](wp/WP-TPCN.md) | ops-core (khoá `m12/tpcn`) | Thường khi code; verifier trước khi mở bán thật | M3 (Phúc) thêm sản phẩm, liên kết, giá, câu miễn trừ | 01–02/12 | 1–2 ngày | ĐÃ LÊN `.99` 30/11 16:02 (`623a7f51b`, migration + 3 lý do; M3 38/38 lượt Succeeded); chờ Toàn chạy script nạp số thử; Sheet M12-127 |
-| WP-SO | Dọn sổ cho go/no-go: Sheet M12-105 (UAT 0 chưa chạy), M12-001/117 (CLI thiếu `leadReview`/`leadNote`), M12-112 (Next 16.4.6), M12-030 rà lại sau P0; đầu phiếu WP12g/WP24–28 ghi đúng; PUI S4 đã sửa ở HEAD ghi FIXED khi lên máy; báo phiên lead: `deploy/edge-98` chưa commit, checkout `ginsengfood-contracts` kẹt merge từ 21/05 | Project Control, Sheet | Thường | — | 28/11 | 1–2 giờ | CHƯA |
+| WP-HDSD-ME | HDSD, sổ tay chức năng (17-10-16-28), giáo án GA-2711, biên bản M12-010 dòng 4/6 sửa theo luồng theo mẻ (chốt pilot, kế hoạch mẻ, MRP × mẻ, gói lẻ FRM-19, QTM, đề nghị bao bì mẻ thử, TPCN, phiếu BD/VS). Đạt: mỗi màn mới có mục HDSD + bước tập huấn | ops-core `docs/runbooks/release/huong-dan-su-dung/**`, sổ tay, giáo án; `wp/M12-010-*` | Thường | — | 02–03/12 | 0,5 ngày (1 coder) | **XONG mã 01/12** `b88006b5a` (sổ tay 1.1 + GA-2711 01/12 + biên bản dòng 4/6; Sheet M12-130); chưa bấm thử trên `.99` |
+| WP-UAT-ME | Catalog UAT: phân loại ~170 ca lỗi thời (giữ / sửa / thay), thêm ca mới cho theo mẻ + TPCN + BD/VS, chạy hồi quy lab trên `c8977cfe0`. Đạt: sổ lab không còn ca Đạt theo luật cũ, ca mới có kết quả | `tools/uat/function-catalog/catalog.json`, sổ `results-2710.jsonl`, lab; khoá `@bo-kiem-du` | Thường | WP-HDSD-ME (câu chữ ca) | 02–04/12 | 1–1,5 ngày | **Catalog XONG 01/12** `f724f4d5d` (177 ca: giữ 147, sửa 30; mới 13 chức năng/79 ca; 2.405 ca; Sheet M12-131); **lab chưa chạy**: 109 ca + E2E-01 trong `docs/evidence/27-10-14-30-uat-chay-nhanh/chay-lai-theo-me-01-12.md` |
+| WP-ME2 | Mẻ thật đầu tiên đường PILOT: dữ liệu nền (NCC, vị trí 2 kho, ca, kích hoạt SKU, số hộp/thùng thật) → kế hoạch PILOT 1 mẻ → FRM-03 → MRP + đề nghị bao bì tay → lệnh → công đoạn (Sang) → KCS → đóng gói FRM-18/19 + gói lẻ → FRM-30 → QTM + KQCT → phát hành → FRM-22 → tồn bán được → M3 S02/S03. Đạt: biên bản dòng 7 + 9 có số, rồi đề nghị chốt pilot | dữ liệu `.99` qua giao diện (D-m12-092) | Nguy hiểm (dữ liệu thật) | Lan, chú Dũng, Khánh, Sang thao tác; Toàn xác nhận; chú Dũng chốt hộp/thùng + dung sai | 03–04/12 (m12.276) | 1–2 ngày xưởng | CHƯA |
+| WP-HYP2 | Giám sát + trực: `go m12.242` (M3), thêm sống/chết, đĩa, hạn sao lưu, chứng chỉ vào cùng lịch; tên người trực hai phía; phiếu trực tới hết hypercare. Đạt: lịch chạy, cảnh báo thử tới tay người trực | `tools/ops/giam-sat*`, lịch máy Lead | Thường | Toàn `go`, Phúc tên người trực | 02/12 | 0,5 ngày | CHƯA |
+| WP-DR | Khôi phục thử bản 01/12 trên máy sạch (`tools/db/Invoke-DatabaseRestoreDrill.ps1`) đúng 167 migration; cất khoá bằng chứng ngoài máy; dọn `.env.truoc-*`; quyết WAL/PITR. Đạt: số dòng khớp + biên bản | máy Lead, `.99` chỉ đọc + thư mục `secrets/` | Nguy hiểm | Toàn duyệt từng bước (bí mật) | trước mẻ thật đầu | 0,5 ngày | CHƯA |
+| WP-P7T | 4 việc tay P7 + đọc lại allowlist `/v1` + pipeline tay trên `c8977cfe0`. Đạt: cookie `Secure`, OTP mail tới, ảnh mã hoá đọc lại sau khởi động lại, allowlist hẹp | `.99`, GitLab | Nguy hiểm | Toàn đăng nhập + quyền GitLab | 02/12 | 1–2 giờ | CHƯA |
+| WP-48H | (D-m12-167: m12.275 = A) Bỏ/nới trần TỔNG 48 giờ: `ExternalAllocationHoldLimits` (`MaximumTotalHoldMinutes`, `ServerMaximumHoldWindowMinutes`), kẹp `ReserveExternalInventoryAllocationHandler.cs:478`, compose, ca S15/S18, unit; chốt thay thế theo m12.284 (đề xuất mặc định 7 ngày, cấu hình) | ops-core Allocation, `deploy/m12/compose.yml`, `tools/integration/m3-acceptance`; hợp đồng do phiên lead | Nguy hiểm (giữ hàng), verifier ở cổng | m12.284; phiên lead sửa hợp đồng; Phúc V31 bỏ kẹp M3 | trước bật giữ hàng thật (V26 07/12) | 0,5–1 ngày | CHƯA (chờ m12.284) |
+| WP-NKB | Trước giữ hàng thật: tự mở thùng khi giữ (handler giữ quy đổi như `ResolveSellableQuantitiesQuery`), webhook M12→M3 (M12-055, giao khoá ký P2), 3 nợ S3 (D-m12-145), sửa câu hợp đồng quy đổi hộp | ops-core Allocation, Auth, outbox | Nguy hiểm, verifier ở cổng | WP-48H; Phúc bật bên nhận | trước V26 07/12 | 1,5–2 ngày | CHƯA |
+| WP-NT2 | Nghiệm thu M12-010 lại sau WP-ME2: tập huấn theo giáo án mới, 11 dòng, 5 ca Android, 3 chữ ký (Khánh, Toàn, chú Dũng); go/no-go chạy thật xưởng | biên bản, HDSD | Nguy hiểm (người thật) | WP-ME2, WP-HDSD-ME; tin mời | 05/12 | 0,5 ngày + buổi | CHƯA |
+| WP-UI-ME | Lỗ nhỏ HDSD phát hiện 01/12: (1) **kiểm trước WP-ME2** phiếu nhập bao bì gắn được với đề nghị bao bì nhập tay của mẻ chạy thử — không gắn được thì lập lệnh bị chặn "chưa đủ hồ sơ nhập bao bì"; (2) nhãn màn lẫn "Chốt pilot"/"CHỜ PILOT" với "CHỜ CHỐT CHẠY THỬ"; (3) QTM chưa có nút lập tay trên màn (API generate có); (4) màn TPCN báo chặn "SKU chưa kích hoạt" trái `623a7f51b` | ops-core admin-web + 1 ca integration | Thường | — | (1) trước 03/12 | 0,5 ngày | CHƯA |
+| WP-SO2 | Dọn sổ: `TRANG_THAI.md` (còn ghi D-m12-148, `.99` = `dc670ab5f`), chấm 16 việc Chờ review (ưu tiên M12-129/128/127/126/005), Sheet đang làm lâu, hộp thư m12/lead còn ở gốc, trùng số ca S15–S19 Giờ Vàng với S15–S18 kế hoạch | Project Control, Sheet | Thường | Toàn chấm | 02/12 | 2–3 giờ | CHƯA |
 
-## Đường găng tới 30/11
-- **Tối 27/11:** Toàn trả m12.249–252 · (nếu A) WP-HEAD lên `.99` Development · Toàn/Lan chốt dữ liệu nền (NCC, nguyên liệu, kho, ca, SKU kích hoạt).
-- **28/11 sáng:** WP-ME bắt đầu (nhận NL → QC → lệnh SX) · trưa khi xưởng ngừng ghi: P0 → P1–P7 (WP17b, ≤ 45 phút) · M3 xin lại token (S01/S17) · WP-HYP bật giám sát.
-- **28/11 chiều – 29/11:** WP-ME đi tiếp tới FRM-22 + tồn bán được → S02/S03 · WP-NT tập huấn + nghiệm thu + 5 ca thiết bị · WP-JWT sau P2 · 29/11 tối chữ ký + go/no-go.
-- **30/11:** chạy thật, hypercare; trước 23:59 giờ VN hồ sơ đóng ngoại lệ JWT đã ký.
-- Trượt: chưa có mẻ đi trọn tới tồn bán được trước trưa 29/11 ⇒ 30/11 chạy thật phần nhập NL + sản xuất + QC (M3 vẫn quan sát, không phụ thuộc tồn); P1–P7 chưa chạy trước 29/11 tối ⇒ NO-GO, vì khoá JWT lịch sử hết hiệu lực 30/11.
+Đã xong trong lượt 30/11–01/12 (không còn mở): WP17b Production, WP-JWT, WP-QD quy đổi hộp, WP-TPCN đợt 1+2 (chờ M3 nối), gói "sản xuất theo mẻ" 4 sóng + 2 lượt sửa (`f69052341`…`a891c9f5b`), nhánh chú lần 5 (phiếu BD/VS), fixture 'khay'.
+
+## Đường găng (30/11 đã qua — mốc mới đề xuất, chờ m12.276)
+- **02/12:** WP-HYP2 + WP-P7T (Toàn) · WP-SO2 · coder WP-HDSD-ME + WP-UAT-ME bắt đầu · Toàn gửi tin chú Dũng (9 mặc định + 3 câu thiết bị), tin Phúc (TPCN, Giờ Vàng) · quyết m12.275.
+- **03/12:** dữ liệu nền trên `.99` (Toàn + Lan) · chú Dũng chốt hộp/thùng, dung sai · WP-DR khôi phục thử · M3 nối 4 TPCN (V43).
+- **03–04/12:** WP-ME2 mẻ PILOT đầu đi trọn tới tồn bán được + S02/S03.
+- **05/12:** WP-NT2 tập huấn + nghiệm thu + chữ ký → go/no-go chạy thật xưởng.
+- **05–07/12:** WP-48H + WP-NKB trước khi bật giữ hàng thật (V26 07/12); hết hypercare 07/12.
+- Trượt: không có NCC/NL thật trước 03/12 tối ⇒ WP-ME2 lùi theo, nghiệm thu lùi theo; giữ hàng thật không bật khi chưa có mẻ + WP-NKB.
 
 ## Việc ngoài code
 | Việc | Ai gỡ | Cần trước | Trạng thái |
 |---|---|---|---|
-| Lệnh P0, P1–P7; cửa sổ xưởng ngừng ghi; xác nhận JWT mới khác khoá lịch sử; cách ly `avt.png`; cất bản sao khoá bằng chứng ngoài máy | Toàn | 28/11 | P0 chưa chạy |
-| NCC + nguyên liệu thật, có tại kho (D-m12-137: tối 26/11 / 8:00 27/11) | Lan, chú Dũng | 28/11 sáng | chưa thấy xác nhận; `.99` 0 mẻ |
-| Ca, vị trí 2 kho, kích hoạt SKU, nội dung trang công khai, ghép máy Sang | Toàn | 28/11 sáng | chưa thấy ghi nhận |
-| Gửi tin mời nghiệm thu + tập huấn (nháp 24/11) | Toàn | 28/11 | chưa gửi |
-| Tập huấn GA-2711, buổi nghiệm thu, 3 chữ ký | Lan, chú Dũng, Khánh, Sang; ký Khánh/Toàn/chú Dũng | 29/11 | trống |
-| Điện thoại Android có camera + Chrome cài PWA (5 ca thiết bị) | Sang, Toàn | 28–29/11 | máy Windows không có camera |
-| Biết gián đoạn 1–2 phút ở P6; hỏi S02/S03; người trực; bên nhận webhook | Phúc | 28/11 | bên nhận tắt; người trực chưa nêu; m34 vừa lên `.99` 27/11 — tránh chồng lượt |
-| Đơn vị M3 (rủi ro auditor 29/11): M3 ghim hợp đồng `a3b4bbf84` và đọc `packaging_level` (không có trong hợp đồng); M3 hỏi tồn theo hộp nên tồn kho để nguyên thùng hiện 0 với M3 | Đã gửi tin Phúc lần 2. Phúc đã nhận suy cấp theo đơn vị (30/11). **D-m12-151:** M12 tự quy đổi `hộp` = hộp + thùng × k (WP-QD đang code), tin lần 3 chưa gửi. Phúc nâng ghim `a57a11f` sau 30/11 | trước khi bật giữ hàng thật | tin đã gửi 30/11 sáng, chờ Phúc sửa; M3 chỉ quan sát nên chưa chặn đơn |
-| Người trực hypercare 28/11–07/12 | Toàn, Phúc | 28/11 | chưa có tên |
-| `go m12.242` lịch giám sát | Toàn | 28/11 | chờ |
-| Cổng 80 công khai ra 400; HSTS 1 năm; commit `deploy/edge-98` | Anh Tuấn / phiên lead | sau 30/11 | chưa hẹn |
-| DIET-2, danh sách lô cũ (m12.204), RS-2/3/4B | chú Dũng | sau 30/11 | chờ |
-| Xoay token Sheet (SEC-11) | Toàn | sau 30/11 (D-m12-140) | hoãn |
+| `go m12.242`; tên người trực 2 phía | Toàn, Phúc | 02/12 | chưa |
+| 4 việc tay P7; cất khoá bằng chứng ngoài máy; quyền GitLab (pipeline tay, CI đêm) | Toàn | 02/12 | chưa (GitLab đã có `3d2042f14`) |
+| Gửi tin chú Dũng `ra-soat/2026-12-01-tin-chudung.md`; tin mời tập huấn + nghiệm thu mới | Toàn | 02/12 | nháp |
+| Gửi tin Phúc TPCN + Giờ Vàng; Phúc nối 4 TPCN (V43), ghim hợp đồng `a57a11f` (M3-131) | Toàn, Phúc | 03/12 | nháp / chưa |
+| NCC + NL + bao bì thật có tại kho; nhập giá | Lan, chú Dũng | 03/12 | chưa thấy |
+| Vị trí kho, ca, kích hoạt SKU, nội dung trang công khai, ghép máy Sang | Toàn | 03/12 | chưa thấy |
+| Số hộp/thùng thật (6 hay 12), dung sai + kg min/max từng SKU, 9 mặc định theo mẻ | chú Dũng | trước lệnh đầu | chưa trả |
+| Điện thoại Android có camera + Chrome (5 ca thiết bị) | Sang, Toàn | 05/12 | chưa |
+| Buổi tập huấn + nghiệm thu, 3 chữ ký | Lan, chú Dũng, Khánh, Sang; ký Khánh/Toàn/chú Dũng | 05/12 | chưa |
+| Cổng 80/HSTS, commit `deploy/edge-98`; ngoại lệ deploy contract M1–M2 | Anh Tuấn, phiên lead | sau 07/12 | chưa hẹn |
+| Ghi nhận việc Toàn dùng tài khoản `dung.ptn` duyệt 8 phiếu TPCN 01/12 | Toàn | khi chốt nghiệm thu | chưa |
+| SEC-11 xoay token Sheet; DIET-2, lô cũ m12.204 | Toàn; chú Dũng | sau 07/12 | hoãn |
 
-## Kiểm chéo (27/11)
-- Hạng mục < 90 có WP: H1–H6 → WP-ME (lên 75) + WP-NT (lên 90) · H7 hoãn · H8 → WP-ME (S02/S03), NK-b sau 30/11 · H9 → WP17b, WP-JWT · H10 → WP-HYP, WP-NT.
-- Tệp nóng: `.99` chỉ một lượt một lúc theo thứ tự WP-HEAD → WP-ME (giao diện) → WP17b; WP-JWT chỉ `tools/ci/` + `docs/decisions/` (không chung tệp với ai); sổ UAT chỉ WP-HEAD ghi (khoá `@bo-kiem-du` đang thuộc `m12/uat-codex` — xin bàn giao trước).
-- Ước lượng: phần máy ~1 ngày (WP-HEAD 3 giờ, WP17b ≤ 1 giờ + P0, WP-JWT 3 giờ, WP-HYP 4 giờ, WP-SO 2 giờ) trên 2 làn — vừa. Nút thắt là người: lệnh từng pha của Toàn, nguyên liệu + thao tác xưởng, tập huấn, chữ ký trong 2 ngày.
+## Kiểm chéo (01/12)
+- Hạng mục < 90 có WP: H1–H5 → WP-ME2 (lên 75) + WP-NT2 (lên 90), H3/H2 cần thêm WP-HDSD-ME/WP-UAT-ME cho luồng mới · H6 → WP-NT2 (5 ca Android) · H7 hoãn · H8 → WP-ME2 (S02/S03), WP-48H, WP-NKB · H9 → WP-P7T, WP-DR · H10 → WP-HYP2, WP-DR, WP-NT2.
+- Tệp nóng: WP-HDSD-ME (docs) và WP-UAT-ME (catalog/sổ UAT) không chung tệp, chạy cùng sóng được; WP-48H và WP-NKB cùng vùng Allocation ⇒ nối tiếp, không chung sóng; `.99` một lượt một lúc (WP-ME2 qua giao diện không chồng lượt deploy).
+- Ước lượng: phần agent ~3,5–4,5 ngày-AI (HDSD 0,5 · UAT 1–1,5 · 48H 0,5–1 · NKB 1,5–2) trên 2 làn — vừa tới 07/12. Nút thắt vẫn là người: dữ liệu nền, mẻ xưởng, chú Dũng trả số, buổi nghiệm thu.
 
-## Không kịp 30/11 + bản tối thiểu 30/11
-- **Sau 30/11 (đã có quyết định):** NK-b giữ/nhả thật, ENFORCE, tự nhả (D-m12-136/140) · webhook M12 → M3 thật M12-055 + 3 nợ S3 cổng Nguy hiểm (D-m12-145) · MISA, in tem tại xưởng (D-m12-002/006/103) · SEC-11, m12.240/241, cờ quên mật khẩu (D-m12-140) · quét image/SBOM/DAST (D-m12-090) · DIET-1/2/3.
-- **Sau 30/11, chưa có quyết định:** WAL/PITR · khôi phục thử trên chính `.99` · giám sát ngoài M3 phần sâu · thử tải · cổng 80, HSTS · ngoại lệ deploy contract · CI đêm (chờ quyền) · WP28 bố cục màn mới, WP30 ảnh · M3 ghim hợp đồng mới (M3-131) · nối M6/M7.
-- **Bản tối thiểu 30/11:** M1–M2 Production trên `.99` qua HTTPS, khoá JWT mới, XFF `/32`; nhận NL (giá theo vai) → QC → lệnh SX + app xưởng → QC TP → phát hành mẻ → nhập kho TP → tồn; truy xuất nội bộ + trang công khai; M3 chế độ quan sát (không giữ hàng, không ENFORCE, M3 tự xử khi M2 tắt); in tem tay, MISA nhập tay; sao lưu đêm + ngoài máy; quên mật khẩu và tự nhả TẮT; nghiệm thu M12-010 có 3 chữ ký (hoặc "GO có điều kiện" ghi rõ điều kiện).
+## Không kịp 30/11 + bản tối thiểu chạy được
+- **Đã trễ 30/11:** chạy thật xưởng (0 mẻ), nghiệm thu, tập huấn, giám sát + trực. Lý do: dữ liệu nền và người thao tác chưa có; luồng theo mẻ đổi 01/12 nên HDSD/UAT phải làm lại.
+- **Sau 07/12 (đã có quyết định):** MISA, in tem tại xưởng (D-m12-002/006/103) · SEC-11, cờ quên mật khẩu (D-m12-140) · quét image/SBOM/DAST (D-m12-090) · DIET-1/2/3 · icon PWA trace (D-m12-166, chờ logo).
+- **Chưa có quyết định:** WAL/PITR (m12.277) · thử tải · cổng 80/HSTS · ngoại lệ deploy contract · CI đêm · principal SVC-M7 · WP28 bố cục, WP30 ảnh.
+- **Bản tối thiểu chạy được (đề xuất 05/12):** M1–M2 Production `.99` (đã có) + 1 mẻ PILOT đi trọn tới tồn bán được + nghiệm thu có 3 chữ ký (hoặc GO có điều kiện) + giám sát và người trực; M3 chế độ quan sát (giữ hàng thật chỉ bật sau WP-48H/WP-NKB); in tem tay, MISA nhập tay; sao lưu đêm + ngoài máy + 1 lần khôi phục thử.

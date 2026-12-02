@@ -1,24 +1,24 @@
 # Tin nháp 01/12 chiều — Phúc, Tài (sau rà V37 + chốt D-m34-146…156) · CHƯA GỬI
 
 Thay tin nháp sáng `2026-12-01-tin-nhap-phuc-tai.md` (đã gộp vào đây). Gửi kèm mỗi người phần "Kỹ thuật kèm" của mình và bảng rà (`evidence/2026-12-01-phuc-tai/bang-phuc.md`, `bang-tai.md`).
-Đoạn về gỡ "chủ hệ thống" và 4 chỗ Phúc tự chốt viết theo đề xuất m34.166 / m34.167; Toàn chọn khác thì sửa đoạn đó trước khi gửi.
+Đoạn về gỡ "chủ hệ thống" và 4 chỗ Phúc tự chốt đã khớp quyết định Toàn (D-m34-162: gỡ là đúng; D-m34-159). Sẵn sàng gửi.
 
 ## Phúc
 
-> Phúc ơi, anh rà xong 22 task chờ duyệt của em rồi nha: 11 cái Đạt, 11 cái Cần sửa, việc phải làm anh ghi từng task trên Sheet với trong file. Còn 32 task Cần sửa từ mấy lượt trước em chưa đụng tới, em coi lại luôn nghen.
+> Phúc ơi, anh rà xong 22 task chờ duyệt của em rồi nha: 12 cái Đạt, 10 cái Cần sửa, việc phải làm anh ghi từng task trên Sheet với trong file. Còn 32 task Cần sửa từ mấy lượt trước em chưa đụng tới, em coi lại luôn nghen.
 >
 > Sáng nay em lên máy 99 ổn rồi, anh đọc lại cờ khớp hết. Lượt đó còn 3 việc: cài cảnh báo tự động, bật lại cookie bảo mật cho trang quản trị, khoá mấy tài khoản mẫu.
 >
 > Mấy việc anh chốt hôm nay em làm giùm anh:
-> - Giữ hàng đơn chờ xác nhận: bỏ mốc 48 giờ, giữ tới khi có kết quả, cả 24/7 lẫn Giờ Vàng.
+> - Giữ hàng đơn chờ xác nhận: bỏ mốc 48 giờ, giữ tới khi có kết quả, cả 24/7 lẫn Giờ Vàng. Bên kho M12 anh cũng đang sửa bỏ trần 48 giờ, em làm phía mình cùng lúc nha.
 > - Mật khẩu tối thiểu nâng lên 8 ký tự cho khách với mật khẩu tạm của nhân viên.
 > - Hạn em dời trên Sheet anh duyệt hết rồi. Vụ xoá bộ test chạy thật là anh kêu, em khỏi lo.
 > - Số migration trống kế tiếp là 444, em nhắn chú đổi số bên nhánh chú luôn; chỗ thang số còn hở em xử theo file.
 >
 > Có mấy chuyện em xem trước nha:
 > - Commit Giờ Vàng nhận COD trưa nay làm đỏ 8 bài test thanh toán của Tài, em sửa giùm.
-> - Phần gỡ chủ hệ thống: đừng xoá bảng nhật ký kiểm toán, tín dụng nhà phân phối vẫn phải hai người duyệt. Sửa xong rồi mới lên 99 bản có phần đó nghen.
-> - Mấy chỗ em tự chốt (tự duyệt gộp hồ sơ khách, đổi điểm voucher lưu thẳng, đăng nhập mã email bỏ bắt đổi mật khẩu tạm, bỏ mã OTP người nhận khi khách đã đăng nhập) thì giờ để vậy chạy thử, nhưng trước khi có khách thật phải qua người kiểm độc lập. Lần sau đụng mấy chỗ kiểu này em hỏi anh trước nha.
+> - Phần gỡ chủ hệ thống anh coi rồi, em gỡ vậy là đúng, cứ lên 99 bình thường.
+> - Còn mấy chỗ em tự chốt (tự duyệt gộp hồ sơ khách, đổi điểm voucher lưu thẳng, đăng nhập mã email bỏ bắt đổi mật khẩu tạm, bỏ mã OTP người nhận khi khách đã đăng nhập) thì giờ để vậy chạy thử, nhưng trước khi có khách thật phải qua người kiểm độc lập. Lần sau đụng mấy chỗ kiểu này em hỏi anh trước nha.
 > - Đăng nhập quản trị bằng mã email vẫn báo không có tài khoản khi gõ email lạ, em sửa lại trả lời giống nhau như anh dặn hôm 17.
 >
 > Chiều nay gọi thật thử trên 99 thấy thêm 3 chuyện bên mình nữa nè:
@@ -26,17 +26,19 @@ Thay tin nháp sáng `2026-12-01-tin-nhap-phuc-tai.md` (đã gộp vào đây). 
 > - Đặt đơn về Vĩnh Long với Cần Thơ không được, giao nội bộ vùng nhà máy chưa có cấu hình, chắc mất lúc gỡ dữ liệu mẫu. Em nạp lại giùm anh.
 > - Cá Basa bị chặn vì giá vốn nhập gấp đôi lên cao hơn giá bán, em coi lại giá vốn với kế toán nghen.
 >
+> Mốc mới bên mình: ngày 8 nghiệm thu bản tối thiểu (COD, giao nội bộ, gọi xác nhận, hàng chờ nhân viên), nên lượt lên 99 kế tiếp em gom trong ngày 2–3 giùm anh nha.
+>
 > Với ô Commit trên Sheet em ghi mã thật vô giùm anh, 22 task đều đang ghi chưa commit. Chi tiết anh để trong file.
 
 ### Kỹ thuật kèm (Phúc)
-- Rà 22 task trên `46f259f29`: Đạt M3-199, 202, 207, 212, 213, 216, 217, 218, 219, 220, 238 · Cần sửa M3-025, 069, 173, 178, 196, 203, 211, 215, 225, 226, 236 (việc từng task: `bang-phuc.md`, ô Ghi chú Lead trên Sheet). Chờ sửa (Cần sửa cũ chưa cập nhật): 32 task, gồm M3-013, 022, 026, 040–047, 049–052, 054–057, 061, 066, 067, 103, 113, 116, 179, 180, 182, 184, 185, 188, 194.
+- Rà 22 task trên `46f259f29`: Đạt M3-199, 202, 207, 212, 213, 216, 217, 218, 219, 220, 226, 238 · Cần sửa M3-025, 069, 173, 178, 196, 203, 211, 215, 225, 236 (việc từng task: `bang-phuc.md`, ô Ghi chú Lead trên Sheet). Chờ sửa (Cần sửa cũ chưa cập nhật): 32 task, gồm M3-013, 022, 026, 040–047, 049–052, 054–057, 061, 066, 067, 103, 113, 116, 179, 180, 182, 184, 185, 188, 194.
 - V13 phần còn lại trên .99: cron `canh-bao.sh` (0 dòng), `AUTH_COOKIE_SECURE=true` (đang false), khoá/đổi mật khẩu tài khoản mẫu.
-- V31 (D-m34-153, thay D-m34-111): bỏ trần QT-CHUNG-016 48 giờ từ lần giữ đầu (`OpsCoreReservationServiceImpl.java:334`) cho đơn `M8_RULES` đang chờ, gia hạn tới khi có kết quả; áp cả giữ hàng Giờ Vàng ở M12 (`OPS_CORE_GOLDEN_HOUR_ALLOCATION_ENABLED`). Có test.
+- V31 (D-m34-153, thay D-m34-111; D-m34-157: M12 sửa trần tổng 2880 phút ở `ExternalAllocationHoldLimits.cs` cùng lúc, chưa sửa thì M12 vẫn tự nhả ở 48 giờ): bỏ trần QT-CHUNG-016 48 giờ từ lần giữ đầu (`OpsCoreReservationServiceImpl.java:334`) cho đơn `M8_RULES` đang chờ, gia hạn tới khi có kết quả; áp cả giữ hàng Giờ Vàng ở M12 (`OPS_CORE_GOLDEN_HOUR_ALLOCATION_ENABLED`). Có test.
 - V46 (D-m34-147): `auth.password-policy.customer-min-length` 4 → 8; `AdminTemporaryPasswordPolicy.MIN_LENGTH` 4 → 8; mật khẩu nhân viên tự đặt giữ 15; chỉ áp khi đặt mới.
 - V45: dev dùng tới V443; số trống kế V444; thang hở V422–V429, V431 (`GoldenHourRulesPolicyGuardMigrationContractTest`); nhánh M4 chú (`a46b1d3b3`) đang dùng V422.
 - Đỏ do `3a778de7a`: `PaymentAttemptWindow.java:108-117` gọi `payment.getOrder()` ngoài phiên Hibernate → LazyInitialization ở `OldUrlCancelTesterT2PostgresTest` 1, `OldUrlWindowPostgresTest` 2, `OldUrlWindowTesterA1PostgresTest` 5 (test gọi reconcile ngoài giao dịch).
-- M3-226 (m34.166 theo đề xuất): giữ bảng `system_owner_audit_log` (V440:22 không DROP; muốn bỏ thì đổi tên/lưu trữ), giữ ràng buộc người duyệt ≠ người đề xuất ở chính sách tín dụng nhà phân phối (V441:5). V440/V441 chưa chạy trên .99 (V436).
-- m34.167 theo đề xuất: V435 (tự duyệt gộp hồ sơ), V439:9 (điểm đổi voucher lưu thẳng), `115a5a70b` (mã email bỏ cờ bắt đổi mật khẩu tạm), M3-238 (bỏ OTP người nhận) giữ cho dev/test, vào danh sách cổng verifier trước khách thật.
+- M3-226 (D-m34-162, thay D-m34-158): Toàn công nhận nguyên trạng V440 (DROP `system_owner_audit_log`, bỏ người duyệt ≠ người đề xuất ở 3 luồng) + V441 (tín dụng NPP). `trien-khai.sh` tự dump trước khi chạy. Sheet M3-226 rà lại Đạt.
+- D-m34-159: V435 (tự duyệt gộp hồ sơ), V439:9 (điểm đổi voucher lưu thẳng), `115a5a70b` (mã email bỏ cờ bắt đổi mật khẩu tạm), M3-238 (bỏ OTP người nhận) giữ cho dev/test, vào danh sách cổng verifier trước khách thật.
 - D-m34-098: `AdminEmailCodeLoginServiceImpl.java:62-66,103-106` còn 404/423 (V29, M3-182).
 - V49: đơn 611 (A3/CS/LUON) bấm 1 → `REVIEW_REQUIRED` vì `inventory_wms_stock_snapshots` không có dòng cho 19 SKU chuẩn (chỉ 5 SKU `DEMO/...`) ⇒ `OrderIvrInventoryServiceImpl.java:64` UNKNOWN. Cho tồn thử (`STAGING_TEST_STOCK_REFRESH_ENABLED`) ghi ảnh chụp MATCHED/SYNCED có `valid_until` cho 19 SKU, chỉ môi trường thử; không nới luật UNKNOWN ⇒ chờ nhân viên.
 - V50: `POST /api/v1/checkout/shipping-fee/resolve` tới Vĩnh Long, Cần Thơ trả `deliveryAvailable=false`, `shippingSource=INTERNAL`, `blockReason=SHIPPING_STRATEGY_SOURCE_NOT_READY` → nạp lại cấu hình giao nội bộ vùng nhà máy.

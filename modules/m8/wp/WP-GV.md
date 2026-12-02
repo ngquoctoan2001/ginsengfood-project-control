@@ -1,0 +1,30 @@
+# WP-GV — Trần quay số không vượt khi nhiều tiến trình (N5) + mô phỏng lại 5.000 đơn Giờ Vàng
+
+Trạng thái: ĐẠT (mã, chờ verifier ở cổng) · Mức: Nguy hiểm (trần tiền/lượt quay; verifier ở cổng trước khi chạy > 1 tiến trình gọi) · Mốc: sóng 1 (05/12)
+Hạng mục nâng: Giờ Vàng 50 → 75 · Sheet: M8-066 · Ước lượng: 6 giờ · W-ID: W-0608 (N5), W-0609 (mô phỏng)
+Chỗ làm: checkout chính `C:\Projects\ginsengfood-ivr`, `main` · Base SHA: `769b28a0` · Khoá tệp: `src/Ivr.Infrastructure/Telephony`, `src/Ivr.Infrastructure/Scheduling`, `tests/Ivr.IntegrationTests`, `tests/Ivr.UnitTests/Telephony`, `tools/capacity-sim`, `docs/reports`, `docs/evidence/W-0608`, `docs/evidence/W-0609` + `@bo-kiem-du` · Kiểm: (SHA khi commit)
+
+## Brief
+1. Repo `C:\Projects\ginsengfood-ivr`, chỉ nhánh `main`, base `769b28a0`. Sửa thẳng trong checkout chính (D-lead-063): không tạo nhánh, không worktree, không clone/bản sao. Không commit, không đổi index (phiên chính commit theo đường dẫn).
+2. Mục tiêu, hai phần, làm **phần 1 xong thì báo và DỪNG**, phiên chính commit rồi nhắn bạn làm phần 2.
+   - **Phần 1 (W-0608, N5):** trần lượt quay/ngày (`PostgresDailyDialBudgetGuard.CheckAsync`, `src/Ivr.Infrastructure/Telephony/DailyDialBudget.cs:224+`; nơi nhận việc ở `src/Ivr.Infrastructure/Scheduling/DailyBudgetSchedulerStore.cs` và các store claim) hiện kiểm trần rồi mới nhận việc ở bước sau ⇒ N tiến trình gọi cùng lúc có thể vượt trần tối đa N−1 lượt (`C:\Projects\Project Control\modules\m8\cong-nguy-hiem.md:81`, nợ W-0550). Khi xong: kiểm trần và nhận lượt quay nằm trong cùng một giao dịch, tuần tự hoá theo khoá phù hợp (khoá hàng/advisory lock theo phạm vi trần, hoặc UPDATE có điều kiện), chọn cách nhỏ nhất đúng.
+     Tiêu chí: test đua tích hợp PostgreSQL thật (Testcontainers): ≥ 8 tác vụ song song cùng xin quay với trần T nhỏ ⇒ số lượt được quay đúng bằng T, không vượt; **test này đỏ trên mã cũ** (chạy trước khi sửa, ghi số). Giữ nguyên: `CEILING_UNSET` ⇒ không quay ở đường thật (fail-closed), chạm trần ⇒ `QUEUE_PAUSE` có audit, `IT-COST-USAGE-PARITY` (N4) xanh, test trần/claim cũ xanh.
+   - **Phần 2 (W-0609, chờ phiên chính nhắn):** chạy lại mô phỏng 5.000 đơn Giờ Vàng bằng harness `tools/capacity-sim/gh75-20261021` (đọc `README.md` của nó) trên HEAD đã có commit N5, cùng phân bổ hành vi như 21/10 (`docs/reports/21-10-ket-qua-5000-don-phan-bo-bat-may-som.md`: 85/6/2/3/2/1…, nhận đơn rải 75 phút, hạn 82 phút) để so được, NHƯNG theo đường luật hiện hành: `Ivr:CallRules` = `RULES_ALLOWED`, bảng luật Giờ Vàng đang dùng (Giờ Vàng bản 1, tối đa 2 cuộc/đơn), điện thoại MOCK, 36 kênh / 2 cuộc bắt đầu mỗi giây như lượt cũ. Sửa harness ở mức tối thiểu nếu API/cấu hình đã đổi; sửa quá 2 giờ mà chưa chạy được thì dừng và báo lý do.
+     Tiêu chí: báo cáo mới `docs/reports/2026-12-ket-qua-5000-don-ban-hien-hanh.md`: SHA, cấu hình, thời gian nhận đủ/hoàn tất, dư so với 82 phút, số đơn xong/giữ/lỗi, đối soát callback không mất không trùng, so với 21/10; đạt hay không đạt ghi thật.
+3. Phạm vi ghi: các thư mục đã khoá ở trên. Tệp nóng chỉ phiên chính ghi: `docs/release/work-register.md`, `docs/traceability-tests.md` (sinh), `docs/release/gate-status.yaml`, migration + `IvrDbContextModelSnapshot.cs` (cần migration thì DỪNG báo trước), `appsettings*`, `deploy/**`. Cấm: `.env*`, `sheet.json`, `du-lieu/`, OpenAPI/tệp ghim hash, `ProviderPorts.cs`.
+4. Đọc trước: `CLAUDE.md`/`AGENTS.md` của repo; `C:\Projects\Project Control\modules\m8\PHIEN.md` mục "Luật repo" và "Chạy song song"; `cong-nguy-hiem.md` dòng 60–90 (bảng vùng 3, nợ N4–N6); hàng `W-0550` trong `docs/release/work-register.md`. Câu hỏi về code: chạy `graphify query "<câu hỏi>" --graph C:\Projects\ginsengfood-ivr\graphify-out\graph.json` trước khi grep/đọc tràn; trước khi sửa symbol dùng chung chạy `graphify affected "<symbol>" --graph …` (mỗi câu ~20 giây). Không chạy `graphify extract`.
+5. Lệnh kiểm nhanh: `dotnet build Ivr.sln --configuration Release --no-restore`; `dotnet test tests/Ivr.IntegrationTests --configuration Release --no-build --filter "<lọc test trần/claim/budget + test đua mới>"`; unit lọc tương ứng. Bộ đủ: KHÔNG chạy (CI/phiên chính, D-lead-064). Vùng Nguy hiểm: **có** (trần tiền) ⇒ không tự chấm, verifier ở cổng sau. Bạn đang được giữ khoá `@bo-kiem-du` của ivr: chỉ bạn chạy test DB/compose lúc này; cổng cố định API 5005, Postgres 55433. KHÔNG chạy: ssh tới .99/.64, script máy thật (`s5v4_host.py`, `run_lab.py`), trunk thật, `git commit/add/stash/reset/checkout -- .`, push. Không làm thêm việc ngoài hai phần trên.
+6. Bằng chứng: `docs/evidence/W-0608/README.md` (nguyên nhân, cách sửa, test đua đỏ trước/xanh sau với số, lệnh); `docs/evidence/W-0609/README.md` + báo cáo ở phần 2. Không dữ liệu khách, không bí mật.
+7. Tuân thủ `C:\Projects\Project Control\chung\LUAT_SUBAGENT.md`.
+8. Đầu ra: tin nhắn cuối ≤ 25 dòng theo LUAT_SUBAGENT mục 10 (đạt/chưa/chặn, tệp đổi, lệnh kiểm + số, việc còn lại). Tiến trình nào bạn bật (dotnet, testhost, container) thì tắt trước khi báo.
+
+## Diễn biến (mỗi vòng một dòng, mới nhất ở cuối)
+- 01/12 20:1x giao coder phần 1.
+- 01/12 21:28 coder v1 phần 1: ĐẠT · `DailyDialBudget.cs` (`ClaimWithinBudgetAsync`, `pg_advisory_xact_lock` theo trần GLOBAL), `DailyBudgetSchedulerStore.cs`, test đua `IT-COST-RACE-01` (đỏ 0/2 trên `769b28a0`: trần 1 và 3 đều 16 lượt; xanh 2/2), tích hợp lọc 155/155, unit lọc 74/74 · phiên chính đọc diff đạt tiêu chí, commit **`cd907fac`** (W-0608, register + traceability + gate-status). Giao phần 2 (mô phỏng).
+- 02/12 01:21 coder phần 2: ĐẠT · lượt 1 worker `cd907fac` chế độ luật (RULES_ALLOWED, Giờ Vàng bản 1): nhận đủ 75 phút, hoàn tất **77:46,5** (dư 4:13,5/82 phút), 5.000 xong/0 giữ/0 lỗi, callback 5.000 mã khớp, `analyse` 22/22, `audit` 33/33; lượt 2 worker ĐẠT 77:47,0, khoá trần chờ >20 ms 222 lần (tb 24,8 ms, max 376 ms), 0 deadlock · commit **`f3ddfb05`** (W-0609). Khung gọi mở 00:00–23:59 cho lượt đêm; MOCK, chưa qua nhà mạng.
+
+## Bước kế tiếp chính xác
+Coder phần 1 báo → phiên chính đọc diff, commit W-0608, nhắn coder làm phần 2.
+
+## Còn lại / CẦN QUYẾT
+- Phần đo qua nhà mạng (400 cuộc/10 s/IP, D-m8-106) vẫn ở `M8-WP08.md`, chờ X-01.

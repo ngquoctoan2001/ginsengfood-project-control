@@ -1,130 +1,110 @@
 # Sẵn sàng — M8 IVR
 
-Mốc: **27/11/2026 19:4x** (đồng hồ máy) · % sẵn sàng: **54** (trung bình trọng số, không đổi từ 26/11) · **Kịp 30/11 gọi khách thật: ĐỎ** — chưa có cuộc nào từ worker M8 qua trunk MobiFone, MobiFone chưa hẹn gọi thử (hạn 24/11 đã qua), pháp lý giọng VieNeu chưa ký. **Bản tối thiểu 30/11 (MOCK trên .99, D-m8-167): VÀNG** — mã và ảnh đã lên .99, còn phải chạy lại ca trên bản mới và Toàn tự thao tác.
+Mốc: **02/12/2026 03:58** (đồng hồ máy, sau sóng 1) · % sẵn sàng: **73** (trung bình trọng số; 01/12 trước sóng 70, 27/11 là 54) · **Gọi khách thật: ĐỎ** — gọi thử nội bộ qua MobiFone đã chạy thật (2 cuộc 01/12), nhưng đường bật cho môi trường `prod` chưa có trong mã/cấu hình (3 chốt cứng, kết luận từ đọc mã, CHƯA CHẠY thử; WP-PROD), M3 chưa tự xác nhận khi khách bấm 1, pháp lý giọng/PIA chưa ký, MobiFone chưa xác nhận kênh/cước, chỉ gọi được nội mạng. Hạn 30/11 (D-lead-025) đã qua; theo D-lead-066 mọi nơi vẫn dev/test.
 
-Nguồn: `/ke-hoach` 27/11, 3 scout chỉ đọc (lõi + nối M3; tổng đài + giọng + Giờ Vàng; triển khai + vận hành + hồ sơ) và phiên chính đọc .99 lúc 19:27 ([log](ra-soat/kich-ban-99-1611/kiem-ban-99-2711.log), thư mục không vào git). Repo `ginsengfood-ivr` `main` = GitLab = GitHub `169a6859`. Bản trước: [nhat-ky/2026-11-27-san-sang-truoc-viet-lai.md](nhat-ky/2026-11-27-san-sang-truoc-viet-lai.md). Danh sách việc chi tiết G/T/H/N/K/B/X vẫn ở [KE_HOACH.md](KE_HOACH.md) §3; tệp này là kế hoạch tới 30/11. Khung `chung/MAU.md` §0 đổi mốc 15/11 thành 30/11 vì các mốc A–D đã qua.
+Nguồn: `/ke-hoach` 01/12, 4 scout chỉ đọc (đường tới `prod` + triển khai/vận hành; nối M3; nhà mạng + giọng + Giờ Vàng; sao lưu + bảo mật + hồ sơ), cùng việc phiên chính làm trên máy 01/12 (`nhat-ky/2026-12-01.md`). Bậc theo `chung/CONG_PRODUCTION.md` §1.
 
-**Máy (đọc 27/11 19:27):** .99 chạy M8 `75aa3a9c` (triển khai 27/11 11:08, 52 migration, cái cuối `W0586RegionProvinces`), chỉ kém `main` một commit tài liệu; lịch gọi TẮT, `REAL_CUSTOMER_CALL_ALLOWED=NO`, 0 task trong 7 ngày, 5 callback chết cũ; sao lưu đêm còn chạy (bản 27/11 02:30). M3 .99 chạy be `4e5d26ae` (19:15, phiên m34 dùng ngoại lệ một lần D-m34-120; lần sau chỉ Phúc, D-lead-060), ghim cùng hash draft.51 `abf1d485…61fd`. .64 Asterisk 22.11.0 từ 20/11.
+**Máy (01/12):** .99 chạy M8 `769b28a0` (W-0605) + lớp phủ thử nội bộ thường trực (D-m8-183: PRODUCTION_REAL, môi trường `pilot`, chỉ số trong danh sách dấu được quay, lịch BẬT, ngắt quay số TẮT, `REAL_CUSTOMER_CALL_ALLOWED=NO`); M3 `2890157ac` + dòng số thử 3 cặp + OTP 50/ngày tạm (Phúc gỡ khi xong đợt). .64 release `67ca3fb2`: trunk MobiFone, CDR tối giản, UFW chỉ nhà mạng.
 
 ## Hạng mục lõi (tổng trọng số 100, giữ trọng số cũ)
 
 | Hạng mục (người ngoài hiểu được) | Trọng số | Bậc | Bằng chứng (tệp:dòng / lệnh / SHA) | Thiếu để lên bậc kế |
 |---|---:|---:|---|---|
-| Phần mềm IVR lõi: nhận đơn, lập lịch giờ gọi, gọi, nhận phím, gọi lại, trả kết quả (gồm luật gọi cấu hình được) | 25 | 50 | Bộ đủ `cebf9d1c` 26/11: unit 3235/3235, integration 1781/1781, contract 46, chaos 8; luật gọi L-01…L-07, L-11 có trong ảnh `75aa3a9c` (L-05 `c2bb7064`, L-07 `6ed2d535`, L-11 `15e5a6bb`); cổng Nguy hiểm vùng 1–3 ĐẠT ([cong-nguy-hiem.md](cong-nguy-hiem.md)) | 75: chạy trên `75aa3a9c` các ca thuận + không nghe / sai phím / phím 0 / hết cửa sổ / gọi lại (E04 chưa chạy lần nào); luật gọi bật `IntakeMode` + luật ACTIVE và chạy L-10 cùng M3 |
-| Nối với M3: nhận đơn từ M3, trả kết quả về M3 | 20 | 75 | E02/E03/E01/E05/E06-A/B/E10 đạt trên .99 14/11 (AI thao tác, `docs/evidence/W-0540/README.md`, `565490cd`), trên ảnh cũ `10f335de`; E07/E08 Toàn xác nhận 17/11 ([hướng dẫn bậc 90](wp/huong-dan-bac-90-noi-m3.md):49-50); hợp đồng draft.51 hai phía cùng hash (`IvrContractPinTest.java:25` ở BP `4e5d26ae`) | Lặp ca trên bản mới (đỏ thì hạ về 50); 90: Toàn tự đặt đơn E02/E03 theo phiếu và ký; `dial_evidence` M3 đang đọc mà M8 chưa trả ([hộp thư](../../hop-thu/m8-2026-11-27-m3-dial-evidence.md)) |
-| Tổng đài và nhà mạng MobiFone | 15 | 50 | Một cuộc lab nội mạng 23/10 (`docs/evidence/l35-single-call-20261022/public-from-20261023/README.md:31-61`); worker → SIP lab 20 ca (`l35-worker-route-20261026/README.md:26,37`); .64 22.11.0 + ufw 5060 chỉ SBC ([WP02I](wp/M8-WP02I.md):47-56); kịch bản bảo trì H-02 226/226 kiểm giả, CDR W-0572/W-0574 | 75: một cuộc qua worker M8 trên .99 + .64 + trunk (X-01 MobiFone, `carrier_configured:false`, số nội bộ X-07); RTP/CDR áp trên .64 |
-| Giọng đọc, lời thoại 3 miền, tên địa bàn (hồ sơ giọng, nghe thử, đổi giọng/tốc độ, tỉnh thuộc vùng) | 10 | 50 | W-0579…W-0583 (WSOLA, bank 9 cặp, bản dẫn xuất, kích hoạt cả bộ), W-0586/0587/0589 (34 tỉnh), draft.51; rà độc lập 0 nặng 0 trung bình, đột biến giọng 15/15, tỉnh–vùng 22/22; có trong ảnh `75aa3a9c`; màn M3 lên .99 27/11 | 75: dựng 6 cặp bank trên .99 (W-0584, ≈37 phút máy), làm nóng 3.318 cụm (≈1,75 giờ máy), bật `Variants`/`STORE`/`RegionSource=STORE`, Toàn nghe 0.80/1.20 và đổi vùng một tỉnh (W-0585). Pháp lý `MODELS.lock` `PENDING_SEP_SIGNATURE` chỉ chặn production |
-| Giờ Vàng 5.000 đơn | 10 | 50 | Mô phỏng 21/10: 5.000 đơn/77 phút 45 s, 36 kênh (`docs/reports/21-10-ket-qua-5000-don-phan-bo-bat-may-som.md:7,84-86`), bản `90795cfe` (cũ 200 commit) | Chạy lại trên bản hiện hành chỉ làm mới bậc 50; 75 cần đo qua nhà mạng (sau X-01 + 01D) |
-| Cài lên máy chủ (.99 + .64) | 10 | 50 | `deploy_m8_99` 17/11; `trien-khai.sh` lên `f8e29b46` 21/11 và `75aa3a9c` 27/11 (52 migration, health); .64 22.11.0 20/11 (Toàn gõ sudo, `verify` PASS) | 75: kiểm sau lên bản 27/11 theo [checklist-go-live](wp/checklist-go-live.md):9-14 (health, ready, JWKS, 32 tuyến, cấu hình bắt buộc `PlaybackCallLimitSeconds`, `DailyBudget`), Toàn nhập trần; diễn tập quay lui một lần |
-| Sao lưu và khôi phục | 5 | 75 | Khôi phục .99 14/11 22:36, RTO 9,7 s (W-0541 `143c9c79`); cron đêm 02:30 chạy liền 25–27/11 (bản gần nhất `ivr-20261126T193001Z`) | 90: Toàn tự diễn tập khôi phục trên schema 52 migration theo phiếu, duyệt RPO/RTO (`deploy/backup/README.md:17-18`) |
-| Hồ sơ phát hành | 5 | 30 | `docs/release/readiness-board.md`: nấc 0, 579 work item (ACCEPTED 310, EVIDENCE_SUBMITTED 218, BLOCKED_EXTERNAL 20); 11 gate repo `BLOCKED_EXTERNAL` ([07F](wp/ho-so-phat-hanh-07F.md) §2) | Sinh lại board, thêm dấu cho 18 dòng, Toàn đọc 80 dòng chờ; chữ ký gate là việc ngoài |
-| **Tổng** | **100** | **54** | (25×50 + 20×75 + 15×50 + 10×50 + 10×50 + 10×50 + 5×75 + 5×30)/100 = 54,0 | |
+| Phần mềm IVR lõi: nhận đơn, lập lịch giờ gọi, gọi, nhận phím, gọi lại, trả kết quả | 25 | 75 | Bộ đủ Linux `9adb85ea` 5.188/5.188 + gate 52/52 + mở rộng 8/8 (`_wt/_luu/m8-goi-0112/goi-ext-9adb85ea/`); .99 `769b28a0`: đơn M3 609/610/611 nhận → gọi thật → phím 0/1 → callback (nhật ký 01/12 15:27–16:15); W-0605 verifier ĐẠT | 90: bộ đủ trên `769b28a0` (V20 mới), Toàn ký phiếu ca (V13) |
+| Nối với M3: nhận đơn từ M3, trả kết quả về M3 | 20 | 75 | Không nghe → `ACCEPTED` (606), bấm 0 → `ACCEPTED` (610), bấm 1 → 200 `REVIEW_REQUIRED` (611: M3 thiếu ảnh tồn kho WMS cho SKU, `OrderIvrResultServiceImpl.java:90-93` @`2890157ac`); hash draft.52 khớp hai phía (`IvrContractPinTest.java:30`); hợp đồng vẫn `DRAFT` (`docs/api-changelog.md:3`) | 90: Phúc V49 (ảnh tồn kho) + lên bản có `01fbf078b`; chạy lại E01–E10 bản mới; Toàn + M3 ký phiếu; ký hợp đồng (m34 V20, 05/12) |
+| Tổng đài và nhà mạng MobiFone | 15 | 75 | 2 cuộc thật qua worker → .64 → MobiFone 01/12 (nghe 22 s/12 s chuông, DTMF 0 và 1 nhận được → router 2 chiều đạt); release .64 `67ca3fb2` verify PASS; W-0598/W-0602/W-0603 | 90: Toàn ký phiếu; 100: MobiFone xác nhận kênh/CPS/cước/chặn quốc tế (X-01), ngoại mạng (X-02) |
+| Giọng đọc, lời thoại 3 miền, tên địa bàn | 10 | 75 | Kho clip lab 522 câu + kho câu tự bổ sung 3.322 cụm (VieNeu dựng trước, đồng bộ sang .64) phát trong 2 cuộc thật, người nghe báo rõ; luật N1 giữ (01/12) | 90: Toàn nghe duyệt trên `/admin/ivr/phrases`, kích hoạt hồ sơ giọng (V43); 100: pháp lý VieNeu (X-03, `MODELS.lock:11`) |
+| Giờ Vàng 5.000 đơn | 10 | 75 | Mô phỏng lại 01–02/12 trên `cd907fac` chế độ luật (`RULES_ALLOWED`, Giờ Vàng bản 1, MOCK, 36 kênh, 2 cuộc/giây): 1 worker hoàn tất 77:46,5 (dư 4:13,5/82 phút), 5.000 xong/0 giữ/0 lỗi, callback khớp; 2 worker 77:47,0, khoá trần N5 0 deadlock (`docs/reports/2026-12-ket-qua-5000-don-ban-hien-hanh.md`, W-0609 `f3ddfb05`); test đua N5 `IT-COST-RACE-01` (W-0608 `cd907fac`) | 90: verifier cổng Nguy hiểm cho W-0608; đo qua nhà mạng (X-01, `M8-WP08`); chạy trong khung 08:00–22:08 thật |
+| Cài lên máy chủ (.99 + .64) | 10 | 75 | Pipeline GitLab 01/12 (publish 24 phút + `deploy_m8_99`) lên `769b28a0`; quay lui tự động diễn tập 30/11 (V12, 84 s); .64 `vm_deploy` apply/verify/rollback 01/12 | 90: runbook .99 viết lại + `trien-khai.sh` giữ lớp phủ; ngoại lệ nhiều container vào `MODULE_DEPLOY_CONTRACT.md` (phiên lead) |
+| Sao lưu và khôi phục | 5 | 75 | Cron 02:30 (`deploy/m8/may-99/sao-luu.sh:2-4`); khôi phục 14/11 RTO 9,7 s trên 45 migration nhưng công cụ báo `LECH` vì so chữ `CHECK … ARRAY` (`docs/evidence/W-0541/README.md`) — bậc có điều kiện | 90: sửa so sánh (`deploy/backup/dien-tap/dien_tap_khoi_phuc.py:288-300`), Toàn tự diễn tập trên 53 migration (V26), duyệt RPO/RTO |
+| Hồ sơ phát hành | 5 | 30 | `docs/release/readiness-board.md:30-33`: nấc 0, 310/589 ACCEPTED, 228 EVIDENCE_SUBMITTED, 11 gate BLOCKED_EXTERNAL; chấm `9adb85ea`: 2 ĐẠT, 221 XEM, 2 KHÔNG ĐẠT (đã sửa `a9426f9e`), 0 CHƯA KIỂM; `gate-status.mjs:261,461` sinh cứng `attained:false` | 50: gói `--extended` trên HEAD + chấm lại; Toàn đọc 2 ĐẠT + 221 XEM; quyết sửa `gate-status.mjs` cho nấc 1 |
+| **Tổng** | **100** | **73** | (25×75 + 20×75 + 15×75 + 10×75 + 10×75 + 10×75 + 5×75 + 5×30)/100 = 72,75 | |
 
-Nếu sóng 1–2 dưới đây đạt hết: lõi 75, nối M3 90, giọng 75, cài máy 75, sao lưu 90, hồ sơ 50 ⇒ **70%**. Tổng đài và Giờ Vàng không lên được nếu MobiFone chưa hẹn.
+Nếu sóng 1–2 đạt: lõi 90, nối M3 90, tổng đài 90, giọng 90, Giờ Vàng 75, cài máy 90, sao lưu 90, hồ sơ 50 ⇒ **87%**. 100 cần việc ngoài (MobiFone, pháp lý, ký) và WP-PROD.
 
-**Mở rộng (ngoài trọng số):** ngoại mạng + nhà mạng thứ hai — bậc 0, chờ giấy định danh (hồ sơ gửi 31/10, Sheet M8-006 chặn, không có ngày) → [WP06](wp/M8-WP06.md). `dial_evidence` cho M3 (bộ đếm Điều kiện gửi đơn) — bậc 0, gói DE dưới đây.
+**Mở rộng (ngoài trọng số):**
+- Gọi ngoại mạng Viettel/Vina: bậc 0. Chờ giấy định danh (X-02, [WP06](wp/M8-WP06.md)).
+- `dial_evidence` phía M8: 75 (W-0596, trên .99 từ 28/11). Phía M3: 50, cờ `APP_IVR_QUOTA_EVIDENCE_ENABLED=false`.
+- Đo cước bằng CDR: 50. Đối soát với 2 cuộc 01/12 CHƯA CHẠY.
 
 ## Cổng G1–G8 (`chung/CONG_PRODUCTION.md` §3)
 
 | Cổng | Kết luận | Thiếu gì · đóng bằng gì |
 |---|---|---|
-| G1 Chức năng lõi | CHƯA | Không hạng mục nào ≥ 90 · E99 + L10 rồi Toàn nghiệm thu |
-| G2 Liên module | CHƯA | Hash draft.51 khớp hai phía; ca E chỉ đạt trên ảnh cũ; `dial_evidence` lệch; hợp đồng vẫn `DRAFT`, M3 chưa ký (`docs/api-changelog.md:3`) · E99, DE, ký G-CONTRACT |
-| G3 Bảo mật | CHƯA | Token Sheet cũ (`e464cd05`) chưa xoay; mật khẩu sudo máy cũ lộ chat chưa có bằng chứng đã đổi; khoá CA ARI chưa rõ chỗ (m8.126); 401/403 đo 178/178 ngày 17/11, chưa đo 32 tuyến draft.50/51; trivy ảnh `75aa3a9c` chưa chạy · QUET, K99, X-05 |
-| G4 Dữ liệu | CHƯA | Khôi phục mới thử trên 45 migration (14/11); RPO/RTO chưa duyệt; sao lưu cùng VM (D-m8-122: Anh Tuấn chụp `/data`, chưa thấy xác nhận) · VH |
-| G5 Triển khai | CHƯA | Ngoại lệ nhiều container (D-m8-011) chưa vào `MODULE_DEPLOY_CONTRACT.md` (phiên lead); chưa diễn tập quay lui; Protected environment GitLab chưa có · K99, VH, hộp thư lead |
-| G6 Vận hành | CHƯA | 5 luật cảnh báo, chưa có Alertmanager/người nhận (m8.73, X-04); tắt khẩn đạt 17/11 trên bản cũ; reboot .99 chưa chạy; runbook viết lại 27/11 (`169a6859`, `deploy/m8/README.md` §3, §10–13) · VH, X-04 |
-| G7 Kiểm thử | CHƯA | Bộ đủ xanh ở `cebf9d1c` (trước 2 commit sửa định dạng C#); CHƯA CHẠY: oasdiff draft.50→51, gitleaks chế độ git, gate-sweep lần hai, phiếu E trên bản mới, đo tải; CI định kỳ chờ X-08 · QUET, E99 |
-| G8 Ngoài code | CHƯA | Bảng việc ngoài dưới đây: MobiFone, pháp lý, lời thoại, định danh đều chưa có bằng chứng tiến triển |
+| G1 Chức năng lõi | CHƯA | Chưa hạng mục nào ≥ 90 · V13 (E01–E10 bản mới) + Toàn ký |
+| G2 Liên module | CHƯA | Bấm 1 → M3 `REVIEW_REQUIRED` (Phúc V49 + bản `01fbf078b`); hợp đồng `DRAFT` chưa ký (m34 V20); `dial_evidence` M3 tắt · WP-M3 |
+| G3 Bảo mật | CHƯA | Token Sheet `e464cd05` chưa xoay (`.gitleaksignore:2623-2627` ghi là bí mật thật); mật khẩu sudo lộ chưa đổi; khoá CA ARI chưa rõ chỗ, chứng thư lá hết 13/01/2027 (thay trước ~14/12, H-05); 401/403 lớp 2 mới đo 178 tuyến 17/11, 32 tuyến draft.50/51 CHƯA CHẠY; trivy ảnh phụ CHƯA CHẠY · WP-BM |
+| G4 Dữ liệu | CHƯA | Công cụ diễn tập hết báo LỆCH giả (W-0606 `4e5f1ab1`); khôi phục trên schema hiện hành CHƯA CHẠY (V26, Toàn); RPO/RTO chưa duyệt; sao lưu khác máy dựa vào Anh Tuấn (D-m8-122, chưa xác nhận) · WP-SL |
+| G5 Triển khai | CHƯA | Đường `prod` chưa có (WP-PROD); `trien-khai.sh` bỏ lớp phủ thử nội bộ mỗi lần lên bản (`deploy/m8/README.md:171-172`); ngoại lệ nhiều container chưa vào contract · WP-VH |
+| G6 Vận hành | CHƯA | Không Alertmanager/kênh nhận (X-04/V27); tắt khẩn trên bản mới CHƯA CHẠY; runbook `production-operating-model.md` còn viết cho .61 · WP-VH |
+| G7 Kiểm thử | CHƯA | Bộ đủ Linux `9301dbb5` 02/12 xanh (unit 3.286, tích hợp 1.831, chaos 8, contract 52, media 14; gate 52/52; mở rộng 8/8), mô phỏng 5.000 đơn chế độ luật đạt; còn: CI định kỳ chờ X-08, đo tải qua nhà mạng CHƯA CHẠY, Toàn đọc V39 |
+| G8 Ngoài code | CHƯA | MobiFone, định danh, pháp lý VieNeu, PIA (`pia.md:3` DRAFT_UNSIGNED), DF-03 — bảng việc ngoài dưới đây |
 
 ## Gói việc (mức theo D-lead-064: Thường / Nguy hiểm)
 
-Đã xong từ mốc 14/11 (chi tiết ở bản trước và KE_HOACH §3): 02K chuyển .99, 01E nghiệm thu 6/10 ca 14/11, 07E, 02J, 02I .64, W-0549, 07G, 03B, luật gọi L-01…L-07 + L-11, giọng/tốc độ W-0579…W-0583, tỉnh–vùng W-0586…W-0590, draft.51 W-0590…W-0595, nợ C, cổng Nguy hiểm vùng 1–3, lên .99 `75aa3a9c` (27/11).
+Đã xong từ mốc 27/11 (chi tiết `VIEC_CON_LAI.md`, nhật ký 28/11–01/12): K99, L10, DE (W-0596), 01D (W-0597), TRUNK64 (W-0598), V10–V12, V14–V17, V45–V47 (W-0599…W-0601), W-0602…W-0605, gói bằng chứng `--extended` 8/8.
 
-| WP | Mục tiêu | Mức | Phụ thuộc | Hạn | Giờ | Trạng thái |
-|---|---|---|---|---|---:|---|
-| K99 | Kiểm sau lên `75aa3a9c` + cấu hình bắt buộc: đọc cờ và trần, health/ready/JWKS, 32 tuyến đúng mã (`do_loi_vao.py`), đặt `PlaybackCallLimitSeconds`/`DailyBudget` nếu thiếu; Toàn nhập trần trên màn M3 (T-03) | Thường (đặt cấu hình .99: Toàn duyệt) | D-m8-163 | 28/11 sáng | 3 | XONG 28/11: ngân sách ngày + 120 giây 11:13, chìa nguy hiểm 13:34, Toàn nhập trần 13:41 (1.000 cuộc / 60.000 giây), 2 bảng luật ACTIVE 14:02 |
-| E99 | Chạy lại bộ ca trên bản mới, MOCK: E01, E02, E03, E05, E06-A/B, E10, ca không nghe / sai phím / hết cửa sổ, E04, gọi lại; Toàn tự đặt 2 đơn web (E02/E03) và ký phiếu | Nguy hiểm (bật lịch trên .99, theo lượt duyệt một lần) | K99; web .99 đặt được đơn | 28/11 trong khung 08:00–21:08 | 7 | SẴN SÀNG (phiếu cũ [buoi-e07-e02-e03-e08](wp/buoi-e07-e02-e03-e08.md), [nghiem-thu-tren-99](wp/nghiem-thu-tren-99.md)) |
-| L10 | Luật gọi đầu–cuối với M3 trên .99: `IntakeMode=RULES_ALLOWED`, muối `phone_key`, nạp luật ACTIVE; M3 bật `M8_RULES` + quyền (Phúc); hết luật → hàng chờ nhân viên → xác nhận / huỷ / gọi lại | Nguy hiểm | E99; Phúc bật cờ M3 (D-lead-060) | 29/11 | 6 | MỘT PHẦN 28/11: Phúc bật nối + `M8_RULES` 14:24, m8 bật lịch 14:26 (MOCK không nghe); 0 đơn vào M8 vì M3 chặn đơn khách mới (OTP email) → chờ Phúc lên M3 `19e984c6a` |
-| DE | `dial_evidence` cho 2 tuyến GET kết quả: cột chế độ lúc quay (migration thêm cột, cho phép rỗng), đóng dấu khi bắt đầu quay, `DIALED`/`NO_DIAL_FINAL`/`UNKNOWN`, hợp đồng draft.52 (NSwag, baseline, manifest), 8 ca test; báo m34 hash mới | Nguy hiểm (migration + hợp đồng) | D-m8-164 | 29/11 | 10 + 2 cổng | **ĐẠT, ĐÃ LÊN .99 28/11 12:48** `386cd917` (draft.52 `f47bac93…`; verifier vòng 2 ĐẠT, bộ đủ xanh) ([phiếu](wp/DE-dial-evidence.md)) |
-| GIONG99 | W-0584 + W-0585 trên .99: dựng 6 cặp bank, làm nóng 3.318 cụm (đêm), bật `Variants` → Toàn nghe 0.80/1.20 trên câu có số tiền → `STORE` → kích hoạt cả bộ → đổi vùng một tỉnh; lùi bằng cờ OPTIONS | Nguy hiểm (lời nói với khách) | K99; D-m8-165 | 29/11 (làm nóng đêm 28/11) | 7 + máy | SẴN SÀNG, Toàn nghe ([checklist-go-live](wp/checklist-go-live.md) §4) |
-| H64 | Bảo trì .64 tối thứ Bảy 28/11 22:30 (đệm 29/11): preflight, `bat-log`, CDR apply/verify, đọc hạn chứng thư; RTP HOLD khi chưa có cuộc thử; chứng thư lá ARI dừng ở CSR nếu chưa rõ khoá CA | Nguy hiểm | D-m8-166; Toàn gõ sudo; Anh Tuấn nhận lịch | 28/11 | 4 | CHUẨN BỊ ([phiếu 27/11](ra-soat/2026-11-27-goi-van-hanh-64-01d-wp10-wp11.md)) |
-| VH | Vận hành: diễn tập quay lui `trien-khai.sh`, khôi phục trên schema 52 (Toàn tự làm theo phiếu), tắt khẩn lại trên bản mới, nối người nhận cảnh báo khi X-04 có | Nguy hiểm | E99 xong; X-04 | 30/11 sáng | 4 | MỘT PHẦN: diễn tập quay lui XONG 30/11 09:33 (D-m8-177, tự về `b03160b7` sau 84 giây); còn khôi phục trên schema 53, tắt khẩn trên bản mới, cảnh báo |
-| QUET | oasdiff draft.50→51 (sau DE: →52), gitleaks chế độ git, trivy ảnh `75aa3a9c`, gate-sweep, CI bấm tay một lần | Thường | — | 28/11 | 2 | SẴN SÀNG |
-| 07F | Hồ sơ phát hành: sinh lại board, dấu cho 18 dòng, sửa dòng cũ L-08/L-09 trong tracker lead, đưa 80 dòng cho Toàn đọc | Thường | DE xong (một người ghi register) | 30/11 | 3 | MỘT PHẦN ([phiếu](wp/ho-so-phat-hanh-07F.md)) |
-| 01D | Gọi số nội bộ thật qua worker + trunk MobiFone, 1–3 cuộc (phím 1/0/không bấm) cùng callback M3 | Nguy hiểm | X-01, X-07, H64 | khi MobiFone hẹn | 8–10 | **MÃ ĐẠT 28/11** (`1f82cfb9`+`b03160b7`, trunk `d50a19f2`; [WP01D](wp/M8-WP01D.md), [TRUNK64](wp/M8-TRUNK64.md)); đã lên .99 (thử TẮT) 28/11 18:46; chờ áp .64 + bật thử |
-| 08 | Đo tải: chạy lại mô phỏng 5.000 đơn trên bản hiện hành (máy Lead); đo qua nhà mạng sau 01D | Nguy hiểm | 01D cho phần nhà mạng | sau 30/11 | 4 + 6 | CHẶN phần nhà mạng ([WP08](wp/M8-WP08.md)) |
-| 02F | Lên production + bật gọi thật | Nguy hiểm | 01D, 08, X-03, cổng Nguy hiểm cuối | sau 30/11 | 12 | CHẶN ([WP02F](wp/M8-WP02F.md)) |
+| WP | Mục tiêu | Mức | Rủi ro | Phụ thuộc | Mốc | Giờ | Trạng thái |
+|---|---|---|---|---|---|---:|---|
+| WP-HS | Gói `--extended` trên `769b28a0` (bộ đủ + oasdiff + gate + chấm lại, mở verifier W-0605); cập nhật `wp/V39`; Toàn đọc 2 ĐẠT rồi 221 XEM | Thường | Thấp | — | 03/12 | 2 máy + Toàn | ĐẠT 02/12 trên `9301dbb5` (2 ĐẠT, 229 XEM, 3 thiếu giấy đã bổ sung); chờ Toàn đọc V39 (M8-069) |
+| WP-SL | Sửa so sánh chữ schema ở `dien_tap_khoi_phuc.py`; Toàn diễn tập khôi phục + tắt khẩn trên bản mới (V26); trình RPO/RTO | Thường (diễn tập: Toàn trên máy) | Thấp | Toàn 1 buổi | 05/12 | 3 + 1 | ĐẠT mã `4e5f1ab1`; chờ Toàn diễn tập (M8-068) |
+| WP-VH | `trien-khai.sh` giữ lớp phủ thử nội bộ khi lên bản (đưa `v17_sau_deploy.sh` vào repo); runbook .99 thay `production-operating-model.md`; đối soát CDR 2 cuộc; reboot .99 thử; hộp thư lead về ngoại lệ container | Thường | Trung | X-04 cho phần cảnh báo | 05/12 | 6 | ĐẠT mã `4e5f1ab1`; chờ lên .99 (M8-067) |
+| WP-GV | Mô phỏng 5.000 đơn trên bản hiện hành có đường luật `RULES_ALLOWED` + test đua N5 (nhiều tiến trình qua trần) | Nguy hiểm (trần, đua) | Trung | — (phần nhà mạng chờ X-01) | 05/12 | 6 | ĐẠT mã `cd907fac` + `f3ddfb05`; verifier ở cổng (M8-066) |
+| WP-GIONG | V43: Toàn nghe tốc độ, kích hoạt hồ sơ giọng; nghe duyệt cụm địa bàn trên `/admin/ivr/phrases` (cụm chưa duyệt hiện vẫn phát, `SpeechPhraseStore.cs:338`); V44 bộ 9 cặp nếu bỏ đề xuất hoãn | Thường | Thấp | Giờ Toàn; V44 cần máy có VieNeu | 05/12 | 2 + Toàn | CHỜ Toàn |
+| WP-M3 | Nối M3 lên 90: sau Phúc V49 + lên bản có `01fbf078b`, chạy lại E01, E05, E06-A/B, E10, không nghe, sai phím, gọi lại (V13); bấm 1 → M3 `CONFIRMED` đúng một lần; Toàn + M3 ký `wp/huong-dan-bac-90-noi-m3.md` §4; bật `dial_evidence` M3 | Thường | Trung | Phúc (V49 hạn 03/12, lên bản), m34 V14/V16/V20 | 05/12 | 4 + Toàn | CHẶN Phúc |
+| WP-BM | Bảo mật: thay chứng thư lá ARI trước ~14/12 (cần chỗ khoá CA, m8.126); đo `do_loi_vao.py` 32 tuyến mới trên .99; đọc trivy của `publish_images_fast` + quét ảnh phụ; xoay token/mật khẩu (lead + Toàn) | Nguy hiểm (chứng thư, khoá) | Trung | Toàn (khoá CA), phiên lead (token) | 12/12 | 4 | CHỜ m8.126 |
+| WP-PROD | Mở đường `prod` (khách thật): (1) callback TARGET_V1 ở `prod` (`CallbackDeliveryOptions.cs:104-117`); (2) cách đặt cờ DB `prod` bốn mắt (`FeatureFlagAdminService.cs:76-81` từ chối hết); (3) hồ sơ compose `prod` .99 (`deploy/m8/compose.yml:65,73,112,144` + `test_compose.py:337-340`); (4) duyệt lại kịch bản bởi 2 người thật cho `prod` (`ScriptContentContracts.cs:291-304` không gắn môi trường); (5) chặn số ở tổng đài (V42, m8.165); (6) cửa sổ 02F viết lại cho .99 | Nguy hiểm | Cao | m8.168, m8.169; X-01, X-03, PIA; cổng verifier | sau sóng 1 | 16–24 | CHƯA MỞ |
 
-**Tiêu chí đạt và tệp nóng** (phiếu `wp/` lập khi giao sóng; chỉ phiên chính chạy lệnh trên .99/.64, không giao subagent):
+**Tiêu chí đạt và tệp nóng** (phiếu `wp/` lập khi giao sóng; chỉ phiên chính chạy lệnh trên .99/.64):
 
 | WP | Tiêu chí đạt | Phạm vi ghi · tệp nóng |
 |---|---|---|
-| K99 | Log đọc cờ + trần; 32 tuyến draft.51 đúng mã 401/403/2xx; trần hiển thị trên màn M3; `checklist-go-live` mục 9–14 tick | `ra-soat/` (không vào git), `du-lieu/*/appsettings.json` trên .99 qua `dat-cau-hinh.sh` có sao lưu |
-| E99 | Mỗi ca có tương quan M3 → task → job → callback, `doi_soat_m3.py` KHỚP; lịch trả về TẮT, worker về sha cũ, hàng đợi như trước; phiếu Toàn ký cho E02/E03 | `docs/evidence/W-05xx/` (bằng chứng mới), kịch bản `ra-soat/kich-ban-99-*` |
-| L10 | Ba nhánh hàng chờ nhân viên chạy thật MOCK; chế độ v4 cũ vẫn chạy khi tắt cờ | cấu hình .99 (M8 phiên m8, M3 Phúc) |
-| DE | Bốn tổ hợp M3 đòi (quay rồi không bắt máy, lỗi trước/sau quay, thu hồi, gọi lại, dữ liệu cũ thiếu chế độ, đổi chế độ sau quay) có test; hash draft.52 báo m34 một lần; verifier một vòng | **nóng:** migration + `IvrDbContextModelSnapshot.cs`, `specs/api/openapi/ivr-order-confirmation.v1.yaml`, NSwag, `PostgresSchedulerStore.cs`, `TaskResultReadService.cs`, `work-register.md` |
-| GIONG99 | `bank-check` đạt 9 cặp; readiness 100%; một cuộc MOCK ghi đúng `voice_speaking_rate` và giọng vùng; Toàn ghi đạt sau khi nghe | `deploy/tts/`, cấu hình .99; ghim bank mới |
-| H64 | Biên bản từng phần GO/HOÃN; `verify` PASS sau thay đổi; 0 kênh trước/sau | `ra-soat/kich-ban-64-bao-tri/` |
-| VH | Quay lui và quay về bản cũ có health 200; khôi phục khớp bảng + 52 migration; RTO ghi lại | `docs/evidence/`, `deploy/backup/` chỉ đọc |
-| QUET | oasdiff không breaking ngoài danh sách đã duyệt; gitleaks 0 mới; trivy 0 HIGH/CRITICAL | chỉ đọc |
+| WP-HS | `ACCEPTANCE_EVIDENCE_COLLECTED` trên `769b28a0`; `acceptance-batches` 0 KHÔNG ĐẠT, 0 CHƯA KIỂM; `wp/V39` sinh lại | `_wt/_luu/`, `modules/m8/wp/V39-danh-sach-nghiem-thu.md`; repo chỉ đọc (`@bo-kiem-du`) |
+| WP-SL | Công cụ diễn tập báo KHỚP trên 53 migration; Toàn ghi RTO; tắt khẩn chặn cuộc kế tiếp trên bản mới | `deploy/backup/dien-tap/*`, `docs/evidence/W-06xx/` |
+| WP-VH | Lên bản lại không mất lớp phủ (test); runbook mới qua `document-links`; CDR khớp 2 cuộc | `deploy/m8/trien-khai.sh`, `deploy/m8/noi-m3/*`, `deploy/m8/README.md`, `docs/operations/` |
+| WP-GV | Báo cáo 5.000 đơn ở D-m8-106 có ca luật; test đua đỏ khi bỏ khoá | `tools/capacity-sim/*`, `tests/Ivr.IntegrationTests/Scheduling/*`, `docs/reports/` |
+| WP-GIONG | Hồ sơ giọng ACTIVE; Toàn ghi đạt sau nghe; số cụm REVIEWED | cấu hình .99 qua API M8, `modules/m8/wp/` |
+| WP-M3 | Mỗi ca có tương quan M3 → task → job → callback, `doi_soat_m3.py` KHỚP; phiếu ký | `ra-soat/` (không vào git), `modules/m8/wp/K99-E99-tren-99.md` |
+| WP-BM | `ra-soat/kich-ban-64-bao-tri/kiem-han-chung-thu-tu-99.sh` hạn mới; 32 tuyến đúng mã; trivy 0 HIGH/CRITICAL | `.64` `/opt/ivr/input/ari-tls-*`, `.99` `du-lieu/ari/tls`, `ra-soat/` |
+| WP-PROD | Verifier độc lập ĐẠT; bật `prod` với danh sách số mở dần mà số ngoài danh sách vẫn `NO_DIAL_FINAL`; lùi về `pilot` một lệnh | `src/Ivr.Infrastructure/{Callbacks,FeatureFlags,Telephony}/*`, `src/Ivr.Ops/*`, `deploy/m8/compose*.yml`, `deploy/m8/tests/*`, `deploy/rollouts/` |
 
-> **Đổi 27/11 21:3x (D-m34-135, phiên m34 chuyển; m8 đồng ý thứ tự):** nối M3 → M8 trên .99 tắt tới lượt LUOT-99 của Phúc chiều 28/11, rồi M3 bật cùng `M8_RULES` cho 24/7 và Giờ Vàng, M8 vẫn MOCK và đơn lạ phải "không nghe" để rơi về hàng chờ nhân viên. Sáng 28/11: K99 + (a) chế độ luật + muối + (c) `"*"` = không nghe, lịch tắt; Toàn soạn 2 bảng luật, Phúc duyệt. Chiều: (e) bật lịch ngay sau Phúc, E99 chạy ở chế độ luật và gộp L10. (a)(c)(e) chờ m8.160.
+Kiểm chéo: mỗi hạng mục lõi dưới 90 có WP (lõi: WP-HS + WP-M3; nối M3: WP-M3; tổng đài: WP-PROD + X-01; giọng: WP-GIONG + X-03; Giờ Vàng: WP-GV; cài máy: WP-VH; sao lưu: WP-SL; hồ sơ: WP-HS). Sóng 1 không chung tệp nóng: WP-HS (chỉ đọc repo), WP-SL (`deploy/backup/`), WP-VH (`deploy/m8/`), WP-GV (`tools/capacity-sim`, test Scheduling). WP-PROD đụng `deploy/m8/compose*.yml` như WP-VH nên để sóng 2. Ước lượng sóng 1 ≈ 17 giờ máy/coder + 3 buổi của Toàn: một làn phiên chính + 2 coder trong 3–4 ngày là thực tế.
 
-## Sóng và đường găng tới 30/11
+## Sóng và đường găng
 
-Ba làn, không chung tệp nóng: **L1 code** (DE, agent coder trong checkout `main`, khai khoá `tools/khoa_tep.py`); **L2 máy** (K99 → E99 → L10 → GIONG99 → VH, phiên chính, tuần tự, Toàn duyệt theo chuỗi); **L3 sổ/quét** (QUET ngay, 07F sau DE vì chung `work-register.md`).
-
-| Sóng | Khi | L1 | L2 (.99/.64) | L3 |
-|---|---|---|---|---|
-| 1 | 27/11 tối – 28/11 | DE (mã + test + draft.52) | 28/11 08:30 K99 → E99 (Toàn đặt 2 đơn); 22:30 H64; đêm làm nóng cụm (GIONG99 bước đầu) | QUET |
-| 2 | 29/11 – 30/11 sáng | DE: cổng verifier, báo m34 ghim | L10 (cần Phúc) → GIONG99 nghe + bật → VH | 07F, chấm lại % |
-
-| Mốc | Ngày | Cần có | Trạng thái |
-|---|---|---|---|
-| Kiểm bản mới trên .99 | 28/11 trưa | K99 + E99 đạt | Duyệt (D-m8-163) |
-| Toàn nghiệm thu nối M3 | 28/11 tối | Toàn tự đặt E02/E03, ký | Lần 16/11 không có đơn (web chưa đặt); đặt lại |
-| Luật gọi + giọng chạy thật MOCK | 29/11 | L10, GIONG99 | Cần Phúc + Toàn nghe |
-| Bản tối thiểu 30/11 | 30/11 | MOCK đầu–cuối trên bản hiện hành, trần đặt, quay lui đã thử | Khả thi nếu L2 bắt đầu sáng 28/11 |
-| Gọi khách thật | 30/11 | X-01 + 01D + X-03 + 02F | Không kịp nếu MobiFone chưa hẹn trước 29/11 |
-
-Kiểm chéo: 8/8 hạng mục dưới 90 có WP hoặc lý do (lõi: E99, L10; nối M3: E99, DE; tổng đài: H64, 01D; giọng: GIONG99; Giờ Vàng: 08, phần nhà mạng chặn ngoài; cài máy: K99, VH; sao lưu: VH; hồ sơ: 07F). Tệp nóng: chỉ DE ghi migration/hợp đồng; 07F ghi register sau DE; làn máy một người. Ước lượng: L1 12 giờ (vừa), L2 27 giờ máy + người trong ~2,5 ngày, phần lớn trong khung gọi 08:00–21:08 và cần Toàn có mặt ⇒ **nút thắt là giờ của Toàn và Phúc, không phải giờ code**; nếu thiếu thì bỏ GIONG99 trước, giữ K99 + E99 + VH.
+- **Sóng 1 (02–05/12, không chờ ngoài):** WP-HS → WP-SL, WP-VH, WP-GV song song; WP-GIONG theo giờ Toàn; WP-M3 khi Phúc lên bản.
+- **Sóng 2 (sau m8.168/m8.169):** WP-PROD (Nguy hiểm, verifier) + WP-BM (chứng thư trước ~14/12).
+- **Đường găng tới gọi khách thật:** X-01 MobiFone xác nhận kênh/cước → WP-PROD → pháp lý (X-03, PIA, DF-03) → cổng Nguy hiểm cuối → Toàn quyết `REAL_CUSTOMER_CALL_ALLOWED`. Phần mềm không gỡ được các mắt ngoài.
 
 ## Việc ngoài code (phiên `lead` gom về `modules/lead/VIEC_NGOAI.md`)
 
 | Việc | Ai gỡ | Cần trước | Trạng thái (chỉ "đã" khi có bằng chứng) |
 |---|---|---|---|
-| X-01 MobiFone hẹn gọi thử qua trunk, đầu mối, nguồn SIP/RTP sau NAT, xác nhận kênh/cước/chặn quốc tế | Toàn | 28/11 | Chưa thấy đã hẹn; Sheet M8-005 chặn từ 14/11; hạn 24/11 đã qua |
-| X-03 Pháp lý VieNeu (`MODELS.lock`), kho artifact | chú Dũng ký (D-m8-117); Chú cấp kho | trước bật production | `PENDING_SEP_SIGNATURE`; lời "tôi ký nè" 27/11 của Toàn chưa đủ uỷ quyền; không chặn máy thử |
-| Lời thoại 3 miền + 455 tên | Chú (Toàn gửi) | trước bật production | Chưa thấy kết quả; tính năng tự chọn giọng không thay cổng này |
-| X-07 Số nội bộ thật cho 01D | Toàn | trước 01D | Chưa |
-| X-04 Kênh nhận cảnh báo + người trực | Toàn | trước bật thật | Người trực = Toàn (m8.85); kênh chưa chọn |
-| X-05 Xoay token Sheet cũ (6 repo), đổi mật khẩu sudo đã lộ, khoá CA ARI | Toàn + phiên lead | 28/11 | Chưa thấy bằng chứng; custody .99 xong 17/11 |
-| X-09 Khung bảo trì .64 28/11 22:30 + sudo | Toàn, Anh Tuấn | 28/11 | Phiếu soạn 27/11; chưa thấy Anh Tuấn nhận lịch |
-| Phúc bật `M8_RULES` + quyền `IVR.RULE.*` trên .99 | Phúc (Toàn nhắn) | 29/11 | XONG 28/11 14:24 (Toàn nhắn, Phúc bật) |
-| m34 ghim draft.52 sau DE | Toàn/phiên m34 | 29/11 | XONG PHẦN MÃ 30/11 09:21: `bcf862b5b` (dev = toandeptrai `34c192fb7`), ghim f47bac93…, IvrContractPinTest 8/8; chưa lên .99 (Phúc lên cùng bản mới) |
-| Anh Tuấn chụp `/data` ngoài máy; bàn giao máy thử (D-lead-065) | Anh Tuấn | 28/11 | Mở |
-| X-02 Giấy định danh (ngoại mạng) | đơn vị dịch vụ | không chặn 30/11 | Không có ngày |
-| X-08 Token GitLab `api` cho CI đêm | Toàn | — | Chưa; không có CI định kỳ |
-| Protected environment GitLab | Toàn | — | Chưa (cần Premium hoặc chấp nhận cách thay) |
+| X-01 MobiFone xác nhận kênh (400 cuộc/10 s/IP, D-m8-106), CPS, cước 6+1, chặn quốc tế, loại tổng đài 3CL/3CB | Toàn | trước WP-PROD | Gọi thật nội mạng đã chạy 01/12; chưa có xác nhận giấy (V32, hạn 24/11 đã qua) |
+| X-02 Giấy định danh (ngoại mạng) | đơn vị dịch vụ | trước gọi khách ngoài MobiFone | Hồ sơ 31/10, chưa có ngày (V33) |
+| X-03 Pháp lý VieNeu (`MODELS.lock` PENDING_SEP_SIGNATURE) + kho artifact | chú Dũng ký (D-m8-117); Chú cấp kho | trước bật `prod` | Chưa |
+| PIA (`pia.md` DRAFT_UNSIGNED), DF-03, lưu giữ dữ liệu | Legal/Privacy (Toàn chỉ định) | trước bật `prod` | Chưa có người và ngày |
+| Phúc: V49 ảnh tồn kho 19 SKU; lên bản có `01fbf078b`; gán `ORDER.IVR_HOLD.STAFF_OVERRIDE` (m34 V14); gỡ OTP 50 + dòng số thử khi xong đợt | Phúc (Toàn nhắn) | 03/12 | V49 Toàn đã nhắn 01/12 |
+| m34 V20 ký hợp đồng draft.52 | Toàn + m34 | 05/12 | Chưa |
+| X-04 Kênh nhận cảnh báo + người trực (V27) | Toàn | 03/12 | Người trực = Toàn; kênh chưa chọn |
+| X-05 Xoay token Sheet 6 repo, đổi mật khẩu sudo đã lộ (V35); chỗ khoá CA ARI (m8.126) | phiên lead + Toàn | 05/12; chứng thư trước ~14/12 | Chưa thấy bằng chứng |
+| Anh Tuấn: sao lưu `/data` ngoài máy (V36); bàn giao máy thử (D-lead-065) | Anh Tuấn | 05/12 | Mở |
+| X-08 Token GitLab `api` cho CI đêm | Toàn | — | Chưa |
 
-## Không kịp 30/11 + bản tối thiểu 30/11
+## Không kịp + bản đang chạy
 
-- **Không kịp 30/11:** gọi khách thật (thiếu cuộc thử MobiFone qua worker, pháp lý giọng, lời thoại Chú duyệt, 01D, đo tải qua nhà mạng, production 02F); ngoại mạng; xoay chứng thư ARI (hạn ~14/12, khoá CA chưa rõ); mọi chữ ký gate phát hành.
-- **Bản tối thiểu 30/11 (MOCK, `REAL_CUSTOMER_CALL_ALLOWED=NO`):** trên .99 bản hiện hành, đơn M3 thật → M8 → gọi MOCK (phím 1, phím 0, không nghe, hết cửa sổ) → callback → M3 đổi trạng thái đúng một lần; trần cuộc/ngày đã nhập; Toàn tự đặt đơn và ký phiếu E02/E03; quay lui và khôi phục đã diễn tập. Luật gọi và giọng mới là phần thêm nếu Phúc và Toàn kịp.
+- **Chưa có ngày:** gọi khách thật (WP-PROD + X-01 + X-03 + PIA), ngoại mạng (X-02), đo tải qua nhà mạng, nghiệm thu 100%.
+- **Bản đang chạy (01/12, dev/test):** đơn M3 trên .99 tới số trong danh sách thử → M8 gọi thật qua MobiFone → phím 1/0/không nghe → kết quả về M3; số khác không quay, về hàng chờ nhân viên; dừng bằng một lệnh (`~/v17_ngat.py bat`).
 
 ## Rủi ro lớn nhất
 
-1. **Hạn 30/11 gọi khách thật trượt vì việc ngoài**: MobiFone chưa hẹn, pháp lý chưa ký; phần mềm không gỡ được. Cách giảm: chốt với Toàn ngay rằng 30/11 = MOCK, gọi thật là mốc riêng sau khi có cuộc thử.
-2. **Bản mới trên .99 chưa chạy ca nào** (52 commit từ lần chạy ca gần nhất, gồm luật gọi, giọng, tỉnh–vùng): có thể lộ lỗi khi chạy thật MOCK. Cách giảm: K99 + E99 ngay sáng 28/11, trước mọi việc bật cờ.
-3. **Giờ Toàn và Phúc** là nút thắt của làn máy (duyệt ghi .99, đặt đơn, nghe giọng, sudo .64, bật cờ M3). Lần 16/11 cả buổi E dời vì không có đơn. Cách giảm: duyệt một lần cho cả chuỗi K99 → E99, soạn sẵn kịch bản, hẹn giờ cụ thể.
+1. **Đường `prod` cần mã mới ở vùng Nguy hiểm** (callback, cờ, compose, duyệt lại): 16–24 giờ + verifier, rồi vẫn chờ MobiFone và pháp lý. Cách giảm: chốt m8.168/m8.169 sớm, làm WP-PROD ngay sau sóng 1, giữ `pilot` làm đường lùi.
+2. **M3 chưa tự xác nhận đơn khi khách bấm 1** (ảnh tồn kho WMS hết hạn là lại UNKNOWN). Cách giảm: Phúc V49 + bản `01fbf078b` (bấm 1 mà không kiểm được hàng → hàng chờ nhân viên ngay); m34 làm nguồn tồn tự làm mới.
+3. **Việc ngoài không có ngày** (MobiFone, định danh, pháp lý) và **giờ của Toàn/Phúc** là nút thắt. Cách giảm: gom các buổi của Toàn (nghe giọng, diễn tập, ký phiếu) vào một buổi; nhắn Phúc một lần đủ việc.
 
-## Câu đã chốt 27/11 19:4x ("ok 155-159", D-m8-163…167)
+## Câu cần Lead quyết (xem trả lời trong chat 01/12)
 
-- **m8.155** Cho phiên m8 chạy K99 + E99 trên .99 từ 08:30 thứ Bảy 28/11 (đọc cờ, đặt trần/cấu hình bắt buộc có sao lưu, bật lịch MOCK theo lượt, chạy bộ ca, trả lại), duyệt một lần cho cả chuỗi; Toàn tự đặt 2 đơn web. Đề xuất: **có**.
-- **m8.156** `dial_evidence` (draft.52, M3 ghim lại): **A** làm ngay ở làn code (đề xuất) / B sau 30/11.
-- **m8.157** Bật giọng mới (bank, `Variants`, `STORE`) trên .99 coi là máy thử theo D-lead-065, pháp lý chỉ chặn production: **A** có (đề xuất) / B chờ máy thử của Anh Tuấn.
-- **m8.158** Bảo trì .64 tối 28/11 22:30 (m8.123): preflight + log + CDR, RTP hoãn, chứng thư dừng ở CSR. Đề xuất: **có**, Toàn báo Anh Tuấn.
-- **m8.159** 30/11 là bản MOCK; gọi khách thật thành mốc riêng sau cuộc thử MobiFone. Đề xuất: **có**, Toàn hẹn MobiFone trong tuần sau.
-
-Câu cũ còn mở (giữ mặc định ở KE_HOACH §6): m8.124–126, m8.138–140, m8.142–144.
+- m8.168 Mở `prod` theo cách nào: (A) danh sách số mở dần ở `prod` (an toàn, đề xuất) hay (B) `PRODUCTION_CALL_OPEN`; ai là người duyệt thứ hai cho kịch bản/pháp lý.
+- m8.169 Đặt cờ DB `prod`: (A) thêm lệnh `Ivr.Ops` bốn mắt có test (đề xuất) hay (B) SQL tay có biên bản.
+- m8.165 (còn mở) V42 chặn số ở tổng đài trước khi gọi khách thật: làm theo đề xuất A.
+- m8.170 Sửa `gate-status.mjs` để ghi được nấc 1 khi đủ điều kiện: có (đề xuất) / không.

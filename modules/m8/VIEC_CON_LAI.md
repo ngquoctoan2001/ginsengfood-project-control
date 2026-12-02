@@ -8,9 +8,10 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 
 ## Bước kế tiếp đề xuất
 
-1. **V10** (Toàn nhắn Phúc lên bản M3 mới) và **V14** (Toàn nhắn Anh Tuấn kiểm router): hai việc này đang chặn mọi việc sau. Mốc 30/11 chỉ còn thiếu đơn đi trọn vòng (V11), và V11 chờ V10.
-2. m8 không còn việc tự làm ngay trong bảng: các việc còn lại chờ Toàn (V41, V42/m8.165, V27, V28, V25 nghe giọng, V26 khôi phục), Phúc (V10), Anh Tuấn (V14) hoặc nối tiếp sau các việc đó.
-3. Phúc lên xong → **V11** Toàn đặt 2 đơn thử, m8 kiểm trọn vòng → **V13** chạy lại bộ tình huống.
+1. **Sóng 1 xong 02/12 03:59** (`/song`, phiếu `wp/WP-GV.md`, `WP-VH.md`, `WP-SL.md`, `WP-HS.md`): 8 commit ivr local chưa push (W-0606…W-0610), bộ đủ `9301dbb5` xanh, M8 73%. Việc kế: Toàn cho **push** (m8 chạy gitleaks + pre-push-scan trước) và chọn có lên .99 không (kèm `LOP_PHU`).
+2. **V17 lượt bấm 1** với người giữ số thử MobiFone (hẹn 02/12, Toàn nhắn trước).
+3. **Buổi Toàn ngồi máy:** V26 diễn tập khôi phục + tắt khẩn (công cụ đã hết LỆCH giả, W-0606), đối soát CDR 2 cuộc 01/12 (sudo .64), V43 nghe tốc độ, đọc V39 (2 ĐẠT, 229 XEM).
+4. Sóng 2 sau khi Toàn trả lời m8.168/m8.169: WP-PROD (đường `prod`, Nguy hiểm) + WP-BM (chứng thư ARI trước ~14/12); verifier cổng cho W-0608.
 
 ## Bảng trạng thái
 
@@ -47,7 +48,7 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 | V15 | Bật đường dây MobiFone trên máy tổng đài + bảo trì (ghi cước tổng đài, bật nhật ký) | Gọi thật | Toàn gõ sudo, m8 soạn | 01/12 | **XONG** 01/12 ~13:15 | — | Release .64 `67ca3fb2` verify PASS: endpoint `l35-mobifone-test`, `carrier_configured=true`, UFW SIP (luật D-m8-137) + RTP 10000:10999/udp chỉ từ 42.1.66.131, CDR tối giản bật, `REAL_CUSTOMER_CALL_ALLOWED=NO`. Trên đường: W-0602 `3b9cce55` (bỏ luật calico), Toàn thu 10050 Zabbix về TCP, W-0603 `fe0710f0` (tên backend CDR Asterisk 22), rollback → apply. Lùi: chép lại `settings-0112-truoc-trunk.json` rồi `apply` (hoặc `rollback`) |
 | V16 | Bật chế độ gọi thử nội bộ trên .99 | Gọi thật | m8, Toàn duyệt | 01/12 | **XONG** 01/12 13:36 | — | D-m8-181 duyệt kịch bản; W-0604 `a7a85cad` lớp phủ cho api tệp riêng; trên .99: `du-lieu/worker/thu-noi-bo.env` + `du-lieu/api/thu-noi-bo.env` (600, thêm mã duyệt câu nói cho api), khoá dấu mới, danh sách 1 số MobiFone (băm `005E8B16…`), 3 hàng duyệt cổng pilot + FEATURE_FLAG_CHANGE (Toàn); api lên lớp phủ trước rồi đổi cờ pilot rev 1 PRODUCTION_REAL/TARGET_V1/VENDOR/gh-247-prod-v4, ngắt quay số BẬT; worker + phrase-tts lớp phủ, lịch TẮT, kênh `SIM-INTERNAL-PILOT-001`. Nợ: hướng dẫn ghi đổi cờ trước lớp phủ (sai thứ tự) và api cần cả mã duyệt câu nói → sửa thu-noi-bo.md/test |
 | V17 | Lượt gọi thật vào số thử MobiFone (bấm 1 / bấm 0) | Gọi thật | m8 (D-m8-183: đặt đơn là gọi) | 01/12 | **XONG** 01/12 16:15 | — | Bấm 0: đơn 610 15:57 → `IVR_CUSTOMER_CANCELLED` → M3 `ACCEPTED` (huỷ). Bấm 1: số thứ hai (người nhà Toàn, MobiFone) đơn 611 16:15:12 → quay 16:15:15, nghe 16:15:27, phím `1` → `IVR_CONFIRMED` 16:15:54 → callback 200 nhưng M3 trả `REVIEW_REQUIRED` (xác nhận vẫn ACCEPTED, chưa có effect) — phía M3 cần xem (nghi kiểm tồn/ops-core `OPS_CORE_LEDGER_NOT_PASSED`). Đường M8 + trunk + router chạy trọn cả hai phím. Lượt bấm 1 với số MobiFone thử đầu (hẹn 02/12) không còn bắt buộc |
-| V26 | Vận hành: khôi phục dữ liệu trên bản mới, tắt khẩn thử lại trên bản mới | Vận hành | m8, Toàn | 03/12 | CHƯA LÀM | — | Gói VH |
+| V26 | Vận hành: khôi phục dữ liệu trên bản mới, tắt khẩn thử lại trên bản mới | Vận hành | m8, Toàn | 03/12 | CHƯA LÀM | — | Gói VH. 02/12: công cụ diễn tập hết báo LỆCH giả vì CHECK ARRAY (W-0606 `4e5f1ab1`, WP-SL); còn Toàn chạy trên .99 + duyệt RPO/RTO |
 | V27 | Kênh nhận cảnh báo (người trực = Toàn) | Vận hành | Toàn chọn | 03/12 | CHƯA LÀM | — | X-04 |
 | V28 | Lịch kiểm tự động hằng đêm | Vận hành | Toàn cấp khoá GitLab, m8 tạo lịch | 03/12 | CHỜ | — | X-08 |
 | V31 | Phía M3: khách tự huỷ đơn, phiếu nghiệm thu trên .99, bảng "Điều kiện gửi đơn" (đang tắt) | Nối M3 | m34, Phúc | 05/12 | CHƯA LÀM | V10 | Việc của m34 |
