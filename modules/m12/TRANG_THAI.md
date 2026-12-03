@@ -1,6 +1,6 @@
 # Trạng thái: m12
 
-Cập nhật 03/12/2026 07:4x (giờ VN). Phiên M1–M2 Operational Core. Quyết định tới **D-m12-178**. Sẵn sàng **48%**, chạy thật 30/11 **ĐỎ (trễ)** —
+Cập nhật 03/12/2026 07:4x (giờ VN). Phiên M1–M2 Operational Core. Quyết định tới **D-m12-179**. Sẵn sàng **48%**, chạy thật 30/11 **ĐỎ (trễ)** —
 chi tiết, gói việc và đường găng ở [SAN_SANG.md](SAN_SANG.md) (dựng lại 01/12 bằng `/ke-hoach`).
 
 ## Đang chạy ở đâu
@@ -24,6 +24,11 @@ chi tiết, gói việc và đường găng ở [SAN_SANG.md](SAN_SANG.md) (dự
 - **Phúc:** trả lời nhận trực tới 07/12 + gửi mail nhận cảnh báo (m12 thêm vào tệp người nhận) + lên compose M3 có IP cố định.
 - **Chú Dũng đã trả lời (03/12, D-m12-174…178):** hộp 4 gói, thùng 10 hộp + màn cấu hình; 9 mặc định + 7 ngày giữ nguyên; phiếu BD/VS dãy số riêng,
   màn danh mục thiết bị, Sang ghi xử lý; tập huấn khi xong. Nguyên tắc chung: số có thể đổi phải có màn cấu hình (D-m12-177). Đang khảo sát mã để code.
+- **Webhook M12 → M3 (D-m12-179):** compose ghim `ginsengfood.vn` → .98 `672da6ab6` (chưa push) đã chép lên `.99` (chưa tạo lại API; lùi
+  `compose.yml.truoc-webhook-m3-20261203T013900Z`); khoá để sẵn `/data/ginsengfood-ops-core/ban-giao/`. Chờ Phúc cài khoá M3 + up be ⇒ m12 đổi
+  `M12_OUTBOX_WEBHOOK_URL` + tạo lại API + bắn thử. Tin Phúc [ra-soat/2026-12-03-tin-phuc-webhook.md](ra-soat/2026-12-03-tin-phuc-webhook.md) đã gửi 03/12.
+- **Đang code (2 coder):** WP-TB2 danh mục thiết bị + mã phiếu BD/VS riêng + Sang ghi xử lý (phân quyền ⇒ verifier trước khi lên .99);
+  WP-CFG2 seed thùng 10 không ghi đè số sửa trên UI + op_config số mẻ tối đa, dung sai mặc định. fork-3 đổi 19 thùng 6→10 trên màn Thương phẩm.
 - **Allowlist `/v1`:** đang cả dải `172.24.2.0/24`; Phúc lên compose M3 có IP cố định (`8dc39db70`) → báo IP → m12 đổi sang `/32`
   (sửa `.env` `.99`, cần Toàn nói lúc đó), tạo lại API, kiểm M3 200; 403 thì trả `/24`.
 

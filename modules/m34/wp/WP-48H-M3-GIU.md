@@ -24,3 +24,7 @@ Verifier độc lập ĐẠT (HEAD `9649794ad` không đổi suốt lượt): un
 ## Verifier lượt 2 (02/12 16:xx)
 
 M3-252 `e9c51a479`: CẦN SỬA 1 lỗi trung bình — dòng RESERVED có dấu `TOTAL_HOLD_CEILING` còn hạn vẫn bị gửi gia hạn, `LIMIT_REACHED` ghi đè dấu, qua mốc cắt bị giữ lại bằng khoá mới (gốc từ `63343332e`). Sửa `e42f78965`: không hỏi lại dòng đã chạm trần còn hạn. 1503/0 (lượt 2) + 1249/0 sau sửa; đột biến 6/6 + 1. V57 `7979b0ed6` ĐẠT. Nợ nhẹ còn: (1) hàng chờ M8_RULES dừng khi trạng thái OUT_OF_STOCK (dòng REFUSED) — chỉ ENDED mới gia hạn dòng sống; (2) keeper không log CAPPED khi đơn có dòng mất + dòng bị cắt, gần mốc cắt gọi kho mỗi 60 s; (3) LEGACY ghi `null` vào `last_error_code`; (4) nginx cho thân 13 MB tới `/spx` (be 413 sau khi đọc hết); (5) SPX không kiểm tuổi timestamp.
+
+## Nợ nhẹ lượt 2 — xử lý 03/12 (`df6e59708`, Sheet M3-254)
+
+(1) SỬA: hàng chờ M8_RULES có dòng hết hàng vẫn giữ dòng sống, hỏi lại trước khi dòng sống hết hạn (tối đa 1 giờ). (2) SỬA: hàng chờ + keeper hỏi kho cách nhau tối thiểu 5 phút. (3) ĐÃ HẾT từ `e42f78965`. (4) SỬA: nginx `/spx` chỉ POST, thân ≤ 64 KiB. (5) GIỮ NGUYÊN: SPX phát lại chỉ lặp sự kiện đã xử lý trùng; SPX không công bố cách gửi lại nên chặn theo tuổi có thể làm rơi tin thật. 580/0 không Postgres, 2 ca mới đột biến đỏ. Chưa chạy lại Postgres, chưa verifier lại (thay đổi nhỏ trên gói đã ĐẠT).

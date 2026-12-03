@@ -1,4 +1,4 @@
-# Tin nháp Toàn gửi Phúc · 03/12/2026 (CHƯA GỬI) — bật webhook M12 → M3 trên .99
+# Tin nháp Toàn gửi Phúc · 03/12/2026 (ĐÃ GỬI 03/12, Toàn báo) — bật webhook M12 → M3 trên .99
 
 Căn cứ: Toàn chốt "bật hết cờ để test" (D-m34-171, phiên m34); m34 báo bên nhận NM3-51a đã có trên `.99`, chỉ thiếu khoá (trả 503);
 đọc 03/12 từ container API M12: URL webhook hiện là chỗ hứng `https://ops.ginsengfood.vn/hooks/m3-sink`, từ container gọi được

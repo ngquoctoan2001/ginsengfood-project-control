@@ -1,13 +1,13 @@
 # M7 — Theo dõi việc còn lại
 
-Cập nhật: **03/12/2026 07:5x** (đồng hồ máy) · phiên m7 (máy Lead [649e6e]) · sau sóng 1 (01/12). M7 sẵn sàng 54% (`SAN_SANG.md`, chấm 30/11, trước sóng 1).
+Cập nhật: **03/12/2026 09:3x** (đồng hồ máy) · phiên m7 (máy Lead [649e6e]) · sau sóng 1 (01/12). M7 sẵn sàng 54% (`SAN_SANG.md`, chấm 30/11, trước sóng 1).
 Luật tệp: việc **mở ở trên**, chia nhóm A (m7 làm được ngay) → B (chờ Toàn) → C (chờ người khác, việc ngoài) → D (chặn bởi việc khác), trong nhóm xếp theo ưu tiên;
 việc **xong xuống cuối**, mỗi việc một dòng. Mỗi lượt phiên m7 trả lời đều nhắc tệp này và đề xuất việc kế tiếp. Mã mới lấy số kế tiếp (từ C40). Câu hỏi mới cho Toàn từ m7.319 (m7.316–318 đã trả lời).
 Repo công khai: không ghi số điện thoại, email, mật khẩu vào tệp này.
 
 ## Bước kế tiếp đề xuất
 
-1. **Đang sửa (C37, 07:5x 03/12):** phiên .63 `FLOW-DANGNHAP` (`~/m7-drive/p-FLOW-DANGNHAP-0312.txt`): worker ghi chẩn đoán khi gặp trang đăng nhập (host + path, tiêu đề đã che, khung cửa sổ, chuỗi điều hướng; không chụp, không cookie/email), Chrome của Flow `--lang=vi` + `vi-VN`, cửa sổ đặt 0,0 vừa màn hình. Lý do: 4 lần kiểm (02/12 14:53 → 03/12 07:44) Chrome của worker đều dừng ở accounts.google.com, trong khi Chrome thường cùng hồ sơ vào được Flow; Toàn xem noVNC lúc worker kiểm chỉ thấy màn hình đen. Xong: cài gói worker, kiểm phiên, đọc dòng chẩn đoán. 0 tín dụng tới giờ.
+1. **Đang sửa (C37, 09:3x 03/12):** clip Flow đầu tiên đã qua đăng nhập + tạo dự án, kẹt ở bảng cài đặt trong dự án (`UiChanged`, nghi `settings_button`), **0 tín dụng**. Đã gỡ: phiên Chrome worker vốn đã đăng nhập (Toàn xem noVNC; màn đen là do bảo vệ màn hình của Xvfb), nút tài khoản + huy hiệu PRO nằm trong khung ogs.google.com nên `flow.ui_map` v5 dùng chữ "Dự án mới" làm dấu hiệu đăng nhập/PRO; `--lang=vi` (`972a44c`). Đang chạy phiên .63 `FLOW-DOGIAODIEN`: ghi tên khoá trượt + bộ khung trang + ảnh đã che mỗi lần UiChanged, bản đồ mặc định theo v5, migration seed bản đồ khi đang `{}`. Xong: cài gói, chạy lại clip 1, sửa bộ chọn bằng cài đặt.
 2. Xong lượt: xem kết quả (giữ mặt, nối cảnh, tín dụng thật), rồi chạy SV-20261201-006 (người kể) và một lượt kiểu Thành phần để so (C37).
 3. Sửa nhỏ sau đó (C40): compose dev chưa truyền `M7_VIDEO__ENABLEDADAPTERS` vào container nên chọn Muse trên giao diện chưa có tác dụng; hạn mức tuần .63 ~80% → làm gọn.
 
@@ -44,7 +44,7 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu vào tệp
 
 | Mã | Việc | Chờ | Ghi chú |
 |---|---|---|---|
-| C37 | P6 chạy thật: SV-20261201-007 FRAMES rồi INGREDIENTS ở 360p, SV-20261201-006, một lượt 720p | — | **ĐANG SỬA** phiên .63 FLOW-DANGNHAP (chẩn đoán trang đăng nhập, `--lang=vi`, cửa sổ thấy được); Chrome worker vẫn ra trang Google sau đăng nhập lại 15:00, noVNC đen lúc kiểm; lượt `01a235bd` (lần 4) chờ đăng nhập ở clip 1; lần 3 hỏng vì `flow.ui_map` trống; tới giờ 0 tín dụng |
+| C37 | P6 chạy thật: SV-20261201-007 FRAMES rồi INGREDIENTS ở 360p, SV-20261201-006, một lượt 720p | — | **ĐANG SỬA** phiên .63 FLOW-DOGIAODIEN (ghi khoá trượt + bộ khung trang); lượt 6 `01a239b7` qua đăng nhập + tạo dự án, trượt ở bảng cài đặt; lượt `01a235bd` (lần 4) chờ đăng nhập ở clip 1; lần 3 hỏng vì `flow.ui_map` trống; tới giờ 0 tín dụng |
 | C40 | Migration `_L10_FlowAdapter` seed `flow.ui_map` = `{}` thay vì bản `deploy/worker-ubuntu/flow-ui-map.default.json` (máy mới sẽ hỏng y như lần 3; .63 đã nạp tay qua EP-177); compose dev truyền `M7_VIDEO__ENABLEDADAPTERS` vào api + worker (hiện trống nên chỉ `M7_ADAPTERS__VIDEO=flow-browser` có tác dụng; chọn Muse ở Cấu hình › Nhà cung cấp clip chưa đổi được); bổ sung `accounts.google.com.vn`, `accounts.youtube.com` vào bộ lọc nếu phiên đăng nhập Flow bị rớt | sau C37 | Sửa nhỏ một phiên .63; bộ lọc cần sudo Toàn |
 | C03 | Chạy lại SV-20261201-006 và SV-20261201-007 tới AUTO_CHECK (khung hình cảnh 6 lượt `01a23486` đã ĐẠT 09:14) | C37 | Gộp vào C37; lượt `01a23486` tạm dừng 09:4x |
 | C38 | Để sau (nhắc Toàn): tạo ảnh bằng Nano Banana trong Flow cạnh Codex (khảo sát thấy báo 0 tín dụng); chức năng Nhân vật của Flow; Ultra nếu cần không watermark | khi Flow chạy ổn | D-m7-204 mục 10 |
