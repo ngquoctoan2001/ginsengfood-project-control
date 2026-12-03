@@ -27,32 +27,32 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 | 4 | V43 | Nghe tốc độ đọc trên màn M3, chọn tốc độ từng vùng, kích hoạt hồ sơ giọng | buổi ngồi máy | 05/12 | Hướng dẫn bên dưới |
 | 5 | V41 | Đọc danh sách nghiệm thu V39: 2 dòng ĐẠT trước, rồi 229 dòng XEM | đọc, báo m8 dòng nào nhận | 05/12 | [wp/V39-danh-sach-nghiem-thu.md](wp/V39-danh-sach-nghiem-thu.md) (sinh lại 02/12 trên `9301dbb5`) |
 | 6 | V27 | Kênh nhận cảnh báo (người trực = Toàn) | chọn kênh | 03/12 | X-04; chặn cổng G6 |
-| 7 | V42 | Chặn số ngay tại tổng đài trước khi gọi khách thật | trả lời m8.165 | XONG mã `589f870e` + `b959371a` (W-0614, verifier: sửa 1 lỗi trung bình, đạt) 02/12 14:04; **.64 đã áp 03/12 07:56** (release `8060f491`, preflight/apply/verify PASS, bối cảnh `ra-nha-mang`); còn: lên M8 bản `80cdb974` ở .99 | Đề xuất A trước gọi khách thật |
-| 8 | V55 | Bảo mật phía M8 (WP-BM): thay chứng thư lá ARI, đo 401/403 32 tuyến mới trên .99, đọc trivy ảnh phụ | cho chạy sóng 2; chỉ chỗ khoá CA (m8.126) | chứng thư trước ~14/12 | Chứng thư hiện hết 13/01/2027 |
-| 9 | V28 | Lịch kiểm tự động hằng đêm | cấp khoá GitLab quyền `api` | 05/12 | X-08 |
-| 10 | V11 | Phần còn lại của lượt 2 đơn thử: đơn khách chỉ có email (không sang M8, vào thẳng hàng chờ nhân viên) | đặt 1 đơn chỉ email | 05/12 | Đơn số thử đã xong 01/12 |
-| 11 | V58 | Kết thúc đợt thử nội bộ: Phúc gỡ OTP 50/ngày + dòng số thử; m8 bật lại ngắt quay số nếu dừng thường trực | báo "xong đợt thử" | khi xong đợt | Hiện thường trực theo D-m8-183 |
-| 12 | V44 | Bộ giọng 9 cặp để đổi giọng giữa vùng | trả lời m8.166 | khi cần | Đề xuất B: hoãn |
+| 7 | V55 | Bảo mật phía M8 (WP-BM): thay chứng thư lá ARI, đo 401/403 32 tuyến mới trên .99, đọc trivy ảnh phụ | cho chạy sóng 2; chỉ chỗ khoá CA (m8.126) | chứng thư trước ~14/12 | Chứng thư hiện hết 13/01/2027 |
+| 8 | V28 | Lịch kiểm tự động hằng đêm | cấp khoá GitLab quyền `api` | 05/12 | X-08 |
+| 9 | V11 | Phần còn lại của lượt 2 đơn thử: đơn khách chỉ có email (không sang M8, vào thẳng hàng chờ nhân viên) | đặt 1 đơn chỉ email | 05/12 | Đơn số thử đã xong 01/12 |
+| 10 | V58 | Kết thúc đợt thử nội bộ: Phúc gỡ OTP 50/ngày + dòng số thử; m8 bật lại ngắt quay số nếu dừng thường trực | báo "xong đợt thử" | khi xong đợt | Hiện thường trực theo D-m8-183 |
+| 11 | V44 | Bộ giọng 9 cặp để đổi giọng giữa vùng | trả lời m8.166 | khi cần | Đề xuất B: hoãn |
 
 ## C. Chờ người khác, việc ngoài
 
 | # | Mã | Việc | Ai | Hạn | Trạng thái |
 |---|---|---|---|---|---|
-| 1 | V32 | MobiFone xác nhận kênh đồng thời, công thức cước 6+1, chặn quốc tế | Toàn với MobiFone | quá hạn 24/11 | CHỜ (X-01); đã gọi thật nội mạng 01/12, chưa có xác nhận giấy |
-| 2 | V13 | Chạy lại bộ tình huống nối M3 → M8 (E01–E10, bấm 1/0), Toàn + M3 ký phiếu bậc 90 | Phúc lên bản M3 (m34 V49 ảnh tồn kho + `01fbf078b`), rồi m8 chạy | 05/12 | CHẶN bởi Phúc; bấm 1 hiện M3 trả `REVIEW_REQUIRED` |
-| 3 | V34 | Pháp lý giọng đọc VieNeu | chú Dũng ký | trước bật thật | CHỜ (X-03) |
-| 4 | V35 | Xoay token Sheet 6 repo, đổi mật khẩu sudo đã lộ, chỗ giữ khoá CA tổng đài | phiên lead, Toàn | 05/12 | CHƯA LÀM (X-05) |
-| 5 | V36 | Sao lưu ra ngoài máy (.99 hiện chỉ tự sao lưu trên chính nó) | Anh Tuấn, Toàn | 05/12 | CHỜ |
-| 6 | V31 | Phía M3: khách tự huỷ đơn, phiếu nghiệm thu trên .99, bảng "Điều kiện gửi đơn" | m34, Phúc | 05/12 | CHƯA LÀM (việc của m34) |
-| 7 | V56 | Ghi ngoại lệ nhiều container của M8 vào `MODULE_DEPLOY_CONTRACT.md` | phiên lead | không gấp | CHỜ (`hop-thu/lead-2026-12-01-m8-ngoai-le-nhieu-container.md`) |
-| 8 | V33 | Giấy định danh gọi ngoài mạng MobiFone | đơn vị dịch vụ | chưa có ngày | CHỜ (X-02); chưa có thì chỉ gọi khách MobiFone |
-| 9 | V59 | Nghiệm thu chung giữ hàng (D-m8-184): đơn thử `M8_RULES` khách không nghe máy → hàng chờ nhân viên → giữ hàng còn sau 48 giờ (đồng hồ giả lập hoặc trần ngắn ở lab) → nhân viên chốt → M12 thấy CONFIRMED / RELEASED đúng | m12 (M12-1…7), Phúc (M3), m8 kiểm phía M8 | trước 07/12 | CHẶN bởi M12 + M3 làm xong; phía M8 không sửa mã |
+| 1 | V60 | Luật nghiệp vụ M8 trong `docs/quy-tac/` của ivr (4 tệp: gọi xác nhận, kết quả cuộc gọi, lời thoại, số được gọi) | chú Dũng duyệt (D-lead-069); m8 soạn 03/12 | khi chú đọc | SOẠN XONG 03/12 10:54 `525a3320` (W-0617, push cuối ngày), chờ chú đọc; câu chờ chú: khung giờ 08:00–21:08 (24/7) / 08:00–22:08 (Giờ Vàng); giữ "bấm 0 = huỷ"; người duyệt thứ hai khi mở khách thật |
+| 2 | V32 | MobiFone xác nhận kênh đồng thời, công thức cước 6+1, chặn quốc tế | Toàn với MobiFone | quá hạn 24/11 | CHỜ (X-01); đã gọi thật nội mạng 01/12, chưa có xác nhận giấy |
+| 3 | V13 | Chạy lại bộ tình huống nối M3 → M8 (E01–E10, bấm 1/0), Toàn + M3 ký phiếu bậc 90 | Phúc lên bản M3 (m34 V49 ảnh tồn kho + `01fbf078b`), rồi m8 chạy | 05/12 | CHẶN bởi Phúc; bấm 1 hiện M3 trả `REVIEW_REQUIRED` |
+| 4 | V34 | Pháp lý giọng đọc VieNeu | chú Dũng ký | trước bật thật | CHỜ (X-03) |
+| 5 | V35 | Xoay token Sheet 6 repo, đổi mật khẩu sudo đã lộ, chỗ giữ khoá CA tổng đài | phiên lead, Toàn | 05/12 | CHƯA LÀM (X-05) |
+| 6 | V36 | Sao lưu ra ngoài máy (.99 hiện chỉ tự sao lưu trên chính nó) | Anh Tuấn, Toàn | 05/12 | CHỜ |
+| 7 | V31 | Phía M3: khách tự huỷ đơn, phiếu nghiệm thu trên .99, bảng "Điều kiện gửi đơn" | m34, Phúc | 05/12 | CHƯA LÀM (việc của m34) |
+| 8 | V56 | Ghi ngoại lệ nhiều container của M8 vào `MODULE_DEPLOY_CONTRACT.md` | phiên lead | không gấp | CHỜ (`hop-thu/lead-2026-12-01-m8-ngoai-le-nhieu-container.md`) |
+| 9 | V33 | Giấy định danh gọi ngoài mạng MobiFone | đơn vị dịch vụ | chưa có ngày | CHỜ (X-02); chưa có thì chỉ gọi khách MobiFone |
+| 10 | V59 | Nghiệm thu chung giữ hàng (D-m8-184): đơn thử `M8_RULES` khách không nghe máy → hàng chờ nhân viên → giữ hàng còn sau 48 giờ (đồng hồ giả lập hoặc trần ngắn ở lab) → nhân viên chốt → M12 thấy CONFIRMED / RELEASED đúng | m12 (M12-1…7), Phúc (M3), m8 kiểm phía M8 | trước 07/12 | CHẶN bởi M12 + M3 làm xong; phía M8 không sửa mã |
 
 ## D. Chặn bởi việc khác
 
 | Mã | Việc | Chờ | Ghi chú |
 |---|---|---|---|
-| V57 | Gọi lại số thử MobiFone đầu, bấm 1 (kỳ vọng M3 tự xác nhận) | m34 V49 (Phúc: tồn kho thật cho 19 sản phẩm trên .99, hạn 03/12) | Toàn 02/12 15:27: "xong hết rồi gọi lại luôn". 02/12 đã kiểm: M3 .99 `c6a5200f9` có `01fbf078b` (bấm 1 không kiểm được hàng ⇒ hàng chờ nhân viên); bảng tồn kho chỉ 5 dòng DEMO; M8 sẵn sàng (clip 3321/3322). V49 lên .99 ⇒ m8 kiểm bảng tồn kho, báo Toàn đặt đơn |
+| V57 | Gọi lại số thử MobiFone đầu, bấm 1 (kỳ vọng M3 tự xác nhận; cũng là cuộc đầu đi qua Local `ra-nha-mang`) | m34 V49 (Phúc: tồn kho thật cho 19 sản phẩm trên .99, hạn 03/12) | Toàn 02/12 15:27: "xong hết rồi gọi lại luôn". 02/12 đã kiểm: M3 .99 `c6a5200f9` có `01fbf078b` (bấm 1 không kiểm được hàng ⇒ hàng chờ nhân viên); bảng tồn kho chỉ 5 dòng DEMO; M8 sẵn sàng (clip 3321/3322). V49 lên .99 ⇒ m8 kiểm bảng tồn kho, báo Toàn đặt đơn |
 | V37 | Đo tải qua nhà mạng | V32 | Mô phỏng 5.000 đơn chế độ luật đã đạt 02/12 (W-0609); phần nhà mạng theo `wp/M8-WP08.md` |
 | V38 | Lên chạy thật, gọi khách thật | V54, V51, V42, V32, V34, PIA | Toàn quyết riêng `REAL_CUSTOMER_CALL_ALLOWED` |
 
@@ -74,7 +74,7 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 
 **V27 · Kênh cảnh báo.** Toàn chọn kênh (Zalo nhóm, email hay Telegram); m8 nối 5 luật cảnh báo hiện có, bắn thử một cảnh báo.
 
-**V42 · Chặn số ở tổng đài (m8.165).** M8 gọi `PJSIP/<đường dây>/<số>` thẳng qua ARI nên bảng quay số Asterisk không dùng. A: gọi qua `Local/<số>@ra-nha-mang`, bối cảnh chỉ cho di động trong nước (sửa mã gọi, Nguy hiểm, ~1 ngày). B: giữ như hiện tại cho thử nội bộ. Đề xuất: A trước gọi khách thật.
+**V42 · Chặn số ở tổng đài (đã xong 03/12; ghi để tra).** M8 gọi `PJSIP/<đường dây>/<số>` thẳng qua ARI nên bảng quay số Asterisk không dùng. A: gọi qua `Local/<số>@ra-nha-mang`, bối cảnh chỉ cho di động trong nước (sửa mã gọi, Nguy hiểm, ~1 ngày). B: giữ như hiện tại cho thử nội bộ. Đề xuất: A trước gọi khách thật.
 
 **V55 · Bảo mật phía M8.** Thay chứng thư lá ARI (`ra-soat/kich-ban-64-bao-tri/kiem-han-chung-thu-tu-99.sh` kiểm hạn); `do_loi_vao.py` 32 tuyến draft.50/51 trên .99; đọc trivy job `publish_images_fast` và quét ảnh phụ.
 
@@ -96,6 +96,7 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 
 | Mã | Việc | Xong | Bằng chứng |
 |---|---|---|---|
+| V42 | Chặn số ngay tại tổng đài (Local + `[ra-nha-mang]`) | 03/12 12:12 | W-0614 `589f870e`+`b959371a` (verifier, 1 lỗi trung bình đã sửa); .64 release `8060f491` (03/12 07:5x); .99 `1dc4314e` (03/12 12:12). Cuộc gọi đầu qua Local sẽ là V57 |
 | V48c | Đẩy sóng 2 (W-0612…W-0615) lên GitLab + GitHub | 02/12 15:19 | GitLab = GitHub = `80cdb974`; W-0612…W-0614 lên remote ngoài phiên m8, `80cdb974` (W-0615 busybox r32, phát sinh khi quét) phiên m8 push; quét trước push PASS, gitleaks 0 |
 | V50 | Lên .99 bản `ebe10814` + `LOP_PHU` giữ lớp phủ thử nội bộ | 02/12 13:56 | pipeline 3141325469; `trien-khai.sh` 5/5 với `COMPOSE_FILE` từ `LOP_PHU` (lần đầu chạy thật), api/worker `ebe10814` healthy, lịch BẬT, cờ pilot rev 6, ngắt quay số pilot TẮT, health/ready 200 |
 | V48b | Đẩy `ebe10814` (W-0611 làm mới khoá gói) lên GitLab + GitHub | 02/12 12:32 | `5ba4972a..ebe10814`, Toàn "Push ebe10814"; quét trước push PASS, gitleaks 0 |

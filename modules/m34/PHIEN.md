@@ -13,11 +13,16 @@ M3 → M8** (D-m34-003). Từ 16/11 (D-m34-091): Phúc rà + gộp các nhánh c
 chạy `git branch --show-current`, khác `toandeptrai` thì dừng hỏi Lead; không tạo nhánh mới; không worktree (D-lead-063): sửa và rà thẳng trong checkout, theo `chung/CACH_LAM.md` §3.
 Luật này cũng nằm ở `CLAUDE.local.md` (gốc repo, loại khỏi git) và `~/.codex/AGENTS.md` cho phiên mở thẳng trong repo.
 
+## Điều phối team (D-lead-069, `CLAUDE.md` §9)
+
+- Luật nghiệp vụ M3/M4/M9 mới hoặc sửa: viết vào `docs/quy-tac/` của repo bán hàng trên `dev` (mẫu `chung/MAU_QUY_TAC.md`) trước khi code; chú Dũng duyệt (ghi "Chú duyệt dd/mm") rồi mới code/vận hành trên .99. Câu hỏi luật nghiệp vụ chuyển chú, phiên không tự chốt; câu kỹ thuật phiên tự chọn mặc định rồi ghi.
+- Việc giao Phúc/Tài qua Zalo: sổ `modules/lead/viec-giao.md` do phiên lead ghi; Sheet chỉ để Phúc/Tài tự ghi. m34 thấy việc xong hoặc dòng sai thì báo phiên lead.
+
 ## Git của repo bán hàng — đẩy ở đâu, đồng bộ dev thế nào (D-m34-112, D-m34-116, D-m34-117; cập nhật 26/11)
 
 **Đẩy ở đâu: CHỈ GitLab** (`gitlab` = `https://gitlab.com/PhucApu/ginsengfood-business-platform`, nơi Phúc chạy CI và deploy trên nhánh `dev`).
 GitHub (`origin`) chỉ để lấy về; GitHub nhận code qua **gương GitLab → GitHub** (gương giữ "Keep divergent refs": KHÔNG tắt, tắt là gương ghi đè ép và mất commit).
-Hai lệnh đẩy hợp lệ: `git push gitlab toandeptrai:dev` (vào `dev`) và `git push gitlab toandeptrai` (nhánh của Toàn). Mọi lệnh đẩy: chỉ khi Toàn nói đúng việc đó (cụm "đồng bộ dev" cho phép đúng `toandeptrai:dev`); chạy riêng, không nối với lệnh khác; không force; không đẩy nhánh khác; không mở PR; không `git push origin`.
+Hai lệnh đẩy hợp lệ: `git push gitlab toandeptrai:dev` (vào `dev`) và `git push gitlab toandeptrai` (nhánh của Toàn). Mọi lệnh đẩy: khi Toàn nói "đồng bộ dev" (cả hai lệnh trên), **và cuối mỗi ngày làm việc phiên m34 tự đồng bộ dev nếu `toandeptrai` có commit chưa lên `dev`** (D-lead-069: chú thấy đúng thực tế; vẫn đủ các bước kiểm dưới, quét bí mật); chạy riêng, không nối với lệnh khác; không force; không đẩy nhánh khác; không mở PR; không `git push origin`.
 Tài và Toàn cùng đẩy thẳng vào `dev` trên GitLab (không còn PR; D-m34-019/056 cũ hết hiệu lực). Lên .99 vẫn chỉ Phúc.
 
 Cấu hình trong checkout (đã đặt 26/11): `remote.pushDefault=gitlab`; `origin` có địa chỉ đẩy đặt sai cố ý nên lỡ `git push origin` báo lỗi; `toandeptrai` theo dõi `gitlab/toandeptrai`. Nếu `git remote -v` thiếu `gitlab` hoặc `origin` đẩy được thật (checkout mới, cấu hình mất) thì dựng lại:

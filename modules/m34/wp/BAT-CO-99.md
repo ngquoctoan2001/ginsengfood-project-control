@@ -22,7 +22,7 @@ phía M4/M5 là Tài. Sửa `.env` xong chạy `./trien-khai.sh <bản>` hoặc 
 
 | Cờ | Đang | Điều kiện | Ai lo điều kiện |
 |---|---|---|---|
-| `OPS_CORE_ALLOCATION_ENABLED` (giữ hàng đơn thường: V31, V68) | false | **M12 có tồn bán được cho 19 SKU.** Bật trước thì mọi đơn bị từ chối "hết hàng": M3 không có SKU nào "nhập tay", M12 đang 0 tồn (chỉ 8 lô TPCN) | m12 (nhập kho 19 SKU, `../m12/wp/NHAP-KHO-19-SKU.md`) |
+| `OPS_CORE_ALLOCATION_ENABLED` (giữ hàng đơn thường: V31, V68) | false | Luật đã **Chú duyệt 03/12** (ops-core `docs/quy-tac/giu-hang-7-ngay.md` `e205426ce`). Còn: **M12 có tồn bán được cho 19 SKU.** Bật trước thì mọi đơn bị từ chối "hết hàng": M3 không có SKU nào "nhập tay", M12 đang 0 tồn (chỉ 8 lô TPCN) | m12 (nhập kho 19 SKU, `../m12/wp/NHAP-KHO-19-SKU.md`) |
 | `OPS_CORE_GOLDEN_HOUR_ALLOCATION_ENABLED` (giữ hàng Giờ Vàng) | false | như trên | m12 |
 | `OPS_CORE_GATE_ENFORCE` (chặn bán theo tồn M12) | false | như trên; lệnh lên phải có `M34_CONFIRM_ENFORCE=1` | m12 → Phúc |
 | `INVENTORY_EXTERNAL_MANAGEMENT_ENABLED` (kho do M12 quản) + tắt `STAGING_TEST_STOCK_REFRESH_ENABLED` (tồn thử) | false / true | như trên | m12 → Phúc |

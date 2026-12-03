@@ -18,7 +18,11 @@
   của repo **không** chạy khi phiên mở ở Project Control → tự giữ luật. Checkout tách rời chỉ để đọc/build/test một SHA của `main`.
 - Stage bằng `tools/git/Stage-BoundedPaths.ps1` hoặc `git commit -- <paths>`; cấm `git add -A`. Index dùng chung: commit không kèm
   đường dẫn sẽ cuốn cả tệp phiên khác đã stage.
-- Conventional Commits. GitNexus `impact` trước khi sửa symbol; không chạy `gitnexus analyze`.
+- Conventional Commits (`type(scope): …`, hook từ chối tiêu đề khác). Đồ thị code: `graphify query/affected … --graph graphify-out/graph.json`
+  (GitNexus đã gỡ, D-lead-068); `graphify update` ops-core mất vài phút → chạy nền.
+- **Luật trước, giao diện sau (D-lead-069, D-m12-181):** luật nghiệp vụ mới/sửa viết `docs/quy-tac/<chu-de>.md` (mẫu `chung/MAU_QUY_TAC.md`)
+  trên `main` trước khi code, chú Dũng duyệt → ghi "Chú duyệt dd/mm/yyyy" → mới vận hành trên `.99`. Câu luật nghiệp vụ soạn luật đề xuất
+  cho chú, không hỏi Toàn chốt; kỹ thuật tự chọn mặc định rồi ghi. Push `main` cuối mỗi ngày làm việc. Số gì có thể đổi → màn cấu hình (D-m12-177).
 - Không tự tạo plan/handoff trong repo. Migration lên DB dev local + chuỗi seed hai lần: luật repo bắt agent tự làm; ở chế độ S
   chỉ **phiên chính** làm, một lần cuối sóng (subagent dùng Testcontainers riêng).
 - Tắt tiến trình mình bật; `dotnet build-server shutdown` chỉ phiên chính chạy, cuối sóng.

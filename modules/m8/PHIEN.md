@@ -25,6 +25,8 @@
 - **Không chạy script máy thật** (`s5v4_host.py`, `run_lab.py`), không chạm trunk, `REAL_CUSTOMER_CALL_ALLOWED` luôn `NO`.
   Mọi việc trên `.99`/`.64` cần Lead (và anh Tuấn mở sudo/khung bảo trì).
 
+- **D-lead-069 (03/12):** luật nghiệp vụ M8 (khi nào gọi, gọi mấy lần, phím, chuyển nhân viên, lời thoại, số được gọi) viết ở `docs/quy-tac/` của ivr trên `main` (mẫu `chung/MAU_QUY_TAC.md`), chú Dũng duyệt rồi mới vận hành thật trên .99; câu nghiệp vụ chuyển chú, câu kỹ thuật m8 tự chọn mặc định rồi ghi; push `main` cuối mỗi ngày làm việc (quét trước push như cũ). Sheet chỉ để theo dõi, giao việc qua Zalo (`modules/lead/viec-giao.md`).
+
 ## Lệnh
 
 - Cài: `pnpm run setup` (không phải `pnpm setup` — đó là lệnh có sẵn của pnpm) · Build: `dotnet build Ivr.sln --configuration Release --no-restore`

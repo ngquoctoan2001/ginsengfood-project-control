@@ -1,13 +1,13 @@
 # Trạng thái: m12
 
-Cập nhật 03/12/2026 07:4x (giờ VN). Phiên M1–M2 Operational Core. Quyết định tới **D-m12-179**. Sẵn sàng **48%**, chạy thật 30/11 **ĐỎ (trễ)** —
+Cập nhật 03/12/2026 07:4x (giờ VN). Phiên M1–M2 Operational Core. Quyết định tới **D-m12-182**. Sẵn sàng **48%**, chạy thật 30/11 **ĐỎ (trễ)** —
 chi tiết, gói việc và đường găng ở [SAN_SANG.md](SAN_SANG.md) (dựng lại 01/12 bằng `/ke-hoach`).
 
 ## Đang chạy ở đâu
-- **Git:** ops-core `main` = `origin` = `gitlab` = `ef0b4c97e` (03/12: `344199821` giám sát .99 + `ef0b4c97e` mail cảnh báo đã lên cả hai remote).
+- **Git:** ops-core `main` = `origin` = `gitlab` = `e205426ce` (03/12: luật `7a8da81c0`…`e205426ce`, `672da6ab6` ghim webhook, `2652f48c6` WP-CFG2, `089d4e234` WP-TB2, `5265fd9eb` FRM-29, `f7b4c70c2` WP-CFG3).
   Cây còn 2 tệp dở cố ý giữ: icon PWA trang truy xuất (`apps/public-trace/app/manifest.ts`, `…/pwa-icon.png/route.tsx`) — chờ logo thật (D-m12-166).
-- **`.99` Production `9e989c0ad`** từ 02/12 11:43 (WP-48H + WP-UI-ME). Đường lui: trả `compose.yml.truoc-giu7ngay-20261202T044305Z` rồi
-  `trien-khai.sh c8977cfe06dfac4f56dfa6c97d7caca4e960a2a7` (CSDL không tự lùi). Pipeline tay #3141433412 chưa đọc kết quả.
+- **`.99` Production `089d4e234`** từ 03/12 09:55: 168 migration, health 200, sao lưu trước `ops-pilot-daily-20261203T025245Z-cf794558.dump`. Đường lui
+  `trien-khai.sh 9e989c0ad79b22701cd114643c1bcd55c78f210c` (CSDL không tự lùi; Down 168 từ chối khi có dữ liệu). Webhook outbox → M3 bật 09:33.
 - **Giám sát:** lịch `Ginsengfood-M12-Giam-Sat-99` trên máy Toàn mỗi 15 phút (5 nhóm: M3, API + 3 trang, đĩa, sao lưu, chứng chỉ), toast +
   mail (người nhận `C:\GinsengfoodMonitor\nguoi-nhan-canh-bao.txt`, hiện chỉ Toàn), nhật ký `C:\GinsengfoodMonitor\m12-giam-sat.jsonl`.
 - **Nhập kho thật 19 SKU:** phiên m12 fork-3 đang làm qua giao diện ([wp/NHAP-KHO-19-SKU.md](wp/NHAP-KHO-19-SKU.md), nhật ký 03/12).
@@ -24,11 +24,9 @@ chi tiết, gói việc và đường găng ở [SAN_SANG.md](SAN_SANG.md) (dự
 - **Phúc:** trả lời nhận trực tới 07/12 + gửi mail nhận cảnh báo (m12 thêm vào tệp người nhận) + lên compose M3 có IP cố định.
 - **Chú Dũng đã trả lời (03/12, D-m12-174…178):** hộp 4 gói, thùng 10 hộp + màn cấu hình; 9 mặc định + 7 ngày giữ nguyên; phiếu BD/VS dãy số riêng,
   màn danh mục thiết bị, Sang ghi xử lý; tập huấn khi xong. Nguyên tắc chung: số có thể đổi phải có màn cấu hình (D-m12-177). Đang khảo sát mã để code.
-- **Webhook M12 → M3 (D-m12-179):** compose ghim `ginsengfood.vn` → .98 `672da6ab6` (chưa push) đã chép lên `.99` (chưa tạo lại API; lùi
-  `compose.yml.truoc-webhook-m3-20261203T013900Z`); khoá để sẵn `/data/ginsengfood-ops-core/ban-giao/`. Chờ Phúc cài khoá M3 + up be ⇒ m12 đổi
-  `M12_OUTBOX_WEBHOOK_URL` + tạo lại API + bắn thử. Tin Phúc [ra-soat/2026-12-03-tin-phuc-webhook.md](ra-soat/2026-12-03-tin-phuc-webhook.md) đã gửi 03/12.
-- **Đang code (2 coder):** WP-TB2 danh mục thiết bị + mã phiếu BD/VS riêng + Sang ghi xử lý (phân quyền ⇒ verifier trước khi lên .99);
-  WP-CFG2 seed thùng 10 không ghi đè số sửa trên UI + op_config số mẻ tối đa, dung sai mặc định. fork-3 đổi 19 thùng 6→10 trên màn Thương phẩm.
+- **Webhook M12 → M3 (D-m12-179):** bật 03/12 09:33 (Phúc cài khoá M3 09:25, URL `https://ginsengfood.vn/internal/ops-core/events`, ghim .98). Chờ sự kiện ngoài đầu tiên để có mã trả; lùi = URL chỗ hứng + `.env.truoc-webhook-m3-20261203T023256Z`.
+- **Đã lên .99:** WP-TB2 (màn danh mục thiết bị, mã BD/VS, Sang ghi xử lý; verifier ĐẠT) + WP-CFG2 (seed thùng 10, số mẻ tối đa/dung sai trên UI) + WP-CFG3 (đổi quy cách ⇒ chính sách vật tư tự tính số hộp/thùng/mẻ) + sửa FRM-29 lưu nháp. 19 thùng đã đổi 6→10 (10:45–10:50), 19 chính sách B2 thùng tự về 180/mẻ.
+- **Luật nghiệp vụ (D-lead-069):** 5 tệp `docs/quy-tac/` ops-core **Chú duyệt 03/12/2026** (D-m12-182, `e205426ce`): KCS hai người (Khánh lập, chú hoàn tất — vai QC đã gán dung.ptn), quy cách 4 gói/10 hộp, phiếu thiết bị, sản xuất theo mẻ, giữ hàng 7 ngày (gồm phần M3). fork-3 cho chú hoàn tất KCS A1.
 - **Allowlist `/v1`:** đang cả dải `172.24.2.0/24`; Phúc lên compose M3 có IP cố định (`8dc39db70`) → báo IP → m12 đổi sang `/32`
   (sửa `.env` `.99`, cần Toàn nói lúc đó), tạo lại API, kiểm M3 200; 403 thì trả `/24`.
 

@@ -108,6 +108,8 @@ so với mốc SHA đã lưu). Mẫu sẵn sàng, phiếu gói việc, rà soát
 | `/ra-soat [đối tượng]` | pull an toàn + ghim SHA; rà đủ DONE/REVIEW; task Lead cập nhật H/J/W + X, task người khác W/X; soạn tin nháp theo người phụ trách; `bao-cao`/`lien-module` giữ khuôn riêng |
 | `/quyet <nội dung>` | ghi quyết định Lead, sửa luật/kế hoạch bị ảnh hưởng |
 | `/cuoi-phien` | chốt phiên: trạng thái, sẵn sàng, nhật ký, tracker |
+| `/giao <câu giao việc>` | (phiên `lead`) ghi việc Toàn giao qua Zalo vào sổ việc giao, đổi xong/huỷ/dời hạn, soạn tin Zalo nếu nhờ (§9) |
+| `/tinh-hinh [người\|module]` | (phiên `lead`) tình hình nhanh: việc giao, trễ hạn, commit thật, Sheet, cờ im lặng (§9) |
 | `/bao-cao-tuan [toan] [kỳ]` | phiên `lead` + `toan`: báo cáo tuần của Toàn (một tệp, D-lead-045); phiên `m34`/`m5`/`m6`: rà báo cáo Phúc/Tài; vào `C:\Projects\bao-cao-tuan\<kỳ>\` |
 | `/tong-hop-tuan [kỳ]` | (phiên `lead`) báo cáo tổng hợp gửi Chú |
 
@@ -143,3 +145,21 @@ Thay GitNexus (gỡ 01/12, D-lead-068). Mỗi repo module có đồ thị code d
   trước khi sửa symbol dùng chung `graphify affected "X" --graph …`; đồ thị lớn (ops-core, bán hàng) mỗi câu mất khoảng 20 giây. Ghi luật này vào brief mọi subagent đọc code.
 - Sau khi sửa code: `graphify update C:\Projects\<repo>` (chỉ AST). Không chạy `graphify extract` với backend LLM (tốn tiền, gửi tài liệu ra ngoài).
 - Plugin **ponytail** bật sẵn ở cấp người dùng (mọi phiên): viết ít mã nhất đủ dùng. Luật repo đích và mục 3–4 ở trên vẫn thắng ponytail.
+
+## 9. Điều phối team (D-lead-069)
+
+Mục tiêu: Toàn luôn biết từng người đang làm gì, tới đâu, trễ gì; luật nghiệp vụ được chú Dũng duyệt trước khi vận hành.
+- **Giao việc thẳng qua Zalo.** Mỗi việc giao có đúng một dòng trong sổ `modules/lead/viec-giao.md` (ai, việc, xong khi, hạn, trạng thái):
+  Toàn nhắn phiên lead `/giao …` hoặc dán tin Zalo vừa gửi. **Sheet chỉ để các bạn tự ghi việc mình làm**, không giao việc trên Sheet.
+- **Bản tin sáng** 8:00 thứ 2–7 (tác vụ hẹn giờ `ban-tin-sang-team`, script `tools/ban_tin_sang.py`, lưu `modules/lead/ban-tin/<ngày>.md`):
+  mỗi người một khối — việc giao và hạn, commit thật 24 giờ (mọi nhánh remote), Sheet (mở/quá hạn/chờ duyệt), cờ im lặng 2 ngày, tin nhắc
+  soạn sẵn cho việc trễ. Hỏi giữa ngày: `/tinh-hinh`.
+- **Ép hạn:** trễ 1 ngày nhắc nhẹ; trễ 3 ngày đòi lý do + ngày xong mới; đổi hạn lần 2 đưa vào họp tuần với chú.
+  "Xong" chỉ khi có bằng chứng như cột Xong khi (code trên nhánh chính, lên .99…), báo miệng không tính.
+- **Luật trước, giao diện sau:** luật nghiệp vụ mới/sửa viết vào `docs/quy-tac/` của repo module trên **nhánh chính** trước khi code
+  (mẫu `chung/MAU_QUY_TAC.md`), để máy chú Dũng tự kéo về đọc. Chú duyệt (Zalo) → ghi "Chú duyệt dd/mm" vào tệp luật → mới code.
+  **Chưa duyệt thì không vận hành trên giao diện thật** (.99). Câu hỏi về luật nghiệp vụ (ai ký, trần, quy cách…) chuyển chú, không để phiên tự chốt.
+- **Ba mức quyết định:** luật nghiệp vụ → chú Dũng; phạm vi, mốc, người làm → Toàn; kỹ thuật → phiên tự chọn mặc định rồi ghi, không hỏi.
+- **Chú thấy đúng thực tế:** module Toàn code push lên nhánh chính cuối mỗi ngày làm việc (commit trên máy chú không thấy); push vẫn theo
+  quét bí mật và luật repo đích.
+- **Nhịp:** sáng đọc bản tin + gửi tin nhắc (~10 phút); thứ 6 họp 30 phút với chú (bảng việc, luật chờ duyệt, việc trễ); báo cáo tuần lấy số từ sổ việc giao + bản tin.

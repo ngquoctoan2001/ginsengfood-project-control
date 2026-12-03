@@ -7,6 +7,7 @@
 //   node tools/sheet_lead.mjs kiem                          phiên bản web app + khoá Lead có được nhận không
 //   node tools/sheet_lead.mjs can-ra [--module M5] [--owner Tài] [--json tệp]
 //                                                           task cần rà: Hoàn thành/Chờ review, Lead duyệt chưa "Đạt"
+//   node tools/sheet_lead.mjs doc --json tệp               (chỉ đọc) mọi task mọi module ra tệp JSON, cho bản tin sáng
 //   node tools/sheet_lead.mjs ghi <ket-qua.json> [--dry-run]
 //                                                           ghi W/X (task của Lead: thêm J, H tự tính), rồi đọc lại đối chiếu
 //
@@ -249,6 +250,11 @@ async function main() {
   if (command === 'tao-khoa') return taoKhoa();
   if (command === 'kiem') return kiem();
   if (command === 'can-ra') return canRa(opts);
+  if (command === 'doc' && opts.json) {
+    const tasks = await listAll(connection());
+    writeFileSync(opts.json, JSON.stringify({ readAt: nowVn(), tasks }, null, 1));
+    return out({ ok: true, readAt: nowVn(), tasks: tasks.length, file: opts.json });
+  }
   if (command === 'ghi' && positional[0]) return ghi(positional[0], opts);
   process.stdout.write(readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(1, 18).map((l) => l.replace(/^\/\/ ?/, '')).join('\n') + '\n');
   process.exitCode = command ? 1 : 0;

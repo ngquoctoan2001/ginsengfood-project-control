@@ -1,6 +1,6 @@
 # m34 — Theo dõi việc còn lại
 
-Cập nhật: **03/12/2026 07:3x** (đồng hồ máy) · phiên m34 · .99 chạy M3 `c6a5200f9` (m8 đọc 02/12 15:3x); `dev` = `toandeptrai` GitLab = `bcf1f86b2` (03/12 09:2x, có nợ nhẹ `df6e59708`) (03/12 07:3x, có V58, V59, V54+V56, V60+V55, V69, V57, IP be, nợ giữ hàng; gộp dev015 của Tài). m34 sẵn sàng 46% (`SAN_SANG.md`), mốc nghiệm thu bản tối thiểu **08/12** (D-m34-160).
+Cập nhật: **03/12/2026 07:3x** (đồng hồ máy) · phiên m34 · .99 chạy M3 `c6a5200f9` (m8 đọc 02/12 15:3x); `dev` = `toandeptrai` GitLab = `5a9fd721d` (03/12 10:4x, có README/test `dcf37acda` + nhánh chú Dũng M3/M4, V450) (03/12 07:3x, có V58, V59, V54+V56, V60+V55, V69, V57, IP be, nợ giữ hàng; gộp dev015 của Tài). m34 sẵn sàng 46% (`SAN_SANG.md`), mốc nghiệm thu bản tối thiểu **08/12** (D-m34-160).
 Luật tệp: việc **mở ở trên**, chia nhóm A (m34 làm được ngay) → B (chờ Toàn) → C (chờ người khác, việc ngoài) → D (chặn bởi việc khác), trong nhóm xếp theo ưu tiên;
 việc **xong xuống cuối**, mỗi việc một dòng, mới nhất ở trên. Mỗi lượt phiên m34 trả lời đều nhắc tệp này và đề xuất việc kế tiếp. Mã mới lấy số kế tiếp (V68…).
 Repo công khai: không ghi số điện thoại (kể cả băm số thử), email, mật khẩu, khoá vào tệp này. Băm số thử chỉ ở `ra-soat/so-thu-rieng/` (gitignored).
@@ -8,7 +8,7 @@ Lên .99 phía M3/M4 chỉ Phúc (D-lead-060). Hệ thống đang dev/test, chư
 
 ## Bước kế tiếp đề xuất
 
-1. **Đã đẩy `dev` = `bcf1f86b2` (03/12 09:2x).** Phúc lên .99 trong lượt LUOT-99-B: cảnh báo email + cron, restart nginx (giới hạn tần suất), `up -d` đủ bộ (IP be cố định, V70) rồi báo m12.
+1. **Đã đẩy `dev` = `5a9fd721d` (03/12 10:4x).** Phúc lên .99 trong lượt LUOT-99-B: cảnh báo email + cron, restart nginx (giới hạn tần suất), `up -d` đủ bộ (IP be cố định, V70) rồi báo m12.
 2. **Tin đã gửi 03/12 08:2x** (Phúc: lượt .99 + bật cờ + V49, V13, V14, V39, cảnh báo; Tài: SPX + cờ M4/M5). Chờ Phúc báo giờ lên xong → m34 đọc lại cờ.
 3. **03/12:** Toàn chạy NT-99 đợt 1 theo phiếu mới (`nghiem-thu/NT-99.md`, cột "Đợt" = 1; V16) và thử màn quản trị IVR (V23).
 
@@ -34,14 +34,14 @@ Lên .99 phía M3/M4 chỉ Phúc (D-lead-060). Hệ thống đang dev/test, chư
 |---|---|---|---|---|---|
 | 1 | V13 | Lượt .99 kế (LUOT-99-B): `dev` mới (V52, M3-218, Giờ Vàng COD, V31 khi xong) + phần còn lại của lượt 01/12: cron cảnh báo, `AUTH_COOKIE_SECURE=true`, khoá tài khoản mẫu; thêm 02/12 chiều: chép `canh-bao.sh` mới, điền người nhận email `M34_CANH_BAO_EMAIL_TO` trong `.env`, cài cron 5 phút, diễn tập công tắc khẩn theo `deploy/m34/DIEN_TAP_CONG_TAC_KHAN.md` | Phúc | 04–05/12 | CHỜ — tin gộp 02/12 chưa gửi. Lượt 01/12 09:42 đã lên `2890157ac`, cờ khớp (V19) |
 | 1b | V70 | Lên compose ghim IP `be` 172.24.2.7 (`8dc39db70`, phải `up -d` đủ bộ vì đổi mạng `m34_app`), kiểm IP rồi báo m12 siết allowlist `/v1` của M12 về `/32` | Phúc → m12 | cùng LUOT-99-B | CHỜ — m12 nhờ 02/12, Toàn cho siết; tin Phúc do m12 soạn (`../m12/ra-soat/2026-12-02-tin-phuc-truc-va-ip.md`) |
-| 1c | V71 | Bật hết cờ để test trên .99 theo `wp/BAT-CO-99.md`: mục A trong lượt LUOT-99-B; giữ hàng M12 (V31, V68 chạy thật) khi m12 nhập kho xong 19 SKU | Phúc; m12; Tài | 04–05/12 | CHỜ — D-m34-171; m34 đọc lại cờ sau lượt, đặt đơn thử giữ hàng trọn vòng khi có tồn |
-| 1d | V72 | Webhook M12 → M3 (Toàn duyệt D-m12-179): Phúc chép khoá m12 để sẵn ở `/data/ginsengfood-ops-core/ban-giao/ops_core_webhook_secret` sang `/data/ginsengfood-business-platform/secrets/ops_core_webhook_secret` (`install -m 644`, thư mục `secrets/` 700), xoá tệp bàn giao, `up -d be`; báo m12 → m12 đổi URL, bắn thử, đọc nginx m34 | Phúc → m12 | cùng LUOT-99-B | CHỜ — m12 đo 03/12: qua .98 thì 503 (đúng, chưa khoá), allow .99 đúng; tin Phúc Toàn gửi |
+| 1c | V71 | Bật hết cờ để test trên .99 theo `wp/BAT-CO-99.md`: mục A trong lượt LUOT-99-B; giữ hàng M12 (V31, V68 chạy thật) khi m12 nhập kho xong 19 SKU (luật giữ hàng 7 ngày đã **Chú duyệt 03/12**, ops-core `e205426ce`) | Phúc; m12; Tài | 04–05/12 | CHỜ — D-m34-171; m34 đọc lại cờ sau lượt, đặt đơn thử giữ hàng trọn vòng khi có tồn |
+| 1d | V72 | Webhook M12 → M3 (Toàn duyệt D-m12-179): Phúc chép khoá m12 để sẵn ở `/data/ginsengfood-ops-core/ban-giao/ops_core_webhook_secret` sang `/data/ginsengfood-business-platform/secrets/ops_core_webhook_secret` (`install -m 644`, thư mục `secrets/` 700), xoá tệp bàn giao, `restart be`; báo m12 → m12 đổi URL, bắn thử, đọc nginx m34 | Phúc → m12 | cùng LUOT-99-B | ĐANG CHẠY — Phúc cài khoá 09:25 (gọi không chữ ký 401), m12 bật phía M12 09:33 (URL https://ginsengfood.vn/internal/ops-core/events); chờ sự kiện ngoài đầu tiên để có mã. Loại lạ (misa handoff) be trả 200 bỏ qua |
 | 2 | V49 | Tồn thử 19 sản phẩm có dữ liệu đồng bộ kho (`inventory_wms_stock_snapshots`) để khách bấm 1 thì tự xác nhận | Phúc | 03/12 | CHỜ — 02/12 15:3x m8 đọc .99: bảng tồn chỉ 5 dòng `DEMO/...`, chưa SKU thật. Đơn thử m8 dùng A3/CS/LUON (Hà Nội/TP HCM), cần `valid_until` còn hạn. **Xong thì báo phiên m8** (m8 V57 gọi lại số thử MobiFone, khách bấm 1) |
 | 3 | V50 | Giao nội bộ vùng nhà máy (Vĩnh Long, Cần Thơ) chưa cấu hình, không đặt được đơn | Phúc | 03/12 | CHƯA LÀM (m8 báo 01/12) |
 | 4 | V51 | Cá Basa bị chặn sàn giá: giá vốn × 2 cao hơn giá bán trước VAT | Phúc (kiểm với kế toán) | 03/12 | CHƯA LÀM |
 | 5 | V39 | Sao lưu dữ liệu M3 ra ngoài .99: tác vụ mỗi đêm kéo về máy Phúc, giữ ≥ 14 bản | Phúc; Anh Tuấn chỗ cất lâu dài | 05/12 | CHƯA LÀM (D-m34-167); máy Toàn đã có M1–M2 |
 | 6 | V48 | Sửa 8 ca test thanh toán đỏ do commit Giờ Vàng nhận COD (`PaymentAttemptWindow.java:108-117`) | Phúc | 03/12 | CHƯA LÀM |
-| 7 | V45 | Thang số migration hở V422–V429, V431; `dev` tới V448 (V444 Tài, V445–V447 Phúc, V448 m34), số trống kế V449 | Phúc | 03/12 | CHỜ |
+| 7 | V45 | Thang số migration hở V422–V429, V431, V449; `dev` tới V450 (V444 Tài, V445–V447 Phúc, V448 m34, V450 chú Dũng), số trống kế **V451** (không dùng V449) | Phúc | 03/12 | CHỜ |
 | 8 | V46 | Mật khẩu tối thiểu 8 ký tự cho khách + mật khẩu tạm nhân viên | Phúc | 03/12 | CHƯA LÀM (D-m34-147) |
 | 9 | V29 | Đăng nhập quản trị: bỏ báo lỗi khác nhau với email lạ (D-m34-098), bộ test đăng nhập đỏ, cổng Nguy hiểm đăng nhập/phân quyền | Phúc | 03/12 | CHƯA LÀM |
 | 10 | V28 | Khách tự huỷ đơn; gán quyền huỷ đơn; bật việc tự huỷ đơn hết hạn (M3-110) | Phúc | 05/12 | CHƯA LÀM (Nguy hiểm, D-m34-125) |

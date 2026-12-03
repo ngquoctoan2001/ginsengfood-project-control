@@ -38,7 +38,7 @@ Số tồn đích: theo tin Phúc 02/12 (§4); kg gạo/mẻ: 195 (Toàn 02/12).
 5. Đăng nhập từng tài khoản (toan.nq, dung.ptn, khanh.nk, lan.vnm, sang.pv): Toàn tự đăng nhập; Claude làm hết khúc việc của tài khoản đó rồi
    mới nhờ đổi (§8).
 
-- **Thùng 10 hộp (D-m12-174) — CHƯA LÀM, cần toan.nq:** sửa 19 `TI-<SKU>-CARTON` từ 6 → 10 hộp/thùng ở /admin/packaging/trade-items (PATCH, quyền TRADE_ITEM_CREATE, lý do "D-m12-174 thùng 10 hộp") TRƯỚC khi tạo bất kỳ lệnh đóng gói nào — lệnh đóng gói chụp số lúc tạo (op_packaging_job.boxes_per_carton_snapshot); PO/mẻ không chụp. Ra 409 (đã gắn job/đơn vị/QR/lệnh in) ⇒ báo phiên m12 gốc.
+- **Thùng 10 hộp (D-m12-174) — XONG 03/12 ~10:45–10:50 (toan.nq): 19/19 TI-*-CARTON = 10 hộp/thùng, sau bản f7b4c70c2 (chính sách vật tư tự về 180 thùng/mẻ).**
 - **Mẫu in hộp/thùng — XONG 02/12 (toan.nq khai đủ 38 mã, 19/19 'Đủ GTIN'):** 19 SKU 'Thiếu mẫu in' ⇒ hộp/thùng in sẵn không nhận đạt được. toan.nq khai 'Mã mẫu in đã duyệt' cho TI-<SKU>-BOX và TI-<SKU>-CARTON (38 mã, dạng `DHM-<SKU>-BOX-R01`) ở `/admin/packaging/trade-items/<sku>` → 'Sửa cấu hình'. Film cấp 1 không cần.
 
 ## 3. Dữ liệu nền (làm một lần, tài khoản toan.nq trừ khi ghi khác)
@@ -146,7 +146,7 @@ nguồn gốc, thêm bằng chứng (ảnh vườn, biên bản thu hoạch), g�
 | 25 | Nhập kho thành phẩm FRM-22 (kho TP, hộp) | `/admin/warehouse/receipts/new` | L lập; D tải, K duyệt | TN D · QC K · KTK L |
 | 26 | Kiểm tồn bán được | `/admin/finished-goods-warehouse/stock`, `/admin/sellable` "Chạy kiểm tra" | L/D | — |
 
-Tách người bắt buộc: người tải bằng chứng không tự duyệt; QA phát hành khác người lập yêu cầu; chỉ L nhập giá/đóng phiếu nguyên liệu và xuất kho;
+Tách người bắt buộc: KCS (kể cả KCS sau sấy) = K lập + gửi, D hoàn tất (D-m12-180, D đã có thêm R-QC-PROD + R-QC-RAW 03/12; chú duyệt luật docs/quy-tac/ky-kcs-hai-nguoi.md 03/12, `e205426ce`); người tải bằng chứng không tự duyệt; QA phát hành khác người lập yêu cầu; chỉ L nhập giá/đóng phiếu nguyên liệu và xuất kho;
 chỉ T tạo nhà cung cấp; chỉ D tạo/chốt phiếu nhập bao bì, S quyết dòng + nhập kho; chỉ K ký KCS lô. Người lập được tự ký ô của mình.
 
 ## 7. Nội dung ghi như thật (thống nhất)
@@ -164,7 +164,8 @@ chỉ T tạo nhà cung cấp; chỉ D tạo/chốt phiếu nhập bao bì, S qu
 4. Mỗi sóng 4–5 SKU: **D** bước 1–7 → **L** bước 8 + D tạo phiếu bao bì → **S** quyết dòng bao bì, nhập kho bao bì → **K** KCS lô, sẵn sàng →
    **L** chấp nhận, giá, đóng phiếu → **D** chốt bao bì, lệnh sản xuất, FRM-11, lệnh công việc → S/D/K/L luân phiên bước 14–26.
 5. Sóng 1 = **1 SKU đi trọn trước** (A1) để lộ hết chặn còn lại; sau đó 4 sóng × 4–5 SKU.
-6. **Xong 19 SKU và M3 đã thấy tồn bán được ⇒ báo phiên m34 một dòng** (bên đó bật giữ hàng M3 theo D-m34-171 rồi đặt đơn thử trọn vòng).
+6. **A1 nhận thành phẩm vào kho (FRM-22) và tồn bán được đổi ⇒ nhắn phiên m12 gốc một dòng kèm giờ** (lần thử thật đầu của webhook `ops-core.inventory.inventory-available-changed.v1` M12 → M3, bật từ 09:33 03/12).
+7. **Xong 19 SKU và M3 đã thấy tồn bán được ⇒ báo phiên m34 một dòng** (bên đó bật giữ hàng M3 theo D-m34-171 rồi đặt đơn thử trọn vòng).
 
 ## 9. Dữ liệu sinh ra (để dọn trước khi công khai)
 10 nhà cung cấp + 10 tài khoản cổng, 111 liên kết, 1 vùng trồng + nguồn gốc, 19 kế hoạch + ~25 phiếu vận hành mỗi SKU, phiếu nhận nguyên liệu/bao bì,
