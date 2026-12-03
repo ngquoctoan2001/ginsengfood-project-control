@@ -18,7 +18,7 @@ kích hoạt bán, **làm gộp theo lớp cho cả 18 SKU một lượt** (khô
 ## Tiến độ thật: xem `modules/m12/wp/NHAP-KHO-18-SKU-TIEN-DO.md` trước tiên
 (03/12 14:22: XONG cho cả 17 SKU: DEM (bước 1), FRM-01 KHSX, FRM-02 BNCSX (lịch mẻ 1 04/12, mẻ 2 05/12, ca sáng), FRM-03 CTSX, đều
 ĐÃ XÁC NHẬN, số `-20261203-000001…017` theo thứ tự A2, A3, A4, B1, B2, B3, B4, B5, B6, C1, C2, C3, C4, C5, C6, C7, C8.
-**15:10: FRM-04 cũng XONG 17/17** (PQR-03122026-000001…017, số PQR lệch thứ tự: xem bảng tiến độ). **Làm tiếp từ FRM-05.** Phần dưới là
+**18:00: BƯỚC 1–7 XONG CẢ 17 SKU** (FRM-01…08 đều ĐÃ XÁC NHẬN; cách làm từng phiếu ở đầu bảng tiến độ). **Làm tiếp từ bước 8** (L nhận nguyên liệu) và bước 12 (D tạo phiếu nhập bao bì). Phần dưới là
 ghi chú cũ về FRM-04, giữ để tham khảo: **Làm tiếp từ FRM-04**
 MRP-20261203-000001…017 (`/admin/forms/mrp-run`, nháp tự sinh, đã có 30 dòng nguyên liệu, 0 dòng bao bì). Mỗi phiếu bấm "Đề nghị bao bì của
 đợt" (bấm bằng `computer` theo ref) → hộp thoại "Đề nghị bao bì cho mẻ chạy thử": Vật tư bao bì (ô tìm), Cấp bao bì (Gói/túi…), Số lượng,
