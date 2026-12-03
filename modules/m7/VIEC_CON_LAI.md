@@ -7,8 +7,8 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu vào tệp
 
 ## Bước kế tiếp đề xuất
 
-1. **Đang sửa (C37, 12:0x 03/12):** **clip Flow đầu tiên đã tạo được** (SV-003 11:20; worker tự chỉnh cài đặt, gắn khung đầu, điền lời nhắc, bấm tạo) nhưng chưa tải về: worker không nhận thẻ xong (so "360P" chữ hoa, trang là "360p") và khi hết giờ thì tự thử lại, **bấm tạo lần hai** ở SV-001. **Đã tốn 30 tín dụng / 3 lần bấm.** Dừng chạy thử tới khi phiên .63 FLOW-THEKQ sửa xong (không tự thử lại sau khi đã bấm, nhận thẻ xong, ghi chữ thẻ, chờ ảnh tải xong). Đã tạo SV-20261203-001/002 để thử (dừng sau khung hình nhờ `studio.review_pause_after_keyframes`=true, nhớ tắt). Bước sau còn: mở trang chỉnh sửa, kéo dài, tải về.
-2. Xong lượt: xem kết quả (giữ mặt, nối cảnh, tín dụng thật), rồi chạy SV-20261201-006 (người kể) và một lượt kiểu Thành phần để so (C37).
+1. **XONG video Flow đầu tiên (C37, 14:01 03/12):** SV-20261203-002 (lượt `01a23aa9`) chạy trọn 10 cảnh Flow → ghép → ASR → AUTO_CHECK, **IN_QA chờ Toàn duyệt**: 122,5 giây 1080x1920, ASR 0,91. Clip 154 tín dụng (26/22/16/0/21/18/16/7/10/18); **cả ngày 194** (40 thử + 154). Đã tắt `studio.review_pause_after_keyframes` (v5). Còn của C37: menu tải 720p hết giờ (đang lấy bản 360p gốc), so kiểu Thành phần, một lượt 720p.
+2. Kế: Toàn xem video; rồi một lượt kiểu Thành phần để so và một lượt 720p (C37); sửa tải 720p (C40).
 3. Sửa nhỏ sau đó (C40): compose dev chưa truyền `M7_VIDEO__ENABLEDADAPTERS` vào container nên chọn Muse trên giao diện chưa có tác dụng; hạn mức tuần .63 ~80% → làm gọn.
 
 ## A. m7 làm được ngay (không chờ ai)
@@ -44,7 +44,7 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu vào tệp
 
 | Mã | Việc | Chờ | Ghi chú |
 |---|---|---|---|
-| C37 | P6 chạy thật: SV-20261201-007 FRAMES rồi INGREDIENTS ở 360p, SV-20261201-006, một lượt 720p | — | **ĐANG SỬA** phiên .63 FLOW-THEKQ; clip đầu tiên đã tạo trên Flow (SV-003 `01a23a20`), chưa tải về; SV-001 `01a23a32` bấm tạo 2 lần (lỗi tự thử lại); **30 tín dụng**; `flow.ui_map` v16; gói đang cài f6251fb; video thử mới SV-20261203-001/002 (dừng sau khung hình); SV-001 còn 1 lượt job |
+| C37 | P6 chạy thật: SV-20261201-007 FRAMES rồi INGREDIENTS ở 360p, SV-20261201-006, một lượt 720p | — | **Khung hình 360p XONG**: SV-20261203-002 (thay SV-007 đã hết lượt job) đủ 10 cảnh, IN_QA 14:01 (lượt `01a23aa9`), 154 tín dụng clip, 194 cả ngày; worker 1f7bd7e, `flow.ui_map` v20; còn Thành phần + 720p |
 | C40 | Migration `_L10_FlowAdapter` seed `flow.ui_map` = `{}` thay vì bản `deploy/worker-ubuntu/flow-ui-map.default.json` (máy mới sẽ hỏng y như lần 3; .63 đã nạp tay qua EP-177); compose dev truyền `M7_VIDEO__ENABLEDADAPTERS` vào api + worker (hiện trống nên chỉ `M7_ADAPTERS__VIDEO=flow-browser` có tác dụng; chọn Muse ở Cấu hình › Nhà cung cấp clip chưa đổi được); bổ sung `accounts.google.com.vn`, `accounts.youtube.com` vào bộ lọc nếu phiên đăng nhập Flow bị rớt | sau C37 | Sửa nhỏ một phiên .63; bộ lọc cần sudo Toàn; bài học: sửa `flow.ui_map` bằng tay thì `:text-matches` phải viết `\\s` (một `\` bị bộ đọc CSS bỏ) — nên sửa bằng tệp mặc định rồi nạp, không gõ tay |
 | C03 | Chạy lại SV-20261201-006 và SV-20261201-007 tới AUTO_CHECK (khung hình cảnh 6 lượt `01a23486` đã ĐẠT 09:14) | C37 | Gộp vào C37; lượt `01a23486` tạm dừng 09:4x |
 | C38 | Để sau (nhắc Toàn): tạo ảnh bằng Nano Banana trong Flow cạnh Codex (khảo sát thấy báo 0 tín dụng); chức năng Nhân vật của Flow; Ultra nếu cần không watermark | khi Flow chạy ổn | D-m7-204 mục 10 |

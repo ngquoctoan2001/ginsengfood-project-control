@@ -80,11 +80,13 @@ nguồn gốc, thêm bằng chứng (ảnh vườn, biên bản thu hoạch), g�
 - Mỗi mẻ **195 kg gạo** (mẻ chuẩn của công thức) ⇒ đầu ra như thật **≈ 1.800 hộp/mẻ** (7.200 gói + gói lẻ lưu mẫu), ghi số thực tế dao động
   1.780–1.820 hộp ở FRM-18/19. SKU tồn đích > 1.800 chạy **kế hoạch 2 mẻ** (2 lệnh "Mẻ 1/2", "Mẻ 2/2" — thử luôn tính năng nhiều mẻ).
 - Cân đối gói ở QTM: gói đạt = hộp × 4 + gói lẻ lưu mẫu (2) + mẫu KCS (4) + huỷ (0) ⇒ chênh = 0. Thùng = ⌊hộp ÷ 6⌋, hộp lẻ ghi ở FRM-30.
-- Nhập kho FRM-22 **đủ số sản xuất**, rồi đưa tồn **bán được** về đúng số Phúc cần cho đợt kiểm bán (cách làm chờ Toàn chốt, m12.287 —
-  đề xuất: giữ hàng nội bộ phần dư, hết đợt thử nhả giữ là về số thật; dự phòng: phiếu điều chỉnh giảm/tăng có lý do).
+- Nhập kho FRM-22 **đủ số sản xuất**, tồn **bán được = đúng số đã nhập kho** (D-m12-183, thay phần khớp số của D-m12-171): không giữ
+  nội bộ, không điều chỉnh giảm. Lý do (kiểm .99 03/12, A1): "Giữ hàng" chỉ giữ tối đa 24 giờ và bắt buộc gắn đơn hàng ngoài; "Ghi giảm"
+  bắt buộc phiếu yêu cầu huỷ có bằng chứng, tức hồ sơ huỷ hàng giả. SKU Phúc cần số nhỏ (A3, B2, B5) vẫn hiện ≈ 1.800; muốn thử "sắp hết
+  hàng" thì M3 dùng giữ hàng 24 giờ. Tồn đích chỉ còn dùng để chọn số mẻ.
 - C9 tồn 0 ⇒ không sản xuất, vẫn kích hoạt bán để M3 thấy "hết hàng". Tổng **28 mẻ / 18 kế hoạch**.
 
-| # | SKU | Tồn đích (hộp) | Số mẻ | Kg/mẻ | Nhập kho (≈) | Khớp tồn đích |
+| # | SKU | Tồn đích (hộp) | Số mẻ | Kg/mẻ | Nhập kho (≈) | Khớp tồn đích (bỏ theo D-m12-183: bán được = số nhập kho) |
 |---|---|---|---|---|---|---|
 | 1 | `A1/CS/DM/HS` Cháo Sâm – Diêm mạch & Hạt sen | 2.500 | 2 | 195 | 3.600 | nhập 3.600 → giữ/điều chỉnh xuống 2.500 |
 | 2 | `A2/CS/BASA` Cháo Sâm – Cá Basa | 2.500 | 2 | 195 | 3.600 | nhập 3.600 → giữ/điều chỉnh xuống 2.500 |

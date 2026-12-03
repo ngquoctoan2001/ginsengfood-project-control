@@ -24,7 +24,7 @@ chi tiết, gói việc và đường găng ở [SAN_SANG.md](SAN_SANG.md) (dự
 - **Phúc:** trả lời nhận trực tới 07/12 + gửi mail nhận cảnh báo (m12 thêm vào tệp người nhận) + lên compose M3 có IP cố định.
 - **Chú Dũng đã trả lời (03/12, D-m12-174…178):** hộp 4 gói, thùng 10 hộp + màn cấu hình; 9 mặc định + 7 ngày giữ nguyên; phiếu BD/VS dãy số riêng,
   màn danh mục thiết bị, Sang ghi xử lý; tập huấn khi xong. Nguyên tắc chung: số có thể đổi phải có màn cấu hình (D-m12-177). Đang khảo sát mã để code.
-- **Webhook M12 → M3 (D-m12-179):** bật 03/12 09:33 (Phúc cài khoá M3 09:25, URL `https://ginsengfood.vn/internal/ops-core/events`, ghim .98). Chờ sự kiện ngoài đầu tiên để có mã trả; lùi = URL chỗ hứng + `.env.truoc-webhook-m3-20261203T023256Z`.
+- **Webhook M12 → M3 (D-m12-179): ĐẠT 03/12 12:58** — nhập kho A1 mẻ 1 sinh 2 sự kiện (receipt + inventory-available-changed), nginx m34 200, be xử lý; lùi = URL chỗ hứng + `.env.truoc-webhook-m3-20261203T023256Z`.
 - **Đã lên .99:** WP-TB2 (màn danh mục thiết bị, mã BD/VS, Sang ghi xử lý; verifier ĐẠT) + WP-CFG2 (seed thùng 10, số mẻ tối đa/dung sai trên UI) + WP-CFG3 (đổi quy cách ⇒ chính sách vật tư tự tính số hộp/thùng/mẻ) + sửa FRM-29 lưu nháp. 19 thùng đã đổi 6→10 (10:45–10:50), 19 chính sách B2 thùng tự về 180/mẻ.
 - **Luật nghiệp vụ (D-lead-069):** 5 tệp `docs/quy-tac/` ops-core **Chú duyệt 03/12/2026** (D-m12-182, `e205426ce`): KCS hai người (Khánh lập, chú hoàn tất — vai QC đã gán dung.ptn), quy cách 4 gói/10 hộp, phiếu thiết bị, sản xuất theo mẻ, giữ hàng 7 ngày (gồm phần M3). fork-3 cho chú hoàn tất KCS A1.
 - **Allowlist `/v1`:** đang cả dải `172.24.2.0/24`; Phúc lên compose M3 có IP cố định (`8dc39db70`) → báo IP → m12 đổi sang `/32`
