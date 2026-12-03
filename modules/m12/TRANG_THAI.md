@@ -1,44 +1,41 @@
 # Trạng thái: m12
 
-Cập nhật 01/12/2026 20:5x (giờ VN). Phiên M1–M2 Operational Core. Quyết định tới **D-m12-166**. Sẵn sàng **48%**, chạy thật 30/11 **ĐỎ (trễ)** —
+Cập nhật 03/12/2026 07:4x (giờ VN). Phiên M1–M2 Operational Core. Quyết định tới **D-m12-178**. Sẵn sàng **48%**, chạy thật 30/11 **ĐỎ (trễ)** —
 chi tiết, gói việc và đường găng ở [SAN_SANG.md](SAN_SANG.md) (dựng lại 01/12 bằng `/ke-hoach`).
 
 ## Đang chạy ở đâu
-- **Git:** ops-core `main` = `origin` = `gitlab` = `3d2042f14` (sổ tuần) trên `c8977cfe0`. Cây còn 2 tệp dở cố ý giữ: icon PWA trang truy xuất
-  (`apps/public-trace/app/manifest.ts`, `apps/public-trace/app/pwa-icon.png/route.tsx`) — chờ logo thật (D-m12-166), không commit.
-- **`.99` Production `c8977cfe0`** từ 01/12 19:04: 167 migration (thêm 6: 3 phiếu thiết bị của chú, A chốt pilot, B kế hoạch mẻ, D QTM), seed 21
-  chạy 2 lần + validation 21 PASS, sao lưu trước `ops-pilot-daily-20261201T120337Z-11cfb391.dump` (5.505.091 byte), live/ready 200, 0 restart,
-  0 lỗi log; M3 76 lượt kiểm bán được/10 phút, 0 lỗi. Đường lui `trien-khai.sh dc670ab5fe0ffb8247c42eed4d211c98996d5f88` (CSDL không tự lùi).
-- **Dữ liệu `.99` (đọc chỉ đọc 01/12 ~19:30):** 0 lệnh SX, 0 phiếu vận hành, 0 phiếu nhập NL, 0 công thức duyệt chính thức (mẻ đầu phải là
-  mẻ chạy thử); 8 lô TPCN số THỬ (320 hộp), 3 giữ hàng của ca S15–S17. Cấu hình giữ hàng bật 13:29 (D-m12-162/163).
+- **Git:** ops-core `main` = `origin` = `gitlab` = `ef0b4c97e` (03/12: `344199821` giám sát .99 + `ef0b4c97e` mail cảnh báo đã lên cả hai remote).
+  Cây còn 2 tệp dở cố ý giữ: icon PWA trang truy xuất (`apps/public-trace/app/manifest.ts`, `…/pwa-icon.png/route.tsx`) — chờ logo thật (D-m12-166).
+- **`.99` Production `9e989c0ad`** từ 02/12 11:43 (WP-48H + WP-UI-ME). Đường lui: trả `compose.yml.truoc-giu7ngay-20261202T044305Z` rồi
+  `trien-khai.sh c8977cfe06dfac4f56dfa6c97d7caca4e960a2a7` (CSDL không tự lùi). Pipeline tay #3141433412 chưa đọc kết quả.
+- **Giám sát:** lịch `Ginsengfood-M12-Giam-Sat-99` trên máy Toàn mỗi 15 phút (5 nhóm: M3, API + 3 trang, đĩa, sao lưu, chứng chỉ), toast +
+  mail (người nhận `C:\GinsengfoodMonitor\nguoi-nhan-canh-bao.txt`, hiện chỉ Toàn), nhật ký `C:\GinsengfoodMonitor\m12-giam-sat.jsonl`.
+- **Nhập kho thật 19 SKU:** phiên m12 fork-3 đang làm qua giao diện ([wp/NHAP-KHO-19-SKU.md](wp/NHAP-KHO-19-SKU.md), nhật ký 03/12).
 
-## Xong hôm nay (01/12)
-- Gói **sản xuất theo mẻ** đủ 4 sóng + 2 lượt sửa sau verifier: `f69052341` chốt pilot · `41dd53c81`+`b36573233` kế hoạch mẻ · `930922b09` MRP × mẻ ·
-  `71bc7503e` gói lẻ FRM-19 · `fff233963` đề nghị bao bì mẻ chạy thử (+ sửa lỗi POST luôn 409) · `97e537bfc`+`c3e415a53`+`a891c9f5b` QTM + cổng
-  phát hành + duyệt giải trình tách người. Cổng Nguy hiểm: verifier 2 lượt (CẦN SỬA → đã sửa) + đột biến băm phiên chính bắt được.
-- Nhánh chú lần 5 (phiếu bảo dưỡng/vệ sinh thiết bị) gộp `a620a96c1` + sửa `f0a5457b6`. Fixture P13C 'khay' `c8977cfe0` (38 đỏ → 0).
-- Push GitHub + GitLab; lên `.99`. Sheet M12-128 REVIEW, M12-129 REVIEW 100%.
+## Xong 02–03/12
+- Sóng 1: HDSD + giáo án theo mẻ `b88006b5a`; catalog UAT `f724f4d5d` (lab chưa chạy).
+- WP-48H lưới giữ hàng 7 ngày (D-m12-168/169) `5897cf589` + `9e989c0ad`, lên `.99`; M3 (phiên m34) và M8 theo kế hoạch WP-48H.
+- WP-UI-ME `e54df775f` + `8cf0f424b` (chuỗi mẻ chạy thử tới lập lệnh ĐẠT), lên `.99`.
+- Sóng 2: giám sát `344199821` + mail `ef0b4c97e`; khôi phục thử ĐẠT (RTO 6,3 giây, 221/221 bảng); m12.277 = B (chấp nhận mất tới 24 giờ);
+  P7 xong (cookie Secure, mã email, khoá cất ngoài máy, khởi động lại có ảnh bằng chứng); 7 `.env` cũ đã xoá.
 
-## Đang làm
-- **Sóng 1 (`/ke-hoach` 01/12):** coder WP-HDSD-ME (khoá `m12/s1-hdsd`: HDSD, sổ tay, giáo án GA-2711, biên bản M12-010 dòng 4/6 theo luồng mới)
-  + coder WP-UAT-ME (khoá `m12/s1-uat`: catalog UAT phân loại ca lỗi thời, thêm ca mới, danh sách chạy lại; chưa chạy lab). Phiên chính: WP-SO2.
+## Đang chờ
+- Mail cảnh báo tới hộp Toàn (Toàn xác nhận 03/12). Tin Phúc + tin chú Dũng **đã gửi 03/12**.
+- **Phúc:** trả lời nhận trực tới 07/12 + gửi mail nhận cảnh báo (m12 thêm vào tệp người nhận) + lên compose M3 có IP cố định.
+- **Chú Dũng đã trả lời (03/12, D-m12-174…178):** hộp 4 gói, thùng 10 hộp + màn cấu hình; 9 mặc định + 7 ngày giữ nguyên; phiếu BD/VS dãy số riêng,
+  màn danh mục thiết bị, Sang ghi xử lý; tập huấn khi xong. Nguyên tắc chung: số có thể đổi phải có màn cấu hình (D-m12-177). Đang khảo sát mã để code.
+- **Allowlist `/v1`:** đang cả dải `172.24.2.0/24`; Phúc lên compose M3 có IP cố định (`8dc39db70`) → báo IP → m12 đổi sang `/32`
+  (sửa `.env` `.99`, cần Toàn nói lúc đó), tạo lại API, kiểm M3 200; 403 thì trả `/24`.
 
-## Cần Toàn quyết (chi tiết + đề xuất ở câu trả lời `/ke-hoach` 01/12)
-- ~~m12.275~~ Toàn chọn A 21:05 (D-m12-167): sửa M12 bỏ/nới trần tổng 48 giờ (WP-48H). Hợp đồng: hộp thư `lead-2026-12-01-m12-bo-tran-48-gio.md`.
-- **m12.284** chốt thay thế chống giữ vô hạn: đề xuất trần tổng cấu hình, mặc định 7 ngày (cửa sổ mỗi lượt 26 giờ giữ nguyên) / bỏ hẳn trần tổng.
-- **m12.276** mốc mới: mẻ chạy thử đầu 03–04/12, nghiệm thu 05/12.
-- **m12.277** WAL/PITR: bật / chấp nhận mất tới 24 giờ dữ liệu.
+## Cần Toàn quyết
 - **m12.278** cổng QTM: ghi nhận đủ / chạy verifier lượt 3 trước mẻ thật.
 - **m12.279** thứ tự ENFORCE + giữ hàng thật: cùng V26 khi có tồn / Phúc thử mức 2+3 ngay.
 
-## Cần Toàn làm tay
-- `go m12.242` (giám sát) + tên người trực với Phúc · 4 việc tay P7 (cookie Secure, OTP mail, tải ảnh + khởi động lại) · cất khoá bằng chứng ngoài máy.
-- Gửi tin: chú Dũng `ra-soat/2026-12-01-tin-chudung.md` (9 mặc định theo mẻ + 3 câu thiết bị), Phúc TPCN + Giờ Vàng, tin mời tập huấn + nghiệm thu mới.
-- Dữ liệu nền `.99`: vị trí kho, ca, kích hoạt SKU, trang công khai, ghép máy Sang; Lan + chú Dũng nhập NCC/NL/bao bì thật; chú Dũng chốt hộp/thùng + dung sai.
-- Chấm 16 việc Chờ review trên Sheet (ưu tiên M12-129, 128, 127, 126, 005).
-- Ghi nhận: 01/12 duyệt 8 phiếu TPCN bằng tài khoản `dung.ptn` do Toàn đăng nhập.
+## Còn lại theo SAN_SANG
+- WP-ME2 mẻ chạy thử đầu (dữ liệu nền, chú Dũng chốt hộp/thùng + dung sai), WP-NT2 nghiệm thu lại, WP-NKB trước giữ hàng thật, lab UAT 109 ca,
+  WP-SO2 (chấm 16 việc Chờ review trên Sheet). Sổ tay kiểm thử UI (catalog/Excel) còn chữ "Chốt pilot" và 48 giờ.
 
 ## Nợ đã biết (không chặn bản tối thiểu)
-- Trên `.99`: chưa giám sát, chưa người trực, chưa khôi phục thử, chưa WAL/PITR. 3 nợ S3 (D-m12-145), SEC-11, cổng 80/HSTS, quét image.
+- Giám sát: nhóm sao lưu không tách bản lúc deploy với bản đêm; mail theo lịch mới thử máy giả. 3 nợ S3 (D-m12-145), SEC-11, cổng 80/HSTS, quét image.
 - QTM: duyệt hai lá bỏ qua kiểm tách người ở lá đầu (cổng vẫn chặn); PRODUCTION thiếu F ⇒ không xét lệch; đề nghị ghi đè trùng băm làm mẻ kẹt.
 - Pipeline đủ xanh gần nhất `3e84ab68b` (20/11); CI đêm chưa lịch. Fixture khác còn đơn vị COUNT/WEIGHT (DemandMrp, C37, ExternalFinishedGoods).

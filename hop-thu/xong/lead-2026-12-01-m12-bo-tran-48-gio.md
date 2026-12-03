@@ -10,3 +10,10 @@ M12 sẽ sửa mã (WP-48H). Phần hợp đồng thuộc phiên lead:
 - Sau khi lead commit hợp đồng: m12 nâng gitlink trong ops-core; Phúc nâng ghim M3 (M3-131, hiện `a3b4bbf84`).
 
 Chưa đổi gì ở M12 cho tới khi Toàn chốt m12.284. Ai hỏi: phiên m12 gốc.
+
+## Cập nhật 02/12 — đã chốt số (D-m12-168, D-m12-169)
+- Trần tổng mới: **10080 phút (7 ngày)**, cấu hình `M12_ALLOCATION_MAX_TOTAL_HOLD_MINUTES`, trần cứng máy chủ **43200 phút (30 ngày)**.
+  Cửa sổ mỗi lượt giữ **1560 phút** như cũ. Tới trần kho vẫn nhả, có lý do nhả riêng "tới trần tổng".
+- Việc lead: sửa `x-provider-limits` (2880 → 10080, thêm trần cứng 43200, câu "nhả vì tới trần có lý do riêng") + 5 câu quy đổi hộp/thùng
+  cùng lượt. Commit xong báo phiên m12 để nâng gitlink; Phúc nâng ghim M3 (M3-131).
+- Kế hoạch đủ ba bên: `modules/m12/wp/WP-48H-giu-hang-7-ngay.md` (mục 5 là phần lead).

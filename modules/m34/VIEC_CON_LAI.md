@@ -1,133 +1,125 @@
-# m34 — Theo dõi việc còn lại (M3 bán hàng, M3 vận chuyển + thanh toán, M4, M3 → M8)
+# m34 — Theo dõi việc còn lại
 
-Cập nhật: **01/12/2026 16:1x** (đồng hồ máy; .99 `2890157ac`, `dev` `46f259f29`; V38 chốt 14:10, V37 rà xong 16:04) · phiên m34 · nguồn: `SAN_SANG.md`, `wp/LUOT-99.md`, `nghiem-thu/NT-99.md`, `wp/SO-THU-EMAIL-STAFF.md`, cổng Nguy hiểm 27–28/11, rà báo cáo tuần Phúc/Tài kỳ 14/11–29/11 (`C:\Projects\bao-cao-tuan\2026-11-14_2026-11-29\…-ra-soat.md`), sổ m8 (`../m8/VIEC_CON_LAI.md`, `../m8/TRANG_THAI.md`).
-Luật tệp: việc xong chuyển lên khối **XONG** ở đầu bảng (giữ mã), ghi ngày xong và bằng chứng; mỗi lượt phiên m34 trả lời đều nhắc tệp này và đề xuất việc kế tiếp theo mã V; việc mới thêm mã kế.
+Cập nhật: **03/12/2026 07:3x** (đồng hồ máy) · phiên m34 · .99 chạy M3 `c6a5200f9` (m8 đọc 02/12 15:3x); `dev` = `toandeptrai` GitLab = `962bcd349` (03/12 07:3x, có V58, V59, V54+V56, V60+V55, V69, V57, IP be, nợ giữ hàng; gộp dev015 của Tài). m34 sẵn sàng 46% (`SAN_SANG.md`), mốc nghiệm thu bản tối thiểu **08/12** (D-m34-160).
+Luật tệp: việc **mở ở trên**, chia nhóm A (m34 làm được ngay) → B (chờ Toàn) → C (chờ người khác, việc ngoài) → D (chặn bởi việc khác), trong nhóm xếp theo ưu tiên;
+việc **xong xuống cuối**, mỗi việc một dòng, mới nhất ở trên. Mỗi lượt phiên m34 trả lời đều nhắc tệp này và đề xuất việc kế tiếp. Mã mới lấy số kế tiếp (V68…).
 Repo công khai: không ghi số điện thoại (kể cả băm số thử), email, mật khẩu, khoá vào tệp này. Băm số thử chỉ ở `ra-soat/so-thu-rieng/` (gitignored).
 Lên .99 phía M3/M4 chỉ Phúc (D-lead-060). Hệ thống đang dev/test, chưa khách thật (D-lead-066).
 
-**Trạng thái:** XONG · ĐANG LÀM · CHỜ (đợi người khác) · CHƯA LÀM · CHẶN (đợi việc khác xong)
-
 ## Bước kế tiếp đề xuất
 
-1. **Toàn gửi 2 tin gộp** `ra-soat/2026-12-01-phuc-tai-tin-nhan-nhap.md` cho Phúc và Tài (rà V37 + D-m34-146…161). Mốc m34: **nghiệm thu bản tối thiểu 08/12** (D-m34-160).
-2. **Sóng 1 (02–03/12)** theo `SAN_SANG.md`: Phúc sửa V45, V48 rồi lượt .99 LUOT-99-B (V440/V441 lên nguyên trạng, D-m34-162) (V52, V13 còn lại, V49, V50, V51, V14); Tài TAI-AN-TOAN (V44 trước) + TAI-TIEN-SHIP; m34 VAN-HANH-2 (V54, V56, V60), thêm ô NT-99 (V61, V62), phiếu LUOT-99-B.
-3. Sau LUOT-99-B: V15 + V17 (E-M8), NT-99 (V16), V23 → V20 ký hợp đồng nối.
+1. **Đã đẩy `dev` = `962bcd349` (03/12 07:3x).** Phúc lên .99 trong lượt LUOT-99-B: cảnh báo email + cron, restart nginx (giới hạn tần suất), `up -d` đủ bộ (IP be cố định, V70) rồi báo m12.
+2. **Tin đã gửi 03/12 08:2x** (Phúc: lượt .99 + bật cờ + V49, V13, V14, V39, cảnh báo; Tài: SPX + cờ M4/M5). Chờ Phúc báo giờ lên xong → m34 đọc lại cờ.
+3. **03/12:** Toàn chạy NT-99 đợt 1 theo phiếu mới (`nghiem-thu/NT-99.md`, cột "Đợt" = 1; V16) và thử màn quản trị IVR (V23).
 
-## Bảng trạng thái
+## A. m34 làm được ngay (không chờ ai)
 
-| Mã | Việc | Nhóm | Ai | Hạn | Trạng thái | Phụ thuộc | Ghi chú / bằng chứng |
-|---|---|---|---|---|---|---|---|
-| V01 | Chốt bản chạy 30/11 "mở hết" (COD + VNPAY sandbox, Giờ Vàng, chat AI hiện, hãng sandbox; huỷ tay, tồn thử, gỡ dữ liệu mẫu, nối M3 → M8 cách A) | Mốc 30/11 | Toàn | 28/11 | **XONG** 28/11 11:3x | — | D-m34-136; `wp/LUOT-99.md`, `nghiem-thu/NT-99.md` sửa theo |
-| V02 | Bộ đủ BE/FE một lần trước lượt .99 | Cổng | m34 | 28/11 | **XONG** 28/11 00:19 | — | BE 96.072 ca, 68 lỗi, 0 ở tiền/migration/IVR; FE 12.854 ca, 10 đỏ; build đạt; `ra-soat/2026-11-28-bo-du-do.md` |
-| V03 | Cổng Nguy hiểm luật gọi phía M3 + sửa T2 (gọi lại, kiểm hàng không trả lời được thì chờ nhân viên, không huỷ) | Nối M3 → M8 | m34 | 28/11 | **XONG** code 28/11 | — | `776ab3a8f`, `ra-soat/2026-11-27-cong-nguy-hiem-luat-goi.md`; lên máy ở V13 |
-| V04 | Màn Tỉnh–Vùng hết 502; tên tiếng Việt 3 quyền điều kiện gửi đơn | Quản trị IVR | m34 | 28/11 | **XONG** code 28/11 | — | `a0cbd840d`, `cc91fc555`; lên máy ở V13 |
-| V05 | Nút "Huỷ đơn" ở chi tiết đơn quản trị có chọn lý do (huỷ tay) | Đặt hàng | m34 | 27/11 | **XONG** code 27/11 | — | `ab106e2d9`; lên máy ở V13 |
-| V06 | Nhập trần cuộc gọi mỗi ngày + soạn 2 bảng luật (24/7 3 cuộc, Giờ Vàng 2 cuộc) trên màn M3 | Nối M3 → M8 | Toàn | 28/11 | **XONG** 28/11 14:02 | — | Duyệt bằng tài khoản System Administrator (M8 cấm tự duyệt); trần 1.000 cuộc / 60.000 giây |
-| V07 | Bật nối M3 → M8 + luật gọi mới trên .99 | Nối M3 → M8 | Phúc | 28/11 | **XONG** 28/11 14:24 | — | Trên ảnh cũ `4e5d26ae` (chưa có T2); m8 bật lịch giả lập 14:26 |
-| V08 | Khách chỉ xác minh email không bị chặn (COD sang nhân viên) + số thử để M8 gọi thật + 2 nhãn chính sách M8 | Nối M3 → M8 | m34 | 28/11 | **XONG** code 28/11 | — | `19e984c6a`, `b92d17034`, `d89c6f6bd`; cổng Nguy hiểm ĐẠT 319/319; Sheet M3-227/228; lên máy ở V13 |
-| V09 | M4 trả lời trên Page: khai chế độ adapter + chặn an toàn đường Page (thẻ/OTP, thuốc, sữa/hành, hộp hỏng) | M4 Page | m34 | 28/11 | **XONG** code 28/11 | — | `07f9a9903`, `083a0475f`…`96322590c`; verifier 10 vòng, T2 ĐẠT; Toàn chốt T2 01/12 (D-m34-146): Sheet M4-035 Hoàn thành + Đạt |
-| V10 | Ghim hợp đồng M8 draft.52 + sửa test đếm quyền IVR sau V414 | Nối M3 → M8 | m34 | 29/11 | **XONG** 30/11 09:21 | — | `bcf862b5b`, `c557596c1`; test ghim 8/8, IvrAdminPostgresTest 36/36; Sheet M3-229; lên máy ở V13 |
-| V11 | Rà báo cáo tuần Phúc/Tài kỳ 14/11–29/11 | Sổ | m34 | 29/11 | **XONG** 29/11 21:2x | — | 3 bản `…-ra-soat.md` trong thư mục kỳ; dữ kiện phần Toàn gửi m8 ghép báo cáo |
-| V12 | Cất băm 2 số thử ở chỗ riêng | Nối M3 → M8 | m34 | 28/11 | **XONG** 28/11 | — | `ra-soat/so-thu-rieng/` (gitignored) |
-| V24 | Cập nhật sổ chung luật gọi phần M3 (đang ghi "chưa lên .99") | Sổ | m34 | 30/11 | **XONG** 30/11 11:10 | — | hàng M3-07 + dòng nhật ký 30/11 trong `../lead/wp/theo-doi-luat-goi.md` (mã trên .99 từ 27/11, bật 28/11 14:24, bản sửa chờ V13) |
-| V41 | Đóng phiếu cũ (`luat-goi-m3`, `GOI-LENH-NOI-M8-THAT`, `ivr-menu-kit-2711`, `ivr-admin-99`, `khung-e-1811`, …) | Sổ | m34 | 03/12 | **XONG** 30/11 11:1x | — | 15 phiếu có dòng ĐÓNG ở đầu (`wp/luat-goi-m3.md`, `ivr-*`, `khung-e-1811`, `M34-VH-*`, `NM3-*`, `chuyen-may-99`, `M3-181-phia-toan-99`, `deploy-m4-99-sep-test`, `M3M8-WP0910`, `kien-truc`, `cau-hinh`); giữ `GOI-LENH-NOI-M8-THAT` (hướng dẫn hiện hành), `SUA-SAU-RA-SOAT-NKB` (V27) |
-| V21 | Trả nợ luật gọi phía M3: N2 đơn 24/7 COD chờ nhân viên quá 24 giờ bị job cũ huỷ; N3 trần = 0 làm mọi đơn tự xác nhận; N6 đọc lại khi mất kết quả cùng kiểu T2; nợ gọi lại (`LOCAL_CALLER_RESTRICTED`, đua lúc `settle`); ca Postgres hết giờ 5 giây | Nối M3 → M8 | m34 | 05/12 | **XONG** mã 30/11 12:0x | — | N6 `af0e68d16` (verifier ĐẠT, đột biến 4/4) + 3 nợ nhẹ verifier `23d1d336c` + N3 `d7fd5e4fe`; sóng chiều (`wp/SONG-3011-CHIEU.md`): nợ gọi lại M3-05 `4b66bd7aa` (verifier ĐẠT, Sheet M3-232), N1 không cần mã M3 (bộ đọc khớp draft.52); N2 giữ luật 24 giờ T-781 (D-lead-066); nợ còn lại dời sau 30/11; trên GitLab `aef4c27e5`, lên máy ở V13; Sheet M3-230; `wp/V21-NO-LUAT-GOI.md` |
-| V40 | Đưa lớp `compose.cong-khai.yml` của .99 vào git (không bí mật) | Vận hành | m34 | 03/12 | **XONG** 30/11 16:0x | — | `b7e90136f`: `compose.cong-khai.yml` + `compose.ivr-noi-m8.yml` chép y nguyên .99, README mục 18, `test_lop_phu_99.py` 19/19; Sheet M3-233. `compose.guard-thu.yml` (quyền 600, của Phúc) Phúc tự đưa vào git |
-| V22 | Điều kiện gửi đơn: sửa T1/T3, chốt bộ đếm "đã quay số" trong 30 ngày; số bị chặn + bằng chứng hết hạn nay đi nhân viên (xét lại) | Nối M3 → M8 | m34 | khi bật | **XONG** mã T1 + T3 30/11 20:0x | — | T3 `ccdb55332` (test Postgres V414–V416, 18 ca); T1 `dba56b590` (Giờ Vàng tuyến nhân viên quá hạn vẫn Xác nhận/Huỷ; trần 0 ghi `LIMIT_REACHED`); Sheet M3-235. CÒN trước khi bật điều kiện gửi đơn: verifier độc lập một lần; đơn Giờ Vàng đã thu tiền ở tuyến nhân viên cần đường huỷ kèm hoàn tiền; chốt bộ đếm "đã quay số" 30 ngày. `wp/SONG-3011-CHIEU.md` |
-| V19 | m34 đọc lại cờ `be` trên .99 sau lượt Phúc (chỉ đọc, lọc tên) | Lên .99 | m34 | 01/12 | **XONG** 01/12 10:24 | — | D-m34-145. be/fe `2890157ac` khoẻ (be khởi động lại 10:15, log 0 ERROR / 43 WARN), health LAN + tên miền 200, Flyway V436 0 lỗi. Lớp compose: `compose.override.yml` demo ĐÃ GỠ; có `guard-thu`, `m8-that`, `m8-that.quan-tri`, `m5-cua`, `cong-khai`, `vnpay-sandbox`, `ivr-noi-m8`. Cờ khớp: nối IVR + `M8_RULES` ×2, chính sách/bằng chứng gửi đơn tắt, hạn mức MOCK, OTP giả tắt, seed tắt hết, tồn thử bật, VNPAY + GHN/VTP/SPX bật, chat AI bật, M4 Page bật đường + có khoá riêng. `OTP_TEST_PHONES` CÓ, băm khớp bản m34 giữ. **Lệch:** `AI_CHANNEL_ADAPTER_MODE=DEV` (Phúc đặt trước khi Toàn chốt m34.157), `AUTH_COOKIE_SECURE=false` (17/11 ghi true), cron cảnh báo 0 dòng. 0 đơn từ 09:42. Log `ra-soat/evidence/2026-12-01-v19-doc-99.log`; NT-99 A2 ĐẠT |
-| V30 | Migration điểm theo hạng đổi số trước khi commit: nay phải ≥ **V437** (01/12: dev đã dùng tới V436, M3-178 của Phúc) | Hội viên | Phúc | 30/11 | **XONG** 01/12 (Phúc) | — | Phúc làm M3-218 `78f88fc61` với migration V439 `m9_loyalty_tier_settings`. Tin nháp 28/11 ghi V417, đã cũ |
-| V38 | Toàn quyết: thước cổng Page (m34.157); mật khẩu 4 ký tự; xoá 183 tệp test đầu-cuối; V412 cổng hồi tố; hạn Sheet quá 30/11; dự phòng phí nội bộ; OWN-456 thay Chú duyệt câu công dụng; ~~thứ tự gộp nhánh M4 chú Dũng / `dev015`~~ (hết cần: Phúc gộp vào dev 30/11); m8.164 | Quyết định | Toàn | 01/12 | **XONG** 01/12 14:10 | — | Chốt hết D-m34-146…156 (183 tệp E2E là lệnh Toàn; V412 không hồi tố; hạn Sheet công nhận; m8.164 bỏ mốc 48 giờ). Chi tiết ở 3 bản rà và `TRANG_THAI.md` |
-| V37 | Chạy `/ra-soat` đủ task chờ rà trên Sheet (M3 81, M4 4) | Sổ | m34 | sau 30/11 | **XONG** 01/12 16:04 | — | 51 task rà trên `46f259f29`, ghi Sheet 51/51 verified: Phúc 22 (Đạt 12, Cần sửa 10 sau khi M3-226 rà lại Đạt 21:1x; chờ sửa 32), Tài M3 13 Đạt (chờ sửa 4), Tài M4 16 (Đạt 10, Cần sửa 6; chờ sửa 3). Bản rà `ra-soat/2026-12-01-phuc-tai.md`, tin nháp `ra-soat/2026-12-01-phuc-tai-tin-nhan-nhap.md` (CHƯA GỬI). 22 task của Toàn chưa rà. |
-| V52 | Khách bấm 1 mà M3 trả `REVIEW_REQUIRED` (kiểm hàng UNKNOWN) thì đơn đứng ~48 giờ: trang đơn "Chờ xác nhận", khung IVR ghi "Đang gọi" dù cuộc gọi đã xong, nhân viên không có nút Xác nhận/Huỷ ("luồng xác nhận tự động"), màn "Ngoại lệ cần rà soát" chỉ ghi nhận; tới hạn (ví dụ đơn 611: 3/12 16:20) watchdog mới đưa vào hàng chờ nhân viên `M8_TECHNICAL_FINAL` (`OrderIvrLifecycleService.java:236-245`). Đề xuất: ở `M8_RULES` vào hàng chờ nhân viên ngay khi nhận callback (như `holdAfterIntakeFailure`), sửa nhãn "Đang gọi" | Nối M3 → M8 | m34 | 01/12 | **XONG** mã 01/12 17:0x | — | Toàn "sửa để cho đơn vào hàng chờ nhân viên ngay" 01/12. `01fbf078b` (đã đẩy GitLab `dev` + `toandeptrai` 17:3x, GitHub qua gương): ở `M8_RULES` callback bấm 1 mà kiểm hàng UNKNOWN/không kết quả → `recall.startHold(M8_TECHNICAL_FINAL)` ngay (`OrderIvrResultServiceImpl.java:121-128`), M8 vẫn nhận REVIEW_REQUIRED; LEGACY_V4 giữ cách cũ. Test `OrderIvrSettleUnknownRevalidationPostgresTest` 23/23 (6 ca đỏ trước khi sửa), `OrderIvr*Test` + `IvrAdmin*Test` 1134/1134. Sheet M3-239. Màn hàng chờ: Quản trị đơn hàng, mục "Đơn đang giữ chờ gọi lại", nhãn "Chờ nhân viên"; nút Xác nhận/Không xác nhận cần quyền `ORDER.IVR_HOLD.STAFF_OVERRIDE` (V14). Còn: Phúc lên .99. Đơn 611 đang chạy bản cũ: vẫn chờ tới 3/12 16:20. |
-| V18 | Gọi thật vào 2 số thử qua tổng đài .64 | Nối M3 → M8 | Toàn cho từng lượt | 01/12 | **XONG** 01/12 (m8) | — | Sổ m8 01/12: gọi thật xong 2 số thử (đơn 610, 611; m8 V14–V17 XONG). Lô gọi nhà mạng lớn là WP11 phía m8 (X-01/02/03). = m8 V17; phía M3 xong (bản + cờ 01/12, V19) |
-| V47 | Toàn quyết m34.166 (M3-226 gỡ "chủ hệ thống": V440 xoá bảng nhật ký kiểm toán + bỏ người duyệt ≠ người đề xuất ở 3 luồng; V441 bỏ ở tín dụng nhà phân phối) và m34.167 (4 chỗ Phúc tự chốt vùng Nguy hiểm: V435 tự duyệt gộp hồ sơ khách, V439 điểm đổi voucher lưu thẳng, `115a5a70b` mã email bỏ bắt đổi mật khẩu tạm, M3-238 bỏ OTP người nhận) | Quyết định | Toàn | 02/12 | **XONG** 01/12 21:06 | — | D-m34-162 (thay D-m34-158: công nhận M3-226 nguyên trạng, gỡ là đúng) · D-m34-159 (4 chỗ giữ cho dev/test, vào CONG-NH-2). Rà V37 01/12; V440/V441 chưa chạy trên .99 (V436), lượt lên .99 kế tiếp sẽ chạy. Tin Phúc viết theo đề xuất |
-| V13 | Phúc lên bản `dev` `aef4c27e5`: thêm dòng `OTP_TEST_PHONES` (gửi riêng), giữ nguyên lớp nối + `M8_RULES`; cài cron cảnh báo; dọn hàng/dữ liệu/tài khoản mẫu; M4 Page: bật đường + khoá riêng (chế độ trả lời chỉ đặt sau V38) | Lên .99 | Phúc (Toàn nhắn) | 30/11 | **Lên bản + cờ XONG** 01/12; còn cron cảnh báo, `AUTH_COOKIE_SECURE`, tài khoản mẫu | — | **01/12 09:42 Phúc lên `2890157ac`** (gồm `aef4c27e5`, `5a5bc08dc`, M3-178 V432–V436), Flyway V436 không lỗi, có sao lưu CSDL. V19 đọc 10:24: cờ khớp, `OTP_TEST_PHONES` khớp, lớp demo gỡ. Còn: cron `canh-bao.sh` chưa cài; `AUTH_COOKIE_SECURE=false`; khoá/đổi mật khẩu tài khoản mẫu chưa kiểm (NT-99 A3 Toàn xem trang chủ). `AI_CHANNEL_ADAPTER_MODE=DEV` đã đặt, Toàn chốt T2 01/12 (D-m34-146). m8 kiểm 30/11 09:10: .99 khi đó còn `4e5d26ae`. Dòng `OTP_TEST_PHONES` đã ghép đủ 30/11 09:5x (băm 2 số khớp m8, email Toàn) trong `ra-soat/so-thu-rieng/OTP_TEST_PHONES.txt` (gitignored) — Toàn gửi riêng Phúc. Tin nháp + phiếu: `ra-soat/2026-11-28-tin-nhap-phuc-tai.md`, `wp/LUOT-99.md`, `wp/SO-THU-EMAIL-STAFF.md` |
-| V14 | Quyền trên .99: tạo tài khoản Phúc; người duyệt luật thứ hai khác người soạn; nhân viên hàng chờ có `ORDER.IVR_HOLD.STAFF_OVERRIDE` | Lên .99 | Phúc, Toàn | 30/11 | CHƯA LÀM | — | Hệ thống chặn tự cấp quyền |
-| V15 | Đặt 2 đơn COD thử, kiểm trọn vòng M3 → M8 → gọi giả lập → kết quả về M3 → hàng chờ nhân viên | Nối M3 → M8 | Toàn đặt, m8 kiểm | 01/12 | ĐANG LÀM (một phần 01/12) | — | Sổ m8 01/12: đơn 606 (MOCK) không nghe → hàng chờ nhân viên; 610 gọi thật bấm 0 → `ACCEPTED`; 611 bấm 1 → `REVIEW_REQUIRED` (V49, V52). Còn: bấm 1 → Đã xác nhận sau LUOT-99-B; nhân viên Xác nhận/Huỷ ở hàng chờ (V14). = m8 V11. 0 đơn vào M8 trên .99 từ 14/11 |
-| V16 | Phiếu nghiệm thu .99 NT-99 (mục A–H: khách mua COD/VNPAY sandbox/Giờ Vàng, hãng báo phí, hàng chờ nhân viên, huỷ tay, chat, quản trị IVR) | Mốc 30/11 | Toàn, Phúc | 02/12 | CHƯA LÀM | — | `nghiem-thu/NT-99.md`; A2 ĐẠT 01/12 (V19), các ô khác chưa có kết quả |
-| V17 | Chạy lại bộ tình huống nối M3 → M8 (đang 8/10 trên bản cũ): E01–E10, không nghe, sai phím, gọi lại; Toàn ký E02/E03 | Nối M3 → M8 | Toàn, Phúc, m8 | 01/12 | CHẶN | V15 | = m8 V13; `../m8/wp/K99-E99-tren-99.md` |
-| V20 | Ký hợp đồng nối M3 – M8 (đang ở dạng nháp, M3 chưa ký) | Nối M3 → M8 | Toàn | 05/12 | CHƯA LÀM | V17 | Điều kiện để cổng liên module (G2) đạt; `docs/api-changelog.md` repo ivr |
-| V23 | Quản trị IVR: thử trình duyệt Giọng đọc + Trần gọi với M8 thật; thử Cước gọi đầu-cuối; nút tạm dừng/mở lại hàng đợi (chưa đặt tài khoản chủ hệ thống) | Quản trị IVR | Toàn, m34 | 03/12 | CHƯA LÀM | — | D-m34-115; giọng mới do m8 V25 |
-| V25 | Mở M4 trả lời trên Page: Phúc đặt chế độ trả lời `DEV`; Tài bật biến AI riêng ở M5 (.98) + cắm khoá; Meta duyệt app | M4 Page | Phúc, Tài | 01/12 | CHỜ | Tài | Thước T2 chốt 01/12 (D-m34-146). Phía .99 xong 01/12 (V19: đường bật, có khoá riêng, chế độ `DEV` đã đặt trước khi chốt m34.157); còn Tài phía .98. Tới khi Meta duyệt chỉ tài khoản có vai trò nhận trả lời |
-| V26 | Nối kho M1-2 ↔ M3: giữ/nhả hàng thật, báo tin kho, tách thùng ra hộp, bộ 18 tình huống | Nối kho | Toàn, Phúc, m12 | 07/12 | CHẶN | kho có tồn thật | M3 đã hỏi tồn 13.661 lượt/48 giờ (m12, 29/11). 30/11 09:56 M12 `d804d4449` (D-m12-151): hỏi tồn theo "hộp" đã tính cả thùng × số hộp/thùng (M3 không sửa mã); nhưng lệnh GIỮ theo hộp chưa tự mở thùng — kho chỉ có thùng thì giữ hộp 409 → làm cùng NK-b trước khi bật giữ hàng |
-| V27 | Gói NK-b | Nối kho | m34 | — | CHỜ | V26 | D-m34-156: mở cùng V26 khi kho M2 có tồn thật, trước khi bật giữ hàng. Tạm dừng (`wp/SUA-SAU-RA-SOAT-NKB.md`) |
-| V28 | Khách tự huỷ đơn; quyền huỷ đơn chưa gán vai; việc tự huỷ đơn hết hạn đang tắt (M3-110) | Đặt hàng | Phúc | 02/12 | CHƯA LÀM | — | D-m34-125; cần thu hồi việc gọi M8 khi đơn đang chờ gọi |
-| V29 | Đăng nhập quản trị: bỏ 404/423 với email lạ (D-m34-098); sửa bộ test đăng nhập đỏ; cổng Nguy hiểm đăng nhập/phân quyền; nhóm XII 0/16 Đạt | Đăng nhập | Phúc | 03/12 | CHƯA LÀM | — | `…-M3-ban-hang-ra-soat.md` |
-| V31 | Giờ Vàng: giữ hàng tới khi có kết quả (bỏ mốc 48 giờ cho đơn chờ xác nhận) | Giờ Vàng | Phúc | chờ chốt | CHƯA LÀM | làm cùng V64 (M12 WP-48H) | D-m34-157: M12 cũng sửa trần tổng; phía M3 Phúc bỏ kẹp `OpsCoreReservationServiceImpl.java:334` cùng lúc, M12 chưa sửa thì vẫn tự nhả ở 48 giờ. **Toàn chốt 01/12: bỏ mốc 48 giờ, giữ tới khi có kết quả (D-m34-153, thay D-m34-111)**; áp cả giữ hàng 24/7 và Giờ Vàng ở M12 (`3a778de7a`, V438, cờ `OPS_CORE_GOLDEN_HOUR_ALLOCATION_ENABLED` tắt); chỗ sửa: trần QT-CHUNG-016 `OpsCoreReservationServiceImpl.java:334`. Đảo D-m34-111 cho nhóm đơn này khi Toàn chốt |
-| V32 | Phúc nộp báo cáo tuần 22–29/11; sửa 3 lệch lặp; ghi SHA vào Sheet | Sổ | Phúc | 01/12 | CHƯA LÀM | — | `…-M3-ban-hang-ra-soat.md` |
-| V33 | VNPAY thật + đối soát giao dịch treo (M3-018/019); so chữ ký thời gian hằng định; khoá riêng mã truy cập đơn | Thanh toán | Tài | trước VNPAY thật | CHƯA LÀM | — | 0 commit tới 29/11 |
-| V34 | Vận chuyển: phí vận đơn qua bước chặn phí bất thường; GHN đọc "30.000" thành 30 đồng; SPX thử; một vận đơn sandbox (T-99); mọi hãng lỗi thì rơi về phí nội bộ (D-m34-151) | Vận chuyển | Tài | 01/12 | CHƯA LÀM | — | `…-M3-van-chuyen-thanh-toan-ra-soat.md` |
-| V35 | M4: bằng chứng khoá Claude chạy (log `status=OK`); chạy lại 20 kịch bản trên .99; vá 5 câu hộp hỏng ở chat web; lưu trạng thái hội thoại; verifier trước khi bật AI tự soạn câu | M4 | Tài | 03/12 | CHƯA LÀM | — | D-m34-152: câu công dụng Tài duyệt dùng trong dev/test, Chú duyệt 19 câu trước khách thật; AI tự soạn câu tắt tới verifier. D-m34-146: nợ chữ báo hỏng mới đường Page. `…-M4-tu-van-ai-ra-soat.md`, `ra-soat/2026-11-28-gui-tai.md` §6 |
-| V36 | Tài nộp báo cáo tuần 22–29/11; sửa Sheet M3-166, M3-017, M4-029, M4-030 | Sổ | Tài | 01/12 | CHƯA LÀM | — | Hai bản rà Tài |
-| V39 | Sao lưu .99 ra ngoài máy (dữ liệu M3) | Vận hành | Anh Tuấn, Toàn | 05/12 | CHỜ | — | Phiên lead theo dõi |
-| V42 | CI GitLab: mỗi lần đẩy chạy 2 pipeline (nhánh `dev` + `toandeptrai`, ~1 giờ 15 trên máy .63); hết phút máy GitLab nên `build-images` không chạy; `backend-fast` đỏ 4 ca: kiến trúc `OrderIvrDispatchRuleOpenApiContractTest` dùng cấu hình module IVR (M3-023, m34), `StagingDataNoProductionLeakBootTesterTest` ×2 (câu báo khởi động đổi), `AdminProgram247RecordOpenApiContractTest` (ảnh chụp lệch) | CI | m34 (ca kiến trúc), Phúc (cấu hình CI, 3 ca còn lại) | 03/12 | CHỜ | — | D-m34-143: chỉ Phúc chạy CI bấm tay + dựng ảnh. Ca kiến trúc (phần m34) **XONG** 30/11 `07444a542`, đã đẩy (`aef4c27e5`, Sheet M3-231). Phúc sửa một phần `342adc7dc` (đẩy `toandeptrai` không tự chạy, dựng ảnh trên .63). **D-m34-144 (14:47): m34 tắt hẳn tự chạy** — huỷ 2 pipeline đang chạy/chờ, `workflow.rules` chỉ còn bấm tay + lịch (`b26bbcc16`, test khuôn 35/35, đẩy không ra pipeline). Còn của Phúc: 3 ca đỏ, dọn rule push/MR thừa trong nhóm luật job; tin + chi tiết `ra-soat/2026-11-30-gui-phuc-ci.md` ĐÃ GỬI 30/11 10:5x. Pipeline #3130118345 / #3130118484 (30/11, `c557596c`) |
-| V43 | 4 thực phẩm chức năng nhập ngoài (BojoSAM, NeuroSAM, PowerSAM, BeautySAM; D-m12-152): M12 .99 có loại hàng từ 30/11 16:02 (`623a7f51b`); Toàn nạp số thử ra UUID; Phúc thêm sản phẩm, nạp liên kết, nguồn tồn M2 (KHÔNG đặt MANUAL), đơn vị Hộp, giá web cũ | Nối kho | Toàn, Phúc (m12 soạn tệp) | 03/12 | CHỜ | UUID từ Toàn | m34 đối chiếu 30/11 16:1x: M3 KHÔNG cần sửa mã (nguồn tồn theo SKU, mặc định M2, không gieo MANUAL; `sellable_uoms` đọc lỏng; kho không đọc `dietary_type`). QT-CHUNG-007/M3-QT-022 không áp cho 4 mã này. Sau khi Phúc nạp: m34 đọc .99 kiểm liên kết + nguồn M2 |
-| V44 | Chặn an toàn chat web bị nới: "người già có kỵ món nào không" nay tự gợi ý món thay vì chuyển người tư vấn (`DietAvoidPhrasesChatTest` 6 đỏ, bộ đủ 01/12); bản lỗi đã lên .99 trong `2890157ac` 01/12 09:42 (dev/test, D-lead-066: sửa theo nhịp thường) | M4 | Tài (có thể chú Dũng) | 03/12 | CHỜ | Tài sửa + verifier | Rà 01/12 chiều xác nhận (M4-029, M4-036): xuất hiện sau MR 184/185 ngày 30/11. Tin gộp `ra-soat/2026-12-01-phuc-tai-tin-nhan-nhap.md` (CHƯA GỬI). `ra-soat/2026-12-01-bo-du-do.md`, tin nháp `ra-soat/2026-12-01-tin-nhap-phuc-tai.md` (CHƯA GỬI) |
-| V45 | Migration V430 của Phúc hở thang V422–V429, thêm hở V431 từ M3-178 01/12 (V432–V436) (`GoldenHourRulesPolicyGuardMigrationContractTest`); 4 tệp test giao diện đỏ sẵn | CI | Phúc | 02/12 | CHỜ | — | 01/12 14:0x dev dùng tới V443 (Phúc đổi số V428→V442, V431→V443); số trống kế V444; còn hở V422–V429, V431. như V44 |
-| V46 | Mật khẩu tối thiểu 8 ký tự cho khách (`auth.password-policy.customer-min-length`) và mật khẩu tạm nhân viên (`AdminTemporaryPasswordPolicy.MIN_LENGTH`); mật khẩu tự đặt nhân viên giữ 15; chỉ áp khi đặt mới | Đăng nhập | Phúc | 03/12 | CHƯA LÀM | — | D-m34-147 (đang 4 từ 19/11) |
-| V48 | Sửa 8 ca Postgres test thanh toán đỏ do commit Giờ Vàng nhận COD (`3a778de7a`): `PaymentAttemptWindow.java:108-117` gọi `getOrder()` ngoài phiên Hibernate | CI | Phúc | 03/12 | CHƯA LÀM | — | Rà V37 01/12 (M3-174, M3-176 của Tài vẫn Đạt) |
-| V49 | Tồn thử 19 SKU chuẩn trên .99 ghi cả ảnh chụp tồn kho (`inventory_wms_stock_snapshots`, MATCHED/SYNCED, còn hạn) để khách bấm 1 thì tự xác nhận; nay chỉ 5 SKU `DEMO/...` có ảnh chụp | Nối M3 → M8 | Phúc | 03/12 | CHỜ (Toàn đã nhắn Phúc 01/12) | — | m8 báo 01/12: đơn 611 (A3/CS/LUON) bấm 1 → `REVIEW_REQUIRED`. m34 đọc mã + .99 chỉ đọc 16:2x: `OrderIvrInventoryServiceImpl.java:64` không có ảnh chụp ⇒ UNKNOWN ⇒ hàng chờ nhân viên (đúng thiết kế an toàn, N6/T2). Trước khi xong: nhân viên xác nhận tay; ảnh hưởng V15, V17 (ca bấm 1). Mặc định chọn theo D-lead-066, chỉ cho môi trường thử |
-| V50 | Giao nội bộ vùng nhà máy chưa cấu hình trên .99: Vĩnh Long, Cần Thơ → `deliveryAvailable=false`, `SHIPPING_STRATEGY_SOURCE_NOT_READY`, COD tắt, không đặt được đơn (Hà Nội, TP HCM qua hãng thì được) | Vận chuyển | Phúc | 03/12 | CHƯA LÀM | — | m8 báo 01/12. Có thể mất khi gỡ dữ liệu mẫu (LUOT-99 mục 5). Liên quan D-m34-151 (rơi về phí nội bộ cần bảng nội bộ có dữ liệu) |
-| V51 | SKU `A2/CS/BASA` bị chặn sàn giá `POLICY_RECEIPT_BELOW_FLOOR`: giá vốn 195.920 × 2 = 391.840 > giá trước VAT 273.778 (chính sách bản 18 BLOCK); SKU khác qua sàn | Giá | Phúc (kiểm số với kế toán) | 03/12 | CHƯA LÀM | — | m8 báo 01/12, nghi nhập nhầm giá vốn |
-| V53 | Thử tải cơ bản: cửa hàng, preview/tạo đơn, chat (k6 hoặc tương đương, máy thử, ngoài giờ) | Kiểm thử | m34 | 08/12 | CHƯA LÀM | LUOT-99-B | SAN_SANG 01/12, gói THU-TAI; G7 |
-| V54 | `canh-bao.sh` báo tới người qua email công việc của Toàn + Phúc (dùng lại cấu hình gửi email OTP; hiện chỉ ghi tệp) | Vận hành | m34 (+ Phúc cài) | 05/12 | CHƯA LÀM | — | D-m34-161. Gói VAN-HANH-2; G6 |
-| V55 | Diễn tập công tắc tắt khẩn trên .99 (vnpay/ghn/vtp/spx, AI kill switch, nối IVR) theo phiếu, ghi kết quả | Vận hành | Phúc chạy, m34 soạn phiếu | 05/12 | CHƯA LÀM | LUOT-99-B | `VAN_HANH.md:100,118`; G6 |
-| V56 | Runbook + `canh-bao.sh` theo `M8_RULES`: hàng chờ nhân viên, `STAFF_OVERRIDE`, bỏ mã theo hạn huỷ cũ (`IVR_SAP_HET_HAN`, `VAN_HANH.md:117`) | Vận hành | m34 | 04/12 | CHƯA LÀM | — | Gói VAN-HANH-2; G6 |
-| V57 | Mở webhook `/spx` trong `SecurityConfig` (như ghn/viettelpost, `SecurityConfig.java:445-446`); controller đã có (`ShippingWebhookController.java:57`) | Vận chuyển | m34 (báo Phúc, Tài) | 05/12 | CHƯA LÀM | sau V29 vào dev | Gói BAO-MAT-CONG; rà V37 M3-167; G3 |
-| V58 | Giới hạn tần suất 5 đường POST công khai: consultation-leads, `public/leads` (`PublicLeadController.java:21`), product-events, orders/lookup, messenger-checkout/preview | Bảo mật | m34 | 05/12 | CHƯA LÀM | — | Gói BAO-MAT-CONG; G3 |
-| V59 | Quét bí mật (gitleaks) trong `.gitlab-ci.yml` (job bấm tay/lịch như các job khác) | Bảo mật | m34 | 05/12 | CHƯA LÀM | — | Gói BAO-MAT-CONG; G3 |
-| V60 | Ghi ngoại lệ so với `MODULE_DEPLOY_CONTRACT.md` (bó nhiều container, cổng 8080/3000, `/api/health/ready`) vào `deploy/m34/README.md` | Triển khai | m34 | 04/12 | CHƯA LÀM | — | Gói VAN-HANH-2; G5 |
-| V61 | NT-99 thêm ô: đăng nhập tài khoản khách + tra cứu đơn | Mốc | m34 | 03/12 | CHƯA LÀM | — | Gói NT-99-CHAY; hạng mục 1 |
-| V62 | NT-99 thêm ô khách mới/Silver/Gold mua qua giao diện trên .99 (M3-109 của Phúc, trễ từ 23/11) | Mốc | m34 viết, Toàn + Phúc chạy | 03/12 | CHƯA LÀM | — | Gói NT-99-CHAY; hạng mục 3 |
-| V63 | M3 phát `ORDER_VERIFIED` cho M6 (hợp đồng có ở `asyncapi/business-platform-events.v1.yaml:138`, M6 có consumer "Not wired", M3 chưa có chỗ phát) | Liên module (mở rộng) | chưa giao | — | CHƯA LÀM | — | Hạng mục mở rộng, không tính % |
-| V64 | Trần 48 giờ phía M12 với D-m34-153 (bỏ mốc 48 giờ): M12 `deploy/m12/compose.yml:142-147` không khởi động khi > 2880 phút — trần một lần gia hạn hay trần tổng? Nếu tổng: M12 + hợp đồng phải sửa | Nối kho | m12 (mã M12, WP-48H) + phiên lead (hợp đồng) | 03/12 | CHƯA LÀM (Toàn chốt A 01/12 21:05) | — | **D-m34-157: Toàn "A: sửa M12"** (trả m12.275); đã chuyển nguyên văn cho phiên m12 21:0x; chốt thay thế (trần mới, vd 7 ngày) m12 đề xuất cho Toàn. m12 trả 01/12 20:xx: M12 có 2 trần — mỗi lượt `expires_at` ≤ 1560 phút (26 giờ), và trần TỔNG 2880 phút từ lần giữ đầu kể cả gia hạn (`ExternalAllocationHoldLimits.cs`, kẹp `ReserveExternalInventoryAllocationHandler.cs:478`; QT-CHUNG-016, phương án A của Toàn 16/11); hằng cứng nên không đổi bằng cấu hình. Bỏ mốc 48 giờ cần M12 sửa mã + hợp đồng (phiên lead) + ca S15/S18 + chốt thay thế (vd trần 7 ngày). m12 hỏi Toàn m12.275 (A: sửa M12 theo D-m34-153; B: giữ 48 giờ, đính chính m34), gói WP-48H. Trong lúc chờ: M12 tự nhả ở mốc 48 giờ. m34 hỏi phiên m12 01/12 19:4x; chặn V31 |
-| V65 | 4 thực phẩm chức năng nhập ngoài vs bất biến "đúng 19 mã" của M4 (Phúc ghi AI M4 đòi đúng 19 mã) | M4 | Tài | 03/12 | CHƯA LÀM | V43 | `truong-cong-phuc.md:19153-19159` |
-| V66 | Ảnh sản phẩm 57/60 trả `/404.png` (Tài thử Chrome 26/11, lỗi #3) | Cửa hàng | Phúc | 03/12 | CHƯA LÀM | — | `M4-PLAN/.../TEST_CHROME_2026-11-26/BAO_CAO.md`; CHƯA KIỂM lại trên bản .99 01/12 |
+| # | Mã | Việc | Hạn | Ghi chú |
+|---|---|---|---|---|
+| 1 | V31 | Giữ hàng tới khi có kết quả, phía M3 (kế hoạch WP-48H §3) | xong mã 02/12; lên .99 04–05/12 | XONG MÃ + 2 lượt verifier: lượt 1 ĐẠT; lượt 2 CẦN SỬA 1 lỗi (dòng chạm trần còn hạn bị hỏi lại, mất dấu) → sửa `e42f78965` (1249/0 gồm Postgres, đột biến đỏ). N1 `f92f88c1f`, N3+N4 `e9c51a479`. Còn: Phúc lên .99; nợ nhẹ ở `wp/WP-48H-M3-GIU.md` |
+| 2 | V68 | Giữ hàng cho đơn ĐÃ xác nhận tới khi kho chốt (CONFIRMED) hoặc xuất (ISSUED): M3 tiếp tục gia hạn, thôi khi kho chốt / đơn huỷ; trần 7 ngày của kho là lưới | trước V26 (07/12) | XONG MÃ + verifier ĐẠT; N5 `e9c51a479` (gia hạn dòng còn sống), sửa lượt 2 `e42f78965`. Sheet M3-242, M3-252 Hoàn thành. Chỉ chạy khi giữ hàng M12 bật (.99 đang tắt) |
 
-## Hướng dẫn từng việc
+## B. Chờ Toàn (một lời hoặc một buổi của Toàn)
 
-### V13 · Phúc lên bản mới trên .99
-> 01/12 09:42 Phúc lên `2890157ac` (chứa `aef4c27e5`), Flyway tới V436, có sao lưu CSDL. Bước 3–5 dưới đây phần cờ chưa ai kiểm: làm qua V19.
-1. ~~Toàn báo m34 email nhận mã thử~~ XONG 30/11: dòng `OTP_TEST_PHONES` đầy đủ ở `ra-soat/so-thu-rieng/OTP_TEST_PHONES.txt` (gitignored, băm đã đối chiếu khớp m8). Toàn chép dòng đó gửi riêng cho Phúc (không dán nhóm).
-2. Toàn gửi tin nhờ Phúc (tin nháp cuối `ra-soat/2026-11-28-tin-nhap-phuc-tai.md`) kèm phần "Lên .99" của `wp/SO-THU-EMAIL-STAFF.md` và `wp/LUOT-99.md`.
-3. Phúc trên .99, thư mục `/data/ginsengfood-business-platform`: sao lưu `.env` → lên `dev` `aef4c27e5` → thêm `OTP_TEST_PHONES` → **giữ nguyên** `APP_IVR_INTEGRATION_ENABLED=true`, `IVR_RULES_MODE_24_7=M8_RULES`, `IVR_RULES_MODE_GOLDEN_HOUR=M8_RULES` → cài cron cảnh báo, dọn dữ liệu mẫu theo `wp/LUOT-99.md` → khởi động lại backend, chờ khoẻ.
-4. M4 Page cùng lượt: `AUTH_M4_CHANNEL_ADVISE_ENABLED=true` + khoá riêng `M4_CHANNEL_SERVICE_TOKEN` (sinh trên máy, nhắn riêng Tài); `AI_CHANNEL_ADAPTER_MODE` để TRỐNG tới khi V38 chốt thước.
-5. **Kiểm đạt:** ảnh backend = `aef4c27e5`, Flyway lên V421 (V417–V421 là M4 chú Dũng; bộ gửi chăm sóc tắt mặc định, cờ `ai.care-notices.enabled`), 3 cờ nối còn, health 200; m34 đọc lại cờ (V19), m8 kiểm phía M8.
-6. **Lùi:** Phúc về ảnh `4e5d26ae` và `.env` đã sao lưu. Báo m8 giờ lên.
+| # | Mã | Việc | Toàn cần làm | Hạn | Ghi chú |
+|---|---|---|---|---|---|
+| 1 | V14 | Quyền hàng chờ nhân viên: người trực là Toàn + Phúc | gán `ORDER.IVR_HOLD.STAFF_OVERRIDE` (+ `IVR.VIEW`) cho Phúc; Phúc gán lại cho Toàn kèm `IVR.DANGER`, `IVR.AUDIT`, `IVR.EXPORT` | 02/12 | Máy chặn tự cấp quyền nên gán chéo. Hướng dẫn bên dưới |
+| 2 | V15 | Hai đơn thử trọn vòng: hàng chờ nhân viên xác nhận/huỷ, khách bấm 1 thì xác nhận | bấm thử 606 Xác nhận, 607 Gọi lại bằng IVR, 608 Không xác nhận; sau lượt .99 đặt 1 đơn bấm 1 | 02/12, 04/12 | ĐANG LÀM: 606 không nghe → hàng chờ, 610 bấm 0 → huỷ (đạt 01/12); 611 bấm 1 → ngoại lệ (V49, V52). = m8 V11 |
+| 3 | V16 | Phiếu nghiệm thu NT-99 | chạy phần chạy được trên bản hiện tại (~2 giờ), phần còn lại sau lượt .99 (~1 giờ) | 03/12 | D-m34-165. A2 ĐẠT 01/12; bảng phần nào chạy được ở `ra-soat/2026-12-02-tong-hop-cho-toan.md` §4 |
+| 4 | V23 | Thử các màn quản trị IVR (14 bước) | buổi ngồi máy ~40 phút, sau khi có quyền V14 | 03/12 | Hướng dẫn `ra-soat/2026-12-02-tong-hop-cho-toan.md` §3; nút tạm dừng hàng đợi chỉ thử khi đã báo m8 |
 
-### V14 · Quyền trên .99
-1. Tạo tài khoản cho Phúc (hoặc người duyệt thứ hai) trên quản trị .99.
-2. Gán `IVR.RULE.APPROVE`, `IVR.DISPATCH_RULE.APPROVE` cho người duyệt (khác người soạn); gán `ORDER.IVR_HOLD.STAFF_OVERRIDE` cho nhân viên làm hàng chờ.
-3. **Kiểm đạt:** người duyệt thấy nút Duyệt ở màn Luật gọi; nhân viên thấy nút Xác nhận / Không xác nhận ở hàng chờ.
+## C. Chờ người khác, việc ngoài
 
-### V15 · Hai đơn thử trọn vòng
-1. Toàn đặt 1 đơn COD bằng số MobiFone thử (mã về email ghép) và 1 đơn COD khách mới chỉ có email.
-2. **Kỳ vọng:** đơn số thử sang M8, gọi giả lập 3 cuộc "không nghe máy" (phút 0 / 7,5 / 14,5), khoảng 17 phút sau về M3 và vào hàng chờ nhân viên; đơn chỉ có email không sang M8, vào thẳng hàng chờ nhân viên (tuyến STAFF_MANUAL).
-3. Nhân viên (Toàn đóng vai) bấm Xác nhận ở hàng chờ: đơn sang "Đã xác nhận", nhật ký đơn ghi người bấm.
-4. Ghi kết quả vào `nghiem-thu/NT-99.md` mục C2 và `../m8/wp/K99-E99-tren-99.md`, không ghi số.
+| # | Mã | Việc | Ai | Hạn | Trạng thái |
+|---|---|---|---|---|---|
+| 1 | V13 | Lượt .99 kế (LUOT-99-B): `dev` mới (V52, M3-218, Giờ Vàng COD, V31 khi xong) + phần còn lại của lượt 01/12: cron cảnh báo, `AUTH_COOKIE_SECURE=true`, khoá tài khoản mẫu; thêm 02/12 chiều: chép `canh-bao.sh` mới, điền người nhận email `M34_CANH_BAO_EMAIL_TO` trong `.env`, cài cron 5 phút, diễn tập công tắc khẩn theo `deploy/m34/DIEN_TAP_CONG_TAC_KHAN.md` | Phúc | 04–05/12 | CHỜ — tin gộp 02/12 chưa gửi. Lượt 01/12 09:42 đã lên `2890157ac`, cờ khớp (V19) |
+| 1b | V70 | Lên compose ghim IP `be` 172.24.2.7 (`8dc39db70`, phải `up -d` đủ bộ vì đổi mạng `m34_app`), kiểm IP rồi báo m12 siết allowlist `/v1` của M12 về `/32` | Phúc → m12 | cùng LUOT-99-B | CHỜ — m12 nhờ 02/12, Toàn cho siết; tin Phúc do m12 soạn (`../m12/ra-soat/2026-12-02-tin-phuc-truc-va-ip.md`) |
+| 1c | V71 | Bật hết cờ để test trên .99 theo `wp/BAT-CO-99.md`: mục A trong lượt LUOT-99-B; giữ hàng M12 (V31, V68 chạy thật) khi m12 nhập kho xong 19 SKU | Phúc; m12; Tài | 04–05/12 | CHỜ — D-m34-171; m34 đọc lại cờ sau lượt, đặt đơn thử giữ hàng trọn vòng khi có tồn |
+| 2 | V49 | Tồn thử 19 sản phẩm có dữ liệu đồng bộ kho (`inventory_wms_stock_snapshots`) để khách bấm 1 thì tự xác nhận | Phúc | 03/12 | CHỜ — 02/12 15:3x m8 đọc .99: bảng tồn chỉ 5 dòng `DEMO/...`, chưa SKU thật. Đơn thử m8 dùng A3/CS/LUON (Hà Nội/TP HCM), cần `valid_until` còn hạn. **Xong thì báo phiên m8** (m8 V57 gọi lại số thử MobiFone, khách bấm 1) |
+| 3 | V50 | Giao nội bộ vùng nhà máy (Vĩnh Long, Cần Thơ) chưa cấu hình, không đặt được đơn | Phúc | 03/12 | CHƯA LÀM (m8 báo 01/12) |
+| 4 | V51 | Cá Basa bị chặn sàn giá: giá vốn × 2 cao hơn giá bán trước VAT | Phúc (kiểm với kế toán) | 03/12 | CHƯA LÀM |
+| 5 | V39 | Sao lưu dữ liệu M3 ra ngoài .99: tác vụ mỗi đêm kéo về máy Phúc, giữ ≥ 14 bản | Phúc; Anh Tuấn chỗ cất lâu dài | 05/12 | CHƯA LÀM (D-m34-167); máy Toàn đã có M1–M2 |
+| 6 | V48 | Sửa 8 ca test thanh toán đỏ do commit Giờ Vàng nhận COD (`PaymentAttemptWindow.java:108-117`) | Phúc | 03/12 | CHƯA LÀM |
+| 7 | V45 | Thang số migration hở V422–V429, V431; `dev` tới V448 (V444 Tài, V445–V447 Phúc, V448 m34), số trống kế V449 | Phúc | 03/12 | CHỜ |
+| 8 | V46 | Mật khẩu tối thiểu 8 ký tự cho khách + mật khẩu tạm nhân viên | Phúc | 03/12 | CHƯA LÀM (D-m34-147) |
+| 9 | V29 | Đăng nhập quản trị: bỏ báo lỗi khác nhau với email lạ (D-m34-098), bộ test đăng nhập đỏ, cổng Nguy hiểm đăng nhập/phân quyền | Phúc | 03/12 | CHƯA LÀM |
+| 10 | V28 | Khách tự huỷ đơn; gán quyền huỷ đơn; bật việc tự huỷ đơn hết hạn (M3-110) | Phúc | 05/12 | CHƯA LÀM (Nguy hiểm, D-m34-125) |
+| 11 | V66 | Ảnh sản phẩm 57/60 trả `/404.png` | Phúc | 03/12 | CHƯA LÀM (chưa kiểm lại trên bản .99 01/12) |
+| 12 | V32 | Nộp báo cáo tuần 22–29/11, sửa 3 lệch lặp, ghi mã commit lên Sheet | Phúc | quá hạn 01/12 | CHƯA LÀM |
+| 13 | V42 | 3 ca đỏ CI còn lại + dọn luật chạy thừa trong `.gitlab-ci.yml` | Phúc | 03/12 | CHỜ (phần m34 xong 30/11; CI chỉ bấm tay, D-m34-144) |
+| 14 | V44 | Chặn an toàn chat web bị nới ("người già có kỵ món") + verifier | Tài | 03/12 | CHỜ — lỗi đã có trên .99 |
+| 15 | V25 | M4 trả lời trên Page: bật AI phía M5 (.98) | Tài | quá hạn 01/12 | CHỜ — phía .99 xong, thước T2 chốt (D-m34-146); Meta chưa duyệt app |
+| 16 | V35 | M4: bằng chứng khoá Claude chạy, 20 kịch bản trên .99, lưu trạng thái hội thoại, audit AI, lỗ gửi số nhà sang Claude | Tài | 03/12 | CHƯA LÀM |
+| 17 | V34 | Vận chuyển: SPX báo phí + vận đơn sandbox, mọi hãng lỗi thì rơi về phí nội bộ (D-m34-151), GHN đọc "30.000" | Tài | quá hạn 01/12 | CHƯA LÀM |
+| 18 | V33 | VNPAY thật + đối soát giao dịch treo, so chữ ký thời gian hằng định, khoá riêng mã truy cập đơn | Tài | trước VNPAY thật | CHƯA LÀM |
+| 19 | V65 | AI M4 bỏ khoá "đúng 19 sản phẩm" để thêm 4 thực phẩm chức năng | Tài | 03/12 | CHƯA LÀM — chặn V43 |
+| 20 | V43 | 4 thực phẩm chức năng nhập ngoài: tạo sản phẩm, giá web cũ (D-m34-166), nạp liên kết nguồn kho M2, câu "không phải là thuốc" + số công bố, bật bán | Tài (V65) → Phúc | 05/12 | CHỜ — kho M12 nạp xong 01/12; Phúc có `d6db1d89f` (V437) chưa lên .99 |
+| 21 | V36 | Nộp báo cáo tuần 22–29/11, sửa Sheet M3-166, M3-017, M4-029, M4-030 | Tài | quá hạn 01/12 | CHƯA LÀM |
+| 22 | V64 | M12 thay trần tổng 48 giờ bằng lưới an toàn 7 ngày (WP-48H phía M12) + hợp đồng | phiên m12, phiên lead | 07/12 | ĐANG LÀM — hợp đồng `bbf480e` đã lên (02/12); D-m12-168/169 |
 
-### V16 · Phiếu nghiệm thu .99
-Theo `nghiem-thu/NT-99.md`, mỗi mục ghi ĐẠT / KHÔNG / CHƯA CHẠY kèm giờ; lỗi chặn thì sửa và lên lại (D-m34-136). VNPAY sandbox không thu tiền thật: đơn "Đã thanh toán" phải đối chiếu trước khi giao.
+## D. Chặn bởi việc khác
 
-### V20 · Ký hợp đồng nối
-1. Sau V17, m34 soạn biên bản: draft.52 (`f47bac93…`) + callback 1.1.0-draft (`323ba1d2…`) khớp hai phía, các ca E đạt trên bản mới.
-2. Toàn ký phía M3; m8 đổi trạng thái hợp đồng khỏi `DRAFT` theo luật repo ivr.
+| Mã | Việc | Chờ | Ghi chú |
+|---|---|---|---|
+| V17 | Chạy lại bộ tình huống nối M3 → M8 (E01–E10 trừ E04, E09), Toàn ký E02/E03 | V13 lượt .99 (V52 + V49), V14 | D-m34-164; cách làm ở `ra-soat/2026-12-02-tong-hop-cho-toan.md` §2; = m8 V13 |
+| V20 | Ký hợp đồng nối M3 – M8 (đang nháp) | V17 | Hạn 05/12; điều kiện cổng G2 |
+| V53 | Thử tải cơ bản: cửa hàng, tạo đơn, chat | V13 lượt .99 | Hạn 08/12; cổng G7 |
+| V26 | Nối kho M1-2 ↔ M3 thật: giữ/nhả hàng, báo tin kho, tách thùng ra hộp, 18 tình huống | kho M12 có tồn thật | Hạn 07/12; giữ hàng phía M3 trên .99 đang tắt |
+| V27 | Gói NK-b (sửa nối kho) | V26 | D-m34-156; `wp/SUA-SAU-RA-SOAT-NKB.md` |
+| V63 | M3 phát sự kiện "đơn đã xác minh" cho M6 | chưa giao người | Hạng mục mở rộng; hợp đồng có ở `asyncapi/business-platform-events.v1.yaml:138` |
 
-### V21 · Nợ luật gọi phía M3 (XONG mã 30/11: N6 + N3; chi tiết `wp/V21-NO-LUAT-GOI.md`)
-1. Ưu tiên N2 (đơn 24/7 COD chờ nhân viên quá 24 giờ bị job huỷ cũ huỷ) và N3 (trần = 0 làm mọi đơn tự xác nhận) vì đụng đơn thật khi chạy lâu.
-2. Mỗi nợ: test đỏ trước, sửa, test lọc; vùng Nguy hiểm (huỷ/hoàn tiền) → verifier một vòng trước khi lên.
+## Hướng dẫn việc mở
 
-### V23 · Quản trị IVR
-1. Sau V13: mở từng màn `/admin/ivr/voices`, `/regions`, `/configuration`, `/reports` (Cước gọi) với M8 thật trên .99, ghi lỗi.
-2. Nút tạm dừng / mở lại hàng đợi: cần đặt `app.ivr-admin.privileged-user-id` (D-m34-115) — Toàn quyết có đặt trên .99 không.
+**V31 · Giữ hàng 7 ngày phía M3.** Kế hoạch chung `../m12/wp/WP-48H-giu-hang-7-ngay.md` §1, §3. Hai chỗ 48 giờ: `OpsCoreReservationServiceImpl.java:334-348` (+ `OpsCoreReservationPort.java:69`) và `OrderIvrRecallService.java:271`, `keepStock` `:1285-1295`. Cấu hình mới: `IVR_RULES_WAITING_WARN_AFTER` (48 giờ), `IVR_RULES_WAITING_CRITICAL_AFTER` (6 ngày). Giữ hàng phía M3 trên .99 vẫn tắt; bật cùng V26 sau verifier.
 
-### V24 · Sổ chung luật gọi (XONG 30/11 11:10)
-Sửa các hàng M3-02…M3-07 trong `../lead/wp/theo-doi-luat-goi.md`: mã trên .99 từ 27/11 (`4e5d26ae`), bật 28/11 14:24, T2 + ghim draft.52 chờ V13; thêm dòng nhật ký. (Phiên lead giữ tệp; m34 chỉ sửa hàng M3.)
+**V14 · Quyền hàng chờ.** Quản trị → Nền tảng & quản trị → IAM & RBAC → Tài khoản nội bộ → chọn tài khoản → thẻ "Quyền trực tiếp" → Thêm quyền → lý do → Lưu. Toàn gán cho Phúc; Phúc gán cho Toàn. Kiểm: bấm được nút trong hàng chờ (V15).
 
-### V25 · M4 trên Page
-1. V38 chốt thước → Sheet M4-035 Hoàn thành.
-2. Phúc đặt `AI_CHANNEL_ADAPTER_MODE=DEV` trên .99; Tài bật biến AI riêng ở M5 (.98), cắm khoá Phúc gửi, nhắn thử Page bằng tài khoản có vai trò.
-3. **Kiểm đạt:** câu thường có trả lời; câu báo hộp hỏng / thuốc / thẻ chuyển người.
+**V15 · Hàng chờ nhân viên.** Ở Quản trị → Vận hành bán hàng → Quản trị đơn hàng, mục hàng chờ. 606 Xác nhận (lý do "đơn thử, đã gọi tay"), 607 Gọi lại bằng IVR, 608 Không xác nhận, 609 để làm mẫu. Sau lượt .99: đặt 1 đơn số thử, bấm 1 → đơn tự "Đã xác nhận". Ghi vào NT-99 ô C2, không ghi số.
 
-### V38 · Quyết định chờ Toàn
-Mỗi câu một dòng trong `TRANG_THAI.md` mục Câu hỏi mở; trả lời xong ghi `QUYET_DINH.md` (`/quyet`) và sửa việc liên quan trong tệp này.
+**V16 · NT-99.** Theo `nghiem-thu/NT-99.md` (sửa 02/12 cho bản tối thiểu: V61 tài khoản khách + tra cứu đơn, V62 khách mới/cũ/Silver/Gold, C2 tách 4 nhánh). Mỗi ô ghi Đ / K / – kèm giờ; cột "Đợt": 1 = 03/12 trên bản hiện tại, 2 = sau lượt .99. Dấu `*` = chặn bản tối thiểu.
+
+**V23 · Quản trị IVR.** Làm theo 14 bước ở `ra-soat/2026-12-02-tong-hop-cho-toan.md` §3. Đừng bấm "Cắt tất cả cuộc" hay "Ngừng cuộc gọi mới" khi m8 đang gọi; màn này cố ý không có nút mở lại hàng đợi.
+
+**V17 → V20 · Bộ tình huống rồi ký.** Một buổi sáng sau lượt .99: Toàn đặt đơn E02 (bấm 1), E03 (bấm 1 và bấm 0), một đơn không nghe, một đơn sai phím, bấm "Gọi lại bằng IVR"; m8 chạy E01, E05, E06, E10. Toàn ký bảng `../m8/wp/huong-dan-bac-90-noi-m3.md`. Rồi m34 soạn biên bản (draft.52 `f47bac93…`, callback 1.1.0 `323ba1d2…`, ca đạt, E04/E09 không áp dụng) → Toàn ký → m8 đổi hợp đồng khỏi "nháp".
+
+**V13 · Lượt .99 của Phúc.** Danh sách đầy đủ trong tin gộp `ra-soat/2026-12-02-tong-hop-cho-toan.md` §9 (kỹ thuật kèm). Sau lượt: m34 đọc lại cờ như V19 (ssh chỉ đọc, D-m34-145).
+
+## XONG (mỗi việc một dòng, mới nhất ở trên)
+
+| Mã | Việc | Xong | Bằng chứng |
+|---|---|---|---|
+| V31 + V68 nợ | Nợ verifier N3 (LEGACY như cũ), N4 (kiểm lại phiên bản đơn trước cảnh báo trần), N5 (gia hạn dòng còn sống) + lỗi lượt 2 (dòng chạm trần còn hạn không hỏi lại) | 02/12 16:xx | `e9c51a479`, `e42f78965`; verifier lượt 2 1503/0, đột biến 6/6; Sheet M3-252 Hoàn thành |
+| V70 (mã) | Compose ghim IP `be` 172.24.2.7 + dải động .128/25 cho `m34_app` để M12 siết allowlist (m12 nhờ) | 02/12 15:0x | `8dc39db70`; compose config đúng; chỉ `be` gọi M12 (đã báo m12) |
+| V57 | Mở đường nhận tin trạng thái SPX trong `SecurityConfig` (kiểm chữ ký sẵn ở service) | 02/12 14:4x | `7979b0ed6`, webhook 255 ca, verifier độc lập ĐẠT, Sheet M3-250 Hoàn thành; tin Phúc + Tài trong tổng hợp §9 |
+| V69 | Giới hạn tần suất kiểm SĐT chủ link (nhóm biểu mẫu) + vùng mới tải media; phí ship để be giới hạn (đã có 30/phút/IP) | 02/12 14:3x | `15c8492fe`, 17 ca, Sheet M3-251 |
+| V31 + V68 cổng | Verifier độc lập cổng giữ hàng (V52, cấu hình, M3-240, M3-242): ĐẠT, nợ N1 sửa, N5 ghi giới hạn, N6 thêm test | 02/12 13:3x | unit 61/0, Postgres 37/0, OrderIvr* + OpsCoreReservation* 483/0, đột biến 5/5; `f92f88c1f`; chưa bộ đủ, chưa .99 |
+| V54 + V56 | `canh-bao.sh` theo luật gọi M8 (HANG_CHO_NV, IVR_CANH_BAO(_KHAN), GIU_HANG_DA_XN; bỏ IVR_SAP_HET_HAN) + email tới người trực | 02/12 13:2x | `99642a49e`, test_canh_bao 102/102, Sheet M3-243; chưa gửi SMTP thật, Phúc cài trên .99 |
+| V60 + V55 | Bảng 8 ngoại lệ so với chuẩn triển khai chung (README 1.1) + phiếu diễn tập công tắc khẩn | 02/12 13:2x | `7e180a81e`, Sheet M3-244; 6 ngoại lệ "chờ Toàn ghi nhận" |
+| V58 | Giới hạn tần suất 5 đường gửi dữ liệu công khai (nginx: m34_bieu_mau 6r/m, m34_su_kien 60r/m) | 02/12 13:0x | `c1f9778cf`, 53 ca (nginx -t thật chưa chạy), Sheet M3-245 |
+| V59 | Job quét bí mật gitleaks (bấm tay / lịch đêm, không chặn deploy) | 02/12 13:0x | `620fb3bab`, Sheet M3-246; chưa chạy thử trên runner |
+| V61 + V62 | Phiếu NT-99 sửa cho bản tối thiểu 08/12: tài khoản khách, tra cứu đơn, khách mới/cũ/Silver/Gold, cột Đợt | 02/12 12:5x | `nghiem-thu/NT-99.md` |
+| V67 | Đổi tiêu đề mục hàng chờ cho đúng nghĩa + nhãn "Chờ lâu" / đỏ "Kho nhả sau 24 giờ" (M3-241) | 02/12 09:2x | `a56bbecdb`, Sheet M3-241; chờ lên .99 |
+| V47 | Toàn quyết phần gỡ "chủ hệ thống" và 4 chỗ Phúc tự chốt | 01/12 21:12 | D-m34-162 (công nhận nguyên trạng), D-m34-159 |
+| V52 | Khách bấm 1 mà kiểm hàng không trả lời được thì vào hàng chờ nhân viên ngay | 01/12 17:0x | `01fbf078b` (đã lên `dev`), OrderIvr* 1.134/1.134, Sheet M3-239; chờ lượt .99 |
+| V37 | Rà 51 task chờ duyệt của Phúc + Tài | 01/12 16:04 | Sheet 51/51; `ra-soat/2026-12-01-phuc-tai.md` |
+| V38 | Toàn chốt 8 câu treo (thước T2, mật khẩu, 183 tệp test, V412, hạn Sheet, phí dự phòng, OWN-456, m8.164) | 01/12 14:10 | D-m34-146…156 |
+| V19 | Đọc lại cờ .99 sau lượt Phúc | 01/12 10:24 | Cờ khớp; `ra-soat/evidence/2026-12-01-v19-doc-99.log`; NT-99 A2 ĐẠT |
+| V18 | Gọi thật vào 2 số thử qua tổng đài .64 | 01/12 16:15 | Đơn 610, 611 (sổ m8 V17) |
+| V30 | Migration điểm theo hạng lấy số mới | 01/12 | Phúc `78f88fc61` (V439) |
+| V22 | Điều kiện gửi đơn: sửa T1 + T3 | 30/11 20:0x | `ccdb55332`, `dba56b590`, Sheet M3-235; trước khi bật còn verifier |
+| V40 | Đưa các lớp compose của .99 vào git | 30/11 16:0x | `b7e90136f`, Sheet M3-233 |
+| V21 | Trả nợ luật gọi phía M3 (N6, N3, gọi lại) | 30/11 12:0x | `af0e68d16`, `d7fd5e4fe`, `4b66bd7aa`; `wp/V21-NO-LUAT-GOI.md` |
+| V41 | Đóng 15 phiếu cũ | 30/11 11:1x | Dòng ĐÓNG ở đầu mỗi phiếu |
+| V24 | Sổ chung luật gọi phần M3 | 30/11 11:10 | `../lead/wp/theo-doi-luat-goi.md` hàng M3-07 |
+| V10 | Ghim hợp đồng M8 bản 52 + test quyền IVR | 30/11 09:21 | `bcf862b5b`, `c557596c1`, Sheet M3-229 |
+| V11 | Rà báo cáo tuần Phúc/Tài 14/11–29/11 | 29/11 21:2x | 3 bản `…-ra-soat.md` |
+| V07 | Bật nối M3 → M8 + luật gọi mới trên .99 | 28/11 14:24 | Phúc; m8 bật lịch giả lập 14:26 |
+| V06 | Trần cuộc gọi mỗi ngày + 2 bảng luật gọi | 28/11 14:02 | 24/7 3 cuộc, Giờ Vàng 2 cuộc; trần 1.000 cuộc / 60.000 giây |
+| V01 | Chốt bản chạy "mở hết" 30/11 | 28/11 11:3x | D-m34-136 |
+| V02 | Bộ đủ BE/FE trước lượt .99 | 28/11 00:19 | `ra-soat/2026-11-28-bo-du-do.md` |
+| V09 | Chặn an toàn đường Page (M4) | 28/11 | Verifier 10 vòng, thước T2 chốt 01/12 (D-m34-146), Sheet M4-035 |
+| V08 | Khách chỉ có email sang nhân viên + số thử + nhãn chính sách M8 | 28/11 | `19e984c6a`, `b92d17034`, `d89c6f6bd`; cổng 319/319 |
+| V04 | Màn Tỉnh–Vùng hết 502 + tên 3 quyền | 28/11 | `a0cbd840d`, `cc91fc555` |
+| V03 | Cổng Nguy hiểm luật gọi + sửa T2 | 28/11 | `776ab3a8f`; `ra-soat/2026-11-27-cong-nguy-hiem-luat-goi.md` |
+| V12 | Cất băm 2 số thử ở chỗ riêng | 28/11 | `ra-soat/so-thu-rieng/` (gitignored) |
+| V05 | Nút "Huỷ đơn" có chọn lý do | 27/11 | `ab106e2d9` |

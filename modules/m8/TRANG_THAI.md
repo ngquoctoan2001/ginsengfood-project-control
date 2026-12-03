@@ -2,13 +2,14 @@
 
 Mốc: **02/12/2026 03:59** (đồng hồ máy) · phiên m8 · sóng 1 xong (`/song` 01/12 20:1x → 02/12 04:00): WP-GV, WP-VH, WP-SL, WP-HS. Lịch sử: `nhat-ky/2026-12-01.md`, `nhat-ky/2026-12-02.md`. Việc còn lại: [VIEC_CON_LAI.md](VIEC_CON_LAI.md).
 
-## Máy thật (không đổi từ 01/12 16:15)
-- **.99:** M8 `769b28a0` (W-0605) + lớp phủ thử nội bộ THƯỜNG TRỰC (D-m8-183): lịch BẬT, ngắt quay số TẮT, cờ pilot rev 6, danh sách dấu 2 số; số ngoài danh sách về hàng chờ nhân viên; `REAL_CUSTOMER_CALL_ALLOWED=NO`. Dừng gọi: `~/v17_ngat.py bat`. M3 `2890157ac` + dòng số thử 3 cặp + OTP 50/ngày tạm (Phúc gỡ khi xong đợt).
-- **.64:** release `67ca3fb2`: trunk MobiFone (V15), CDR tối giản, UFW SIP/RTP chỉ nhà mạng. Chứng thư lá ARI hết 13/01/2027 (thay trước ~14/12).
+## Máy thật
+- **.99 (02/12 13:56):** M8 `ebe10814` (sóng 1 + W-0611; lên bằng `trien-khai.sh` mới, `LOP_PHU` giữ lớp phủ) + lớp phủ thử nội bộ THƯỜNG TRỰC (D-m8-183): lịch BẬT, ngắt quay số TẮT, cờ pilot rev 6, danh sách dấu 2 số; số ngoài danh sách về hàng chờ nhân viên; `REAL_CUSTOMER_CALL_ALLOWED=NO`. Dừng gọi: `~/v17_ngat.py bat`. M3 `2890157ac` + dòng số thử 3 cặp + OTP 50/ngày tạm (Phúc gỡ khi xong đợt).
+- **.64 (03/12 07:56):** release `8060f491` (bộ công cụ `80cdb974`, W-0614): trunk MobiFone, bối cảnh `ra-nha-mang` chỉ cho di động VN, CDR tối giản, UFW SIP/RTP chỉ nhà mạng; preflight/apply/verify PASS (Toàn gõ sudo). Lùi: `rollback` về `67ca3fb2`. Chứng thư lá ARI hết 13/01/2027 (thay trước ~14/12).
 - **Cuộc gọi thật 01/12 (V17):** đơn 610 bấm 0 → `IVR_CUSTOMER_CANCELLED` → M3 `ACCEPTED`; đơn 611 bấm 1 → `IVR_CONFIRMED` → M3 `REVIEW_REQUIRED` (M3 thiếu ảnh tồn kho, Phúc V49). Lượt bấm 1 với người giữ số thử MobiFone hẹn 02/12.
 
 ## Repo ivr (`main`)
-- GitLab = GitHub = `769b28a0` (01/12). **Local, CHƯA PUSH (8 commit sóng 1):** `cd907fac` W-0608, `4e5f1ab1` W-0606+W-0607, `f3ddfb05` W-0609, `052bb0e7` + `9301dbb5` + `f7564db9` + `5ba4972a` W-0610. Mã sản phẩm đổi: chỉ W-0608 (khoá trần, Nguy hiểm). Trước push: gitleaks `<cha>..HEAD` + `HEAD`, `pre-push-scan.sh`.
+- **GitLab = GitHub = `ebe10814` (02/12 12:32)**: 8 commit sóng 1 (lên remote 07:37 ngoài phiên m8) + W-0611 làm mới khoá gói (push theo lời Toàn). Sóng 1: `cd907fac` W-0608, `4e5f1ab1` W-0606+W-0607, `f3ddfb05` W-0609, `052bb0e7` + `9301dbb5` + `f7564db9` + `5ba4972a` W-0610. Mã sản phẩm đổi so với .99 (`769b28a0`): chỉ W-0608 (khoá trần, verifier ĐẠT 02/12). Quét trước push `ebe10814` PASS, gitleaks 0.
+- **Sóng 2 (02/12, ĐÃ PUSH, GitLab = GitHub = `80cdb974` lúc 15:19):** `b3d86a7f` W-0612 đường prod (verifier ĐẠT, nợ nhẹ P-1…P-4), `7f73e152` W-0613 compose prod + hướng dẫn bật prod, `589f870e` + `65f6b2be` + `b959371a` W-0614 chặn số ở tổng đài (verifier: 1 lỗi trung bình đã sửa, đạt), `80cdb974` W-0615 ghim busybox r32 cho ops-agent (CVE mới). Quét trước push PASS, gitleaks 0. **.64 đã áp 03/12** ⇒ lên .99 bản `80cdb974` được.
 - Dirty không phải của phiên: `docs/weekly-tracking/nguyen-quoc-toan.md` (để nguyên).
 
 ## Sẵn sàng
@@ -31,13 +32,13 @@ Mốc: **02/12/2026 03:59** (đồng hồ máy) · phiên m8 · sóng 1 xong (`/
 | WP-HS (M8-069) | ĐẠT: gói `--extended` `9301dbb5` + V39 | Toàn đọc 2 ĐẠT rồi 229 XEM |
 
 ## CẦN TOÀN
-- **Push 8 commit sóng 1** (sau gitleaks + pre-push-scan) và có lên .99 không (chỉ W-0608 đổi mã sản phẩm; kèm `LOP_PHU`).
+- Có lên .99 bản `ebe10814` không (V50; chỉ W-0608 đổi mã sản phẩm; kèm `LOP_PHU`; dừng hẳn worker cũ trước).
 - Câu mở từ `/ke-hoach` 01/12: m8.168 cách mở `prod` + người duyệt thứ hai; m8.169 cách đặt cờ DB `prod`; m8.165 V42 chặn số ở tổng đài; m8.170 sửa `gate-status.mjs` cho nấc 1.
 - Buổi ngồi máy (gộp): V26 diễn tập khôi phục + tắt khẩn, đối soát CDR (sudo .64), V43 nghe tốc độ, đọc V39.
 - Việc ngoài: X-01 MobiFone, X-04 kênh cảnh báo, X-05 xoay token/mật khẩu/khoá CA (m8.126), Phúc V49 + bản `01fbf078b`.
 
 ## Quyết định đang hiệu lực
-- D-m8-181 (một người duyệt đủ), D-m8-182 (bỏ giữ 48 giờ), D-m8-183 (thử nội bộ thường trực); D-lead-060, D-lead-063, D-lead-064, D-lead-065, D-lead-066, D-lead-068.
+- D-m8-181 (một người duyệt đủ), D-m8-184 (giữ hàng: kho 7 ngày, M3 nhắc 48 giờ / buộc chốt 6 ngày; thay D-m8-182), D-m8-183 (thử nội bộ thường trực); D-lead-060, D-lead-063, D-lead-064, D-lead-065, D-lead-066, D-lead-068.
 - Số W: `NEXT_WORK_ID` W-0611.
 
 ## Nợ và sổ

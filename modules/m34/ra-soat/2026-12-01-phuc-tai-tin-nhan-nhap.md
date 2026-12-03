@@ -1,4 +1,4 @@
-# Tin nháp 01/12 chiều — Phúc, Tài (sau rà V37 + chốt D-m34-146…156) · CHƯA GỬI
+# Tin nháp 01/12 chiều — Phúc, Tài (sau rà V37 + chốt D-m34-146…156) · ĐÃ GỬI (Toàn báo 02/12 sáng)
 
 Thay tin nháp sáng `2026-12-01-tin-nhap-phuc-tai.md` (đã gộp vào đây). Gửi kèm mỗi người phần "Kỹ thuật kèm" của mình và bảng rà (`evidence/2026-12-01-phuc-tai/bang-phuc.md`, `bang-tai.md`).
 Đoạn về gỡ "chủ hệ thống" và 4 chỗ Phúc tự chốt đã khớp quyết định Toàn (D-m34-162: gỡ là đúng; D-m34-159). Sẵn sàng gửi.

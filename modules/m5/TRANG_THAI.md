@@ -33,6 +33,7 @@ Quyết định mới nhất đã đọc: D-m5-070 (25/11). Mốc chạy thật 
   13:20 **D-m5-073**: cảnh báo chỉ qua mail, không Telegram (đã sửa tin). Tin `ra-soat/2026-12-01-tin-tai-app-review.md` **đã gửi 13:22**. Sau đó: Toàn đọc câu khai AI mới trên trang chính sách trước khi Tài đăng.
 
 - 13:39 Toàn "ok 64" → **D-m5-074**: câu khai AI trang chính sách 1.1 (Tài gửi 01/12): duyệt kèm 2 sửa — "câu mẫu đã duyệt" ghi rõ trên Trang Facebook (YouTube sẽ có câu AI, D-m5-055); dòng Anthropic mục 6 thêm "việc che có thể bỏ sót". Tin `ra-soat/2026-12-01-tin-tai-chinh-sach-ai.md` **đã gửi 13:43**; sau đó Tài đăng trang + nộp App Review.
+- **m5.65** (Tài hỏi 02/12): khách hỏi mua mà không có người trực → A AI tư vấn món + chỉ đặt qua hotline công ty (không giá, không link, không nhận đơn trong chat), thay phần "chuyển người trực" của D-m5-015/039/060 · B giữ chuyển người. Đề xuất A, câu chỉ hotline Toàn duyệt nguyên văn, hotline phải có người nghe.
 ## Việc chặn và bước tiếp
 
 - Tài sửa165/168, thêm test race; hoàn tất luật cảnh báo081, diễn tập cờ dừng083, backup ngoài máy/cảnh báo092.

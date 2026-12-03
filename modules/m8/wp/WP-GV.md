@@ -1,6 +1,6 @@
 # WP-GV — Trần quay số không vượt khi nhiều tiến trình (N5) + mô phỏng lại 5.000 đơn Giờ Vàng
 
-Trạng thái: ĐẠT (mã, chờ verifier ở cổng) · Mức: Nguy hiểm (trần tiền/lượt quay; verifier ở cổng trước khi chạy > 1 tiến trình gọi) · Mốc: sóng 1 (05/12)
+Trạng thái: ĐẠT (verifier cổng 02/12 ĐẠT) · Mức: Nguy hiểm (trần tiền/lượt quay; verifier ở cổng trước khi chạy > 1 tiến trình gọi) · Mốc: sóng 1 (05/12)
 Hạng mục nâng: Giờ Vàng 50 → 75 · Sheet: M8-066 · Ước lượng: 6 giờ · W-ID: W-0608 (N5), W-0609 (mô phỏng)
 Chỗ làm: checkout chính `C:\Projects\ginsengfood-ivr`, `main` · Base SHA: `769b28a0` · Khoá tệp: `src/Ivr.Infrastructure/Telephony`, `src/Ivr.Infrastructure/Scheduling`, `tests/Ivr.IntegrationTests`, `tests/Ivr.UnitTests/Telephony`, `tools/capacity-sim`, `docs/reports`, `docs/evidence/W-0608`, `docs/evidence/W-0609` + `@bo-kiem-du` · Kiểm: (SHA khi commit)
 
@@ -22,6 +22,7 @@ Chỗ làm: checkout chính `C:\Projects\ginsengfood-ivr`, `main` · Base SHA: `
 - 01/12 20:1x giao coder phần 1.
 - 01/12 21:28 coder v1 phần 1: ĐẠT · `DailyDialBudget.cs` (`ClaimWithinBudgetAsync`, `pg_advisory_xact_lock` theo trần GLOBAL), `DailyBudgetSchedulerStore.cs`, test đua `IT-COST-RACE-01` (đỏ 0/2 trên `769b28a0`: trần 1 và 3 đều 16 lượt; xanh 2/2), tích hợp lọc 155/155, unit lọc 74/74 · phiên chính đọc diff đạt tiêu chí, commit **`cd907fac`** (W-0608, register + traceability + gate-status). Giao phần 2 (mô phỏng).
 - 02/12 01:21 coder phần 2: ĐẠT · lượt 1 worker `cd907fac` chế độ luật (RULES_ALLOWED, Giờ Vàng bản 1): nhận đủ 75 phút, hoàn tất **77:46,5** (dư 4:13,5/82 phút), 5.000 xong/0 giữ/0 lỗi, callback 5.000 mã khớp, `analyse` 22/22, `audit` 33/33; lượt 2 worker ĐẠT 77:47,0, khoá trần chờ >20 ms 222 lần (tb 24,8 ms, max 376 ms), 0 deadlock · commit **`f3ddfb05`** (W-0609). Khung gọi mở 00:00–23:59 cho lượt đêm; MOCK, chưa qua nhà mạng.
+- 02/12 08:42 verifier V51: ĐẠT chấm `cd907fac` trên HEAD `5ba4972a`, đột biến 5/5, nợ nhẹ N-a…N-e (`cong-nguy-hiem.md`).
 
 ## Bước kế tiếp chính xác
 Coder phần 1 báo → phiên chính đọc diff, commit W-0608, nhắn coder làm phần 2.

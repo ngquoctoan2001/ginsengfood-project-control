@@ -1,46 +1,38 @@
 # Trạng thái — m7
 
-Mốc: 30/11/2026 13:0x (UTC+7, thứ Hai; bản fork máy Lead) · **origin/main M7 = main .63 = máy Windows = `5c30432`** (push 12:5x theo D-m7-180 tới `b7ed294`; push 13:5x theo m7.283 4 commit UI-A) · CI GitLab M7 giữ tắt.
-Ai làm gì: mã M7 do phiên Claude trên .63 sửa (phiên A `ada148db`, phiên B `2b1619a8`, phiên UI-A `5002a188` chạy nền `claude -p`); bản fork máy Lead là bên DUY NHẤT mở lượt Studio (từ 30/11 12:4x qua API web bằng phiên dev-idp `~/m7-drive/lam_lai_luot.py` vì Chrome chưa nối tài khoản mới), giữ sổ ở đây (D-m7-083/110).
-Stack `m7-m7-*` .63: api/worker `sualuong-33cde98998da` (lỗi 22 + lỗi 23 + UI-A), web `ui1b-5c30432f4c09` (UI-A xong 13:2x). Adapter THẬT: AI `claude-subscription`, VIDEO `muse-browser`, TTS `vieneu`, ASR `faster-whisper`, RENDER `ffmpeg`. UI `https://192.168.1.63:6700` (dev-idp).
-Worker `may-dung-63` (systemd): gói `bae693854704` (lỗi 23, Toàn sudo 12:3x), kiểm sau cài ĐẠT hết, ONLINE; Muse đăng nhập giữ được từ 29/11 21:10; trần ảnh Muse 4 + ghép bảng chạy đúng.
-Sẵn sàng **54%** (`/ke-hoach` 30/11, `SAN_SANG.md`; 11/11: 15). Chạy thật 30/11: ĐỎ (chưa máy riêng, G3–G8 chưa đạt). Toàn quyết m7.284–289 → D-m7-181…186 (bản nội bộ .63, ASR 0,90 cả hai, KHÔNG dời việc, M3 chỉ đọc phiên, sao lưu ra .99, edge 127.0.0.1 + hầm). **Sóng 1 đang chạy** (16:1x, 4 phiên nền trên .63): A WP42, B WP43, UI-A WP45, C `e6dadb29` WP46 + WP49.
+Mốc: 02/12/2026 08:4x (Phiên M7 máy Lead [649e6e]) · **origin/main M7 = main .63 = `b7f463a`** (push 18:5x 01/12; D-m7-202) · .63 không tệp dở · CI GitLab M7 tắt, bộ đủ đêm tắt từ 21/11 (D-m7-150).
+**Việc còn lại theo ưu tiên: [VIEC_CON_LAI.md](VIEC_CON_LAI.md)** (nhóm A làm được ngay → B chờ Toàn → C chờ người khác → D bị chặn; làm tới đâu sửa tới đó).
+Ai làm gì: mã M7 sửa trên .63 bằng phiên `claude -p` (tài khoản Claude mới từ 01/12 09:21); phiên máy Lead [649e6e] mở lượt Studio, dựng stack (D-m7-199), giữ sổ; phiên [913c75] giữ sổ 30/11–01/12, đang nghỉ.
+Đang chạy (02/12, giờ .63): **MUSE-KET** `d051e910` (C01 Muse kẹt + C05) và **KHUNG-2-NGUOI** `afe837e2` (C02 khung hình 2 người) từ 08:20, **DOI-THOAI** `f9a9f770` (C04 đối thoại Giờ Vàng + Tuyển CTV) từ 08:27; nhật ký `~/m7-drive/song2/`, khoá m7-MK/*, m7-K2/*, m7-DT/*. Hạn mức tuần tài khoản Claude .63: 54% (hồi 03:00 08/12).
+Stack .63 `m7-m7-*`: api/worker/web `song1-b147bad8e968`, UI https://192.168.1.63:6700 (D-m7-200). Adapter thật: Claude, Muse, VieNeu, faster-whisper, ffmpeg; Codex tạo ảnh ở worker tạm `dev-character-images-63`.
+Worker máy dựng `may-dung-63`: gói `3e014e7b8402` (cài 18:19 01/12 bằng lệnh hẹp `m7-worker-update`, D-m7-193).
+Sẵn sàng 54% (chấm 30/11, trước sóng 1; cần chấm lại). Chạy thật: chưa có máy riêng (WP48 chờ Anh Tuấn), dùng tạm bản nội bộ .63 (D-m7-181).
 
 ## Video thật
 
-- **Mốc 1: kỹ thuật xong 25/11, CHƯA ĐÓNG** (chữ ký Toàn, D-m7-087). Video 2 lượt 6 ASR 0,9341, AUTO_CHECK 17/17; tệp `~/m7-drive/video/`.
-- **SV-20261128-003** (100 s, 2 nhân vật Thư viện): lượt 12 (29/11) 9/9 clip, trượt kiểm lời 0,8877. Sáng 30/11: "Sinh bằng AI" từ trạng thái lỗi (D-m7-176) → v6 bị chặn `BANNED_SPECIFIC_DATETIME` ("Sáng nay,", FR-CLM-013) → bản fork sửa tay "Buổi sớm," → **v7** GREEN, 7 shot hai nhân vật.
-- **Lượt 13 `01a22a49-68d6-70dd-bc5a-d9c7f7b00ddf`** (09:29–10:40): 9/9 clip Muse thật, kit D-m7-173 đúng (hai nhân vật cần 5 ảnh → ghép bảng nhân vật, gửi 3); RENDER 116,3 s 1080x1920 −13,4 LUFS; **trượt Kiểm lời đọc**: điểm chung 0,919 ≥ 0,90 nhưng câu bắt buộc tên công ty nghe "công **thi**" 0,8888 < 0,98. Toàn chưa xem; bản fork xem tờ ảnh: **nhân vật đồng bộ hơn hẳn lượt 12**; **cảnh chỉ có sản phẩm (4, 7, 8, cuối 9) Muse ra thùng giấy trơn**, cảnh có người cầm hộp thì đúng. Video `ra-soat/2026-11-30-video/` (ngoài git), `~/m7-drive/video/SV-20261128-003-luot13.mp4`.
-- **Lượt 14 `01a22af9-434a-70cf-a3f4-45e3cc65b149` (12:41–12:53) XONG 34/34**: làm lại từ Clip cảnh 4 + Clip 7, 8 của lượt 13; clip 4/7/8 dựng ở worker từ ảnh hộp đã duyệt (`still_motion`, D-m7-177), **hộp in đúng**; **Kiểm lời đọc ĐẠT 0,921**, 0 câu bắt buộc dưới 0,98 (lỗi 22, D-m7-179); **AUTO_CHECK 17/17**; 116,3 s. Video `ra-soat/2026-11-30-video/SV-20261128-003-luot14.mp4` (ngoài git). **Chờ Toàn xem và duyệt** (chưa duyệt). Cảnh 9 có người nên vẫn Muse: đoạn cuối có thể còn hộp trơn.
+- **Chặn: tài khoản Muse bị khoá (D-m7-203)**; **chuyển clip sang Google Flow (D-m7-204)**: mô hình Omni 1.2 Flash, cấu hình trên UI M7 (mô hình, 360p/720p, Khung hình hay Thành phần, x1), nối đoạn bằng "Kéo dài"; Muse giữ, chọn bằng cấu hình. **Flow đã bật trên .63 (C36, 14:5x)**, lượt Flow đầu tiên `01a235bd` (lần 4) **đang sửa worker để ghi trang đăng nhập Chrome worker gặp + `--lang=vi`** (phiên .63 FLOW-DANGNHAP 03/12; đăng nhập lại 15:00 xong nhưng Chrome worker vẫn ra trang Google, noVNC đen lúc kiểm; C37: phiên đăng nhập 14:41 không lưu vì bộ lọc chặn `accounts.google.com.vn` và Chrome bị đóng trước khi ghi cookie; script đã sửa; lần 3 hỏng vì `flow.ui_map` trống; 0 tín dụng). Kế hoạch + checklist `wp/2026-12-02-flow-tao-video.md`; D-m7-205/206: worker dùng tài khoản Pro công ty đang có (chạy chậm, dừng khi bất thường), thử 360p, chấp nhận rủi ro + watermark dev/test. Lượt làm lại `01a23486` (khung hình cảnh 6 đạt sau C02) tạm dừng.
+- **Chờ Toàn xem/duyệt** (IN_QA): SV-20261130-001 (127 s, bộ ảnh sản phẩm chính thức), SV-20261201-002 (đối thoại, làm lại từ ASR ở lượt 01a23155), SV-20261201-004 (lượt sạch 01a230c9: ASR đạt, AUTO_CHECK 17/17), SV-20261128-003 lượt 14. Mốc 1 kỹ thuật xong 25/11, chưa ký (D-m7-087).
+- **Tối 01/12 Toàn giao 2 video** (để xem "qua nay sửa sao rồi"):
+  - SV-20261201-006 người kể (Mai Hạnh): kịch bản Xanh, lời đọc 155 s, 11/11 khung hình đạt lần đầu → hỏng Muse cảnh 1 (lượt 01a231f5).
+  - SV-20261201-007 đối thoại (Mỹ Xuyến + Thanh Bình, SCRIPT_PRODUCT_INTRO_DIALOGUE): kịch bản Xanh, lời đọc 3 giọng 157 s → hỏng khung hình cảnh 6 `CHARACTER_MISMATCH` ×3, Thanh Bình bị vẽ quay lưng (lượt 01a231f6). Đang sửa: C02.
+  - Chạy lại cả hai sau C01, C02: C03.
 
-- **SV-20261130-001** (30/11 19:1x, Toàn giao, bộ ảnh sản phẩm chính thức, 2 nhân vật): lượt 1 `01a22c66` trượt AUTO_CHECK `GH_RENDER_FREEZE` (Muse cảnh 9 vẽ tĩnh vật hộp đứng yên 1,7 s) → **lượt 2 `01a22c8a-e0d7-7f52-bcb5-1db4a7511f3f` XONG 20:14: 34/34, ASR 0,9555, AUTO_CHECK 17/17, 127,1 s**. Hộp/túi chính thức đúng ở cảnh 3, 4, 7, 8; **sai**: cảnh 9 Muse vẽ hộp chữ Trung Quốc + hộp be tự bịa, cảnh 6 gói kraft trơn, ~80 s viên tròn. Sửa cảnh 9: `527be7c` phiên A (WP42) chưa lên stack → chạy lại từ IMAGE_PROMPT sau khi lên. Video `ra-soat/2026-11-30-video/SV-20261130-001-luot2.mp4`. **Chờ Toàn xem.**
+## Gói việc (SAN_SANG.md)
 
-## Giao diện trang lượt (Toàn 30/11 10:1x)
+- Xong 01/12: WP42, WP43 (chờ verifier cổng), WP45, WP46, WP49 phần M7, WP51, WP52 mã, WP50 phần trước máy, WP44 phần không cần Toàn, Thư viện (D-m7-189…192), lệnh cập nhật worker hẹp.
+- Còn: WP41 (Toàn duyệt, ký), WP44 phần sao lưu thật (chờ Toàn 4 ý), WP47 cổng cuối, WP48 (máy), WP50 phần máy; bản đối thoại cho Giờ Vàng và Tuyển CTV (C04).
 
-- Lỗi trang lăn vô hạn: SỬA XONG `8e97b89` (main `relative` trong AppShell), bản fork đo trên stack: chiều cao trang = cửa sổ.
-- Làm lại trang `/studio/luot/[id]` trừ Sơ đồ, popup xem nhanh ảnh/clip có nút tải: **3 mẫu HTML** (A Bảng cảnh, B Dải phim + trình xem, C Bàn duyệt đồng bộ) trên dữ liệu lượt 13 thật, trang riêng tư https://claude.ai/artifact/XiFAEpkVL1SsYYAzcXQAXg (nguồn `ra-soat/2026-11-30-ui-luot/`, ngoài git). **Toàn chốt mẫu A 11:1x (D-m7-178)** → phiên UI-A mới trên .63 (`5002a188`, chạy nền `claude -p`, phiếu `~/m7-drive/p-UI-A-3011.txt`, nhật ký `~/m7-drive/ui-a/claude-ui-a.jsonl`) đã lên web (`33cde98` → `a0d696c`, ảnh chụp 1440/400 khớp mẫu; lỗi chip sản phẩm tràn chữ và thiếu chip nhân vật đã sửa), **phiên UI-A XONG 13:2x** (`5c30432`, test lọc 176/178 với 2 đỏ sẵn, ảnh 1440/400 + popup `~/m7-drive/ui-a/20261130-5c30432-*`).
+## Kiểm, cổng
 
-## Kiểm, test, cổng
+- Bộ đủ xanh lần cuối 17/11, chưa chạy lại (C06). Test lọc từng phiếu theo D-lead-064 mức Thường.
+- Kiểm độc lập dồn về cổng cuối (D-m7-163), chưa chạy. Sổ cổng `docs/06-tracking/DANH_SACH_CONG.md`: ĐẠT 34, CẦN SỬA 6, CHỜ 57.
 
-- Bộ đủ: xanh lần cuối 17/11; **25→30/11 CHƯA CHẠY**. Test lọc của từng phiếu (D-lead-064 Thường): gộp A+W 283 đạt (29/11), D-m7-176 test lọc service + web (phiên B).
-- Kiểm độc lập dồn về cổng cuối (D-m7-163), CHƯA chạy. Sổ cổng `docs/06-tracking/DANH_SACH_CONG.md`: ĐẠT 34, CẦN SỬA 6, CHỜ 57.
-- Mốc 2: code L2–L9, L12 với adapter giả; GĐ3 + GĐ4 chưa có; còn 57 task / 401 giờ ước.
+## Chờ Toàn (chi tiết: VIEC_CON_LAI.md nhóm B)
 
-## Việc của Toàn / cần quyết
+- Xem màn Muse qua noVNC (giúp C01 nhanh hơn, không bắt buộc).
+- Duyệt 4 video đang chờ, ký Mốc 1, UAT đợt 2.
+- Chạy lại lệnh sudo một lần `~/m7-drive/can-sudo-mot-lan-0112.sh` cho bước 2–3 (Codex vào worker chính, D-m7-194).
+- Chọn hướng khi Muse vẽ sai sản phẩm người cầm; duyệt DL-397/398/400/401; 4 ý sao lưu thật (WP44); S3 một hay hai danh tính (WP50); cách lấy nguồn xu hướng (T108); đổi mật khẩu ssv/VNC .63.
+- Câu đang chờ: **m7.307–311**; m7.316–318 đã trả lời (D-m7-205) (C11–C15 trong VIEC_CON_LAI.md); câu mới từ m7.319 (m7.306 đã dùng cho lệnh push 01/12).
 
-1. **Xem và duyệt video lượt 14** (SV-20261128-003): `ra-soat/2026-11-30-video/SV-20261128-003-luot14.mp4` hay trang lượt https://192.168.1.63:6700/studio/luot/01a22af9-434a-70cf-a3f4-45e3cc65b149.
-2. Xem trang lượt mới (mẫu A) trên máy dev; góp ý thì giao phiên .63 sửa tiếp.
-3. Chữ ký Mốc 1 (D-m7-087) và UAT đợt 2 (T163).
-- **Ảnh sản phẩm chính thức** (30/11 17:1x): 16 ảnh hộp/túi/viên/tô của SKU MOCK-SELLABLE đã duyệt trong Thư viện, 9 ảnh hộp cũ ngừng dùng; hết thiếu ảnh túi/viên/tô.
-5. `m7-claude-01` hết phiên OAuth; đổi mật khẩu ssv và VNC .63 (đề nghị 28/11).
-6. Câu cũ: `~/m7-drive/bao-08.md` câu 16 (ngưỡng ASR), câu 17 (RSK-26).
-- Toàn gõ trả lời trong các tab phiên .63 mà nhiều lần KHÔNG gửi được (Enter không tới): bản fork chuyển lời khi mở lại phiên. Câu mới từ **m7.282**.
-
-## Nợ (chưa làm)
-
-- Mẫu prompt kịch bản chưa dặn Claude tránh cụm ngày giờ bị cấm (v6 dính "Sáng nay").
-- Ảnh hộp #6 (dùng làm product_ref) có cả tô cháo nhưng nhãn nền trơn; khung hình tự vào thư viện với cờ "không có người" (phiên B ghi 29/11).
-- Cổng Claude không nhận "OAuth session expired"; `M7_MUSE__EXTRAHOSTS` theo tên đầy đủ.
-- Sheet chưa ghi từ 21/11; `SAN_SANG.md` chấm 11/11, cần `/ke-hoach` chấm lại.
-
-Ranh giới: push chỉ theo lời Toàn từng lần; dữ liệu MẪU, không phát; không migration DB dùng chung, không UAT/production nếu Lead chưa nói rõ; không dùng mật khẩu Toàn dán vào chat. D-m7-067, 069…097, 099…177 vẫn hiệu lực.
+Ranh giới: push chỉ theo lời Toàn từng lần; dữ liệu MẪU, không phát; không migration DB dùng chung, không production nếu Toàn chưa nói rõ; không dùng mật khẩu Toàn dán vào chat. Quyết định hiệu lực: `QUYET_DINH.md` tới D-m7-202.
