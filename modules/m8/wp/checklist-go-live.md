@@ -2,9 +2,11 @@
 
 Lập 26/11/2026 từ các cổng Nguy hiểm vùng 1–3 và quyết định D-m8-161/162 (m8.147). Nguồn: [cong-nguy-hiem.md](../cong-nguy-hiem.md), [giong-thuc-te-thiet-ke.md](giong-thuc-te-thiet-ke.md), [tinh-vung-thiet-ke.md](tinh-vung-thiet-ke.md), [ho-so-phat-hanh-07F.md](ho-so-phat-hanh-07F.md). `REAL_CUSTOMER_CALL_ALLOWED=NO` cho tới khi Toàn tự quyết. Mỗi dòng: việc · ai · trạng thái.
 
+**Cập nhật 04/12:** Dùng [bảng chốt release](../ra-soat/2026-12-04-m8-doi-chieu-quyet-dinh-release.md) và [bảng kiểm nghiệm thu](../ra-soat/2026-12-04-m8-ra-soat-truoc-nghiem-thu-va-mo-nha-mang.md) để đối chiếu trước ca. Các lệnh mở lô theo runbook .99 với Toàn + Phúc.
+
 ## 1. Thứ tự lên .99
 - [ ] Sao lưu CSDL M8 trước khi lên (cron 02:30 đã có; chụp thêm một bản ngay trước) · Toàn.
-- [ ] **M8 lên TRƯỚC, M3 sau.** Các trang quản trị mới của M3 gọi 26 tuyến draft.50 (và 6 tuyến draft.51); .99 đang chạy `f8e29b46` (sổ 21/11, chưa kiểm lại) · Toàn (pipeline M8) rồi Phúc (bản M3).
+- [ ] **M8 lên TRƯỚC, M3 sau.** Các trang quản trị mới của M3 gọi 26 tuyến draft.50 (và 6 tuyến draft.51); .99 đọc ngày 04/12: M8 `d64f1b08`, M3 `251c6abe8` · Toàn (pipeline M8) rồi Phúc (bản M3).
 - [ ] Migration chạy TRƯỚC khi bản mới nhận việc: W0565 (giọng, nghe thử, trần), W0581 (bản dẫn xuất), W0582 (cột tốc độ đã phát), W0586 (tỉnh–vùng). Bản mới trên lược đồ cũ từ chối phục vụ (đã có test); `SpeechPhraseRetention` truy vấn bảng bản dẫn xuất kể cả khi công tắc tắt · Toàn.
 - [ ] Kiểm sau lên: `/health/live`, `/health/ready`, JWKS, 26 + 6 tuyến trả đúng mã với token đủ quyền, trần hiển thị, lùi bằng bản trước (có lệnh trong `deploy/m8/README.md`).
 
@@ -14,8 +16,8 @@ Lập 26/11/2026 từ các cổng Nguy hiểm vùng 1–3 và quyết định D-
 - [ ] API: `Ivr:Speech:Tts:Prerendered` (ManifestPath + sha), đủ 3 `RegionalVoices`, `Ivr:Speech:Phrases:MediaDirectory` (để nghe cụm); `Ivr:Voice:ProfileSource=OPTIONS`, `Ivr:Voice:RegionSource=OPTIONS`, `Ivr:Voice:Variants:Enabled=false`, `Ivr:Voice:Preview:Synthesis=OFF` (mặc định; bật chỉ khi Toàn nói, cho CẢ API và worker + `Phrases:Enabled`).
 - [ ] Người nhận cảnh báo ngoài giờ + người trực (X-04); hiện chưa có luật báo "chưa đặt trần" (m8.145 = C: chỉ checklist) nên nhập trần là việc thủ công.
 
-## 3. Nhập trần trước giờ bật (D-m8-138)
-- [ ] Chưa có trần ⇒ worker KHÔNG quay (`CEILING_UNSET`), không có báo động. Toàn nhập cuộc quay/ngày + giây có người nghe/ngày trên màn hình "Trần gọi mỗi ngày"; hạ trần ≤ mức đã dùng hôm nay phải kèm xác nhận. Ở tốc độ 0.80 giây có người nghe tăng ≈ 25% cho cùng số cuộc: tính khi đặt trần.
+## 3. Đọc trần trước giờ bật (D-m8-138, D-m8-187)
+- [ ] Thiếu trần dương ⇒ worker KHÔNG quay (`CEILING_UNSET`). Trên .99, API/worker dùng nguồn `STORE`, `GLOBAL` = **1.000 lượt quay / 60.000 giây nghe/ngày UTC+7**. Đọc lại từ màn Cước gọi trước khi mở. Nếu cần đặt lại sau khôi phục, Toàn dùng màn Trần và ghi lịch sử; hạ trần ≤ mức đã dùng hôm nay phải kèm xác nhận. Ở tốc độ 0.80 giây có người nghe tăng ≈ 25% cho cùng số cuộc: tính khi đặt trần.
 
 ## 4. Bật giọng/tốc độ/vùng thật (chỉ khi Toàn nói; từng bước, mỗi bước lùi được bằng cờ về OPTIONS)
 - [ ] Dựng 6 cặp bank mới ở .99 (≈ 37 phút máy; Phúc hoặc Toàn chạy công cụ trong mạng của worker) · Toàn nghe duyệt 6 cặp mới · đổi ghim bank (`bank-stage`).

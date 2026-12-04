@@ -7,10 +7,10 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 
 ## Bước kế tiếp đề xuất
 
-**04/12:** [Checklist M8 trước nghiệm thu M3 và mở Viettel/VinaPhone](ra-soat/2026-12-04-m8-ra-soat-truoc-nghiem-thu-va-mo-nha-mang.md) ghi trạng thái, điều kiện đóng, đầu mối và bộ ca kiểm. Ưu tiên đọc lại trần thực tế trong CSDL, sửa quy trình mở prod, chuẩn bị đo CDR, cảnh báo và hồ sơ từng nhà mạng.
+**04/12:** [Checklist M8 trước nghiệm thu M3 và mở Viettel/VinaPhone](ra-soat/2026-12-04-m8-ra-soat-truoc-nghiem-thu-va-mo-nha-mang.md) ghi trạng thái, điều kiện đóng, đầu mối và bộ ca kiểm. Đọc [bảng chốt quyết định release](ra-soat/2026-12-04-m8-doi-chieu-quyet-dinh-release.md) và [hồ sơ Viettel/VinaPhone](wp/M8-WP06.md). Trần thực tế đã kiểm 1.000/60.000 theo D-m8-187. Còn kiểm gói trên .99, CDR, cảnh báo và chuẩn bị phân tuyến.
 
 1. **Nhóm A 02/12:** V51 verifier W-0608 ĐẠT; quét trước push `ebe10814` PASS sau W-0611 (làm mới khoá gói); `ebe10814` đã push 12:32 (GitLab = GitHub). Còn V52: chạy tối khi máy rảnh.
-2. **Toàn trả lời 2 câu:** m8.168 + m8.169 để mở đường `prod` (V54) · có lên .99 bản sóng 1 không (V50).
+2. **V54:** Mở theo danh sách, phiên bản mới cần kiểm trên .99. Toàn lập phiếu, Phúc duyệt. Gắn thẻ giờ bấm và đối chiếu cổng mở dần khi diễn tập.
 3. V57 gọi lại bấm 1: sáng 04/12 M3 `.99` vẫn chỉ 5 ảnh tồn DEMO, 0 SKU thật. Phúc hoàn tất V49, m8 kiểm đúng SKU/kho rồi mới chạy ca `1` tự xác nhận.
 
 ## A. m8 làm được ngay (không chờ ai)
@@ -24,7 +24,7 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 | # | Mã | Việc | Toàn cần làm | Hạn | Ghi chú |
 |---|---|---|---|---|---|
 | 1 | V61 | Áp khung giờ gọi mới: 24/7 bản 3 + Giờ Vàng bản 2 **đã tạo và gửi duyệt 03/12 22:22/22:24** (khung 08:00–09:00, 13:00–14:00, 20:00–21:00 mỗi ngày, tầm xa 720 phút, các dòng khác giữ nguyên; kiểm hợp lệ, mô phỏng đúng) | 04/12 đã kiểm đủ `IVR.VIEW` + `IVR.RULE.APPROVE` cho Phúc. Phúc bấm Duyệt hai bản, Toàn bấm Áp dụng | 05/12 | D-m8-185/186. Phúc duyệt bằng tài khoản riêng |
-| 2 | V54 | Mở đường `prod` cho khách thật (WP-PROD, Nguy hiểm): callback ở `prod`, cách đặt cờ DB `prod`, hồ sơ compose `prod` .99, duyệt lại kịch bản 2 người, cửa sổ 02F | m8.168 (cách mở), m8.169 (cách đặt cờ). Người duyệt thứ hai là Phúc theo D-m8-186 | ĐANG LÀM mã 02/12 12:40 (WP-PROD-A W-0612 `b3d86a7f` verifier ĐẠT 02/12, nợ nhẹ P-1…P-4; WP-PROD-B W-0613 `7f73e152` xong; m8 chọn đề xuất A cho m8.168/169 theo lệ tự làm, Toàn đổi được) | 16–24 giờ + verifier; đường găng tới gọi khách thật |
+| 2 | V54 | Diễn tập `prod` mở theo danh sách và lùi về pilot giữ giờ bấm | Toàn lập phiếu, Phúc duyệt (D-m8-186) | CHỜ KIỂM .99, mã cổng và hồ sơ đã có. Còn cấu hình riêng, cặp M3–M8 và duyệt kịch bản | [REL-01](ra-soat/2026-12-04-m8-doi-chieu-quyet-dinh-release.md#các-việc-phát-hành-vẫn-mở) |
 | 3 | V26 | Diễn tập khôi phục DB trên schema hiện hành + tắt khẩn trên bản mới; duyệt RPO/RTO | buổi ngồi máy | 05/12 | DB cô lập diễn tập 03/12 đạt RTO 11,8 giây. Còn tắt khẩn trên bản hiện hành và duyệt RPO/RTO. Xem C05/C10 trong checklist 04/12 |
 | 4 | V53 | Đối soát CDR .64 với 2 cuộc gọi thật 01/12 | gõ sudo trên .64 (cùng buổi V26) | 05/12 | `cdr_tong_hop.py`, không in số |
 | 5 | V43 | Nghe tốc độ đọc trên màn M3, chọn tốc độ từng vùng, kích hoạt hồ sơ giọng | buổi ngồi máy | 05/12 | Hướng dẫn bên dưới |
@@ -40,7 +40,7 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 
 | # | Mã | Việc | Ai | Hạn | Trạng thái |
 |---|---|---|---|---|---|
-| 1 | V60 | Luật nghiệp vụ M8 trong `docs/quy-tac/` của ivr (4 tệp) | chú Dũng duyệt (D-lead-069) | khi chú đọc | Toàn chốt 3 câu 03/12 (D-m8-185, W-0619 `ef2ee1cf`): bấm 0 = huỷ; khung 08–09, 13–14, 20–21; người duyệt thứ hai cho mở khách thật chuyển sang Phúc theo D-m8-186. Hồ sơ luật nghiệp vụ chờ chú Dũng duyệt theo D-lead-069 |
+| 1 | V60 | Luật nghiệp vụ M8 trong `docs/quy-tac/` của ivr (4 tệp) | chú Dũng duyệt (D-lead-069) | khi chú đọc | Toàn chốt 3 câu 03/12 (D-m8-185, W-0619 `ef2ee1cf`): COD bấm 0 trong hạn thì huỷ, đơn online đã thanh toán theo IVR-17; khung 08–09, 13–14, 20–21; người duyệt thứ hai cho mở khách thật chuyển sang Phúc theo D-m8-186. Hồ sơ luật nghiệp vụ chờ chú Dũng duyệt theo D-lead-069 |
 | 2 | V32 | MobiFone xác nhận kênh đồng thời, công thức cước 6+1, chặn quốc tế | Toàn với MobiFone | quá hạn 24/11 | CHỜ (X-01); đã gọi thật nội mạng 01/12, chưa có xác nhận giấy |
 | 3 | V13 | Chạy lại bộ tình huống nối M3 → M8 (E01–E10, bấm 1/0), Toàn + M3 ký phiếu bậc 90 | Phúc lên bản M3 (m34 V49 ảnh tồn kho + `01fbf078b`), rồi m8 chạy | 05/12 | CHẶN bởi Phúc; bấm 1 hiện M3 trả `REVIEW_REQUIRED` |
 | 4 | V34 | Pháp lý giọng đọc VieNeu | chú Dũng ký | trước bật thật | CHỜ (X-03) |
@@ -63,7 +63,7 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 
 **V57 · Gọi lại số thử bấm 1.** Toàn nhắn người giữ máy "nghe máy bấm phím 1", rồi đặt đơn COD bằng số đó trên ginsengfood.vn. m8 theo dõi: task → cuộc gọi → `IVR_CONFIRMED` → kết quả M3 (hiện còn `REVIEW_REQUIRED` cho tới khi Phúc lên bản, xem V13). Dừng khẩn: `~/v17_ngat.py bat` trên .99.
 
-**V54 · Đường `prod`.** Sau m8.168/m8.169: (1) callback TARGET_V1 ở `prod` (`CallbackDeliveryOptions.cs:104-117`); (2) cách đặt cờ DB `prod` (`FeatureFlagAdminService.cs:76-81` đang từ chối hết); (3) hồ sơ compose `prod` cho .99 (`deploy/m8/compose.yml` + `test_compose.py`); (4) duyệt lại kịch bản bởi 2 người thật; (5) cửa sổ 02F viết cho .99. Ba chốt (1)–(3) là kết luận đọc mã, chạy thử xác nhận trước khi sửa. Verifier một vòng ở cổng.
+**V54 · Đường `prod`.** Có mã callback và cờ từ W-0612, hồ sơ Compose từ W-0613. Bản ứng viên mới chặn mở ngoài danh sách, lấy trần `GLOBAL` và giữ giờ bấm khi quay lui. Dùng [runbook 02F .99](../../../ginsengfood-ivr/deploy/m8/noi-m3/bat-prod.md), đọc lại quyền, trần và lớp phủ trước ca.
 
 **V50 · Lên .99 (đã xong 02/12, giữ để lần sau).** Pipeline rút gọn → `deploy_m8_99` (`trien-khai.sh` sao lưu, migrate, kiểm sức khoẻ, tự lùi). Sau đó trên `/data/ginsengfood-ivr` tạo `LOP_PHU` liệt kê `noi-m3/compose.thu-noi-bo.yml` và `noi-m3/compose.luot-thu.yml` (hướng dẫn `deploy/m8/README.md` §3). Kiểm: api/worker/phrase-tts có lớp phủ, lịch BẬT, ngắt quay số giữ trạng thái cũ.
 

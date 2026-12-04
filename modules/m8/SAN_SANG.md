@@ -1,6 +1,6 @@
 # Sẵn sàng — M8 IVR
 
-Mốc: **02/12/2026 03:58** (đồng hồ máy, sau sóng 1) · % sẵn sàng: **73** (trung bình trọng số; 01/12 trước sóng 70, 27/11 là 54) · **Gọi khách thật: ĐỎ** — gọi thử nội bộ qua MobiFone đã chạy thật (2 cuộc 01/12), nhưng đường bật cho môi trường `prod` chưa có trong mã/cấu hình (3 chốt cứng, kết luận từ đọc mã, CHƯA CHẠY thử; WP-PROD), M3 chưa tự xác nhận khi khách bấm 1, pháp lý giọng/PIA chưa ký, MobiFone chưa xác nhận kênh/cước, chỉ gọi được nội mạng. Hạn 30/11 (D-lead-025) đã qua; theo D-lead-066 mọi nơi vẫn dev/test.
+Mốc chấm điểm lịch sử: **02/12/2026 03:58** (sau sóng 1) · % sẵn sàng: **73** (trung bình trọng số; 01/12 trước sóng 70, 27/11 là 54) · **Gọi khách thật: ĐỎ**. Từ sóng 2 đã có đường callback/cờ và hồ sơ `prod`. 04/12 máy vẫn thử nội bộ, chưa có nghiệm thu liên thông trên cặp bản hiện tại, chưa đủ hồ sơ mở khách thật. [Bảng chốt release](ra-soat/2026-12-04-m8-doi-chieu-quyet-dinh-release.md). Hạn 30/11 (D-lead-025) đã qua; theo D-lead-066 mọi nơi vẫn dev/test.
 
 Nguồn: `/ke-hoach` 01/12, 4 scout chỉ đọc (đường tới `prod` + triển khai/vận hành; nối M3; nhà mạng + giọng + Giờ Vàng; sao lưu + bảo mật + hồ sơ), cùng việc phiên chính làm trên máy 01/12 (`nhat-ky/2026-12-01.md`). Bậc theo `chung/CONG_PRODUCTION.md` §1.
 
@@ -23,7 +23,7 @@ Nguồn: `/ke-hoach` 01/12, 4 scout chỉ đọc (đường tới `prod` + tri�
 Nếu sóng 1–2 đạt: lõi 90, nối M3 90, tổng đài 90, giọng 90, Giờ Vàng 75, cài máy 90, sao lưu 90, hồ sơ 50 ⇒ **87%**. 100 cần việc ngoài (MobiFone, pháp lý, ký) và WP-PROD.
 
 **Mở rộng (ngoài trọng số):**
-- Gọi ngoại mạng Viettel/Vina: bậc 0. Chờ giấy định danh (X-02, [WP06](wp/M8-WP06.md)).
+- Viettel và VNPT/VinaPhone: bậc 0. Chưa có tra cứu mạng phục vụ hoặc phân tuyến đa trunk. Chuẩn bị riêng phần kỹ thuật và đầu vào nhà mạng theo [WP06](wp/M8-WP06.md).
 - `dial_evidence` phía M8: 75 (W-0596, trên .99 từ 28/11). Phía M3: 50, cờ `APP_IVR_QUOTA_EVIDENCE_ENABLED=false`.
 - Đo cước bằng CDR: 50. Đối soát với 2 cuộc 01/12 CHƯA CHẠY.
 
@@ -34,9 +34,9 @@ Nếu sóng 1–2 đạt: lõi 90, nối M3 90, tổng đài 90, giọng 90, Gi�
 | G1 Chức năng lõi | CHƯA | Chưa hạng mục nào ≥ 90 · V13 (E01–E10 bản mới) + Toàn ký |
 | G2 Liên module | CHƯA | Bấm 1 → M3 `REVIEW_REQUIRED` (Phúc V49 + bản `01fbf078b`); hợp đồng `DRAFT` chưa ký (m34 V20); `dial_evidence` M3 tắt · WP-M3 |
 | G3 Bảo mật | CHƯA | Token Sheet `e464cd05` chưa xoay (`.gitleaksignore:2623-2627` ghi là bí mật thật); mật khẩu sudo lộ chưa đổi; khoá CA ARI chưa rõ chỗ, chứng thư lá hết 13/01/2027 (thay trước ~14/12, H-05); 401/403 lớp 2 mới đo 178 tuyến 17/11, 32 tuyến draft.50/51 CHƯA CHẠY; trivy ảnh phụ CHƯA CHẠY · WP-BM |
-| G4 Dữ liệu | CHƯA | Công cụ diễn tập hết báo LỆCH giả (W-0606 `4e5f1ab1`); khôi phục trên schema hiện hành CHƯA CHẠY (V26, Toàn); RPO/RTO chưa duyệt; sao lưu khác máy dựa vào Anh Tuấn (D-m8-122, chưa xác nhận) · WP-SL |
-| G5 Triển khai | CHƯA | Đường `prod` chưa có (WP-PROD); `trien-khai.sh` bỏ lớp phủ thử nội bộ mỗi lần lên bản (`deploy/m8/README.md:171-172`); ngoại lệ nhiều container chưa vào contract · WP-VH |
-| G6 Vận hành | CHƯA | Không Alertmanager/kênh nhận (X-04/V27); tắt khẩn trên bản mới CHƯA CHẠY; runbook `production-operating-model.md` còn viết cho .61 · WP-VH |
+| G4 Dữ liệu | CHƯA | Công cụ diễn tập hết báo LỆCH giả (W-0606 `4e5f1ab1`); khôi phục DB cô lập 03/12 đạt RTO 11,8 giây; còn khôi phục mất máy và duyệt RPO/RTO; sao lưu khác máy dựa vào Anh Tuấn (D-m8-122, chưa xác nhận) · WP-SL |
+| G5 Triển khai | CHƯA | Đường callback/cờ/hồ sơ `prod` có từ sóng 2 và deploy đọc `LOP_PHU`. Còn kiểm hồ sơ `prod` theo danh sách, quay lui giữ giờ bấm và ngoại lệ nhiều container · WP-VH |
+| G6 Vận hành | CHƯA | Không Alertmanager/kênh nhận (X-04/V27); tắt khẩn trên bản mới CHƯA CHẠY; runbook trực .99 có, cần diễn tập trên bản được duyệt · WP-VH |
 | G7 Kiểm thử | CHƯA | Bộ đủ Linux `9301dbb5` 02/12 xanh (unit 3.286, tích hợp 1.831, chaos 8, contract 52, media 14; gate 52/52; mở rộng 8/8), mô phỏng 5.000 đơn chế độ luật đạt; còn: CI định kỳ chờ X-08, đo tải qua nhà mạng CHƯA CHẠY, Toàn đọc V39 |
 | G8 Ngoài code | CHƯA | MobiFone, định danh, pháp lý VieNeu, PIA (`pia.md:3` DRAFT_UNSIGNED), DF-03 — bảng việc ngoài dưới đây |
 
@@ -53,7 +53,7 @@ Nếu sóng 1–2 đạt: lõi 90, nối M3 90, tổng đài 90, giọng 90, Gi�
 | WP-GIONG | V43: Toàn nghe tốc độ, kích hoạt hồ sơ giọng; nghe duyệt cụm địa bàn trên `/admin/ivr/phrases` (cụm chưa duyệt hiện vẫn phát, `SpeechPhraseStore.cs:338`); V44 bộ 9 cặp nếu bỏ đề xuất hoãn | Thường | Thấp | Giờ Toàn; V44 cần máy có VieNeu | 05/12 | 2 + Toàn | CHỜ Toàn |
 | WP-M3 | Nối M3 lên 90: sau Phúc V49 + lên bản có `01fbf078b`, chạy lại E01, E05, E06-A/B, E10, không nghe, sai phím, gọi lại (V13); bấm 1 → M3 `CONFIRMED` đúng một lần; Toàn + M3 ký `wp/huong-dan-bac-90-noi-m3.md` §4; bật `dial_evidence` M3 | Thường | Trung | Phúc (V49 hạn 03/12, lên bản), m34 V14/V16/V20 | 05/12 | 4 + Toàn | CHẶN Phúc |
 | WP-BM | Bảo mật: thay chứng thư lá ARI trước ~14/12 (cần chỗ khoá CA, m8.126); đo `do_loi_vao.py` 32 tuyến mới trên .99; đọc trivy của `publish_images_fast` + quét ảnh phụ; xoay token/mật khẩu (lead + Toàn) | Nguy hiểm (chứng thư, khoá) | Trung | Toàn (khoá CA), phiên lead (token) | 12/12 | 4 | CHỜ m8.126 |
-| WP-PROD | Mở đường `prod` (khách thật): (1) callback TARGET_V1 ở `prod` (`CallbackDeliveryOptions.cs:104-117`); (2) cách đặt cờ DB `prod` bốn mắt (`FeatureFlagAdminService.cs:76-81` từ chối hết); (3) hồ sơ compose `prod` .99 (`deploy/m8/compose.yml:65,73,112,144` + `test_compose.py:337-340`); (4) duyệt lại kịch bản bởi 2 người thật cho `prod` (`ScriptContentContracts.cs:291-304` không gắn môi trường); (5) chặn số ở tổng đài (V42, m8.165); (6) cửa sổ 02F viết lại cho .99 | Nguy hiểm | Cao | m8.168, m8.169; X-01, X-03, PIA; cổng verifier | sau sóng 1 | 16–24 | CHƯA MỞ |
+| WP-PROD | Kiểm hồ sơ `prod` .99: callback, phê duyệt mở dần, cổng chặn OPEN, chặn số ở tổng đài, trần, giờ bấm, lùi 02F | Nguy hiểm | Cao | Toàn + Phúc, X-01, X-03, PIA | Theo cửa sổ đã duyệt | — | CHỜ KIỂM .99 |
 
 **Tiêu chí đạt và tệp nóng** (phiếu `wp/` lập khi giao sóng; chỉ phiên chính chạy lệnh trên .99/.64):
 
@@ -73,7 +73,7 @@ Kiểm chéo: mỗi hạng mục lõi dưới 90 có WP (lõi: WP-HS + WP-M3; n�
 ## Sóng và đường găng
 
 - **Sóng 1 (02–05/12, không chờ ngoài):** WP-HS → WP-SL, WP-VH, WP-GV song song; WP-GIONG theo giờ Toàn; WP-M3 khi Phúc lên bản.
-- **Sóng 2 (sau m8.168/m8.169):** WP-PROD (Nguy hiểm, verifier) + WP-BM (chứng thư trước ~14/12).
+- **Sau sóng 2:** kiểm WP-PROD trên bản ứng viên và WP-BM (chứng thư trước khoảng 14/12).
 - **Đường găng tới gọi khách thật:** X-01 MobiFone xác nhận kênh/cước → WP-PROD → pháp lý (X-03, PIA, DF-03) → cổng Nguy hiểm cuối → Toàn quyết `REAL_CUSTOMER_CALL_ALLOWED`. Phần mềm không gỡ được các mắt ngoài.
 
 ## Việc ngoài code (phiên `lead` gom về `modules/lead/VIEC_NGOAI.md`)
@@ -98,13 +98,13 @@ Kiểm chéo: mỗi hạng mục lõi dưới 90 có WP (lõi: WP-HS + WP-M3; n�
 
 ## Rủi ro lớn nhất
 
-1. **Đường `prod` cần mã mới ở vùng Nguy hiểm** (callback, cờ, compose, duyệt lại): 16–24 giờ + verifier, rồi vẫn chờ MobiFone và pháp lý. Cách giảm: chốt m8.168/m8.169 sớm, làm WP-PROD ngay sau sóng 1, giữ `pilot` làm đường lùi.
+1. **Hồ sơ `prod` đã có mã, còn kiểm mở lô và quay lui.** Mở theo danh sách (m8.168 A), dùng bộ duyệt Toàn + Phúc, giữ `pilot` làm đường lùi và kiểm trên đúng bản trước khi mở.
 2. **M3 chưa tự xác nhận đơn khi khách bấm 1** (ảnh tồn kho WMS hết hạn là lại UNKNOWN). Cách giảm: Phúc V49 + bản `01fbf078b` (bấm 1 mà không kiểm được hàng → hàng chờ nhân viên ngay); m34 làm nguồn tồn tự làm mới.
 3. **Việc ngoài không có ngày** (MobiFone, định danh, pháp lý) và **giờ của Toàn/Phúc** là nút thắt. Cách giảm: gom các buổi của Toàn (nghe giọng, diễn tập, ký phiếu) vào một buổi; nhắn Phúc một lần đủ việc.
 
 ## Câu cần Lead quyết (xem trả lời trong chat 01/12)
 
-- m8.168 Mở `prod` theo cách nào: (A) danh sách số mở dần ở `prod` (an toàn, đề xuất) hay (B) `PRODUCTION_CALL_OPEN`. Người duyệt thứ hai cho kịch bản/pháp lý là Phúc theo D-m8-186.
-- m8.169 Đặt cờ DB `prod`: (A) thêm lệnh `Ivr.Ops` bốn mắt có test (đề xuất) hay (B) SQL tay có biên bản.
-- m8.165 (còn mở) V42 chặn số ở tổng đài trước khi gọi khách thật: làm theo đề xuất A.
+- m8.168 đã chọn A, mở `prod` theo danh sách được duyệt. Người duyệt thứ hai là Phúc theo D-m8-186.
+- Đổi cờ DB `prod` qua API quản trị với `FEATURE_FLAG_CHANGE` và phiếu Toàn + Phúc. Xem [runbook hiện hành](../../../ginsengfood-ivr/deploy/m8/noi-m3/bat-prod.md).
+- V42 đã cài lớp chặn số tại tổng đài. Kiểm lại ca Local và đường lùi trên bản nghiệm thu.
 - m8.170 Sửa `gate-status.mjs` để ghi được nấc 1 khi đủ điều kiện: có (đề xuất) / không.

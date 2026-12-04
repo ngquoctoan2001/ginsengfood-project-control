@@ -2,6 +2,8 @@
 
 Mốc: **02/12/2026 03:59** (đồng hồ máy) · phiên m8 · sóng 1 xong (`/song` 01/12 20:1x → 02/12 04:00): WP-GV, WP-VH, WP-SL, WP-HS. Lịch sử: `nhat-ky/2026-12-01.md`, `nhat-ky/2026-12-02.md`. Việc còn lại: [VIEC_CON_LAI.md](VIEC_CON_LAI.md).
 
+**04/12 · Hiện trạng mới nhất:** .99 M8 `d64f1b08`, M3 `251c6abe8`, vẫn thử nội bộ qua một trung kế MobiFone. Đã đọc lại `GLOBAL` = 1.000 lượt quay / 60.000 giây nghe mỗi ngày (D-m8-187). `prod` chưa có bản cấp quyền còn hiệu lực. Xem [đối chiếu quyết định và trạng thái release](ra-soat/2026-12-04-m8-doi-chieu-quyet-dinh-release.md) và [WP06](wp/M8-WP06.md). Các mốc bên dưới là lịch sử sóng 1–2.
+
 ## Máy thật
 - **.99 (03/12 12:12):** M8 `1dc4314e` (sóng 2: W-0612…W-0618; quay qua `Local/<số>@ra-nha-mang`; `LOP_PHU` giữ lớp phủ) + lớp phủ thử nội bộ THƯỜNG TRỰC (D-m8-183): lịch BẬT, ngắt quay số TẮT, cờ pilot rev 6, danh sách dấu 2 số; số ngoài danh sách về hàng chờ nhân viên; `REAL_CUSTOMER_CALL_ALLOWED=NO`. Dừng gọi: `~/v17_ngat.py bat`. M3 `2890157ac` + dòng số thử 3 cặp + OTP 50/ngày tạm (Phúc gỡ khi xong đợt).
 - **.64 (03/12 07:56):** release `8060f491` (bộ công cụ `80cdb974`, W-0614): trunk MobiFone, bối cảnh `ra-nha-mang` chỉ cho di động VN, CDR tối giản, UFW SIP/RTP chỉ nhà mạng; preflight/apply/verify PASS (Toàn gõ sudo). Lùi: `rollback` về `67ca3fb2`. Chứng thư lá ARI hết 13/01/2027 (thay trước ~14/12).
@@ -13,7 +15,7 @@ Mốc: **02/12/2026 03:59** (đồng hồ máy) · phiên m8 · sóng 1 xong (`/
 - Dirty không phải của phiên: `docs/weekly-tracking/nguyen-quoc-toan.md` (để nguyên).
 
 ## Sẵn sàng
-- **73%** (01/12 trước sóng 70, 27/11 54). Giờ Vàng 50 → 75. Gọi khách thật: **ĐỎ** (đường `prod` chưa có, M3 bấm 1 còn `REVIEW_REQUIRED`, MobiFone/pháp lý/PIA chưa ký). Chi tiết [SAN_SANG.md](SAN_SANG.md).
+- **73%** (01/12 trước sóng 70, 27/11 54). Giờ Vàng 50 → 75. Gọi khách thật: **ĐỎ**. Đã có mã callback/cờ và hồ sơ `prod` chủ trương mở danh sách. Còn kiểm trên cặp bản M3–M8, bàn giao CDR, vận hành và hồ sơ bên ngoài. Chi tiết [SAN_SANG.md](SAN_SANG.md).
 - `production_accepted=false`, `deployable=false`.
 
 ## Kiểm
@@ -33,12 +35,12 @@ Mốc: **02/12/2026 03:59** (đồng hồ máy) · phiên m8 · sóng 1 xong (`/
 
 ## CẦN TOÀN
 - Có lên .99 bản `ebe10814` không (V50; chỉ W-0608 đổi mã sản phẩm; kèm `LOP_PHU`; dừng hẳn worker cũ trước).
-- Câu mở từ `/ke-hoach` 01/12: m8.168 cách mở `prod` và người duyệt thứ hai đã chốt là Phúc (D-m8-186); m8.169 cách đặt cờ DB `prod`; m8.165 V42 chặn số ở tổng đài; m8.170 sửa `gate-status.mjs` cho nấc 1.
+- V54: m8.168 A và Phúc duyệt thứ hai (D-m8-186). Đổi cờ qua API với phiếu đúng thay đổi. V42 đã cài lớp chặn số tại .64. Còn diễn tập hồ sơ `prod` .99 và xử lý m8.170 (`gate-status.mjs`).
 - Buổi ngồi máy (gộp): V26 diễn tập khôi phục + tắt khẩn, đối soát CDR (sudo .64), V43 nghe tốc độ, đọc V39.
 - Việc ngoài: X-01 MobiFone, X-04 kênh cảnh báo, X-05 xoay token/mật khẩu/khoá CA (m8.126), Phúc V49 + bản `01fbf078b`.
 
 ## Quyết định đang hiệu lực
-- D-m8-181 (một người duyệt đủ), D-m8-184 (giữ hàng: kho 7 ngày, M3 nhắc 48 giờ / buộc chốt 6 ngày; thay D-m8-182), D-m8-183 (thử nội bộ thường trực); D-lead-060, D-lead-063, D-lead-064, D-lead-065, D-lead-066, D-lead-068.
+- D-m8-181 (ngoại lệ chỉ thử nội bộ), D-m8-186 (Toàn + Phúc cho prod; Phúc duyệt bản luật, Toàn áp dụng), D-m8-187 (trần ngày), D-m8-184 (giữ hàng: kho 7 ngày, M3 nhắc 48 giờ / buộc chốt 6 ngày; thay D-m8-182), D-m8-183 (thử nội bộ thường trực); D-lead-060, D-lead-063, D-lead-064, D-lead-065, D-lead-066, D-lead-068.
 - Số W: `NEXT_WORK_ID` W-0611.
 
 ## Nợ và sổ
