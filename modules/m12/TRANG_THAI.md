@@ -1,13 +1,13 @@
 # Trạng thái: m12
 
-Cập nhật 04/12/2026, giờ Việt Nam. Phiên M1–M2 Operational Core. M12 đã có dữ liệu kho và đường đọc để M3 thử trọn luồng. **Cổng bán thật M12–M3 chưa đạt.** [Nhật ký 04/12](nhat-ky/2026-12-04.md) · [Rà soát M12–M3 và bàn giao Phúc](ra-soat/2026-12-04-m12-m3-san-sang-ban-that.md) · [Đường găng đang theo dõi](SAN_SANG.md)
+Cập nhật 04/12/2026, giờ Việt Nam. Phiên M1–M2 Operational Core. Verifier chấm đạt phần mã NK-b trên M12 `359346380`. **Cổng bán thật M12–M3 chưa đạt.** [Nhật ký 04/12](nhat-ky/2026-12-04.md) · [Bằng chứng và điều kiện ghép](wp/WP-NKB.md) · [Đường găng đang theo dõi](SAN_SANG.md)
 
 ## Mốc kiểm trực tiếp sáng 04/12
 
-- **Mã nguồn** ops-core `main` và hai remote cùng `1a0816d55`. CHECKOUT **CHƯA PULL** do có WIP FEFO/MRP và icon truy xuất. Máy `.99` chạy `d93075b64`, bốn ứng dụng healthy. Migration cuối là `20261203220000_PublicMediaStagesAndVariants`.
+- **Mã nguồn** ops-core hai remote đã tới `da9df69be` cho FEFO/MRP. Ứng viên NK-b `359346380` ở `main` cục bộ, dùng hợp đồng `be9cb21`. Máy `.99` chạy `d93075b64`, migration cuối là `20261203220000_PublicMediaStagesAndVariants`.
 - **Kho thành phẩm** đã nhập 28 mẻ, 41.200 hộp cháo trong sổ kho. 18/19 mã cháo có trạng thái bán được. C9 đã kích hoạt và hết hàng theo kế hoạch. Bốn mã TPCN có 3.380 hộp ở lô nhập ngoài. [Bàn giao nhập kho](../../hop-thu/m34-2026-12-04-m12-18-sku-nhap-kho-xong.md)
 - **Kết nối M3** có 23 liên kết SKU hoạt động và một kho mặc định đúng. M3 nhận 28 sự kiện nhập kho, 28 sự kiện tồn đổi và đọc được tồn theo SKU. Bản chiếu phục vụ website lệch 23/23 mã. C9 có 0 hộp theo M12 nhưng API website báo mua được. Cờ giữ hàng và ENFORCE đang tắt, làm mới tồn thử đang bật. Khép các lỗi NK-b và nghiệm thu trên đúng cặp SHA trước khi phục vụ khách. [Bằng chứng và ca kiểm](ra-soat/2026-12-04-m12-m3-san-sang-ban-that.md)
-- **Phiên gần nhất** đã lên Việc cần làm M12-141 tối 03/12. Đợt truy xuất 3 đã chạy ảnh thu nhỏ và 26 QR mới có bằng chứng HTTP 200. Mốc mã nguồn `1a0816d55` có thêm hiển thị ảnh KCS trên hành trình. Hai bản sửa cạnh tranh nguyên liệu FRM-13 và MRP đang ở WIP của fork 4, phiếu M12-142 Chờ review. Kết luận KQCT chờ chú Dũng. [Việc cần làm](wp/WP-VIEC-CAN-LAM.md) · [Bàn giao fork 4](../../hop-thu/m12-2026-12-04-nhap-kho-18-sku-xong.md)
+- **Các phiên gần nhất** đã lên Việc cần làm M12-141 tối 03/12. Đợt truy xuất 3 đã chạy ảnh thu nhỏ và 26 QR mới có bằng chứng HTTP 200. Mốc `1a0816d55` bổ sung ảnh KCS trên hành trình. Mốc `da9df69be` đã lên hai remote cho bản sửa FEFO/MRP của fork 4. M12-142 còn Chờ review và kết luận KQCT chờ chú Dũng. [Việc cần làm](wp/WP-VIEC-CAN-LAM.md) · [Bàn giao fork 4](../../hop-thu/m12-2026-12-04-nhap-kho-18-sku-xong.md)
 
 ## Mốc và quyết định ngày 03/12
 - **Git:** ops-core `main` = `origin` = `gitlab` = `e205426ce` (03/12: luật `7a8da81c0`…`e205426ce`, `672da6ab6` ghim webhook, `2652f48c6` WP-CFG2, `089d4e234` WP-TB2, `5265fd9eb` FRM-29, `f7b4c70c2` WP-CFG3).
@@ -40,7 +40,7 @@ Cập nhật 04/12/2026, giờ Việt Nam. Phiên M1–M2 Operational Core. M12 
 - **m12.279 / V26** điều kiện bật thử đã có ở D-m34-171. Tồn đã nhập theo kế hoạch 18 SKU dương, C9 bằng 0. Chốt phạm vi thử có C9 hết hàng, xử lý lỗi bản chiếu/giữ theo dòng và dùng bộ nghiệm thu đúng cặp SHA. [Các lỗi và mốc kiểm](ra-soat/2026-12-04-m12-m3-san-sang-ban-that.md)
 
 ## Còn lại theo SAN_SANG
-- **Nối kho M12–M3** Toàn đã chuyển báo cáo cho Phúc. [WP-NKB](wp/WP-NKB.md) ghi việc M12, mốc theo ngày 04/12, tiêu chí và tracker cho tự mở thùng, sự kiện chạm trần và nghiệm thu trên `.99`.
+- **Nối kho M12–M3** Toàn đã chuyển rà soát cho Phúc. Bản `dev` M3 `f2be5f630` vẫn bỏ qua sự kiện mới. Cần Phúc ghim hợp đồng, sửa C9 và chạy đúng cặp SHA cùng Toàn. [Đầu vào và SHA M12](../../hop-thu/m34-2026-12-04-m12-nkb-provider.md)
 - WP-ME2 đã có bằng chứng mẻ và nhập kho. Còn WP-NT2 nghiệm thu lại, WP-NKB trước giữ hàng thật, lab UAT 109 ca,
   WP-SO2 (chấm 16 việc Chờ review trên Sheet). Sổ tay kiểm thử UI (catalog/Excel) còn chữ "Chốt pilot" và 48 giờ.
 
