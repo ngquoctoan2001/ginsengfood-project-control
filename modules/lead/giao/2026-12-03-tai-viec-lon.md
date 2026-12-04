@@ -30,14 +30,14 @@ Gửi Tài · từ Toàn. Lập từ **rà mã thật** trên `gitlab/dev` `7332
 
 ## 2. M3 — vận chuyển + thanh toán
 
-**Hiện trạng (mã):** webhook + chống trùng SPX/GHN/VNPAY làm kỹ, gỡ Viettel Post sạch. Nhưng: hãng không báo được phí thì chặn đặt hàng (trả 409, chưa rơi về phí nội bộ theo D-m34-151); SPX chưa có sổ địa chỉ, SPX/GHN còn sandbox; VNPAY chỉ sandbox, chưa hoàn tiền online, chưa tự hỏi lại VNPAY khi mất IPN; SePay tắt cứng trong compose; vận đơn chỉ tạo bằng nút quản trị.
+**Hiện trạng (mã):** webhook + chống trùng SPX/GHN/VNPAY làm kỹ, gỡ Viettel Post sạch. Nhưng: hãng không báo được phí thì chặn đặt hàng (trả 409, chưa rơi về phí nội bộ theo D-m34-151); SPX chưa có sổ địa chỉ, SPX/GHN còn sandbox; VNPAY chỉ sandbox, chưa hoàn tiền online, chưa tự hỏi lại VNPAY khi mất IPN; SePay tắt cứng trong compose (SePay bỏ 04/12, D-lead-070); vận đơn chỉ tạo bằng nút quản trị.
 
 | # | Việc | Xong khi |
 |---|---|---|
 | M3-A | Hãng vận chuyển lỗi/không báo phí thì vẫn đặt được hàng với phí nội bộ | giả lập hãng lỗi trên .99, đơn vẫn đặt được, có phí |
 | M3-B | SPX và GHN chạy tài khoản thật: sổ địa chỉ SPX, khoá production, URL nhận tin đã đăng ký | một đơn thử tạo vận đơn thật và nhận cập nhật trạng thái từ hãng |
 | M3-C | VNPAY cổng thật: tự đối soát khi mất IPN, hoàn tiền online | mất IPN thì đơn vẫn tự khớp; hoàn tiền chạy trên sandbox, rồi production khi VNPAY cấp thông số |
-| M3-D | SePay bật được khi có tài khoản thử | một giao dịch thử khớp đúng đơn |
+| M3-D | HUỶ 04/12 (D-lead-070): SePay không làm nữa | — |
 | M3-E | Đề xuất: vận đơn tự tạo sau khi xác nhận đơn hay quản trị bấm tay | một đoạn đề xuất gửi anh duyệt |
 
 ## 3. M9 — kết nối MISA

@@ -7,6 +7,8 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 
 ## Bước kế tiếp đề xuất
 
+**04/12:** [Checklist M8 trước nghiệm thu M3 và mở Viettel/VinaPhone](ra-soat/2026-12-04-m8-ra-soat-truoc-nghiem-thu-va-mo-nha-mang.md) ghi trạng thái, điều kiện đóng, đầu mối và bộ ca kiểm. Ưu tiên đọc lại trần thực tế trong CSDL, sửa quy trình mở prod, chuẩn bị đo CDR, cảnh báo và hồ sơ từng nhà mạng.
+
 1. **Nhóm A 02/12:** V51 verifier W-0608 ĐẠT; quét trước push `ebe10814` PASS sau W-0611 (làm mới khoá gói); `ebe10814` đã push 12:32 (GitLab = GitHub). Còn V52: chạy tối khi máy rảnh.
 2. **Toàn trả lời 2 câu:** m8.168 + m8.169 để mở đường `prod` (V54) · có lên .99 bản sóng 1 không (V50).
 3. V57 gọi lại bấm 1: sáng 04/12 M3 `.99` vẫn chỉ 5 ảnh tồn DEMO, 0 SKU thật. Phúc hoàn tất V49, m8 kiểm đúng SKU/kho rồi mới chạy ca `1` tự xác nhận.
@@ -23,11 +25,11 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 |---|---|---|---|---|---|
 | 1 | V61 | Áp khung giờ gọi mới: 24/7 bản 3 + Giờ Vàng bản 2 **đã tạo và gửi duyệt 03/12 22:22/22:24** (khung 08:00–09:00, 13:00–14:00, 20:00–21:00 mỗi ngày, tầm xa 720 phút, các dòng khác giữ nguyên; kiểm hợp lệ, mô phỏng đúng) | 04/12 đã kiểm đủ `IVR.VIEW` + `IVR.RULE.APPROVE` cho Phúc. Phúc bấm Duyệt hai bản, Toàn bấm Áp dụng | 05/12 | D-m8-185/186. Phúc duyệt bằng tài khoản riêng |
 | 2 | V54 | Mở đường `prod` cho khách thật (WP-PROD, Nguy hiểm): callback ở `prod`, cách đặt cờ DB `prod`, hồ sơ compose `prod` .99, duyệt lại kịch bản 2 người, cửa sổ 02F | m8.168 (cách mở), m8.169 (cách đặt cờ). Người duyệt thứ hai là Phúc theo D-m8-186 | ĐANG LÀM mã 02/12 12:40 (WP-PROD-A W-0612 `b3d86a7f` verifier ĐẠT 02/12, nợ nhẹ P-1…P-4; WP-PROD-B W-0613 `7f73e152` xong; m8 chọn đề xuất A cho m8.168/169 theo lệ tự làm, Toàn đổi được) | 16–24 giờ + verifier; đường găng tới gọi khách thật |
-| 3 | V26 | Diễn tập khôi phục DB trên schema hiện hành + tắt khẩn trên bản mới; duyệt RPO/RTO | buổi ngồi máy | 05/12 | Công cụ đã hết báo LỆCH giả (W-0606) |
+| 3 | V26 | Diễn tập khôi phục DB trên schema hiện hành + tắt khẩn trên bản mới; duyệt RPO/RTO | buổi ngồi máy | 05/12 | DB cô lập diễn tập 03/12 đạt RTO 11,8 giây. Còn tắt khẩn trên bản hiện hành và duyệt RPO/RTO. Xem C05/C10 trong checklist 04/12 |
 | 4 | V53 | Đối soát CDR .64 với 2 cuộc gọi thật 01/12 | gõ sudo trên .64 (cùng buổi V26) | 05/12 | `cdr_tong_hop.py`, không in số |
 | 5 | V43 | Nghe tốc độ đọc trên màn M3, chọn tốc độ từng vùng, kích hoạt hồ sơ giọng | buổi ngồi máy | 05/12 | Hướng dẫn bên dưới |
 | 6 | V41 | Đọc danh sách nghiệm thu V39: 2 dòng ĐẠT trước, rồi 229 dòng XEM | đọc, báo m8 dòng nào nhận | 05/12 | [wp/V39-danh-sach-nghiem-thu.md](wp/V39-danh-sach-nghiem-thu.md) (sinh lại 02/12 trên `9301dbb5`) |
-| 7 | V27 | Kênh nhận cảnh báo (người trực = Toàn) | chọn kênh | 03/12 | X-04; chặn cổng G6 |
+| 7 | V27 | Kênh cảnh báo email cho Phúc theo Q4, Toàn trực ca | chốt đường SMTP/Alertmanager và ca nhận mail | trước mở lô | .99 chưa có Alertmanager hoạt động. C09 trong checklist 04/12 |
 | 8 | V55 | Bảo mật phía M8 (WP-BM): thay chứng thư lá ARI, đo 401/403 32 tuyến mới trên .99, đọc trivy ảnh phụ | cho chạy sóng 2; chỉ chỗ khoá CA (m8.126) | chứng thư trước ~14/12 | Chứng thư hiện hết 13/01/2027 |
 | 9 | V28 | Lịch kiểm tự động hằng đêm | cấp khoá GitLab quyền `api` | 05/12 | X-08 |
 | 10 | V11 | Phần còn lại của lượt 2 đơn thử: đơn khách chỉ có email (không sang M8, vào thẳng hàng chờ nhân viên) | đặt 1 đơn chỉ email | 05/12 | Đơn số thử đã xong 01/12 |
@@ -73,7 +75,7 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 
 **V41 · Đọc V39.** Đọc `docs/evidence/<Work ID>/README.md` theo nhóm A rồi B; báo m8 các Work ID đồng ý → m8 đổi sang `ACCEPTED`, sinh lại gate-status, commit.
 
-**V27 · Kênh cảnh báo.** Toàn chọn kênh (Zalo nhóm, email hay Telegram); m8 nối 5 luật cảnh báo hiện có, bắn thử một cảnh báo.
+**V27 · Kênh cảnh báo.** Đã chốt email cho Phúc. M8 + vận hành cấu hình luồng SMTP/Alertmanager được cấp, gắn đúng nguồn metric và xác nhận một cảnh báo thử đến hộp thư, có ACK và RESOLVED.
 
 **V42 · Chặn số ở tổng đài (đã xong 03/12; ghi để tra).** M8 gọi `PJSIP/<đường dây>/<số>` thẳng qua ARI nên bảng quay số Asterisk không dùng. A: gọi qua `Local/<số>@ra-nha-mang`, bối cảnh chỉ cho di động trong nước (sửa mã gọi, Nguy hiểm, ~1 ngày). B: giữ như hiện tại cho thử nội bộ. Đề xuất: A trước gọi khách thật.
 

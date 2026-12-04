@@ -17,6 +17,11 @@ kịch bản) · phạm vi ghi · tệp nóng · rủi ro R1–R3 · phụ thu�
 Không mở WP cho việc dưới 1 giờ: gộp vào WP cùng vùng.
 Trạng thái: `CHỜ` · `SẴN SÀNG` · `ĐANG LÀM` · `CHỜ KIỂM` · `ĐẠT` · `CẦN SỬA` · `CHẶN` · `HUỶ`.
 
+**Cái gì sau này có thể đổi thì cấu hình trên UI** (D-lead-071, mọi module, gốc D-m12-177): tham số nghiệp vụ có thể đổi (quy cách đóng gói,
+danh mục thiết bị, dung sai, giới hạn, ngưỡng, giá trị mặc định…) phải có màn cấu hình trên giao diện quản trị, có phân quyền và nhật ký thay đổi;
+không viết cứng trong mã, seed hay biến môi trường. Ngoài phạm vi: bí mật, hạ tầng, rào an toàn (allowlist, cờ production, trần của hợp đồng liên module).
+Tiêu chí đạt của WP có tham số như vậy phải có màn cấu hình.
+
 ## 3. Sóng song song
 
 Sóng = 2–3 WP code (hoặc tới 4 nếu có WP chỉ tài liệu) chạy cùng lúc, chọn sao cho:

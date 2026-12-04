@@ -1,42 +1,36 @@
 # Trạng thái — lead
 
-Mốc dữ liệu: 29/11/2026 21:3x (+07, Chủ nhật) · phiên "Phien lead báo cáo tuần toàn" · `git_tong_quan --fetch lead` (so mốc cũ 16/11 20:32) + sổ các luồng.
-Sheet, PR, sổ Tài: CHƯA ĐỌC lượt này (không giao scout).
-ops-core `main` = origin = gitlab `d9bc85b2b` (28/11; bẩn 5 + 1 chưa theo dõi, 4 worktree phụ) · BP `origin/dev` = `toandeptrai` `96322590c` (28/11), `dev015` `bf2faebe7` (29/11 05:22), `PhucApu` `662642874`
-· M4-PLAN `ebe9da565` · module5 `main` `c6d10a43` (PR #200) · M7 `2aec477f` (push 29/11 21:3x) · ivr `main` `b03160b7` · contracts `origin/main` `a57a11f` (đã FF, checkout vẫn kẹt merge 41 xung đột, +1/−126) · deploy `225c586` (2 chưa theo dõi, `edge-98`).
-
-Kế hoạch liên module: `SAN_SANG.md` (25/11, 35, chưa chấm lại).
+Mốc dữ liệu: 04/12/2026 11:3x (+07, thứ Sáu) · `/phien lead` + lượt giao gấp việc Tài · `git_tong_quan --fetch` (mốc lưu 11:08) + bản tin chạy tay 11:07 + 2 auditor rà code Tài.
+ops-core `origin/main` = gitlab `1a0816d55` (checkout `da9df69be` +1 chưa push) · BP `origin/dev` `f2be5f630`, `toandeptrai` `c5d1f4956`, `dev015` `3294ff919`, `PhucApu` `251c6abe8`
+· M4-PLAN `ebe9da565` · module5 `fcf77ee0` · M7 `1fe2b71d` · ivr `origin/main` `d64f1b08` (+1 chưa push) · contracts `origin/main` `bbf480e` (+1 chưa push) · deploy `225c586`.
 
 ## Tình hình
 
-- **Báo cáo tuần Toàn kỳ 14/11–29/11:** phiên m8 ghép theo lời Toàn (3 auditor, dữ kiện m12, m34, m7 fork), 200 dòng, tự kiểm sạch; 21:3x phiên lead nhận lại tệp, m8 thôi sửa.
-  Tệp: `C:\Projects\bao-cao-tuan\2026-11-14_2026-11-29\bao-cao-tuan-2026-11-14_2026-11-29-Toan.md`. Lead sửa "phiên M3-4" → lời thường; 21:3x Toàn duyệt (lead.112 đúng, lead.113 B)
-  → bỏ cụm "đã lộ trong chat"; 21:5x thay số video 3 (115 giây, trượt kiểm lời) theo m7; **đã xuất Word** `…-Toan.docx` khổ dọc, 11 trang, 21 bảng. Chưa gửi Chú.
-- **Báo cáo tổng hợp kỳ 14/11–29/11 (gửi Chú):** Toàn đưa báo cáo Phúc (M3 bán hàng) + Tài (một tệp gộp M3 TT-VC, M4, M5, M6, kỳ 14–28/11) 22:4x → 3 auditor (rà Phúc, rà Tài, kiểm chéo)
-  → `bao-cao-tong-hop-2026-11-14_2026-11-29.md` + `.docx` khổ dọc 12 trang, 30 bảng; tự kiểm 0 %, 0 mã. Chưa gửi Chú, chưa ghi tab Sheet "Báo cáo tuần" (chờ Toàn chốt bản gửi).
-  Bản rà: `…-M3-ban-hang-ra-soat.md`, `…-Tai-ra-soat.md` (27/40 khớp, 7 lệch, 6 không kiểm được); kiểm chéo `ra-soat/2026-11-29-kiem-cheo-tuan.md` (M3 → M6 lệch: M3 chưa phát sự kiện).
-- .99 (m8 đọc 21:10): M1–M2 bản 27/11 20:08, M3 27/11 19:15, M8 28/11 18:46; 23 container chạy; sao lưu đêm tới 28–29/11 nhưng chỉ trên máy; HSTS 300 s; cổng 80 trả 400.
-- M1–M2: 9 lượt lên .99 trong kỳ, nghiệm thu máy thử 2.253 đạt / 0 không đạt / 5 chặn; **0 mẻ, 0 phiếu thật**; hẹn mẻ thật 30/11.
-- M3 → M8: nối + lịch gọi giả lập bật 28/11; đơn khách mới bị chặn (xác minh email), bản sửa trên `dev` chờ Phúc lên 30/11. M8 chưa cuộc gọi thật.
-- M7: Mốc 1 xong kỹ thuật 25/11, chờ Toàn ký; Muse chạy lại 29/11 21:10; video 3 lượt 12 đủ 9 clip, dựng 115 giây nhưng trượt kiểm lời (nghe nhầm tên riêng), m7 sửa kiểm lời, làm lại bước đó 30/11.
-- Hộp thư: `lead-2026-11-29-m7-dl385` → ghi D-lead-067, soát không còn chỗ M7 → Kho Media, chuyển `hop-thu/xong/`.
-- Dọn máy 21:29: dừng 16 tiến trình mồ côi (15 bash, 1 tail, cha đã chết), không đụng phiên khác.
+- **Tài (D-lead-070):** Toàn chốt lead.120 B (YDH làm lại theo lời Toàn giao, mọi việc Tài chạy song song nhiều phiên/agent), 121 (Tài gửi luật YDH cho chú Dũng),
+  122 (khoá Claude Toàn cấp khi Tài xin). Đã rà code việc trễ (2 auditor, chỉ đọc, test CHƯA CHẠY) → 8 tệp `ra-soat/2026-12-04-tai/` + tin `ra-soat/2026-12-04-tin-tai.md`.
+  **Chưa gửi: Toàn tự gửi Zalo.** Sổ `viec-giao.md`: G-004/005/013/014/015 đặt hạn mới (lần 1), thêm G-019…G-029 (hạn 04–12/12).
+  Rà thấy: MISA 0 dòng mã sau 17 ngày; M6 0 commit cho 10 task từ 27/11, 11 DL chưa ký (DL M5 vẫn ký đều); V34 phí ship vẫn chặn 409, GHN đọc "30.000" thành 30;
+  thanh toán 0 commit từ 21/11 (chữ ký VNPAY không hằng thời gian, chưa querydr/hoàn tiền); token M5↔M3 mã hai phía có từ 13–14/11, chỉ còn đặt token.
+  Sổ cũ ghi "0 commit vận chuyển từ 27/11" sai: Tài có 5 commit gỡ Viettel Post 02–03/12.
+- **YDH:** bước 1 trên `dev` (`2574a924d`, V444). Thiết kế đã là RAG một lượt bằng Postgres FTS, không agent. Đề xuất cắt 38 giờ → 4 làn ~18–20 giờ: dùng lại bộ Claude của M4
+  (`ClaudeRealProviderClient`, `anthropic-java`) và rate limiter có sẵn, citations của Claude thay ráp trích dẫn tay, bộ 116 ca thành eval chạy sau. .99 chạy hồ sơ `demo` → chốt chặn YDH phải thêm `demo`.
+- **SePay bỏ (D-lead-070, D-m34-172):** G-016 huỷ; lô 03/12 gạch; m34 tự gỡ khỏi `SAN_SANG.md`, `BAT-CO-99.md`, `PHIEN.md`; gỡ mã (~250 tệp) là việc riêng sau V33. Bộ nhớ `project-sepay-dropped`.
+- **Luật chung mới (D-lead-071):** "cái gì có thể đổi thì cấu hình trên UI" vào `chung/CACH_LAM.md` §2. Các phiên đang mở cần `/phien <mã>` lại.
+- **Bản tin sáng:** tác vụ cũ mất đăng ký → tạo lại `ban-tin-sang-team-2`, 8:00 thứ 2–7, lưu ở chế độ Bypass (thư mục cũ `ban-tin-sang-team` còn, không chạy).
+- Phúc G-003 (.99 tới V450) còn 1 ngày; G-017/G-018 còn 2 ngày. M3 bản tối thiểu nghiệm thu 08/12. M1–M2 nhập kho 18 SKU xong; cổng bán thật M12–M3 chưa đạt.
 
 ## Cần Lead quyết
 
 | Mã | Nội dung | Đề xuất | Hạn |
 |---|---|---|---|
-| lead.112–114 | XONG 29/11 21:3x: buổi 27/11 không diễn ra (giữ CHƯA CHẠY) · B · xuất Word | — | — |
-| lead.115 | Phạm vi M6 cho 30/11: A chỉ nhập chi phí CSV + nhận sự kiện sau khi cài, nội bộ · B chờ làm đủ | A | 30/11 |
-| lead.116 | XONG 01/12 12:36: Toàn chốt **B** (D-m5-071 thay D-m5-069) — Tài làm Tech Provider + Advanced Access `pages_messaging` từ 01/12; bấm đăng ký sau khi Tài gửi nguyên văn lỗi #10; khách thật vẫn chờ Toàn duyệt (D-lead-066) | — | — |
-| lead.117 | Bot M4 khi khách hỏi thẳng "người hay máy": A vẫn nhận là trợ lý AI (giữ như mã hiện tại, khớp trang chính sách M5) · B không nhận (J6 của Tài) — câu chat AI Nguy hiểm | A | trước khi bật chat cho khách thật |
-| lead.118 | Phúc định bỏ quy tắc "chủ hệ thống" (người duyệt khác người đề xuất, vùng phân quyền) — chưa lưu: A không đưa vào bản 30/11, cần Toàn duyệt + verifier · B để Phúc tự quyết | A | 30/11 |
-| lead.119 | Gửi Chú báo cáo tổng hợp + báo cáo Toàn (Word); rồi ghi tab Sheet "Báo cáo tuần" 9 dòng | gửi sau khi đọc | 30/11 |
+| lead.120–124 | XONG 04/12 11:2x: B · Tài gửi chú · cấp khoá khi xin · tạo lại bản tin · luật UI chung | — | — |
+| lead.125 | Bản khai M6 (BAN_KHAI) giờ gửi ai, khi proxy .98 do bên mình dựng (D-m6-026): A bỏ bước gửi, lưu trong repo là đủ · B gửi Anh Tuấn như cũ | A | 06/12 (M6-100) |
+| lead.126 | DL-112 / m6.21 (release notes, mốc phát hành M6) — chặn M6-125, M6-131 | Toàn chốt cùng Tài trong tuần | 07/12 |
+| lead.127 | DL do AI ghi "theo uỷ quyền" từ câu chat của Tài (DL-122): A chấp nhận một lần cho cả cách làm · B đòi Tài ký lại | A | — |
+| lead.128 | M5 YouTube (M5-150, 154–161, "Chưa bắt đầu", hạn 18/11–02/12): A dời sau pilot Messenger · B giữ, giao hạn mới | A | — |
 
-Tồn chưa kiểm lại lượt này (từ 25/11): lead.103–111 (kế hoạch liên module, HSTS, sao lưu ngoài máy, chế độ pilot). lead.92–98 (16/11) coi như đã qua, theo sổ luồng.
-Câu của luồng: m12.244 (giờ bắt đầu P0), m7 chữ ký Mốc 1 + câu 16/17 `bao-08`, m7-claude-01 đăng nhập lại, đổi mật khẩu .63; m6.21; m9.10–11 (sổ m9 dừng 18/11).
+Tồn chưa kiểm lại: lead.115, 117, 118, 119 (29/11); lead.103–111 (25/11). Hộp thư lead: 27 tệp chưa chuyển `xong/`; việc của lead: xoay token Sheet 6 repo (01/12), ngoại lệ nhiều container M8 vào `MODULE_DEPLOY_CONTRACT.md` (01/12).
 
 ## Việc ngoài gần hạn
 
-Anh Tuấn: sao lưu ngoài máy M3/M8, cổng 80, RAM .98, máy thử, máy video (05/12) · MobiFone trunk + giấy định danh (quá hạn) · Chú: lời thoại 3 miền, câu công dụng M4.
-Sau khi Toàn duyệt báo cáo: `/tong-hop-tuan` cần báo cáo Phúc/Tài kỳ mới.
+Hôm nay (thứ Sáu): họp 30 phút với chú Dũng. Anh Tuấn: máy video (05/12), máy thử bản sao .99. MobiFone trunk (quá hạn). Chú: lời thoại 3 miền, câu công dụng M4, luật YDH (Tài gửi 06/12).
