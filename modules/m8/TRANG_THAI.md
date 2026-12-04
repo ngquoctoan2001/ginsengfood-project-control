@@ -33,7 +33,7 @@ Mốc: **02/12/2026 03:59** (đồng hồ máy) · phiên m8 · sóng 1 xong (`/
 
 ## CẦN TOÀN
 - Có lên .99 bản `ebe10814` không (V50; chỉ W-0608 đổi mã sản phẩm; kèm `LOP_PHU`; dừng hẳn worker cũ trước).
-- Câu mở từ `/ke-hoach` 01/12: m8.168 cách mở `prod` + người duyệt thứ hai; m8.169 cách đặt cờ DB `prod`; m8.165 V42 chặn số ở tổng đài; m8.170 sửa `gate-status.mjs` cho nấc 1.
+- Câu mở từ `/ke-hoach` 01/12: m8.168 cách mở `prod` và người duyệt thứ hai đã chốt là Phúc (D-m8-186); m8.169 cách đặt cờ DB `prod`; m8.165 V42 chặn số ở tổng đài; m8.170 sửa `gate-status.mjs` cho nấc 1.
 - Buổi ngồi máy (gộp): V26 diễn tập khôi phục + tắt khẩn, đối soát CDR (sudo .64), V43 nghe tốc độ, đọc V39.
 - Việc ngoài: X-01 MobiFone, X-04 kênh cảnh báo, X-05 xoay token/mật khẩu/khoá CA (m8.126), Phúc V49 + bản `01fbf078b`.
 

@@ -104,7 +104,7 @@ Kiểm chéo: mỗi hạng mục lõi dưới 90 có WP (lõi: WP-HS + WP-M3; n�
 
 ## Câu cần Lead quyết (xem trả lời trong chat 01/12)
 
-- m8.168 Mở `prod` theo cách nào: (A) danh sách số mở dần ở `prod` (an toàn, đề xuất) hay (B) `PRODUCTION_CALL_OPEN`; ai là người duyệt thứ hai cho kịch bản/pháp lý.
+- m8.168 Mở `prod` theo cách nào: (A) danh sách số mở dần ở `prod` (an toàn, đề xuất) hay (B) `PRODUCTION_CALL_OPEN`. Người duyệt thứ hai cho kịch bản/pháp lý là Phúc theo D-m8-186.
 - m8.169 Đặt cờ DB `prod`: (A) thêm lệnh `Ivr.Ops` bốn mắt có test (đề xuất) hay (B) SQL tay có biên bản.
 - m8.165 (còn mở) V42 chặn số ở tổng đài trước khi gọi khách thật: làm theo đề xuất A.
 - m8.170 Sửa `gate-status.mjs` để ghi được nấc 1 khi đủ điều kiện: có (đề xuất) / không.

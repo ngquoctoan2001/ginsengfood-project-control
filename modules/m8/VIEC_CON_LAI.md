@@ -9,7 +9,7 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 
 1. **Nhóm A 02/12:** V51 verifier W-0608 ĐẠT; quét trước push `ebe10814` PASS sau W-0611 (làm mới khoá gói); `ebe10814` đã push 12:32 (GitLab = GitHub). Còn V52: chạy tối khi máy rảnh.
 2. **Toàn trả lời 2 câu:** m8.168 + m8.169 để mở đường `prod` (V54) · có lên .99 bản sóng 1 không (V50).
-3. V57 gọi lại bấm 1: đợi Phúc xong V49 (tồn kho thật trên .99), m8 kiểm rồi báo Toàn đặt đơn.
+3. V57 gọi lại bấm 1: sáng 04/12 M3 `.99` vẫn chỉ 5 ảnh tồn DEMO, 0 SKU thật. Phúc hoàn tất V49, m8 kiểm đúng SKU/kho rồi mới chạy ca `1` tự xác nhận.
 
 ## A. m8 làm được ngay (không chờ ai)
 
@@ -21,8 +21,8 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 
 | # | Mã | Việc | Toàn cần làm | Hạn | Ghi chú |
 |---|---|---|---|---|---|
-| 1 | V61 | Áp khung giờ gọi mới: 24/7 bản 3 + Giờ Vàng bản 2 **đã tạo và gửi duyệt 03/12 22:22/22:24** (khung 08:00–09:00, 13:00–14:00, 20:00–21:00 mỗi ngày, tầm xa 720 phút, các dòng khác giữ nguyên; kiểm hợp lệ, mô phỏng đúng) | (a) tạo tài khoản quản trị M3 cho chú Dũng, gán `IVR.VIEW` + `IVR.RULE.APPROVE` (chú chưa có tài khoản trên .99); (b) chú bấm Duyệt 2 bản; (c) Toàn bấm Áp dụng | 05/12 | D-m8-185. Ngoài Toàn chỉ "System Administrator" có quyền duyệt; không dùng tài khoản đó thay chú |
-| 2 | V54 | Mở đường `prod` cho khách thật (WP-PROD, Nguy hiểm): callback ở `prod`, cách đặt cờ DB `prod`, hồ sơ compose `prod` .99, duyệt lại kịch bản 2 người, cửa sổ 02F | trả lời m8.168 (cách mở + người duyệt thứ hai), m8.169 (cách đặt cờ) | ĐANG LÀM mã 02/12 12:40 (WP-PROD-A W-0612 `b3d86a7f` verifier ĐẠT 02/12, nợ nhẹ P-1…P-4; WP-PROD-B W-0613 `7f73e152` xong; m8 chọn đề xuất A cho m8.168/169 theo lệ tự làm, Toàn đổi được) | 16–24 giờ + verifier; đường găng tới gọi khách thật |
+| 1 | V61 | Áp khung giờ gọi mới: 24/7 bản 3 + Giờ Vàng bản 2 **đã tạo và gửi duyệt 03/12 22:22/22:24** (khung 08:00–09:00, 13:00–14:00, 20:00–21:00 mỗi ngày, tầm xa 720 phút, các dòng khác giữ nguyên; kiểm hợp lệ, mô phỏng đúng) | 04/12 đã kiểm đủ `IVR.VIEW` + `IVR.RULE.APPROVE` cho Phúc. Phúc bấm Duyệt hai bản, Toàn bấm Áp dụng | 05/12 | D-m8-185/186. Phúc duyệt bằng tài khoản riêng |
+| 2 | V54 | Mở đường `prod` cho khách thật (WP-PROD, Nguy hiểm): callback ở `prod`, cách đặt cờ DB `prod`, hồ sơ compose `prod` .99, duyệt lại kịch bản 2 người, cửa sổ 02F | m8.168 (cách mở), m8.169 (cách đặt cờ). Người duyệt thứ hai là Phúc theo D-m8-186 | ĐANG LÀM mã 02/12 12:40 (WP-PROD-A W-0612 `b3d86a7f` verifier ĐẠT 02/12, nợ nhẹ P-1…P-4; WP-PROD-B W-0613 `7f73e152` xong; m8 chọn đề xuất A cho m8.168/169 theo lệ tự làm, Toàn đổi được) | 16–24 giờ + verifier; đường găng tới gọi khách thật |
 | 3 | V26 | Diễn tập khôi phục DB trên schema hiện hành + tắt khẩn trên bản mới; duyệt RPO/RTO | buổi ngồi máy | 05/12 | Công cụ đã hết báo LỆCH giả (W-0606) |
 | 4 | V53 | Đối soát CDR .64 với 2 cuộc gọi thật 01/12 | gõ sudo trên .64 (cùng buổi V26) | 05/12 | `cdr_tong_hop.py`, không in số |
 | 5 | V43 | Nghe tốc độ đọc trên màn M3, chọn tốc độ từng vùng, kích hoạt hồ sơ giọng | buổi ngồi máy | 05/12 | Hướng dẫn bên dưới |
@@ -38,7 +38,7 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 
 | # | Mã | Việc | Ai | Hạn | Trạng thái |
 |---|---|---|---|---|---|
-| 1 | V60 | Luật nghiệp vụ M8 trong `docs/quy-tac/` của ivr (4 tệp) | chú Dũng duyệt (D-lead-069) | khi chú đọc | Toàn chốt 3 câu 03/12 (D-m8-185, W-0619 `ef2ee1cf`): bấm 0 = huỷ; khung 08–09, 13–14, 20–21; người duyệt thứ hai khi mở khách thật là chú Dũng. Còn chờ chú duyệt từng tệp |
+| 1 | V60 | Luật nghiệp vụ M8 trong `docs/quy-tac/` của ivr (4 tệp) | chú Dũng duyệt (D-lead-069) | khi chú đọc | Toàn chốt 3 câu 03/12 (D-m8-185, W-0619 `ef2ee1cf`): bấm 0 = huỷ; khung 08–09, 13–14, 20–21; người duyệt thứ hai cho mở khách thật chuyển sang Phúc theo D-m8-186. Hồ sơ luật nghiệp vụ chờ chú Dũng duyệt theo D-lead-069 |
 | 2 | V32 | MobiFone xác nhận kênh đồng thời, công thức cước 6+1, chặn quốc tế | Toàn với MobiFone | quá hạn 24/11 | CHỜ (X-01); đã gọi thật nội mạng 01/12, chưa có xác nhận giấy |
 | 3 | V13 | Chạy lại bộ tình huống nối M3 → M8 (E01–E10, bấm 1/0), Toàn + M3 ký phiếu bậc 90 | Phúc lên bản M3 (m34 V49 ảnh tồn kho + `01fbf078b`), rồi m8 chạy | 05/12 | CHẶN bởi Phúc; bấm 1 hiện M3 trả `REVIEW_REQUIRED` |
 | 4 | V34 | Pháp lý giọng đọc VieNeu | chú Dũng ký | trước bật thật | CHỜ (X-03) |
@@ -53,7 +53,7 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 
 | Mã | Việc | Chờ | Ghi chú |
 |---|---|---|---|
-| V57 | Gọi lại số thử MobiFone đầu, bấm 1 (kỳ vọng M3 tự xác nhận; cũng là cuộc đầu đi qua Local `ra-nha-mang`) | m34 V49 (Phúc: tồn kho thật cho 19 sản phẩm trên .99, hạn 03/12) | Toàn 02/12 15:27: "xong hết rồi gọi lại luôn". 02/12 đã kiểm: M3 .99 `c6a5200f9` có `01fbf078b` (bấm 1 không kiểm được hàng ⇒ hàng chờ nhân viên); bảng tồn kho chỉ 5 dòng DEMO; M8 sẵn sàng (clip 3321/3322). V49 lên .99 ⇒ m8 kiểm bảng tồn kho, báo Toàn đặt đơn |
+| V57 | Gọi lại số thử MobiFone đầu, bấm 1 (kỳ vọng M3 tự xác nhận; cũng là cuộc đầu đi qua Local `ra-nha-mang`) | m34 V49 (Phúc: tồn kho thật cho 19 sản phẩm trên .99, hạn 03/12) | Toàn 02/12 15:27: "xong hết rồi gọi lại luôn". 04/12 kiểm lại: M3 `.99` là `251c6abe8`, 5 dòng ảnh tồn DEMO, 0 SKU thật. Đơn 611 giữ 1 sản phẩm nhưng thiếu ảnh tồn đúng SKU/kho/thị trường, vẫn chờ nhân viên. M8 `.99` là `d64f1b08`, pilot sẵn sàng; chưa có cuộc mới sau triển khai. Phúc đồng bộ tồn và chỉ đúng SKU/kho thử, m8 đọc lại rồi báo Toàn đặt đơn |
 | V37 | Đo tải qua nhà mạng | V32 | Mô phỏng 5.000 đơn chế độ luật đã đạt 02/12 (W-0609); phần nhà mạng theo `wp/M8-WP08.md` |
 | V38 | Lên chạy thật, gọi khách thật | V54, V51, V42, V32, V34, PIA | Toàn quyết riêng `REAL_CUSTOMER_CALL_ALLOWED` |
 
@@ -93,7 +93,7 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 
 **V35, V36, V34, V33, V31, V56:** người nêu ở bảng C gỡ; m8 chỉ ghi khi có bằng chứng.
 
-**V61 · Khung giờ gọi mới (D-m8-185).** Phần tạo đã xong 03/12 tối (m8 bằng Chrome, tài khoản Toàn): 24/7 bản 3 và Giờ Vàng bản 2 ở trạng thái Đã gửi duyệt. Mô phỏng: 24/7 đơn 08:55 → 08:55, 13:00, 13:07; đơn 22:25 → 08:00, 08:07:30, 08:14:30 hôm sau; Giờ Vàng đơn 10:00 → 13:00, 13:02:30. Còn: tạo tài khoản quản trị M3 cho chú Dũng (Quản trị IAM & RBAC, quyền `IVR.VIEW` + `IVR.RULE.APPROVE`); chú mở Quản trị IVR → Luật gọi → mở từng bản → Duyệt; Toàn mở lại → Áp dụng. Kiểm sau áp dụng: thẻ "Đang dùng" ra 24/7 bản 3 và Giờ Vàng bản 2.
+**V61 · Khung giờ gọi mới (D-m8-185).** Phần tạo đã xong 03/12 tối (m8 bằng Chrome, tài khoản Toàn): 24/7 bản 3 và Giờ Vàng bản 2 ở trạng thái Đã gửi duyệt. Mô phỏng: 24/7 đơn 08:55 → 08:55, 13:00, 13:07; đơn 22:25 → 08:00, 08:07:30, 08:14:30 hôm sau; Giờ Vàng đơn 10:00 → 13:00, 13:02:30. 04/12 đã kiểm `IVR.VIEW` + `IVR.RULE.APPROVE` được cấp trực tiếp cho tài khoản M3 `phuc.it@ssavigroup.com` theo D-m8-186. Hai bản vẫn chờ duyệt. Phúc mở Quản trị IVR → Luật gọi → mở từng bản → Duyệt. Toàn mở lại → Áp dụng. Kiểm sau áp dụng: thẻ "Đang dùng" ra 24/7 bản 3 và Giờ Vàng bản 2.
 
 ## XONG (mỗi việc một dòng, mới nhất ở trên)
 
@@ -107,7 +107,7 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 | V48 | Đẩy 8 commit sóng 1 lên GitLab + GitHub | 02/12 07:37 | `origin/main` = GitHub = `5ba4972a` (lượt push ngoài phiên m8); gitleaks toàn bộ + `769b28a0..5ba4972a` 0 (08:10) |
 | Sóng 1 | WP-GV, WP-VH, WP-SL, WP-HS | 02/12 04:00 | W-0606…W-0610, bộ đủ `9301dbb5` xanh, phiếu `wp/WP-*.md` |
 | V47 | Gói kết quả kiểm có lượt mở rộng | 01/12 13:15 | `9adb85ea` mở rộng 8/8; lần mới nhất `9301dbb5` (sóng 1) |
-| V17 | Gọi thật vào số thử: bấm 0 và bấm 1 | 01/12 16:15 | Đơn 610 huỷ, đơn 611 xác nhận; cả đường M8 + trunk + router chạy |
+| V17 | Gọi thật vào số thử: bấm 0 và bấm 1 | 01/12 16:15 | Đơn 610 bấm `0` đã hủy ở M3. Đơn 611 bấm `1` qua M8 và nhà mạng, M3 trả `REVIEW_REQUIRED`, hiện chờ nhân viên. Đường gọi và nhận phím đạt, ca chốt đơn tự động theo V57 |
 | V16 | Bật chế độ gọi thử nội bộ trên .99 | 01/12 13:36 | D-m8-181, W-0604 `a7a85cad`; thường trực D-m8-183 |
 | V14 | Kiểm router: SIP vào, dải âm thanh, giữ IP gốc | 01/12 15:58 | Chứng minh bằng cuộc gọi thật đơn 610 (DTMF về được) |
 | V15 | Bật đường dây MobiFone trên .64 + CDR tối giản | 01/12 13:15 | Release `67ca3fb2` verify PASS; W-0602, W-0603 |
