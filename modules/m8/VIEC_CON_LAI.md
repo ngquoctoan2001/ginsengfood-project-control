@@ -21,23 +21,24 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 
 | # | Mã | Việc | Toàn cần làm | Hạn | Ghi chú |
 |---|---|---|---|---|---|
-| 1 | V54 | Mở đường `prod` cho khách thật (WP-PROD, Nguy hiểm): callback ở `prod`, cách đặt cờ DB `prod`, hồ sơ compose `prod` .99, duyệt lại kịch bản 2 người, cửa sổ 02F | trả lời m8.168 (cách mở + người duyệt thứ hai), m8.169 (cách đặt cờ) | ĐANG LÀM mã 02/12 12:40 (WP-PROD-A W-0612 `b3d86a7f` verifier ĐẠT 02/12, nợ nhẹ P-1…P-4; WP-PROD-B W-0613 `7f73e152` xong; m8 chọn đề xuất A cho m8.168/169 theo lệ tự làm, Toàn đổi được) | 16–24 giờ + verifier; đường găng tới gọi khách thật |
-| 2 | V26 | Diễn tập khôi phục DB trên schema hiện hành + tắt khẩn trên bản mới; duyệt RPO/RTO | buổi ngồi máy | 05/12 | Công cụ đã hết báo LỆCH giả (W-0606) |
-| 3 | V53 | Đối soát CDR .64 với 2 cuộc gọi thật 01/12 | gõ sudo trên .64 (cùng buổi V26) | 05/12 | `cdr_tong_hop.py`, không in số |
-| 4 | V43 | Nghe tốc độ đọc trên màn M3, chọn tốc độ từng vùng, kích hoạt hồ sơ giọng | buổi ngồi máy | 05/12 | Hướng dẫn bên dưới |
-| 5 | V41 | Đọc danh sách nghiệm thu V39: 2 dòng ĐẠT trước, rồi 229 dòng XEM | đọc, báo m8 dòng nào nhận | 05/12 | [wp/V39-danh-sach-nghiem-thu.md](wp/V39-danh-sach-nghiem-thu.md) (sinh lại 02/12 trên `9301dbb5`) |
-| 6 | V27 | Kênh nhận cảnh báo (người trực = Toàn) | chọn kênh | 03/12 | X-04; chặn cổng G6 |
-| 7 | V55 | Bảo mật phía M8 (WP-BM): thay chứng thư lá ARI, đo 401/403 32 tuyến mới trên .99, đọc trivy ảnh phụ | cho chạy sóng 2; chỉ chỗ khoá CA (m8.126) | chứng thư trước ~14/12 | Chứng thư hiện hết 13/01/2027 |
-| 8 | V28 | Lịch kiểm tự động hằng đêm | cấp khoá GitLab quyền `api` | 05/12 | X-08 |
-| 9 | V11 | Phần còn lại của lượt 2 đơn thử: đơn khách chỉ có email (không sang M8, vào thẳng hàng chờ nhân viên) | đặt 1 đơn chỉ email | 05/12 | Đơn số thử đã xong 01/12 |
-| 10 | V58 | Kết thúc đợt thử nội bộ: Phúc gỡ OTP 50/ngày + dòng số thử; m8 bật lại ngắt quay số nếu dừng thường trực | báo "xong đợt thử" | khi xong đợt | Hiện thường trực theo D-m8-183 |
-| 11 | V44 | Bộ giọng 9 cặp để đổi giọng giữa vùng | trả lời m8.166 | khi cần | Đề xuất B: hoãn |
+| 1 | V61 | Áp khung giờ gọi mới: 24/7 bản 3 + Giờ Vàng bản 2 **đã tạo và gửi duyệt 03/12 22:22/22:24** (khung 08:00–09:00, 13:00–14:00, 20:00–21:00 mỗi ngày, tầm xa 720 phút, các dòng khác giữ nguyên; kiểm hợp lệ, mô phỏng đúng) | (a) tạo tài khoản quản trị M3 cho chú Dũng, gán `IVR.VIEW` + `IVR.RULE.APPROVE` (chú chưa có tài khoản trên .99); (b) chú bấm Duyệt 2 bản; (c) Toàn bấm Áp dụng | 05/12 | D-m8-185. Ngoài Toàn chỉ "System Administrator" có quyền duyệt; không dùng tài khoản đó thay chú |
+| 2 | V54 | Mở đường `prod` cho khách thật (WP-PROD, Nguy hiểm): callback ở `prod`, cách đặt cờ DB `prod`, hồ sơ compose `prod` .99, duyệt lại kịch bản 2 người, cửa sổ 02F | trả lời m8.168 (cách mở + người duyệt thứ hai), m8.169 (cách đặt cờ) | ĐANG LÀM mã 02/12 12:40 (WP-PROD-A W-0612 `b3d86a7f` verifier ĐẠT 02/12, nợ nhẹ P-1…P-4; WP-PROD-B W-0613 `7f73e152` xong; m8 chọn đề xuất A cho m8.168/169 theo lệ tự làm, Toàn đổi được) | 16–24 giờ + verifier; đường găng tới gọi khách thật |
+| 3 | V26 | Diễn tập khôi phục DB trên schema hiện hành + tắt khẩn trên bản mới; duyệt RPO/RTO | buổi ngồi máy | 05/12 | Công cụ đã hết báo LỆCH giả (W-0606) |
+| 4 | V53 | Đối soát CDR .64 với 2 cuộc gọi thật 01/12 | gõ sudo trên .64 (cùng buổi V26) | 05/12 | `cdr_tong_hop.py`, không in số |
+| 5 | V43 | Nghe tốc độ đọc trên màn M3, chọn tốc độ từng vùng, kích hoạt hồ sơ giọng | buổi ngồi máy | 05/12 | Hướng dẫn bên dưới |
+| 6 | V41 | Đọc danh sách nghiệm thu V39: 2 dòng ĐẠT trước, rồi 229 dòng XEM | đọc, báo m8 dòng nào nhận | 05/12 | [wp/V39-danh-sach-nghiem-thu.md](wp/V39-danh-sach-nghiem-thu.md) (sinh lại 02/12 trên `9301dbb5`) |
+| 7 | V27 | Kênh nhận cảnh báo (người trực = Toàn) | chọn kênh | 03/12 | X-04; chặn cổng G6 |
+| 8 | V55 | Bảo mật phía M8 (WP-BM): thay chứng thư lá ARI, đo 401/403 32 tuyến mới trên .99, đọc trivy ảnh phụ | cho chạy sóng 2; chỉ chỗ khoá CA (m8.126) | chứng thư trước ~14/12 | Chứng thư hiện hết 13/01/2027 |
+| 9 | V28 | Lịch kiểm tự động hằng đêm | cấp khoá GitLab quyền `api` | 05/12 | X-08 |
+| 10 | V11 | Phần còn lại của lượt 2 đơn thử: đơn khách chỉ có email (không sang M8, vào thẳng hàng chờ nhân viên) | đặt 1 đơn chỉ email | 05/12 | Đơn số thử đã xong 01/12 |
+| 11 | V58 | Kết thúc đợt thử nội bộ: Phúc gỡ OTP 50/ngày + dòng số thử; m8 bật lại ngắt quay số nếu dừng thường trực | báo "xong đợt thử" | khi xong đợt | Hiện thường trực theo D-m8-183 |
+| 12 | V44 | Bộ giọng 9 cặp để đổi giọng giữa vùng | trả lời m8.166 | khi cần | Đề xuất B: hoãn |
 
 ## C. Chờ người khác, việc ngoài
 
 | # | Mã | Việc | Ai | Hạn | Trạng thái |
 |---|---|---|---|---|---|
-| 1 | V60 | Luật nghiệp vụ M8 trong `docs/quy-tac/` của ivr (4 tệp: gọi xác nhận, kết quả cuộc gọi, lời thoại, số được gọi) | chú Dũng duyệt (D-lead-069); m8 soạn 03/12 | khi chú đọc | SOẠN XONG 03/12 10:54 `525a3320` (W-0617, push cuối ngày), chờ chú đọc; câu chờ chú: khung giờ 08:00–21:08 (24/7) / 08:00–22:08 (Giờ Vàng); giữ "bấm 0 = huỷ"; người duyệt thứ hai khi mở khách thật |
+| 1 | V60 | Luật nghiệp vụ M8 trong `docs/quy-tac/` của ivr (4 tệp) | chú Dũng duyệt (D-lead-069) | khi chú đọc | Toàn chốt 3 câu 03/12 (D-m8-185, W-0619 `ef2ee1cf`): bấm 0 = huỷ; khung 08–09, 13–14, 20–21; người duyệt thứ hai khi mở khách thật là chú Dũng. Còn chờ chú duyệt từng tệp |
 | 2 | V32 | MobiFone xác nhận kênh đồng thời, công thức cước 6+1, chặn quốc tế | Toàn với MobiFone | quá hạn 24/11 | CHỜ (X-01); đã gọi thật nội mạng 01/12, chưa có xác nhận giấy |
 | 3 | V13 | Chạy lại bộ tình huống nối M3 → M8 (E01–E10, bấm 1/0), Toàn + M3 ký phiếu bậc 90 | Phúc lên bản M3 (m34 V49 ảnh tồn kho + `01fbf078b`), rồi m8 chạy | 05/12 | CHẶN bởi Phúc; bấm 1 hiện M3 trả `REVIEW_REQUIRED` |
 | 4 | V34 | Pháp lý giọng đọc VieNeu | chú Dũng ký | trước bật thật | CHỜ (X-03) |
@@ -91,6 +92,8 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 **V32 · MobiFone.** Toàn gọi đầu mối: xác nhận kênh đồng thời (D-m8-106: 400 cuộc/10 giây/IP), cước 6 giây + 1, chặn quốc tế, loại tổng đài; ghi vào `SAN_SANG.md` (X-01).
 
 **V35, V36, V34, V33, V31, V56:** người nêu ở bảng C gỡ; m8 chỉ ghi khi có bằng chứng.
+
+**V61 · Khung giờ gọi mới (D-m8-185).** Phần tạo đã xong 03/12 tối (m8 bằng Chrome, tài khoản Toàn): 24/7 bản 3 và Giờ Vàng bản 2 ở trạng thái Đã gửi duyệt. Mô phỏng: 24/7 đơn 08:55 → 08:55, 13:00, 13:07; đơn 22:25 → 08:00, 08:07:30, 08:14:30 hôm sau; Giờ Vàng đơn 10:00 → 13:00, 13:02:30. Còn: tạo tài khoản quản trị M3 cho chú Dũng (Quản trị IAM & RBAC, quyền `IVR.VIEW` + `IVR.RULE.APPROVE`); chú mở Quản trị IVR → Luật gọi → mở từng bản → Duyệt; Toàn mở lại → Áp dụng. Kiểm sau áp dụng: thẻ "Đang dùng" ra 24/7 bản 3 và Giờ Vàng bản 2.
 
 ## XONG (mỗi việc một dòng, mới nhất ở trên)
 

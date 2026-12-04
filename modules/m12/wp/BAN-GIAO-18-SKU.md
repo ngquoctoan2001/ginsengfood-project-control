@@ -16,8 +16,15 @@ kích hoạt bán, **làm gộp theo lớp cho cả 18 SKU một lượt** (khô
 3. Đuôi `modules/m12/QUYET_DINH.md` (mới nhất D-m12-183), để đánh số quyết định mới cho đúng.
 
 ## Tiến độ thật: xem `modules/m12/wp/NHAP-KHO-18-SKU-TIEN-DO.md` trước tiên
+**04/12 06:45: XONG TRỌN.** 26 mẻ / 17 SKU qua đủ bước 1–26: 28/28 mẻ (cả A1) phát hành, 28 phiếu nhập kho + FRM-22 ký đủ (26 mẻ mới
++37.600 hộp; cả A1 41.200), A2…C9 kích hoạt bán (17 SKU "Có thể bán"; C9 kích hoạt, chưa có mẻ nên chưa bán được). toan.nq tạo + duyệt
+nội dung công khai v1 cho 17 SKU và bật truy xuất công khai 26 QR hộp; 26/26 trang `trace.ginsengfood.vn/trace/<mã QR>` trả 200, đủ tên,
+lô, NSX/HSD, thành phần, quy trình, QC, giới thiệu. Còn: chú Dũng chốt kết luận KQCT (đang tạm CAN_DIEU_CHINH).
 (03/12 14:22: XONG cho cả 17 SKU: DEM (bước 1), FRM-01 KHSX, FRM-02 BNCSX (lịch mẻ 1 04/12, mẻ 2 05/12, ca sáng), FRM-03 CTSX, đều
 ĐÃ XÁC NHẬN, số `-20261203-000001…017` theo thứ tự A2, A3, A4, B1, B2, B3, B4, B5, B6, C1, C2, C3, C4, C5, C6, C7, C8.
+**20:01: BƯỚC 1–16 XONG CẢ 26 MẺ** (KTTB 26/26, FRM-13 26/26 đủ TN + QC sau khi bù lô bổ sung RLOT-03122026-000479…498). **Làm tiếp từ bước 17**
+(lan thực hiện 26 phiếu xuất MI-03122026-0000xx đang 'APPROVED' → FRM-14 `MATERIAL_ISSUE_ACCOUNTING`: L kết luận HACH_TOAN_HOAN_TAT; bằng chứng BẮT BUỘC: D tải ảnh + Submit, K duyệt bằng chứng, rồi D ký).
+**19:50: BƯỚC 1–15 XONG CẢ 26 MẺ; bước 16 dở** (FRM-13 mẻ 2 chờ nguyên liệu bổ sung + K ký) — chi tiết ở bảng tiến độ, cách gọi API ở mục "Bước 15–26 bằng API".
 **18:00: BƯỚC 1–7 XONG CẢ 17 SKU** (FRM-01…08 đều ĐÃ XÁC NHẬN; cách làm từng phiếu ở đầu bảng tiến độ). **Làm tiếp từ bước 8** (L nhận nguyên liệu) và bước 12 (D tạo phiếu nhập bao bì). Phần dưới là
 ghi chú cũ về FRM-04, giữ để tham khảo: **Làm tiếp từ FRM-04**
 MRP-20261203-000001…017 (`/admin/forms/mrp-run`, nháp tự sinh, đã có 30 dòng nguyên liệu, 0 dòng bao bì). Mỗi phiếu bấm "Đề nghị bao bì của
@@ -88,7 +95,56 @@ FRM-05 "Cần mua bổ sung" → FRM-06/07/08 như A1 (nhật ký 02/12 dòng 13
 - Cảnh báo "Đồng bộ MISA bị lỗi" sau mỗi FRM-14 là do máy thử chưa nối MISA: ghi nhận, không đụng.
 - Lệnh JS trả chữ có `= & ?` hoặc URL hay bị chặn "Cookie/query string data" ⇒ lọc các ký tự đó khỏi kết quả trước khi trả.
 
-## Thêm sau khi nhập kho mỗi SKU (fork 2, 03/12 15:15)
+## Làm hàng loạt bằng API trong phiên người dùng (từ bước 8, 03/12 tối)
+Màn nhận nguyên liệu/bao bì bắt nhập tay hàng trăm dòng ⇒ gọi đúng API màn hình dùng, bằng `fetch` cùng nguồn trong trang ops của
+đúng người (cookie phiên + header `X-CSRF-Token` = cookie `gf_admin_csrf`, `X-Idempotency-Key`, `X-Correlation-Id` ngẫu nhiên). API
+giới hạn tần suất (429) ⇒ giãn 1,2–1,5 s mỗi lệnh ghi, gặp 429 chờ 20 s rồi thử lại. Ảnh bằng chứng: nén ảnh thật về JPEG ≤ 1024 px
+(scratchpad `anh-nho`), tạo một `<input type=file multiple id=claude-stash>` trong trang, `file_upload` một lần, cất `File` vào
+`window.__img`, rồi gắn qua `FormData`. Không tải lại trang sau khi nạp (mất ảnh). Các đường đã dùng:
+- L nhận NL: `POST /api/v1/admin/raw-material/intakes` (1 NCC × 1 PRQ) → `/{id}/evidence` (FIELD_PHOTO) → `/{id}/confirm-supplier-by-staff`
+  → `/{id}/receive` (vị trí theo nhóm hàng). Sâm: `procurementType: SELF_GROWN`, `harvestRequirementId`, lô kèm `sourceOriginId/sourceZoneId`.
+- S nhận bao bì: film `lines/{id}/accept` + 7 mục `check_*`; hộp/thùng `evidence` (PHOTO, kèm `packagingIntakeReceiptLineId`) →
+  `verify-preprinted-code` (GTIN từ `/trade-items/{id}/identifiers`, mẫu in = `artworkReference` ở `/trade-items`) → `accept` (không gửi
+  checklist) → `POST /api/v1/admin/packaging-stock/intake-receipts/{id}/receive`.
+- K KCS lô: `POST /raw-material/lots/{id}/qc-inspections` `{qcStatus: QC_PASS, inspectionPayload{received/accepted/held/recalled/variance, uomCode, note}}`
+  → `/readiness` `{targetLotStatus: READY_FOR_PRODUCTION, actionCode: RAW_LOT_MARK_READY}`.
+- L chốt: `intakes/{id}/lines/{lineId}/accept` `{acceptedQuantity, unitPrice, taxRate}` → `intakes/{id}/close` `{reasonText: ghi chú cũ}`.
+Ảnh hộp/thùng 17 SKU đang tạm dùng ảnh hộp A1 (GTIN trên ảnh là của A1) ⇒ cần ảnh hộp thật từng SKU trước khi chạy thật.
+- D lệnh SX: `POST /production/orders` `{mrpRunId, skuId (GET /api/v1/admin/mrp-runs/{id}), warehouseId, formulaVersion G1, formulaKind PILOT_PERCENT_BASED, batchPlanSeqNo, notes}`.
+  FRM-11 và KTTB làm bằng vòng giao diện (hàm `F11`, `KT` trong nhật ký 03/12; trang hay tự tải lại ⇒ chạy lại theo danh sách còn nháp).
+
+## Bước 15–26 bằng API (agent tra mã 03/12 19:30; ✓ = đã chạy thật)
+Mọi phiếu vận hành: `GET /operational-forms/instances/{id}` (ô = `fields[].name/policy/options`, `editRevision`) → `PATCH …/fields`
+`{expectedEditRevision, reason:null, fieldUpdates:[{fieldKey, fieldPolicy, value:<chuỗi; bảng con = JSON chuỗi>, allowedValues:<options[].value nếu CLICK_SELECT>, isCorrectionAction:false, reason:null}]}`
+→ `POST …/workflow/Submit {reason:null}` → `POST …/confirm {roleCode}` (DAY_LEADER = D, QC = K, WH_ACCOUNTANT = L, QA_RELEASE = K). Trả nháp `workflow/Reopen {reason}`.
+Tìm phiếu: `GET /operational-forms?formKey=…&previousFormInstanceId=…` (hoặc `sourceObjectType/sourceObjectId`); tạo nếu thiếu `POST /operational-forms/generate`.
+Bằng chứng phiếu: `POST /operational-evidence` → `/{pkt}/items/upload` (FORM_PHOTO/FORM_VIDEO) → `/{pkt}/submit` → người KHÁC `/{pkt}/review {decisionStatus: ACCEPTED}`; ký sau khi bằng chứng ACCEPTED.
+- 15 ✓ D `POST /production/work-orders {productionOrderId, assigneeUserId (sang = a0220000-…-000005), stepPlan[4], plannedStartDate, plannedEndDate, notes}`.
+- 16 ✓ S `POST /production/material-requests {productionOrderId, workOrderId}` ⇒ FRM-12 nháp; ✓ D FRM-12 `issue_warehouse_id=WH-20112026-000001, conclusion=DONG_Y_CAP` → Submit → DAY_LEADER ⇒ FRM-13 nháp;
+  ✓ D FRM-13 `approved_lot_lines=[{materialRequestLineId, rawMaterialLotId, approvedQuantity, lineResult:APPROVED, lineReason}]` (FEFO theo `generated_source_snapshot.approvedLotLines[].lotCandidates`, nhiều lô/dòng; lô chỉ khoá khi K ký ⇒ tự trừ lượng đã phân cho mẻ khác và LUÔN ghi lineReason, không thì G-13-09), `conclusion=CHO_PHEP` → Submit → DAY_LEADER; K → QC.
+- 17 ✓ L `GET /production/material-issues?materialRequestId=` → `POST …/{id}/execute {materialRequestId, executedAt, lines (chép issue.lines)}` ⇒ FRM-14 tự sinh: L `conclusion=HACH_TOAN_HOAN_TAT`; D bằng chứng + Submit; K duyệt bằng chứng; D ký.
+- 18 ✓ S `POST /production/material-receipts {materialIssueId, receivedAt, lines:[{materialIssueLineId, receivedQuantity}]}` → `POST /production/work-orders/{id}/start {occurredAt}` (cần KTTB xong).
+- 19 ✓ S `POST /production/process-events {batchId, workOrderId, processStep, processStatus:DONE, occurredAt, preprocessing|cooking|freezing|freezeDrying{…}}` (cooking.lines từ `GET /production/orders/{po}/cooking-guidance`);
+  phiếu công đoạn: D sinh PREPROCESSING_LOG (nguồn `op_preprocessing_process_event`), 3 phiếu sau tự sinh; D điền + ảnh + video, K duyệt bằng chứng + QC, D ký cuối.
+  QC sau sấy: K `POST /qaqc/batch-inspections/drafts {objectType:BATCH, objectId, qcType:QC_AFTER_DRYING, items}` → `/{id}/submit`; D `/{id}/finalize {qcResult:QC_PASS}`.
+- 20 ✓ S `POST /packaging/jobs {batchId, packagingLevel PACKET|BOX|CARTON, tradeItemId, plannedQuantity, packagingLotId}` → `/start` → `/complete` → `/packaging-stock/jobs/{id}/consume-materials`;
+  FRM-18 (`frm18-level1-print`), QR `POST /qr/generate {packagingUnitIds, tradeItemId, publicTraceEnabled:false}`, FRM-19 (`POST /printing/jobs`), in tay `printing/jobs/{id}/mark-printed {reasonCode: MANUAL_NO_PRINTER}`.
+- 21 ✓ FRM-30 (tự sinh): `carton_count, boxes_per_carton, batch_no_on_carton, conclusion=DAT` → D, K ký ⇒ QTM tự sinh. 22 ✓ QTM: `settlement_*`, `settlement_conclusion=DONG_Y_QUYET_TOAN` → D, L ký.
+- 23 ✓ FRM-20 `FINISHED_GOODS_QC` (nguồn op_batch, previous = FRM-30) + QC inspection FINISHED_GOODS_QC (K tạo/gửi, D hoàn tất); KQCT `PILOT_RUN_RESULT` (pilot_*; kết luận tạm `CAN_DIEU_CHINH`).
+- 24 ✓ FRM-21 `BATCH_RELEASE` (nguồn `OP_BATCH_RELEASE`, id = batchReleaseId; previous = FRM-20): `frm_21_conclusion=RELEASED` → **D ký DAY_LEADER trước, K `QA_RELEASE` sau**.
+  Bẫy: K ký trước thì D ký báo 422 APPROVAL_POLICY_VIOLATION ⇒ `workflow/Reopen {reason}` (chữ ký về PENDING, bằng chứng giữ ACCEPTED) → `workflow/Submit` → D → K.
+  K ký báo 409 BATCH_SETTLEMENT_REQUIRED = QTM chưa đủ D + L. FGQC ký báo EVIDENCE_NOT_ACCEPTED = gói bằng chứng chưa duyệt.
+- 25 ✓ L `POST /warehouse/receipts {warehouseId:2973af51-6c35-41f3-a66e-1d30e85f6c07, batchId, batchReleaseId, locationId:null, receivedAt, notes, scanCode:null,
+  lines:[{packagingUnitId + receivedQuantity = đơn vị BOX của `GET /packaging/jobs?batchId=` (completedQuantity), tradeItemId hộp, uomCode:'hộp'}]}`.
+  FRM-22 **tự sinh** (generate báo DUPLICATE_KEY; tìm theo sourceObjectId = warehouseReceiptId): D `conclusion=CHO_NHAP_KHO` + ảnh + Submit → K, D, L ký (L cuối ghi sổ kho).
+- 26 ✓ `POST /sku-activations {skuId, activationVersion:'ACT-G1', status:'ACTIVATED', requiredChain:{8 mục true}, sellableDependencyStatus:'REQUIRES_SELLABLE_GATE',
+  guardBlockReasons:[], ownerApprovalRef:{ownerRole:'QA_TECH_LEAD', approvalRef, approvedAt}, evidenceRefs:[{evidenceType:'ACCEPTED_OPERATIONAL_EVIDENCE', evidenceRef, capturedAt}],
+  auditRefs:[{auditType:'OWNER_SIGNOFF', actorRef, auditedAt}]}`; kiểm `POST /sellable-statuses/evaluations {skuId, requestedQuantity:{value:1,uomCode:'hộp'}}` → `data.sellableStatus.decision`.
+- Công khai ✓ T `POST /product-public-contents {productId=skuId, publicName, publicSafeDescription, ingredientPublicSummary, productPositioning, productGroup,
+  contentVersion, dietaryFlags, usageGuidance, benefitPhrase, claimWhitelist, forbiddenClaims, effectiveFrom, effectiveTo}` → `/{id}/approve` (không body);
+  QR hộp: `GET /qr?publicTraceEnabled=false` → `POST /qr/{qrId}/activate-public-trace {reasonText}`.
+
+## Thêm sau khi nhập kho mỗi SKU (fork 2, 03/12 15:15; ✓ XONG 17 SKU + 26 QR 04/12 06:40)
 Muốn quét QR hộp ra trang công khai: toan.nq tạo + duyệt một bản "Nội dung công khai" của SKU (`/admin/traceability/public-preview`, tab
 "Nội dung công khai"; A1 đã có v2), rồi bật truy xuất công khai từng QR hộp ở Sổ QR (người bật khác người sinh/in QR). Mô tả KHÔNG ghi địa danh
 vùng sâm (dữ liệu nguồn gốc lô đang là Biển Thạnh Phú, Vĩnh Long, không phải Măng Đen).
