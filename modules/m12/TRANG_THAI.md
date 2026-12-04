@@ -37,10 +37,10 @@ Cập nhật 04/12/2026, giờ Việt Nam. Phiên M1–M2 Operational Core. Veri
 
 ## Cần Toàn quyết
 - **m12.278** cổng QTM: ghi nhận đủ / chạy verifier lượt 3 trước mẻ thật.
-- **m12.279 / V26** điều kiện bật thử đã có ở D-m34-171. Tồn đã nhập theo kế hoạch 18 SKU dương, C9 bằng 0. Chốt phạm vi thử có C9 hết hàng, xử lý lỗi bản chiếu/giữ theo dòng và dùng bộ nghiệm thu đúng cặp SHA. [Các lỗi và mốc kiểm](ra-soat/2026-12-04-m12-m3-san-sang-ban-that.md)
+- **m12.279 / V26** Toàn duyệt Phúc bật ngay cờ dev/test theo D-m34-171. Dùng SKU có tồn thực M12 để thử đơn nội bộ, giữ theo dòng và đối soát sổ. C9 là ca đối chiếu phụ. [Hồ sơ nghiệm thu](ra-soat/2026-12-04-m12-m3-nghiem-thu.md)
 
 ## Còn lại theo SAN_SANG
-- **Nối kho M12–M3** Toàn đã chuyển rà soát cho Phúc. Bản `dev` M3 `f2be5f630` vẫn bỏ qua sự kiện mới. Cần Phúc ghim hợp đồng, sửa C9 và chạy đúng cặp SHA cùng Toàn. [Đầu vào và SHA M12](../../hop-thu/m34-2026-12-04-m12-nkb-provider.md)
+- **Nối kho M12–M3** Phúc xác nhận chưa có đơn M3 chạy giữ thật từ kho M12. Toàn đã duyệt bật cờ để Phúc kiểm ngay. Ghim hợp đồng và xử lý sự kiện mới chạy song song. [Đầu vào và SHA M12](../../hop-thu/m34-2026-12-04-m12-nkb-provider.md)
 - WP-ME2 đã có bằng chứng mẻ và nhập kho. Còn WP-NT2 nghiệm thu lại, WP-NKB trước giữ hàng thật, lab UAT 109 ca,
   WP-SO2 (chấm 16 việc Chờ review trên Sheet). Sổ tay kiểm thử UI (catalog/Excel) còn chữ "Chốt pilot" và 48 giờ.
 
