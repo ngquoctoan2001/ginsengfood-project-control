@@ -12,9 +12,10 @@ ops-core `origin/main` = gitlab `1a0816d55` (checkout `da9df69be` +1 chưa push)
   Rà thấy: MISA 0 dòng mã sau 17 ngày; M6 0 commit cho 10 task từ 27/11, 11 DL chưa ký (DL M5 vẫn ký đều); V34 phí ship vẫn chặn 409, GHN đọc "30.000" thành 30;
   thanh toán 0 commit từ 21/11 (chữ ký VNPAY không hằng thời gian, chưa querydr/hoàn tiền); token M5↔M3 mã hai phía có từ 13–14/11, chỉ còn đặt token.
   Sổ cũ ghi "0 commit vận chuyển từ 27/11" sai: Tài có 5 commit gỡ Viettel Post 02–03/12.
+  **13:1x (D-lead-072):** hạn chót cả lô 07/12; danh sách soạn lại theo 7 phần (thanh toán, vận chuyển, AI M4, M5, M6, YDH, MISA) + tin Zalo mới; thêm G-030 gỡ sạch mã SePay (06/12).
 - **YDH:** bước 1 trên `dev` (`2574a924d`, V444). Thiết kế đã là RAG một lượt bằng Postgres FTS, không agent. Đề xuất cắt 38 giờ → 4 làn ~18–20 giờ: dùng lại bộ Claude của M4
   (`ClaudeRealProviderClient`, `anthropic-java`) và rate limiter có sẵn, citations của Claude thay ráp trích dẫn tay, bộ 116 ca thành eval chạy sau. .99 chạy hồ sơ `demo` → chốt chặn YDH phải thêm `demo`.
-- **SePay bỏ (D-lead-070, D-m34-172):** G-016 huỷ; lô 03/12 gạch; m34 tự gỡ khỏi `SAN_SANG.md`, `BAT-CO-99.md`, `PHIEN.md`; gỡ mã (~250 tệp) là việc riêng sau V33. Bộ nhớ `project-sepay-dropped`.
+- **SePay bỏ (D-lead-070/072, D-m34-172/173):** G-016 huỷ; m34 tự gỡ khỏi sổ m34. Mã: 168 tệp thật trên `dev` (thanh toán + giờ vàng/giỏ hàng; vận chuyển 1 câu luật, M4 1 dòng chú thích; M5/M6/YDH/ops-core/M7/ivr 0) → Tài gỡ ngay, G-030 hạn 06/12, Phúc rà phần giờ vàng.
 - **Luật chung mới (D-lead-071):** "cái gì có thể đổi thì cấu hình trên UI" vào `chung/CACH_LAM.md` §2. Các phiên đang mở cần `/phien <mã>` lại.
 - **Bản tin sáng:** tác vụ cũ mất đăng ký → tạo lại `ban-tin-sang-team-2`, 8:00 thứ 2–7, lưu ở chế độ Bypass (thư mục cũ `ban-tin-sang-team` còn, không chạy).
 - Phúc G-003 (.99 tới V450) còn 1 ngày; G-017/G-018 còn 2 ngày. M3 bản tối thiểu nghiệm thu 08/12. M1–M2 nhập kho 18 SKU xong; cổng bán thật M12–M3 chưa đạt.
