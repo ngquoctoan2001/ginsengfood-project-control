@@ -1,11 +1,13 @@
 # M8 — Theo dõi việc còn lại
 
-Cập nhật: **02/12/2026 08:02** (đồng hồ máy) · phiên m8 · sau sóng 1 (`/song` 01–02/12). M8 sẵn sàng 73% (`SAN_SANG.md`).
+Cập nhật: **05/12/2026 14:30** (đồng hồ máy) · phiên m8 · m8.171 lên .99 `79210b26`. M8 sẵn sàng 73% (`SAN_SANG.md`, chấm 02/12).
 Luật tệp: việc **mở ở trên**, chia nhóm A (m8 làm được ngay) → B (chờ Toàn) → C (chờ người khác, việc ngoài) → D (chặn bởi việc khác), trong nhóm xếp theo ưu tiên;
 việc **xong xuống cuối**, mỗi việc một dòng. Mỗi lượt phiên m8 trả lời đều nhắc tệp này và đề xuất việc kế tiếp. Mã mới lấy số kế tiếp (bỏ V49 cho khỏi lẫn V49 của m34).
 Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà mạng vào tệp này.
 
 ## Bước kế tiếp đề xuất
+
+**05/12:** .99 đã chạy `05ff02ce` từ 04/12 21:52 (6 commit 04/12). m8.171 đưa `79210b26` (Giờ Vàng gọi lại sáng hôm sau) lên và chép đồng bộ 6 tệp máy đang cũ (`compose.yml` thiếu dòng chặn bắt đầu cuộc 120 giây, lớp phủ thử nội bộ còn trần 20/1.200). Kế tiếp: Phúc làm G-006 tồn thử và duyệt V61 ([tin nháp](ra-soat/2026-12-05-tin-phuc-ton-thu-luat-goi.md)) → V57 gọi lại bấm 1 → V13. Song song là V62.
 
 **04/12:** [Checklist M8 trước nghiệm thu M3 và mở Viettel/VinaPhone](ra-soat/2026-12-04-m8-ra-soat-truoc-nghiem-thu-va-mo-nha-mang.md) ghi trạng thái, điều kiện đóng, đầu mối và bộ ca kiểm. Đọc [bảng chốt quyết định release](ra-soat/2026-12-04-m8-doi-chieu-quyet-dinh-release.md) và [hồ sơ Viettel/VinaPhone](wp/M8-WP06.md). Trần thực tế đã kiểm 1.000/60.000 theo D-m8-187. Còn kiểm gói trên .99, CDR, cảnh báo và chuẩn bị phân tuyến.
 
@@ -17,7 +19,8 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 
 | # | Mã | Việc | Hạn | Ghi chú |
 |---|---|---|---|---|
-| 1 | V52 | Chụp lại gói `--extended` để xác nhận 3 dòng giấy tờ (W-0606, W-0609, W-0610) + W-0611 | tối 02/12 | 02/12 trên `ebe10814` 2 lượt hỏng do môi trường, không do mã (Postgres thử báo "Network is unreachable" qua IPv6 sau khi Docker Desktop bật lại; test đo thời gian chậm khi máy bận); chạy riêng các test đỏ đều xanh. Đã ép IPv4 trong script chụp; chạy lại khi máy rảnh (tối), ~1 giờ |
+| 1 | V62 | Giờ Vàng gọi lại sáng hôm sau (`79210b26`): viết luật vào `docs/quy-tac/goi-xac-nhan-don.md` (cuộc đầu trong 60 phút, không nghe thì gọi lại tối đa 3 lần 09:00–09:15 sáng hôm sau trong hạn giữ). Chú Dũng duyệt rồi tạo bản Giờ Vàng có `limits.golden_hour_next_morning` từ mẫu `BuiltInRuleSets.GoldenHourNextMorningJson`, Phúc duyệt, Toàn áp dụng | sau V61 | Mã đã ở .99 nhưng chưa có hiệu lực: bản luật ACTIVE (Giờ Vàng bản 1) chưa bật giới hạn này. Chưa duyệt thì không vận hành (D-lead-069) |
+| 2 | V52 | Chụp lại gói `--extended` để xác nhận 3 dòng giấy tờ (W-0606, W-0609, W-0610) + W-0611 | tối 02/12 | 02/12 trên `ebe10814` 2 lượt hỏng do môi trường, không do mã (Postgres thử báo "Network is unreachable" qua IPv6 sau khi Docker Desktop bật lại; test đo thời gian chậm khi máy bận); chạy riêng các test đỏ đều xanh. Đã ép IPv4 trong script chụp; chạy lại khi máy rảnh (tối), ~1 giờ |
 
 ## B. Chờ Toàn (một lời hoặc một buổi của Toàn)
 

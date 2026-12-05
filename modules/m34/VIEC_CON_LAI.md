@@ -1,6 +1,6 @@
 # m34 — Theo dõi việc còn lại
 
-Cập nhật: **03/12/2026 07:3x** (đồng hồ máy) · phiên m34 · .99 chạy M3 `c6a5200f9` (m8 đọc 02/12 15:3x); `dev` = `toandeptrai` GitLab = `5a9fd721d` (03/12 10:4x, có README/test `dcf37acda` + nhánh chú Dũng M3/M4, V450) (03/12 07:3x, có V58, V59, V54+V56, V60+V55, V69, V57, IP be, nợ giữ hàng; gộp dev015 của Tài). m34 sẵn sàng 46% (`SAN_SANG.md`), mốc nghiệm thu bản tối thiểu **08/12** (D-m34-160).
+Cập nhật: **05/12/2026 14:3x** (thêm V73–V77 sau rà 05/12; phần còn lại giữ từ 03/12) · trước đó **03/12/2026 07:3x** (đồng hồ máy) · phiên m34 · .99 chạy M3 `c6a5200f9` (m8 đọc 02/12 15:3x); `dev` = `toandeptrai` GitLab = `5a9fd721d` (03/12 10:4x, có README/test `dcf37acda` + nhánh chú Dũng M3/M4, V450) (03/12 07:3x, có V58, V59, V54+V56, V60+V55, V69, V57, IP be, nợ giữ hàng; gộp dev015 của Tài). m34 sẵn sàng 46% (`SAN_SANG.md`), mốc nghiệm thu bản tối thiểu **08/12** (D-m34-160).
 Luật tệp: việc **mở ở trên**, chia nhóm A (m34 làm được ngay) → B (chờ Toàn) → C (chờ người khác, việc ngoài) → D (chặn bởi việc khác), trong nhóm xếp theo ưu tiên;
 việc **xong xuống cuối**, mỗi việc một dòng, mới nhất ở trên. Mỗi lượt phiên m34 trả lời đều nhắc tệp này và đề xuất việc kế tiếp. Mã mới lấy số kế tiếp (V68…).
 Repo công khai: không ghi số điện thoại (kể cả băm số thử), email, mật khẩu, khoá vào tệp này. Băm số thử chỉ ở `ra-soat/so-thu-rieng/` (gitignored).
@@ -18,6 +18,9 @@ Lên .99 phía M3/M4 chỉ Phúc (D-lead-060). Hệ thống đang dev/test, chư
 |---|---|---|---|---|
 | 1 | V31 | Giữ hàng tới khi có kết quả, phía M3 (kế hoạch WP-48H §3) | xong mã 02/12; lên .99 04–05/12 | XONG MÃ + 2 lượt verifier: lượt 1 ĐẠT; lượt 2 CẦN SỬA 1 lỗi (dòng chạm trần còn hạn bị hỏi lại, mất dấu) → sửa `e42f78965` (1249/0 gồm Postgres, đột biến đỏ). N1 `f92f88c1f`, N3+N4 `e9c51a479`. Còn: Phúc lên .99; nợ nhẹ ở `wp/WP-48H-M3-GIU.md` |
 | 2 | V68 | Giữ hàng cho đơn ĐÃ xác nhận tới khi kho chốt (CONFIRMED) hoặc xuất (ISSUED): M3 tiếp tục gia hạn, thôi khi kho chốt / đơn huỷ; trần 7 ngày của kho là lưới | trước V26 (07/12) | XONG MÃ + verifier ĐẠT; N5 `e9c51a479` (gia hạn dòng còn sống), sửa lượt 2 `e42f78965`. Sheet M3-242, M3-252 Hoàn thành. Chỉ chạy khi giữ hàng M12 bật (.99 đang tắt) |
+| 3 | V73 | Sửa nhẹ sau rà 05/12: câu gợi ý ô trần ở màn Điều kiện gửi đơn ghi 'Nhập 0 để chặn cấp suất' trái cảnh báo 'để 0 thì tự xác nhận' (`PolicyEditor.tsx:18,43`); thêm `waitingLevel` vào `contracts/openapi/latest.json`; câu tiếng Việt cho 422 `ORDER_HOLD_TOO_MANY_LINES` ở FE | trước 08/12 | Thường; làm khi checkout không bị phiên Codex khoá các tệp đó |
+| 4 | V74 | Verifier cổng giữ hàng lượt 3: chấm lại `e42f78965` (V31/V68) + `df6e59708` (hàng chờ giữ dòng sống), chạy lại Postgres, viết biên bản riêng ở `ra-soat/` (cổng 02/12 chỉ có tóm tắt) | trước V26 | Nguy hiểm (giữ hàng); cần khoá `@bo-kiem-du` |
+| 5 | V75 | Đo proxy Caddy trên .98 **đặt** hay **nối** `X-Forwarded-For`: nginx m34 tin header từ cả dải LAN /23, nếu Caddy nối thì khách Internet né được giới hạn tần suất (V58, V69) và chặn IP by-code/webhook | trước khách thật | chỉ đọc; .98 thuộc m5/lead, cần thì nhắn phiên lead |
 
 ## B. Chờ Toàn (một lời hoặc một buổi của Toàn)
 
@@ -27,6 +30,8 @@ Lên .99 phía M3/M4 chỉ Phúc (D-lead-060). Hệ thống đang dev/test, chư
 | 2 | V15 | Hai đơn thử trọn vòng: hàng chờ nhân viên xác nhận/huỷ, khách bấm 1 thì xác nhận | bấm thử 606 Xác nhận, 607 Gọi lại bằng IVR, 608 Không xác nhận; sau lượt .99 đặt 1 đơn bấm 1 | 02/12, 04/12 | ĐANG LÀM: 606 không nghe → hàng chờ, 610 bấm 0 → huỷ (đạt 01/12); 611 bấm 1 → ngoại lệ (V49, V52). = m8 V11 |
 | 3 | V16 | Phiếu nghiệm thu NT-99 | chạy phần chạy được trên bản hiện tại (~2 giờ), phần còn lại sau lượt .99 (~1 giờ) | 03/12 | D-m34-165. A2 ĐẠT 01/12; bảng phần nào chạy được ở `ra-soat/2026-12-02-tong-hop-cho-toan.md` §4 |
 | 4 | V23 | Thử các màn quản trị IVR (14 bước) | buổi ngồi máy ~40 phút, sau khi có quyền V14 | 03/12 | Hướng dẫn `ra-soat/2026-12-02-tong-hop-cho-toan.md` §3; nút tạm dừng hàng đợi chỉ thử khi đã báo m8 |
+| 5 | V76 | Thu hồi khoá đọc gói GHCR `may-60-keo-image` (M3-089, còn hạn tới khoảng 02/2027, còn trong `~/m34/.docker` trên .60 đã thôi dùng) | Toàn thu hồi trên GitHub | khi rảnh | registry đã chuyển GitLab 19/11 |
+| 6 | V77 | Ghi nhận bảng ngoại lệ so với chuẩn triển khai chung (`deploy/m34/README.md` mục 1.1: 5 dòng trọn + 3 dòng một phần) | Toàn đọc, chấp nhận hoặc giao sửa | trước 08/12 | M3-244 |
 
 ## C. Chờ người khác, việc ngoài
 
@@ -41,13 +46,13 @@ Lên .99 phía M3/M4 chỉ Phúc (D-lead-060). Hệ thống đang dev/test, chư
 | 5 | V39 | Sao lưu dữ liệu M3 ra ngoài .99: tác vụ mỗi đêm kéo về máy Phúc, giữ ≥ 14 bản | Phúc; Anh Tuấn chỗ cất lâu dài | 05/12 | CHƯA LÀM (D-m34-167); máy Toàn đã có M1–M2 |
 | 6 | V48 | Sửa 8 ca test thanh toán đỏ do commit Giờ Vàng nhận COD (`PaymentAttemptWindow.java:108-117`) | Phúc | 03/12 | CHƯA LÀM |
 | 7 | V45 | Thang số migration hở V422–V429, V431, V449; `dev` tới V450 (V444 Tài, V445–V447 Phúc, V448 m34, V450 chú Dũng), số trống kế **V451** (không dùng V449) | Phúc | 03/12 | CHỜ |
-| 8 | V46 | Mật khẩu tối thiểu 8 ký tự cho khách + mật khẩu tạm nhân viên | Phúc | 03/12 | CHƯA LÀM (D-m34-147) |
+| 8 | V46 | Mật khẩu tối thiểu 8 ký tự cho khách, mật khẩu tạm và mật khẩu nhân viên tự đặt (D-m34-147, D-m34-176) | Phúc | 03/12 | XONG MÃ `ba41c7f88` trên dev (M3-256 Đạt 05/12); chưa có trong bản .99 `251c6abe8`, lên cùng G-003 |
 | 9 | V29 | Đăng nhập quản trị: bỏ báo lỗi khác nhau với email lạ (D-m34-098), bộ test đăng nhập đỏ, cổng Nguy hiểm đăng nhập/phân quyền | Phúc | 03/12 | CHƯA LÀM |
 | 10 | V28 | Khách tự huỷ đơn; gán quyền huỷ đơn; bật việc tự huỷ đơn hết hạn (M3-110) | Phúc | 05/12 | CHƯA LÀM (Nguy hiểm, D-m34-125) |
 | 11 | V66 | Ảnh sản phẩm 57/60 trả `/404.png` | Phúc | 03/12 | CHƯA LÀM (chưa kiểm lại trên bản .99 01/12) |
 | 12 | V32 | Nộp báo cáo tuần 22–29/11, sửa 3 lệch lặp, ghi mã commit lên Sheet | Phúc | quá hạn 01/12 | CHƯA LÀM |
 | 13 | V42 | 3 ca đỏ CI còn lại + dọn luật chạy thừa trong `.gitlab-ci.yml` | Phúc | 03/12 | CHỜ (phần m34 xong 30/11; CI chỉ bấm tay, D-m34-144) |
-| 14 | V44 | Chặn an toàn chat web bị nới ("người già có kỵ món") + verifier | Tài | 03/12 | CHỜ — lỗi đã có trên .99 |
+| 14 | V44 | Chặn an toàn chat web bị nới ("người già có kỵ món") | Tài | 03/12 | 05/12 D-m34-177: Tài đổi sang ra 4 món (`22ee7e5ae`, đã có trên .99), giữ trên dev/test; Tài đưa vào luật M4-A cho chú Dũng duyệt, chú không duyệt thì trả về chuyển người; XONG khi chú duyệt |
 | 15 | V25 | M4 trả lời trên Page: bật AI phía M5 (.98) | Tài | quá hạn 01/12 | CHỜ — phía .99 xong, thước T2 chốt (D-m34-146); Meta chưa duyệt app |
 | 16 | V35 | M4: bằng chứng khoá Claude chạy, 20 kịch bản trên .99, lưu trạng thái hội thoại, audit AI, lỗ gửi số nhà sang Claude | Tài | 03/12 | CHƯA LÀM |
 | 17 | V34 | Vận chuyển: SPX báo phí + vận đơn sandbox, mọi hãng lỗi thì rơi về phí nội bộ (D-m34-151), GHN đọc "30.000" | Tài | quá hạn 01/12 | CHƯA LÀM |

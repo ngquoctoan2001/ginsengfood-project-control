@@ -87,7 +87,7 @@ Lead tự gửi. Mỗi tin gồm hai phần (Lead dặn 14/11, luật ở `CLAUD
 (Anh Tuấn: "Dạ anh Tuấn, em nhờ anh … được hông anh. Em cảm ơn anh nhiều nha." · chú Dũng: "Dạ chú, con …")
 
 **(b) Tệp `.md` kèm** — phần kỹ thuật. Với Tài: cùng khung với hộp thư của Tài
-(`M4-PLAN/Nhiệm Vụ Phát Sinh/<yyyy-mm-dd>_lead_<chu-de>.md`) để Lead có thể thả thẳng vào đó.
+(`M4-PLAN/Nhiệm Vụ Phát Sinh/<yyyy-mm-dd>_<chu-de>_<Ten>.md`, ví dụ `2026-12-05_phieu-giao-viec_Tai.md`; tên tệp gửi người không có chữ "lead", Toàn dặn 05/12) để Toàn thả thẳng vào đó.
 
 ```markdown
 Gửi <Phúc|Tài> · <ngày> · từ Lead
