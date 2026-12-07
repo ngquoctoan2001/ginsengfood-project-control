@@ -25,3 +25,10 @@ Trạng thái: ĐANG LÀM · Mức: Thường · Mốc A/C · Sheet M12-131. N�
 ## Còn lại
 
 - Chạy bộ 109 ca theo đúng vai và đối chiếu E2E-01. Cần fixture đã duyệt chốt chạy thử, đề nghị chốt lập theo quy trình cũ và dữ liệu tách người lập/ký ở các chặng. Dùng danh sách 109 mã đã sửa làm sổ theo dõi; ghi rõ môi trường, actor, số phiếu và kết quả cho từng ca.
+
+## Lượt lab tiếp theo ngày 07/12
+
+- Runtime `980984e66`, sổ giữ đủ 109 mã. Có 16 đạt UI, 1 lỗi UI, 7 đạt API, 19 có bằng chứng API một phần, 16 bị chặn do thiếu fixture và 50 chưa chạy. Ca E05-F22-T04 thiếu lọc theo Kết quả trên màn vệ sinh.
+- E2E-01 nối thật trên lab từ nhu cầu A1 qua MRP, nguồn cung, sản xuất, QC sau sấy, 48 gói thành 12 hộp và QTM xác nhận. D-m12-191 cho phép PRINTER_DEFERRED riêng lab. Hai lệnh in vẫn QUEUED.
+- Lượt thử QC dùng script cũ đưa mẻ sang INSPECTED với sai loại inspection. FRM-20 trả 409, yêu cầu phát hành bị chặn, QR chưa công khai. Còn chạy lại đường QC form-driven trên mẻ mới và kiểm KQCT, phát hành, nhập kho, truy xuất.
+- Checkpoint và danh sách bằng chứng trong [biên bản CI và UAT](../ra-soat/2026-12-07-ci-3162170462-va-uat-lab.md). M12-131 tiếp tục Đang làm.
