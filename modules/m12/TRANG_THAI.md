@@ -1,6 +1,6 @@
 # Trạng thái: m12
 
-Cập nhật sóng 1 ngày 07/12/2026 11:48, dùng mốc mở phiên 09:57. Phiên M1–M2 Operational Core. **Cổng bán thật M12–M3 chưa đạt.**
+Cập nhật rà trước release ngày 07/12/2026. Các bằng chứng trước đó ghi theo thời điểm quan sát. Phiên M1–M2 Operational Core. **Cổng bán thật M12–M3 chưa đạt.**
 Sẵn sàng **53%** (chấm lại 07/12, từ 48% ngày 01/12). Đóng gói chuẩn và kho thành phẩm lên bậc 75 sau 28 mẻ dữ liệu thử. Chạy thật 30/11: ĐỎ (trễ, xưởng chưa nghiệm thu).
 [Nhật ký 07/12](nhat-ky/2026-12-07.md) · [Dữ kiện báo cáo tuần 30/11–05/12](ra-soat/2026-12-05-du-kien-bao-cao-tuan.md) · [Đường găng](SAN_SANG.md)
 
@@ -29,18 +29,18 @@ Sẵn sàng **53%** (chấm lại 07/12, từ 48% ngày 01/12). Đóng gói chu�
 - Hypercare theo sổ hết hôm nay 07/12: phiên giữ lịch giám sát 15 phút chạy tiếp tới nghiệm thu xưởng (kỹ thuật, tự chọn).
 
 ## Sóng 1 ngày 07/12
-- m12.289 · Pipeline bộ đủ `3162170462` trên `980984e66` kết thúc 13:56, 3 đạt, 7 lỗi, 4 bỏ qua, gồm `deploy-99`. Đã sửa các lỗi tái hiện được và kiểm cục bộ. Còn guard Governance và hợp đồng ngoài. [WP-CI](wp/WP-CI.md)
+- m12.289 · Pipeline bộ đủ `3162170462` trên `980984e66` kết thúc 13:56, 3 đạt, 7 lỗi, 4 bỏ qua, gồm `deploy-99`. Cả 9 lỗi Governance còn lại đã qua kiểm lọc trên bản sửa, 58/58 ca. Bộ đủ còn chờ ứng viên trên GitLab. [WP-CI](wp/WP-CI.md)
 - m12.290 · Toàn chọn API nếu có quyền. API trả 403 với quyền Git hiện có. Form lịch 01:30 Asia/Bangkok trên `main` đã điền sẵn trong Chrome.
 - WP-TO · Đã đọc hai màn bằng quyền Quản trị hệ thống. Dung sai mặc định ±2%, ngưỡng 20 mẻ; mở form yêu cầu lý do và form tạo thùng ô số hộp để trống. Đã hủy form, chờ quy cách xưởng cho lượt lưu. [WP-TO](wp/WP-TO.md)
 
 ## UI 07/12
 - Rà UI toàn diện tại `b569d24b6`: 13 Cao, 47 Vừa, 35 Thấp. [Bản rà](ra-soat/2026-12-07-ra-soat-ui-toan-dien.md)
-- UI1–UI3 (D-m12-190) và UI4–UI6 (D-m12-191) xong phần mã. **Đã push `6f020db5b`** lên GitHub + GitLab.
+- UI1–UI3 (D-m12-190) và UI4–UI6 (D-m12-195) xong phần mã. **Đã push** (`6f020db5b`, rồi `bca0803e3`).
   [UI4](wp/WP-UI4.md) `ed36c201e` `92e8524f7` `2c1d329c7` `cf5b9234d` · [UI5](wp/WP-UI5.md) `b8f46733c` `11b3d9626` · [UI6](wp/WP-UI6.md) `22ae4bffa`
 - Trọn bộ test trên cây đủ: admin 6939/6940, ca đỏ do quá giờ, chạy riêng 42/42 đạt; app xưởng 1600/1604, 4 ca do test giả camera, đã sửa ở `f367724cc` (chưa push); trang truy xuất 420/423, 3 ca do tệp icon dở của phiên khác; typecheck 3 app đạt.
-- Governance đủ: CHƯA CHẠY được vì cây đang có mã backend dở của gov-nine; phần lọc của UI5b/UI4d đã xanh.
-- **Kẹt push:** `7c88ee9b6` (gov-nine, fix ci) dời submodule `ginsengfood-contracts` sang `8447884`, commit này chưa có trên remote contracts. Cần chủ commit đó (hoặc phiên lead) push contracts trước, rồi mới push được `7c88ee9b6` + `f367724cc`.
-- **Chưa lên `.99`:** Chrome chưa đăng nhập GitLab. Toàn đăng nhập (tab đã mở sẵn) để phiên bấm, hoặc tự bấm pipeline rút gọn `M12_FAST_DEPLOY=true` rồi `deploy-99`. Seed 48 chạy khi deploy, thêm 3 mục menu.
+- Governance đã kiểm lọc 58/58 trên `7c88ee9b6`. Chưa có kết quả bộ đủ trên ứng viên.
+- Đã push `bca0803e3` lên .66 + gitlab.com (gồm sửa test `f367724cc`); contracts `8447884` đã lên remote.
+- **Mốc release:** `bca0803e3` được rà cục bộ. Bản chỉnh sau rà `4095c572a` đi trước hai remote bốn commit. Còn bộ đủ đúng ứng viên, diễn tập phục hồi và nghiệm thu xưởng/M3. [Đối chiếu trước release](ra-soat/2026-12-07-m12-doi-chieu-truoc-release.md).
 - m12.292 · Cần người nhập hotline/Zalo/mail ở Cấu hình vận hành › Truy xuất công khai; chưa nhập thì khối liên hệ ẩn.
 - Hỏi chú Dũng: luật B1 (trang báo lô thu hồi) và NSX nên là ngày nào (ngày tạo mẻ / ngày xong công đoạn / ngày trong mã lô).
 - Còn: A10 thẻ việc app xưởng cần API thêm trường; HDSD + catalog UAT còn tên "Nhu cầu / MRP".

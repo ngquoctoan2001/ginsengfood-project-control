@@ -32,3 +32,4 @@ Trạng thái: ĐANG LÀM · Mức: Thường · Mốc A/C · Sheet M12-131. N�
 - E2E-01 nối thật trên lab từ nhu cầu A1 qua MRP, nguồn cung, sản xuất, QC sau sấy, 48 gói thành 12 hộp và QTM xác nhận. D-m12-191 cho phép PRINTER_DEFERRED riêng lab. Hai lệnh in vẫn QUEUED.
 - Lượt thử QC dùng script cũ đưa mẻ sang INSPECTED với sai loại inspection. FRM-20 trả 409, yêu cầu phát hành bị chặn, QR chưa công khai. Còn chạy lại đường QC form-driven trên mẻ mới và kiểm KQCT, phát hành, nhập kho, truy xuất.
 - Checkpoint và danh sách bằng chứng trong [biên bản CI và UAT](../ra-soat/2026-12-07-ci-3162170462-va-uat-lab.md). M12-131 tiếp tục Đang làm.
+- 07/12 · `8b9b9bb0e` sửa fixture đọc `FINISHED_GOODS_QC` từ FRM-20 đã ký, dừng nếu thiếu kết quả đạt. 56/56 test fixture và 1/1 ca PostgreSQL luồng FRM-20 đạt. Giữ bằng chứng E2E-01 A1 cũ ở điểm dừng. Lượt A1 mới qua KQCT, phát hành, kho và truy xuất còn mở. [Đối chiếu release](../ra-soat/2026-12-07-m12-doi-chieu-truoc-release.md)

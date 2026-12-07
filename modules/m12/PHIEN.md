@@ -70,7 +70,7 @@
 
 ## Mảng khảo sát cho `/ke-hoach`
 
-1. Cổng phát hành + bảo mật: CI trên đúng SHA, SAST, HTTPS/DAST, nguồn gốc bản build; ngoại lệ JWT hết hạn 31/10 08:15.
+1. Cổng phát hành và bảo mật: CI trên đúng SHA, ảnh/SBOM, staging DAST, nguồn gốc bản build. JWT lịch sử đã xoay và thu hồi theo D-m12-150. Kết quả và điều kiện còn thiếu trong [WP-CI](wp/WP-CI.md) và [SAN_SANG](SAN_SANG.md).
 2. Đưa bản ứng viên lên **.99** (máy chủ chính thức từ 13/11, D-lead-035/036; `.61` chỉ còn đường lui; phiên phụ `m12 phụ · chuyển M1–M2` cắt 13/11 22:30–23:00): migration trên bản sao trước, sao lưu/khôi phục, chạy thử nhanh; 55 sự kiện outbox chết; sửa reserved-20.
 3. UAT còn lại (~944 ca) + tính năng trước khi bán (C37 giữ → tiêu hao, in thật, hợp đồng enum chết, MISA HTTP client).
 4. Tích hợp M3 (11 ca hợp đồng, biên nhận phía tiêu thụ, thay khoá) + dữ liệu thật cho thí điểm + tài liệu đào tạo.

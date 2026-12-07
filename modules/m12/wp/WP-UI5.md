@@ -1,6 +1,6 @@
 # WP-UI5 — Trang truy xuất cho khách
 
-Trạng thái: **XONG phần mã** · Mức: Thường · Quyết định: D-m12-191 · Nguồn: mục B trong `ra-soat/2026-12-07-ui/app-xuong-truy-xuat.md` và phần xem thật trong [bản rà](../ra-soat/2026-12-07-ra-soat-ui-toan-dien.md)
+Trạng thái: **XONG phần mã** · Mức: Thường · Quyết định: D-m12-195 · Nguồn: mục B trong `ra-soat/2026-12-07-ui/app-xuong-truy-xuat.md` và phần xem thật trong [bản rà](../ra-soat/2026-12-07-ra-soat-ui-toan-dien.md)
 
 ## Phạm vi
 - **B2:** lô quá hạn đổi sang chip đỏ.

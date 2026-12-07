@@ -1,6 +1,6 @@
 # WP-UI4 — Admin còn lại: danh sách, xuất CSV và các mục Vừa/Thấp
 
-Trạng thái: **XONG phần mã** · Mức: Thường · Quyết định: D-m12-191 · Nguồn: `ra-soat/2026-12-07-ui/admin-web.md`
+Trạng thái: **XONG phần mã** · Mức: Thường · Quyết định: D-m12-195 · Nguồn: `ra-soat/2026-12-07-ui/admin-web.md`
 
 ## Phạm vi
 

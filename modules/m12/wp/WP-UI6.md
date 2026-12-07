@@ -1,6 +1,6 @@
 # WP-UI6 — App xưởng tinh chỉnh
 
-Trạng thái: **XONG phần mã** · Mức: Thường · Quyết định: D-m12-191 · Nguồn: mục A trong `ra-soat/2026-12-07-ui/app-xuong-truy-xuat.md`
+Trạng thái: **XONG phần mã** · Mức: Thường · Quyết định: D-m12-195 · Nguồn: mục A trong `ra-soat/2026-12-07-ui/app-xuong-truy-xuat.md`
 
 ## Phạm vi
 - **A2:** màn chi tiết việc không tải lại toàn bộ khi kiểm phiên.
