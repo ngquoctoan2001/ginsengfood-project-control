@@ -29,14 +29,26 @@ Sẵn sàng **53%** (chấm lại 07/12, từ 48% ngày 01/12). Đóng gói chu�
 - Hypercare theo sổ hết hôm nay 07/12: phiên giữ lịch giám sát 15 phút chạy tiếp tới nghiệm thu xưởng (kỹ thuật, tự chọn).
 
 ## Sóng 1 ngày 07/12
-- m12.289 · Pipeline bộ đủ `3162170462` đúng `980984e66`, bốn job đỏ lúc 11:48 (JWT, Pester, backend-core, frontend). JWT `RECEIPT_BINDING`: đối chiếu 5 finding, verifier chờ 3. Các job khác còn chạy/chờ, deploy manual. [WP-CI](wp/WP-CI.md)
+- m12.289 · Pipeline bộ đủ `3162170462` trên `980984e66` kết thúc 13:56, 3 đạt, 7 lỗi, 4 bỏ qua, gồm `deploy-99`. Đã sửa các lỗi tái hiện được và kiểm cục bộ. Còn guard Governance và hợp đồng ngoài. [WP-CI](wp/WP-CI.md)
 - m12.290 · Toàn chọn API nếu có quyền. API trả 403 với quyền Git hiện có. Form lịch 01:30 Asia/Bangkok trên `main` đã điền sẵn trong Chrome.
 - WP-TO · Đã đọc hai màn bằng quyền Quản trị hệ thống. Dung sai mặc định ±2%, ngưỡng 20 mẻ; mở form yêu cầu lý do và form tạo thùng ô số hộp để trống. Đã hủy form, chờ quy cách xưởng cho lượt lưu. [WP-TO](wp/WP-TO.md)
+
+## UI 07/12
+- Rà UI toàn diện tại `b569d24b6`: 13 Cao, 47 Vừa, 35 Thấp. [Bản rà](ra-soat/2026-12-07-ra-soat-ui-toan-dien.md)
+- UI1–UI3 (D-m12-190) và UI4–UI6 (D-m12-191) xong phần mã. **Đã push `6f020db5b`** lên GitHub + GitLab.
+  [UI4](wp/WP-UI4.md) `ed36c201e` `92e8524f7` `2c1d329c7` `cf5b9234d` · [UI5](wp/WP-UI5.md) `b8f46733c` `11b3d9626` · [UI6](wp/WP-UI6.md) `22ae4bffa`
+- Trọn bộ test trên cây đủ: admin 6939/6940, ca đỏ do quá giờ, chạy riêng 42/42 đạt; app xưởng 1600/1604, 4 ca do test giả camera, đã sửa ở `f367724cc` (chưa push); trang truy xuất 420/423, 3 ca do tệp icon dở của phiên khác; typecheck 3 app đạt.
+- Governance đủ: CHƯA CHẠY được vì cây đang có mã backend dở của gov-nine; phần lọc của UI5b/UI4d đã xanh.
+- **Kẹt push:** `7c88ee9b6` (gov-nine, fix ci) dời submodule `ginsengfood-contracts` sang `8447884`, commit này chưa có trên remote contracts. Cần chủ commit đó (hoặc phiên lead) push contracts trước, rồi mới push được `7c88ee9b6` + `f367724cc`.
+- **Chưa lên `.99`:** Chrome chưa đăng nhập GitLab. Toàn đăng nhập (tab đã mở sẵn) để phiên bấm, hoặc tự bấm pipeline rút gọn `M12_FAST_DEPLOY=true` rồi `deploy-99`. Seed 48 chạy khi deploy, thêm 3 mục menu.
+- m12.292 · Cần người nhập hotline/Zalo/mail ở Cấu hình vận hành › Truy xuất công khai; chưa nhập thì khối liên hệ ẩn.
+- Hỏi chú Dũng: luật B1 (trang báo lô thu hồi) và NSX nên là ngày nào (ngày tạo mẻ / ngày xong công đoạn / ngày trong mã lô).
+- Còn: A10 thẻ việc app xưởng cần API thêm trường; HDSD + catalog UAT còn tên "Nhu cầu / MRP".
 
 ## Còn lại theo SAN_SANG
 - Cổng bán M12–M3 (đơn giữ thật + đối chiếu sổ) — chờ Phúc lên M3.
 - WP-NT2 tập huấn + nghiệm thu M12-010 (0/11, 0/3 chữ ký) kèm mẻ chạy thử (D-m12-178, không hẹn ngày cứng); 5 ca camera Android.
-- WP-UAT-ME: Integration 10/10, sửa hai fixture, seed đủ 80 tệp hai lượt và kiểm nhanh 3 tình huống UI trên lab riêng. Còn chấm bộ 109 ca theo vai và E2E-01. [WP-UAT-ME](wp/WP-UAT-ME.md)
+- WP-UAT-ME: 16 UI đạt, 1 UI lỗi, 7 API đạt, 19 API một phần, 16 bị chặn và 50 chưa chạy. E2E-01 A1 đến quyết toán 12 hộp, dừng tại FRM-20. [WP-UAT-ME](wp/WP-UAT-ME.md)
 - WP-SO2 đã rà 7 task ưu tiên và ghi M12-142 Đạt. Đã cập nhật 5 phiếu tháng 11. Còn WP12g, WP24, WP27 và WP30–33 theo phạm vi còn mở trong [WP-SO2](wp/WP-SO2.md).
 
 ## Nợ đã biết (không chặn bản tối thiểu)

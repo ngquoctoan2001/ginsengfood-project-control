@@ -1,6 +1,6 @@
 # W-0574 — Ghim lại gói tổng đài .64 sau W-0572 (CDR): `components.lock.json`, `window.py`, test cửa sổ cắt
 
-Trạng thái: ĐANG LÀM (26/11) · Mức: Thường (chỉ ghim/hằng số đối chiếu; không đổi hành vi) · Mốc: trước cửa sổ bảo trì .64
+Trạng thái: CHỜ NGHIỆM THU (đã nộp bằng chứng) (26/11) · Mức: Thường (chỉ ghim/hằng số đối chiếu; không đổi hành vi) · Mốc: trước cửa sổ bảo trì .64
 Ước lượng: 2 giờ · Khoá tệp: agent tự khai `m8/W-0574`
 
 ## Brief

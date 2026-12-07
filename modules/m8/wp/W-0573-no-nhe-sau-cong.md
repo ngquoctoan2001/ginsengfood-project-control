@@ -1,6 +1,6 @@
 # W-0573 — Nợ nhẹ sau cổng 25/11: công suất không đếm job mất khoá, `RULES_ALLOWED` thiếu muối lỗi lúc khởi động, kiểm bộ luật tầm xa ≤ ngưỡng chặn, test còn thiếu (KE_HOACH N-09)
 
-Trạng thái: ĐANG LÀM (26/11) · Mức: Thường (đường nhận đơn và lịch vùng 1 đã qua cổng; sửa nhỏ, có test; verifier đọc lại ở cổng vùng 3) · Mốc: 27/11
+Trạng thái: CHỜ NGHIỆM THU (đã nộp bằng chứng) (26/11) · Mức: Thường (đường nhận đơn và lịch vùng 1 đã qua cổng; sửa nhỏ, có test; verifier đọc lại ở cổng vùng 3) · Mốc: 27/11
 Sheet: (cấp khi xong) · Ước lượng: 4 giờ · Khoá tệp: agent tự khai `m8/W-0573`
 
 ## Brief

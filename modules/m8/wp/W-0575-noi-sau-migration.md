@@ -1,6 +1,6 @@
 # W-0575 — Nối sau migration W-0565: ngoại lệ rolling-deploy, đếm bảng, hai test tạm dừng hàng đợi, bắt 23505, ghim số dòng snapshot
 
-Trạng thái: ĐANG LÀM (26/11) · Mức: Thường (test + một nhánh bắt lỗi trùng; hành vi một hàng OPEN không đổi) · Mốc: 26/11
+Trạng thái: CHỜ NGHIỆM THU (đã nộp bằng chứng) (26/11) · Mức: Thường (test + một nhánh bắt lỗi trùng; hành vi một hàng OPEN không đổi) · Mốc: 26/11
 Khoá tệp: agent tự khai `m8/W-0575` · Base: HEAD `4c078617`
 
 ## Brief

@@ -1,6 +1,6 @@
 # W-0590 — Hợp đồng draft.51: kích hoạt cả bộ giọng + cấu hình tỉnh–vùng; nối tuyến vào máy chủ (G-11b + G-13, gói cuối của hợp đồng)
 
-Trạng thái: ĐANG LÀM (26/11) · Mức: Thường cho chữ hợp đồng và nối (hành vi nằm ở các gói Nguy hiểm đã làm; verifier ở cổng sau) · KE_HOACH G-13.5
+Trạng thái: CHỜ NGHIỆM THU (đã nộp bằng chứng) (26/11) · Mức: Thường cho chữ hợp đồng và nối (hành vi nằm ở các gói Nguy hiểm đã làm; verifier ở cổng sau) · KE_HOACH G-13.5
 Khoá tệp: agent tự khai `m8/W-0590` · Thiết kế: [tinh-vung-thiet-ke.md](tinh-vung-thiet-ke.md) §C, §G; [giong-thuc-te-thiet-ke.md](giong-thuc-te-thiet-ke.md) §F · Tiền lệ làm hợp đồng: W-0564 (`docs/evidence/W-0564/README.md` §3–§4), W-0576 (`docs/evidence/W-0576/README.md`), draft.48 → draft.49 (`git show 2a14e2bd`, `deploy/ci/scripts/contract-freeze-verifier.mjs`) · Base: HEAD sau W-0587 (`6e6740ce`)
 
 ## Brief

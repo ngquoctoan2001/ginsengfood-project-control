@@ -1,6 +1,6 @@
 # W-0586 — Tỉnh thuộc vùng: dữ liệu, nguồn đọc từ kho, bộ phân vùng một chỗ (G-13, gói 1)
 
-Trạng thái: ĐANG LÀM (26/11, D-m8-162, m8.152–154 mặc định A) · Mức: Nguy hiểm (lời nói với khách: giọng và cách đọc số theo vùng) · KE_HOACH G-13.1
+Trạng thái: CHỜ NGHIỆM THU (đã nộp bằng chứng) (26/11, D-m8-162, m8.152–154 mặc định A) · Mức: Nguy hiểm (lời nói với khách: giọng và cách đọc số theo vùng) · KE_HOACH G-13.1
 Khoá tệp: agent tự khai `m8/W-0586` · Thiết kế: [tinh-vung-thiet-ke.md](tinh-vung-thiet-ke.md) §A, §B, §E, §F (gói W-0586) · Base: HEAD sau W-0583 (`426a8e3c`)
 
 ## Brief

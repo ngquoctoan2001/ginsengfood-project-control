@@ -1,6 +1,6 @@
 # W-0580 — Bank schema 3 (đủ 9 cặp vùng × giọng): nạp, băm, công cụ Node (G-11b, sóng 1)
 
-Trạng thái: ĐANG LÀM (26/11, m8.130 = B, D-m8-161) · Mức: Nguy hiểm (bank là lời nói với khách; verifier độc lập ở cổng sau) · KE_HOACH G-11b
+Trạng thái: CHỜ NGHIỆM THU (đã nộp bằng chứng) (26/11, m8.130 = B, D-m8-161) · Mức: Nguy hiểm (bank là lời nói với khách; verifier độc lập ở cổng sau) · KE_HOACH G-11b
 Khoá tệp: agent tự khai `m8/W-0580` · Thiết kế: [giong-thuc-te-thiet-ke.md](giong-thuc-te-thiet-ke.md) §A, §C2, §D
 
 ## Brief

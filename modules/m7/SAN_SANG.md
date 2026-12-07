@@ -1,93 +1,98 @@
 # Sẵn sàng — M7 Video Giờ Vàng
 
-Mốc: 30/11/2026 16:0x (quyết m7.284–289 = D-m7-181…186) · main = origin = máy Windows `5c30432` · % sẵn sàng: **54** (11/11: 15) · Kịp chạy thật 30/11 (D-lead-025): **ĐỎ** — chưa có máy chạy thật cho M7, cổng G3–G8 đều chưa đạt, chưa người thật nào duyệt và ký.
+Mốc 07/12/2026 13:35 · **59,7% theo trọng số** (30/11 là 54,4%) · **ĐỎ cho chạy thật**. Mốc 15/11 và 30/11 đã qua. Còn thiếu nghiệm thu, lượt kiểm trên đúng bản ứng viên và máy chạy thật. Các mốc dưới đây là đề xuất tính từ khi giao việc.
 
-- Nguồn: 3 scout `/ke-hoach` 30/11 (a: video ngắn lõi H1–H5; b: Mốc 2 + nối module H6–H9, G2; c: G3–G8, máy, việc ngoài code), đọc repo `5c30432`, sổ m7 25–30/11, Sheet `sheet-sync list --module M7` (chỉ đọc).
-- % tăng mạnh vì bảng 11/11 đã cũ: Mốc 2 có mã từ 26/11 (H6–H8 trước ghi 0), luồng video ngắn đã chạy thật trên .63.
-- Lớp 1 ở HEAD chưa vững: bộ kiểm đủ xanh lần cuối 17/11 (`68c9100`), **25→30/11 CHƯA CHẠY**; từ đó chỉ có test lọc từng gói. Bậc 75 dưới đây dựa trên lượt chạy thật (lớp 2), sẽ chấm lại khi WP47 chạy bộ đủ.
-- Máy .63 (máy dev/dựng, adapter thật) được tính là "máy chủ chạy thử" CHỈ cho luồng video ngắn; đường đăng nhập vẫn là dev-idp không mật khẩu (D-m7-156).
+- GitHub `main` và checkout Windows cùng `818ad0f8`. Mốc dev .63 gần nhất theo sổ là API, worker và web khỏe trên nền SHA này. Bản sửa biên nhận và chạy lại từ RENDER đã có 61 ca kiểm lọc tại .63, còn dở trên checkout chính và chưa nằm trong SHA trên GitHub.
+- Nguồn theo phiên gồm ba lượt khảo sát chỉ đọc, Git, Sheet lúc 13:32, nhật ký 30/11–07/12, sổ quyết định và sổ kiểm của repo M7. Lần lập kế hoạch này không chạy lại test hay gọi dev .63.
+- D-m7-220 giữ Flow ở trạng thái chờ Toàn kiểm tài khoản. Các tệp MP4 của `SV-20261204-002` và bản 17 ảnh đã được dọn khỏi kho M7 và .63. Kết quả dựng và lỗi kiểm của chúng là bằng chứng lịch sử. Bản ghi M7 còn `ARCHIVED`. Bản Windows cũ trong Thùng rác chưa xác nhận xóa.
 
-## Hạng mục lõi (tổng trọng số 100, giữ trọng số 03/11 = tỉ lệ giờ ước)
+## Hạng mục lõi
 
-| Hạng mục | Trọng số | Bậc | Bằng chứng |
-|---|---|---|---|
-| H1 Khung hệ thống: đăng nhập, quyền, audit, bí mật, đóng gói | 11 | 50 | OIDC/BFF, RBAC, audit HMAC, công tắc dừng T014 `f4dedfe` + màn `948ce2d`, màn audit T018 `039edd8`, bí mật thư mục T177 `754b7b1`, kho S3 T175 `71f1f1f`; bộ đủ 17/11. Thiếu T176 giới hạn tần suất (0 `AddRateLimiter` trong `src`), T180 khoá DataProtection lưu rõ (`Security/M7Authentication.cs:51-52`), T181 phiên BFF trong RAM (`ServerSessionStore.cs:11-13`), IdP thật, gói worker chưa ký (T059) |
-| H2 Bộ chặn nội dung, bộ luật, AI viết kịch bản | 11 | 75 | 30/11 Claude thuê bao viết kịch bản v6, bộ chặn bắt đúng `BANNED_SPECIFIC_DATETIME`, v7 GREEN (`nhat-ky/2026-11-30.md`); GuardCorpus 2079/2079, EVM-01 83/83 (`58ec2a6`). Dữ liệu sản phẩm, Giấy xác nhận, CTA còn MẪU (D-m7-080) |
-| H3 Xem, duyệt, QA, nhãn AI | 3 | 75 | Duyệt + xuất gói video T190 (17/11) và video 2 lượt 6 (25/11) trên .63, bằng tài khoản dev; nhãn AI ở caption/gói/manifest (DL-368). Chưa người thật duyệt (D-m7-087) |
-| H4 Studio dựng video: giọng, khung hình, clip, phụ đề, ghép, kiểm | 20 | 75 | Lượt 14 `01a22af9` SUCCEEDED 34/34 (30/11 12:53): Muse thật, 3 cảnh sản phẩm `still_motion` (D-m7-177), VieNeu, ASR 0,921, ffmpeg 116,3 s, AUTO_CHECK 17/17. Chưa có lượt sạch MỘT LẦN từ đầu (lượt 14 dùng lại 6 clip lượt 13); worker `-dirty` chưa ký |
-| H5 Video ngắn, gói xuất, nghiệm thu đợt 1 | 10 | 75 | Brief → kịch bản AI → guard → Studio → duyệt → gói T085 READY (25/11). T104, T105 (nghiệm thu đợt 1) = 0, chưa chữ ký |
-| H6 Xu hướng nhập tay | 6 | 40 | 12/14 task có mã (T093 `e87c949` … T120 `6555589`, T100 `864bcfb`); thiếu web T101 (SCR-36…38), T102 ánh xạ keyword–SKU |
-| H7 Chương trình 70 phút | 16 | 40 | L2–L5 có mã (`94392a0` … `2b7786a`, web `262eaea`); AbSM0f 108/108 trên manifest 27/11. Thiếu T114 SCR-19, T115 màn dựng/duyệt bảng; ráp master 24:17 > 15:00; chưa đoạn nào qua Muse thật; .63 chưa có chương trình nào (BOARD_STRATEGY chưa ACTIVE) |
-| H8 Phát, lịch phát, tín hiệu M6, nghiệm thu đợt 2 | 16 | 40 | L6–L8 `e5f23b7` `262eaea` `5547b1c` `e3f50bf`, T153 `754223a`, T157 `91bf778` (sink giả), T160, T161 `ffe8595`. Thiếu T158 (chờ DL-O17), T162, T163 UAT đợt 2 (18 ca người dùng + chữ ký) |
-| H9 Nối thật module khác, lên chạy thật | 7 | 10 | Chỉ T164 adapter M2 thật `RealAvailabilityAdapter.cs` (`5547b1c`, test với HTTP giả); T165–T174 chưa có; T168 bỏ (DL-385) |
+| Hạng mục | Trọng số | Bậc | Bằng chứng và phần còn thiếu |
+|---|---:|---:|---|
+| H1 Khung hệ thống, quyền chức năng, audit và đóng gói | 11 | 50 | T176/T180/T181 `3c55431`, gói worker ký `b910bab`, trình cập nhật worker `026fa1a` kiểm 39/39 theo nhật ký 01/12. Chờ verifier cổng và kiểm trên bản ứng viên. WP43, WP47. |
+| H2 Bộ chặn nội dung và AI viết kịch bản | 11 | 75 | Claude sinh kịch bản trên dev. Bộ chặn bắt đúng cụm thời điểm cấm, phiên bản sửa qua kiểm theo nhật ký 30/11. Hồ sơ sản phẩm, giấy và CTA hiện phục vụ thử với dữ liệu MẪU. WP41, WP46, WP49. |
+| H3 Xem, duyệt, kiểm hình và nhãn AI | 3 | 75 | T190/T085 đã thử duyệt kỹ thuật và xuất gói khớp SHA, có cờ AI trong manifest (nhật ký 17/11, D-m7-115). Chờ Toàn duyệt nội dung bản được chọn và ký Mốc 1. WP41, WP42. |
+| H4 Studio dựng video ngắn | 20 | 75 | Đã có lượt Muse chạy đủ và hai lượt Flow tới `IN_QA` (nhật ký 01/12, 03/12). `SV-20261203-004` AUTO_CHECK 17/17 nhưng còn lỗi hình bao bì và clip tải về 360p. Bản ảnh tĩnh chỉ được dựng xem nội bộ. Chưa xác nhận một lượt Flow mới đạt cả kiểm tự động và kiểm hình sau D-m7-217. WP42, WP51, WP52. |
+| H5 Video ngắn và gói xuất | 10 | 75 | Đã chạy từ brief qua Studio tới gói `READY` trên dev (nhật ký 17/11, 25/11). T104/T105 còn chờ, chưa nghiệm thu đợt 1. WP41. |
+| H6 Xu hướng nhập tay | 6 | 40 | Web chạy lượt/báo cáo `193ee9e`, ánh xạ keyword–SKU `c29b039`, chỉnh giao diện `16d1c44`. Đã có tệp kiểm, chưa thấy kết quả chạy đạt. Cần ghi kết quả kiểm và ca nhập → báo cáo → ánh xạ trên dev. Nguồn tự động là m7.311. WP45, WP49. |
+| H7 Chương trình 70 phút | 16 | 50 | Mã bảng sản phẩm và duyệt `5c0abad`, ráp `4895afc`, kiểm `7fd38b8` và duyệt master `2b7786a`. TC-NPERF-003 dùng bộ dữ liệu thử 30 đoạn, đủ 126.000 khung, đo 11:37 và 12:55 trên .63 (`7e555d0`, DL-401). MASTER_VERIFY 10/10 trên bộ mẫu. Còn lượt từ phiên → bảng → đoạn → master 4.200 giây qua UI và ca TC-NPERF-003 đủ ≥15 đoạn mới có lưu/tải. WP45, WP49. |
+| H8 Lịch phát, lần phát và tín hiệu phía M7 | 16 | 50 | T162 fixture hai lần phát thu hồi đạt (`a0dc176`), EP-235 kiểm DB 90/90 (`fb67223`). TO-11 `c16c0b3`, test bổ sung `818ad0f8`. Bên nhận M6 và tên event còn mở. T163 và chữ ký đợt 2 còn chờ. WP49, WP47. |
+| H9 Điểm nối thật và lên máy đích | 7 | 40 | Có adapter M1/M2/M3 và cờ dev/test (`3efb7c0`), kênh M6 phía M7 (`0a38450`), tầng phủ triển khai (`feb20fa`, `e19f167`). Còn tài khoản máy, dữ liệu danh mục M1, kiểm đầu-cuối thực và máy chạy thật. WP46, WP48–50. |
 
-% = (50×11 + 75×11 + 75×3 + 75×20 + 75×10 + 40×6 + 40×16 + 40×16 + 10×7) / 100 = 54,4 → **54**.
+Tính điểm với trọng số cũ: (50×11 + 75×11 + 75×3 + 75×20 + 75×10 + 40×6 + 50×16 + 50×16 + 40×7) / 100 = **59,7**. Điểm tăng ở chương trình 70 phút, lịch phát và mã tích hợp. Web xu hướng có mã mới và còn chờ bằng chứng chạy kiểm. Bậc 75 dựa vào các lượt thử lịch sử trên dev.
 
-**Hạng mục mở rộng (không tính %):** E1 Kho ảnh/nhân vật/Muse nhiều tài khoản (WP29) — phần đã làm thực tế (thư viện nhân vật, ảnh sản phẩm, ghép bảng) phục vụ D-m7-173; phần còn lại dời sau 30/11 (D-m7-095).
+**Mở rộng ngoài điểm:** kho ảnh và nhân vật (WP29), loại/tỉ lệ video (WP51), hội thoại nhiều người (WP52). Có mã và các lượt kiểm riêng, còn nghiệm thu theo loại và tỉ lệ chọn. Nhật ký 01/12 có ca đối thoại thật ASR 0,958, cần đối chiếu với loại video và phạm vi đo trước khi dùng làm bằng chứng đóng cả WP52.
 
-**Sổ sách lệch git (WP47 sửa):** Sheet M7 cập nhật cuối 27/11; ≥ 69 task đã có mã vẫn "Chưa bắt đầu"/"Đang làm" (21 task H1–H5, ≥ 48 task H6–H8). Sổ cổng `docs/06-tracking/DANH_SACH_CONG.md` v1.69: ĐẠT 34, CẦN SỬA 6 (đã có commit sửa, chưa chấm lại), CHỜ 57; thiếu ≥ 10 dòng cho commit 27–28/11 chạm quyền, xuất gói, webhook HMAC (T138–T142, T145–T147, T150–T152).
+## Cổng G1–G8
 
-## Cổng G1–G8 (`chung/CONG_PRODUCTION.md` §3)
-
-| Cổng | Trạng thái | Đã có · thiếu gì |
+| Cổng | Trạng thái | Điều kiện còn thiếu |
 |---|---|---|
-| G1 Chức năng lõi | chưa | Video ngắn chạy thật (75); Mốc 2 mới có mã (40); chưa hạng mục nào ≥ 90 |
-| G2 Liên module | chưa | M2 availability: M7 có adapter thật nhưng stack .63 chạy `mock`, chưa principal M7 ở ops-core, adapter chỉ nhận `https` (`RealAvailabilityAdapter.cs:79`), .99 chạy http. M3 phiên: endpoint có (`PublicGoldenHourController.java:30`), M7 giả (T165). M3 snapshot/số bán: bên kia không có (DL-056). M1 ProductPublicView có (`ProductPublicV1Endpoints.cs:34`), M7 giả (T167). M1 claim: không mở (guard chặn, DL-O27). M6 tín hiệu: tên event hai bên lệch, M6 chưa có bên nhận (DL-O17/O21). IdP thật: chưa chủ. Hợp đồng M7 trong `ginsengfood-contracts`: không có. Kho Media: bỏ (DL-385) |
-| G3 Bảo mật | chưa | Có: OIDC/BFF/RBAC, audit HMAC, CSRF 403 (`CsrfMiddleware.cs:30-31`), proxy tin cậy, `.env`/`sheet.json` không trong git, cấu hình gitleaks. Thiếu: T176, T180, T181, IdP thật, gitleaks chưa chạy lần nào (CI tắt), dev-idp mở cả LAN (DL-370), mật khẩu ssv/VNC .63 đã lộ chat 28/11 chưa đổi |
-| G4 Dữ liệu | chưa | Có: 43 migration, test baseline, vai DB, sao lưu đêm `7fe7cc3`, diễn tập khôi phục `ffe8595` (container tạm), dọn DB/tệp dry-run (DL-382), dữ liệu toàn MẪU. Thiếu: sao lưu/khôi phục trên DB thật .63, test nâng migration từ bản đang chạy, nơi chép ngoài máy + người giữ khoá (DL-O56), kho S3 chưa có `m7-objstore` |
-| G5 Triển khai | chưa (lệch có chủ ý) | Có: non-root, `read_only` + `cap_drop`, `/health/ready`, kiểm khói 15/15, chạy trên .63. Lệch hợp đồng (1 container cổng 8000) vì M7 nhiều dịch vụ + worker systemd; phần M7 của `MODULE_DEPLOY_CONTRACT.md` còn ví dụ cũ; không registry/CD; chứng chỉ CA nội bộ; `video.ginsengfood.vn` trên `.98` trả 503 chờ máy |
-| G6 Vận hành | chưa | Có: log tương quan, OTLP, 21 nguồn cảnh báo, công tắc dừng, 46 mục RU. Thiếu: 18 RU chưa ai chạy, RTO chưa đo, chưa nối kênh cảnh báo/người trực (DL-O62) |
-| G7 Kiểm thử | chưa | Bộ đủ 25→30/11 CHƯA CHẠY; CI tắt (D-m7-023); verifier cổng 0/57 (D-m7-163); UAT đợt 1 T104/T105 = 0, đợt 2 T163 v0.5 (2/9 tiêu chí BRD); TC-NPERF TODO; 2 test web đỏ sẵn |
-| G8 Ngoài code | chưa | Máy chạy thật M7 chưa giao (Toàn xin 16/11; sổ lead ghi 05/12, `modules/lead/SAN_SANG.md` ghi "chưa ngày" — lệch); xem bảng việc ngoài code |
+| G1 Chức năng lõi | Chưa | Chọn ứng viên video ngắn và ký Mốc 1. Dựng chương trình 70 phút đầu-cuối, chạy phiếu Mốc 2 và ký. |
+| G2 Liên module | Chưa | M3 giai đoạn thử chỉ đọc phiên theo D-m7-184. T166 số bán dùng nhập tệp, adapter hợp đồng nháp giữ tắt tới khi M3 có endpoint. M1/M2 cần tài khoản máy và danh mục câu công dụng. M6 cần chốt tên sự kiện và bên nhận với Tài. Hợp đồng triển khai tích hợp còn phải đối chiếu. |
+| G3 Bảo mật | Chưa | Có các thay đổi WP43 về hạn mức, bọc khóa và ký gói. Cần verifier cổng ở bản ứng viên, xử lý phát hiện bí mật lịch sử theo D-m7-196 do phiên lead giữ, và xác nhận cấu hình hạn mức trên máy đích. |
+| G4 Dữ liệu | Chưa | Diễn tập WP44 trên máy tạm đã nâng 43→46 migration, khôi phục bản sao DB cỡ dev trong 8 giây và kiểm mẫu đạt (`c35d1fd`). Còn sao lưu theo lịch, quyền đọc sequence, quyền ghi bản chép ngoài máy và kiểm khôi phục cả DB lẫn kho tệp. |
+| G5 Triển khai | Chưa | Dev .63 đã chạy và WP50 có tầng phủ S3. Còn máy đích, phụ lục hợp đồng triển khai cho stack nhiều dịch vụ, chứng chỉ, registry/CD, kiểm khói và quay lui trên máy đích. |
+| G6 Vận hành | Chưa | Có log tương quan, runbook, công tắc dừng và một phần diễn tập. Còn người trực, kênh cảnh báo có kiểm nhận, thời gian khôi phục toàn hệ thống và bài quay lui trên máy đích. |
+| G7 Kiểm thử | Chưa | Bộ đủ xanh lần cuối 17/11. Danh sách cổng ở `818ad0f8` có 34 đạt, 6 cần sửa và 58 chờ. T163 đạt 108/108 ca kỹ thuật ngày 27/11, biên bản còn mở. Còn bộ kiểm trên đúng SHA, verifier, thử tải theo phạm vi và hai phiếu UAT đã ký. CI giữ tắt theo quyết định hiện hành. |
+| G8 Ngoài code | Chưa | Anh Tuấn chưa có ngày bàn giao máy. Còn các đầu mối M1/M2/M3/M6, duyệt tài liệu nội dung phát và người trực. |
+
+Sheet lúc 13:32 có 261 dòng, gồm 108 Hoàn thành, 137 Chưa bắt đầu, 9 Chờ review, 5 Đang làm, 1 Bị chặn và 1 Hủy. M7-110/T104, M7-111/T105 và M7-169/T163 vẫn Chưa bắt đầu. M7-260 còn Chờ review sau khi tệp video đã dọn. WP47 đối chiếu lại trạng thái với Git, bằng chứng nghiệm thu và những mẫu đã dừng. Số Sheet theo dõi tiến độ công việc.
 
 ## Gói việc
 
-Luật làn: một checkout, khoá tệp `tools/khoa_tep.py`, commit theo đường dẫn (D-lead-063); kiểm Thường/Nguy hiểm (D-lead-064); chạy thật sớm (D-m7-150). Mã sửa ở .63, bản fork máy Lead mở lượt và giữ sổ (D-m7-110).
+Các khoảng giờ là phần còn lại ước tính theo phạm vi từng gói. Trạng thái dưới đây giữ bằng chứng đã làm, chưa giao triển khai mới. Dùng checkout chính của .63 khi làm mã M7 và khai khóa theo gói. Giữ một làn sửa mã tại một thời điểm, tối đa hai lệnh nặng đồng thời theo luật máy. Làn đọc bằng chứng và việc người duyệt có thể chạy cùng khi không tranh tệp.
 
-| WP | Mục tiêu · tiêu chí đạt | Phạm vi · tệp nóng | Rủi ro | Phụ thuộc | Ước lượng | Trạng thái |
-|---|---|---|---|---|---|---|
-| WP41 Nghiệm thu video ngắn + chữ ký | Toàn duyệt SV-20261128-003 lượt 14, ký Mốc 1 (D-m7-087), chạy TC-UAT đợt 1 (T104, T105). Đạt: video APPROVED bằng người thật, gói READY, manifest cờ AI, biên bản ký | `ShortVideoReviewScreen.tsx`, `ShortVideoPackageService.cs` (chỉ sửa khi gặp lỗi) | Thấp | Toàn | 12–16 giờ (phần lớn của Toàn) | chưa bắt đầu |
-| WP42 Một lượt sạch tự chạy | Video 95–120 s đi brief → AUTO_CHECK 17/17 trong MỘT lượt, không sửa tay: ngưỡng câu bắt buộc 0,98 → 0,90 (D-m7-182), mẫu prompt tránh cụm ngày giờ cấm, cảnh có người nhưng shot chỉ sản phẩm (cảnh 9) không ra hộp trơn, nhập ảnh túi/viên/tô khi có | `prompts/*`, `StudioWorker/Steps/Visual/*`, `Domain/Studio/Asr/*` | Vừa (Muse thay đổi giao diện) | Toàn: ảnh | 10–14 giờ | chưa bắt đầu |
-| WP43 Khoá bảo mật khung (Nguy hiểm) | T176 (429 + `Retry-After` ở `/health/*`, `/auth/*`), T180 (khoá DataProtection mã hoá, thiếu khoá bọc thì không khởi động ở staging/production), T181 phiên sống sau khởi động lại, T059 ký gói worker, gitleaks toàn lịch sử một lần, hàng rào dev-idp: edge chỉ nghe 127.0.0.1 + hầm ssh (D-m7-186). Verifier độc lập một lần ở cổng | `Api/ApiHost.cs`, `Api/Security/*`, `deploy/worker-ubuntu/build-worker-package.sh`, `docs/05-reference/env-reference.md` | Vừa (đăng nhập) | không | 22–28 giờ | chưa bắt đầu |
-| WP44 Dữ liệu và vận hành trên .63 | Sao lưu thật + khôi phục thử trên DB .63, test nâng migration từ bản cũ, diễn tập RU-27/29/43, nối cảnh báo. Đạt: biên bản `TEST_STRATEGY.md` §12.2, RTO đo được | `deploy/backup/*`, `OPERATIONS_RUNBOOK.md` RU-40…43 | Vừa (DB thật dev) | D-m7-185 (chép ra .99 cần quyền ghi); sudo Toàn; DB khôi phục thử trên .63 | 12–16 giờ | chưa bắt đầu |
-| WP45 Web Mốc 2 còn thiếu | T114 SCR-19 + T115 (dựng/sửa/duyệt bảng), T101 (lượt/báo cáo xu hướng), T102 (ánh xạ keyword–SKU). Đạt: Toàn đi phiên → bảng → duyệt → chương trình trên giao diện, không curl; vitest + ảnh | `web/src/app/(khung)/(chuong-trinh)/**`, thư mục mới `(xu-huong)/**`, `nav-model.ts`, `web/src/lib/api/schema.d.ts` | Thấp | không | ~22 giờ | chưa bắt đầu |
-| WP46 Nối M2 + M1 + M3 đọc phiên | T164 gọi ops-core thật (một SKU SELLABLE, một NOT_SELLABLE), T167 phần xem ProductPublicView, T165 chỉ đọc phiên. Đạt: `/health/ready` báo M2=real, TC-RCK-018/019 đạt | `Infrastructure/Integration/{Availability,ProductPublicView,CommerceRuntime}/*`, `deploy/compose/*` | Vừa | Lead/m12 tạo principal M7; Anh Tuấn HTTPS/cổng .63→.99 hoặc DL cho http LAN; M3 chỉ đọc phiên (D-m7-184) | ~17 giờ | chưa bắt đầu |
-| WP47 Cổng cuối + dọn sổ | Bộ đủ ở một SHA cố định (khoá `@bo-kiem-du`), sửa 2 test web đỏ + 14 ca Architecture đỏ sẵn, verifier theo vùng Nguy hiểm cho 6 CẦN SỬA + 57 CHỜ + ≥ 10 dòng thiếu, Sheet ≥ 69 task, thử tải TC-NPERF-002, chấm lại bậc. Đạt: CHỜ 0 không lý do, bộ đủ xanh ghi SHA | `docs/06-tracking/*`, test | Vừa | các WP code đóng băng (luật verifier) | 30–40 giờ | chưa bắt đầu |
-| WP48 Lên máy chạy thật | Phụ lục 9 điểm deploy contract cho M7, `video.` trên edge `.98`, chứng chỉ, registry/CD, T171–T174 | `deploy/**`, `C:\Projects\deploy` (phiên lead) | Cao | máy Anh Tuấn (D-m7-181) | 6–10 giờ + T171–T174 ~30 giờ | chờ máy |
-| WP49 Mốc 2 phần còn lại (không dời, D-m7-183) | T166 số bán (nhập tệp + adapter theo hợp đồng nháp), T158/T169 kênh tín hiệu M6 thật phía M7 (theo tên event chốt với Tài), claim M1 phía M7 (guard vẫn chặn tới khi M1 mở), T108 nguồn Google/TikTok, tối ưu ráp master 24:17 → ≤ 15:00, T162 fixture 2 lần phát thu hồi | `Application/Program*`, `Application/Broadcast*`, `Infrastructure/Integration/*`, `deploy/compose/*` (né WP46) | Vừa | Tài (bên nhận M6), DL-O17/O21 | ~40 giờ | chưa bắt đầu |
-| WP50 IdP + chạy thật phía M7 | T170 nối IdP thật: DỪNG tới khi Toàn tự yêu cầu (D-m7-200); T171–T174 phần làm được trước khi có máy (gói triển khai, kiểm khói, runbook bật/tắt), T161 phần máy thật | `Api/Security/*` (sau WP43), `deploy/**` | Cao | chủ IdP, máy | ~30 giờ | chờ WP43 |
-| WP51 Chọn loại + tỉ lệ trong luồng tạo (D-m7-187) | Màn tạo video ngắn chọn LOẠI (mọi loại ACTIVE) và TỈ LỆ/hồ sơ đầu ra (9:16, 16:9, 1:1, 4:5, 3:4) loại cho phép; hồ sơ mới ACTIVE; dây chuyền (khung hình, Muse, phụ đề, mẫu dựng, AUTO_CHECK) theo tỉ lệ; kích hoạt RECRUIT_CTV, TVC, thêm GOLDEN_HOUR_INTRO; Cấu hình loại thêm loại mới không sửa mã. Đạt: Toàn tạo PRODUCT_INTRO 16:9 và RECRUIT_CTV 9:16 từ giao diện, một lượt thật tỉ lệ khác 9:16 | `web/.../video-ngan/tao/**`, `web/.../cau-hinh/loai-video-ngan/**`, `Application/ShortVideo/*`, seed loại + hồ sơ, `prompts/SHORT_VIDEO_SCRIPT_GENERATE/*` | Vừa (Muse theo tỉ lệ) | không | ~30 giờ | chưa bắt đầu (UI-A sau WP45) |
-| WP52 Video đối thoại nhiều người (D-m7-187) | Kịch bản có vai (`speaker` mỗi câu), Claude viết hội thoại 2+ nhân vật dẫn tới sản phẩm / Giờ Vàng / tuyển CTV; giọng theo nhân vật (FR-STU-003, VieNeu nhiều giọng); phụ đề theo người nói; ASR theo câu. Đạt: một video đối thoại nam + nữ hai giọng chạy thật, ASR + AUTO_CHECK đạt | `prompts/*`, `Domain/ShortVideo/Scripts/*`, `StudioWorker/Steps/Tts/*`, phụ đề, `gh_character` (mẫu giọng) | Cao (TTS nhiều giọng, khớp hình) | gói worker + sudo Toàn | ~40 giờ | chưa bắt đầu (A sau WP42) |
+| WP | Phần còn lại và tiêu chí đạt | Phạm vi ghi và tệp nóng | Phụ thuộc, rủi ro | Mốc · ước lượng · trạng thái |
+|---|---|---|---|---|
+| WP41 Nghiệm thu video ngắn | Chốt một ứng viên còn mở được trên dev. Toàn xem nội dung và bao bì, duyệt, đối chiếu gói `READY`, SHA và nhãn AI. Chạy T104/T105 theo phiếu rồi ký Mốc 1. | Phiếu UAT và bằng chứng gói. Màn duyệt chỉ sửa nếu phát hiện lỗi. | Cần Toàn chọn và duyệt. Sáu ứng viên `IN_QA` là mốc ghi nhận 04/12, cần đọc lại khi vào ca. | C · 8–12 giờ · chờ Toàn |
+| WP42 Hoàn thiện video ngắn thực tế | Rà phần m7.325 trên .63, giữ bằng chứng biên nhận và phân biệt ảnh tĩnh chủ ý với đứng hình lỗi. Kiểm ranh giới cảnh theo lời đọc. Với Flow, chỉ thử một cảnh 360p sau m7.324 rồi mới chạy một lượt sạch qua AUTO_CHECK 17/17. So bằng mắt ảnh tham chiếu, bao bì và quy trình pha, kiểm độ phân giải và tối đa một hình mờ. | `Application/Studio`, `Domain/Studio`, kiểm clip, dựng và các test lọc. Tệp nóng dùng chung với WP51/52. | Flow chờ Toàn. Ảnh tĩnh trên Studio là phương án nếu thiếu ứng viên WP41. Rủi ro hình hợp lệ dù điểm tự động đạt. | A/B · 12–20 giờ, chưa tính lượt nhà cung cấp chờ · mã nền đã có, phần kiểm lại mở |
+| WP43 Kiểm bảo mật và ký worker | Ghi bằng chứng T176/T180/T181 và gói worker đã ký. Khép mục cổng tương ứng, đối chiếu cấu hình và kết quả xử lý bí mật với phiên lead. | `Api/Security`, `deploy/worker-ubuntu`, mục cổng. | Verifier WP47, phiên lead theo D-m7-196. | C · 4–8 giờ · mã đã có, chờ kiểm độc lập |
+| WP44 Sao lưu, khôi phục và cảnh báo | Chốt quyền đọc sequence, lịch sao lưu, quyền ghi nơi chép và người nhận cảnh báo. Sao lưu DB và kho tệp, phục hồi vào môi trường tách riêng, so mẫu và đo thời gian khôi phục. | `deploy` phần backup, runbook và biên bản diễn tập. | m7.309, quyền ghi theo D-m7-185. Rủi ro bản sao không đủ kho tệp. | B/C · 8–12 giờ · đã diễn tập máy tạm |
+| WP45 Chạy web xu hướng và chương trình | Ghi kết quả kiểm tự động phần xu hướng rồi chạy UI nhập xu hướng → báo cáo/ánh xạ SKU và phiên mẫu → dựng bảng → duyệt bảng. Ghim kết quả theo phiên, ảnh và SHA. | `web/src/app/(khung)/(chuong-trinh)`, web xu hướng và ca UI liên quan. | Dữ liệu MẪU và phiên thử, WP49 nối bước master. | A/B · 6–10 giờ · mã đã có, chờ chạy UI đầu-cuối |
+| WP46 Kiểm M1/M2/M3 | Kiểm đúng hợp đồng ở hai trạng thái SKU, một lần đọc phiên M3, một ca M1 thiếu danh mục phải chặn công dụng. Ghi phiên bản hai phía và đầu ra. | `Infrastructure/Integration`, cấu hình adapter dev và ca hợp đồng. | M12 và Phúc gỡ tài khoản máy, danh mục và phiên thử. Cờ đúng phạm vi dev đã giao. | B · 8–14 giờ sau khi có quyền · mã adapter đã có, chờ nối thử |
+| WP47 Bộ kiểm ở bản ứng viên và dọn sổ | Bổ sung các thay đổi chạm vùng cổng còn thiếu. Chấm lại 6 mục cần sửa và 58 mục chờ. Chạy một bộ kiểm được giao ở SHA đã chốt, kiểm tải theo phạm vi và đối chiếu Sheet cùng bằng chứng UAT. | `docs/06-tracking`, test còn đỏ, mã đúng vùng phát hiện. Tệp nóng dùng chung, khóa `@bo-kiem-du` khi chạy bộ đủ. | Cần ứng viên ổn định và verifier độc lập. Có thể đối chiếu sổ trước khi chạy bộ đủ. | C · 18–28 giờ · mở phần đối chiếu, còn chờ cổng cuối |
+| WP48 Lên máy chạy thật | Chốt phụ lục hợp đồng, edge, chứng chỉ, registry/CD. Lên đúng ứng viên đã nghiệm thu, kiểm khói và thử quay lui trên máy đích. | `deploy` M7 và `C:/Projects/deploy/MODULE_DEPLOY_CONTRACT.md` do phiên lead giữ. | Máy Anh Tuấn, WP44/47/50, duyệt bật riêng. | D · 20–36 giờ sau bàn giao · chờ máy |
+| WP49 Chương trình 70 phút, thu hồi và tín hiệu M6 | Chạy master 4.200 giây từ phiên thử theo UI, đo ráp cùng tải/lưu tệp. Chạy ca T162 hai lần phát trên bản ứng viên, đối chiếu TO-11 và một ca M6 nhận tín hiệu. Giữ nhập tệp số bán tới khi có hợp đồng phía M3. | `Application/Program`, lịch phát, tín hiệu và test T162/TC-NPERF-003. Phần adapter cùng WP46 chạy nối tiếp. | WP45, Tài chốt tên event/bên nhận và m7.308. Rủi ro đủ thời lượng kỹ thuật nhưng thiếu luồng phát thật. | B/C · 16–28 giờ · phần phía M7 có mã, chờ chứng minh đầu-cuối |
+| WP50 Chuẩn bị gói triển khai phía M7 | Hoàn tất quyết định danh tính S3, khóa cờ mặc định, phiếu T171–T174 và bài quay lui. Chạy kiểm trên máy đích khi được giao. | `deploy/compose`, kiểm khói và runbook M7. Tệp nóng dùng chung WP48. | m7.310, máy Anh Tuấn và phiên lead giữ hợp đồng. | C/D · 6–12 giờ trước máy · tầng phủ đã có |
+| WP51 Loại và tỉ lệ video | Đối chiếu UI tạo theo loại ACTIVE, một lượt mẫu khác 9:16, và hồ sơ đầu ra/clip/manifest khớp cùng tỉ lệ. | Web tạo/Cấu hình video ngắn, hồ sơ đầu ra và test tương ứng. | Cần chọn ca thử phù hợp nhà cung cấp được phép. | B · 4–8 giờ · mã đã có, chờ ca đầu-cuối |
+| WP52 Video hội thoại nhiều người | Xác nhận một ứng viên hai giọng lấy từ mẫu giọng, phụ đề theo người và kiểm lời đọc/tự động đạt. Chốt riêng ca cần dùng cho UAT. | Prompt, kịch bản, TTS và phụ đề. Tệp nóng dùng chung WP42. | Ảnh/giọng phù hợp, tuyến tạo clip được phép. | B/C · 6–10 giờ · mã đã có, chờ nghiệm thu theo ca |
 
-Tổng ≈ 140–175 giờ ước (chưa tính WP48 phần T171–T174). Nhịp đo cao nhất 50–60 giờ ước/ngày khi 3–4 làn chạy liền → khoảng 3–4 ngày làm việc cho WP41–WP47 nếu ngoài code gỡ kịp.
+## Đường găng và hai sóng đầu đề xuất
 
-## Đường găng
+| Mốc | Trình tự | Cửa kiểm |
+|---|---|---|
+| A. Ghim ứng viên | WP41 kiểm danh sách video còn duyệt được. WP42 rà diff .63 và chứng cứ biên nhận. WP47 đối chiếu sổ cổng và Sheet bằng lượt đọc. | Có tên ứng viên, SHA, phạm vi gói và quyết định về cách nghiệm thu Mốc 1. |
+| B. Chạy đầu-cuối trên dev | WP45 → WP49 để dựng chủ động với dữ liệu MẪU/giả lập hợp đồng. WP46 thử những điểm nối đã đủ quyền. WP44 hoàn tất bài sao lưu trên bản được giao. | Video/gói đạt phiếu nội bộ, master 4.200 giây, ca chặn và các điểm nối ghi rõ bằng chứng. |
+| C. Nghiệm thu | WP41 và T163 có người thật làm theo phiếu, WP47 có kết quả đúng SHA, WP44 ghi nhận khôi phục/cảnh báo. | Biên bản hai đợt và danh sách cổng đã chấm lại. |
+| D. Lên chạy thật | WP50 → WP48 khi máy đã bàn giao và Lead chốt. | Kiểm khói, quay lui và công tắc theo hợp đồng đã duyệt. Chưa có ngày. |
 
-1. **Bản nội bộ trên .63** (D-m7-181): WP41 (Toàn duyệt + ký) song song WP43 (bảo mật, ~1,5 ngày) → (hàng rào dev-idp đã bỏ, D-m7-200) → video ngắn dùng nội bộ: xuất gói, đăng tay. Sớm nhất 02/12.
-2. **Mốc 2 dùng được trên .63:** WP45 (~1 ngày) → Toàn chạy UAT đợt 2 T163 → WP46 khi có principal + đường mạng.
-3. **Cổng cuối:** WP44 + WP47 sau khi WP41–WP46 đóng băng mã (D-m7-163).
-4. **Chạy thật:** WP48 chỉ khi có máy (sổ lead ghi 05/12, chưa xác nhận).
+1. **Sóng 1 đề xuất 08–09/12 nếu giao kịp.** Toàn xem ứng viên WP41. Một làn M7 rà phần biên nhận/RENDER m7.325 đang dở và xác định ca ảnh tĩnh cần có nếu thiếu ứng viên. Một làn chỉ đọc đối chiếu cổng và Sheet cho WP47. Chốt các đầu mối WP44/WP46. Hoạt động Flow tiếp tục chờ m7.324.
+2. **Sóng 2 đề xuất 10–12/12 theo kết quả sóng 1.** Ưu tiên chạy UI WP45 và chương trình thử WP49. M1/M2/M3 thử khi đủ điều kiện WP46. Làm WP44 khi Toàn đã chốt. Chạy bộ đủ sau khi đã ghim ứng viên. Ngày 12/12 là điểm kiểm tiến độ đề xuất, chưa phải cam kết nghiệm thu hoặc lên chạy thật.
 
-## Việc ngoài code (phiên `lead` gom về `modules/lead/VIEC_NGOAI.md`)
+Phạm vi thời gian đề xuất cho làn kỹ thuật: sóng 1 dành 4–8 giờ rà ứng viên và phần mã dở, còn việc chọn/duyệt và đối chiếu sổ do các đầu mối riêng làm. Sóng 2 dành 6–10 giờ cho WP45 và 8–12 giờ cho lượt master đầu tiên của WP49. Phần còn lại của WP49, WP44 và bộ kiểm cuối đi theo điều kiện đã nêu ở bảng gói việc.
+
+## Việc ngoài code
 
 | Việc | Ai gỡ | Cần trước | Trạng thái |
 |---|---|---|---|
-| Duyệt video lượt 14, ký Mốc 1, chạy UAT đợt 1 | Toàn | ngay (WP41) | chờ |
-| Ảnh thật túi cháo, viên cháo, tô cháo đã nấu (`ra-soat/anh-san-pham/*`, đang 0 tệp) | Toàn | WP42 (02/12) | chưa |
-| Đổi mật khẩu ssv và VNC .63; đăng nhập lại `m7-claude-01`; Codex `m7codex` | Toàn | ngay | chưa |
-| Máy chạy thật M7 (VM Ubuntu ≥ 16 GB, ổ 1 TB), chứng chỉ, mở cổng .63/.99 | Anh Tuấn (phiên lead hỏi) | WP48 | chưa giao; 4 thư M7 03–07/11 vẫn nằm `hop-thu/` |
-| Principal M7 ở ops-core (`SellableCheck`, `ProductPublicView`) | Lead/m12 | WP46 | chưa |
-| IdP thật cho M7 (DL-O24) | Lead chỉ chủ | WP48 | chưa có chủ |
-| Snapshot + số bán M3 hay sửa DL-056 | Lead quyết (m7.287); Phúc nếu dựng | WP46 | quá hạn 20–24/11 |
-| Tên event + bên nhận tín hiệu M6 (DL-O17/O21) | Lead + Tài | sau 30/11 | mở |
-| Hợp đồng M7 trong `ginsengfood-contracts` | phiên lead | WP46 | chưa |
-| Nơi sao lưu ngoài máy + người giữ khoá (DL-O56) | Toàn (m7.288) | WP44 | chưa quyết |
-| Người trực + kênh cảnh báo (DL-O62) | Toàn | WP44 | chưa nối |
-| Giấy xác nhận, câu công dụng, CTA thật; xác nhận nhãn AI caption (DL-368, DL-O09) | Toàn / Chú / pháp chế | trước khi phát công khai | chưa |
-| Nhạc nền có quyền dùng (D-m7-114) | Toàn | tuỳ | chưa |
+| Chọn ứng viên, duyệt và ký Mốc 1/Mốc 2 | Toàn | WP41, T163 và mốc C | Chờ. Ứng viên lấy từ video còn mở được trên dev. |
+| Kiểm tài khoản Flow trước bài thử 360p | Toàn | Trước phần Flow của WP42 | m7.324, giữ chờ theo D-m7-220. |
+| Tài khoản máy ops-core, danh mục câu công dụng, phiên Giờ Vàng thử | M12, Phúc và phiên lead | Trước WP46/B | Chưa có xác nhận đủ. |
+| Tên sự kiện và bên nhận M6 | Tài và Toàn | Trước thử M6/WP49 | Còn DL-O17 và m7.308. |
+| Sao lưu ngoài máy, quyền ghi, kênh cảnh báo và người trực | Toàn, Anh Tuấn khi cần quyền máy | Trước WP44/C | D-m7-185 đã chốt .99 và Toàn giữ khóa. Còn m7.309 và quyền ghi. |
+| Máy M7, chứng chỉ, registry/CD và phụ lục triển khai | Anh Tuấn và phiên lead | Trước WP48/D | Máy chưa có ngày. |
+| Dữ liệu thật, giấy xác nhận, câu công dụng, CTA và nhãn bắt buộc | Toàn, chú Dũng hoặc người phụ trách nội dung theo thẩm quyền | Trước phát công khai | Dev dùng dữ liệu MẪU. |
+| Phát hiện bí mật lịch sử của sáu repo | Toàn và phiên lead | Trước cổng G3 | D-m7-196, chưa thấy xác nhận hoàn tất. |
 
-## Không kịp 30/11 + bản tối thiểu chạy được
+## Các việc Toàn cần chốt
 
-- **Không kịp:** chạy thật M7 trên máy riêng (chưa có máy), cổng G3–G8, nối thật M3/M6/IdP, UAT đợt 2, chương trình 70 phút dùng được qua giao diện. Lý do: máy chạy thật chưa giao, láng giềng chưa có endpoint/hợp đồng, Mốc 2 mới có mã từ 26/11, bộ đủ và verifier chưa chạy.
-- **Không dời việc nào (D-m7-183):** mọi việc còn lại vào WP41–WP50, làm luôn khi có làn rảnh; phần chờ bên ngoài thì M7 làm hết phía mình rồi chờ nối.
-- **Bản tối thiểu chạy được ngay trên .63 (nội bộ, dữ liệu MẪU, D-lead-066):** video ngắn từ brief → kịch bản AI → Studio (Claude, Codex, Muse, VieNeu, faster-whisper, ffmpeg) → duyệt → gói xuất, người vận hành đăng tay. Đã chạy thật 30/11 (lượt 14). Cần trước khi dùng: Toàn duyệt + ký (WP41), hàng rào dev-idp + đổi mật khẩu .63 (WP43 phần đầu).
+- **m7.326 (đề xuất mới)** · Dùng một ứng viên còn xem được để bắt đầu WP41, hoặc lập một ca ảnh tĩnh chạy qua Studio và kiểm đầy đủ nếu các ứng viên hiện có không phù hợp. Đề xuất xem các ứng viên hiện có trước.
+- **m7.308** · Duyệt DL-397/398/400/401 theo phiên bản hiện hành. Ưu tiên phần tên/điều kiện tín hiệu M6 và điều kiện năng lực ráp master khi chốt ca thử.
+- **m7.309, m7.310** · Chốt quyền đọc, khóa/nơi lưu, lịch và cảnh báo sao lưu. Chốt danh tính S3 trước khi lên máy riêng.
+- **m7.307, m7.311** · Rà cảnh người cầm sản phẩm theo D-m7-217 khi chuẩn bị ca video mới. Nguồn xu hướng giữ nhập tay tới khi Toàn chốt từng nguồn tự động.
+
+## Mốc đã qua và bản tối thiểu
+
+- **15/11 và 30/11 đã qua.** Bằng chứng cho luồng video ngắn hiện có trên dev. Chương trình 70 phút, ca nối thật, nghiệm thu và triển khai máy đích còn các bước ở trên. Đặt mốc chạy thật sau khi có ngày bàn giao máy và đầu ra ở mốc C.
+- **Bản tối thiểu hiện tại.** Dev .63 dùng dữ liệu MẪU để xem, duyệt thử và xuất gói nội bộ từ một video còn dùng được. Nếu thiếu ứng viên phù hợp, chọn ca ảnh tĩnh qua Studio theo m7.326. Mốc 2 có thể tập dượt UI và master bằng hợp đồng giả lập trong lúc chờ kết nối thật.

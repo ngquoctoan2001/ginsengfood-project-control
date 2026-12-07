@@ -1,6 +1,6 @@
 # W-0581 — Bản dẫn xuất (clip, tốc độ): bảng dữ liệu, kho, bộ chạy nền, xoá theo nguồn (G-11b, sóng 2)
 
-Trạng thái: ĐANG LÀM (26/11, m8.130 = B, D-m8-161/162) · Mức: Nguy hiểm (lời nói với khách; bản dẫn xuất của cụm có thể chứa tiếng tên khách ⇒ dữ liệu cá nhân trực tiếp) · KE_HOACH G-11b.3
+Trạng thái: CHỜ NGHIỆM THU (đã nộp bằng chứng) (26/11, m8.130 = B, D-m8-161/162) · Mức: Nguy hiểm (lời nói với khách; bản dẫn xuất của cụm có thể chứa tiếng tên khách ⇒ dữ liệu cá nhân trực tiếp) · KE_HOACH G-11b.3
 Khoá tệp: agent tự khai `m8/W-0581` · Thiết kế: [giong-thuc-te-thiet-ke.md](giong-thuc-te-thiet-ke.md) §B2–§B5, §D, §E (gói W-0581) · Base: HEAD sau W-0579 (`b09e9cda`)
 
 ## Brief

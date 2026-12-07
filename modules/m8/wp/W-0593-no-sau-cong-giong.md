@@ -1,6 +1,6 @@
 # W-0593 — Nợ sau cổng phần giọng đọc thật (N1, N2, N3 và ba ca thiếu test)
 
-Trạng thái: ĐANG LÀM (26/11) · Mức: Nguy hiểm (N1 là dữ liệu cá nhân: bản dẫn xuất tiếng tên khách còn lại sau khi cụm bị xoá) · Nguồn: [báo cáo rà phần giọng](../ra-soat/2026-11-26-cong-g11b-giong.md) (verifier chỉ đọc, ĐẠT, 0 nặng 0 trung bình 10 nhẹ)
+Trạng thái: CHỜ NGHIỆM THU (đã nộp bằng chứng) (26/11) · Mức: Nguy hiểm (N1 là dữ liệu cá nhân: bản dẫn xuất tiếng tên khách còn lại sau khi cụm bị xoá) · Nguồn: [báo cáo rà phần giọng](../ra-soat/2026-11-26-cong-g11b-giong.md) (verifier chỉ đọc, ĐẠT, 0 nặng 0 trung bình 10 nhẹ)
 Khoá tệp: agent tự khai `m8/W-0593` · Nền: W-0581 (`Voice/Variants`, `SpeechPhraseRetention.cs`), W-0582 (`DispatchedVoice.cs`), W-0583 (`ActivateSetAsync`), W-0579 (WSOLA)
 
 ## Brief

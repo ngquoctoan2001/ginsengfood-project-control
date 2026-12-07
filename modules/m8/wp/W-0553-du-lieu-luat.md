@@ -1,6 +1,6 @@
 # W-0553 — Dữ liệu luật gọi + bất biến lịch + kho lưu — L-02 của M8-WP08A
 
-Trạng thái: ĐANG LÀM (coder giao 20/11 16:08) · Rủi ro: R3 (migration, trigger DB trên bảng job đang chạy) · Chế độ: A
+Trạng thái: CHỜ NGHIỆM THU (đã nộp bằng chứng) (coder giao 20/11 16:08) · Rủi ro: R3 (migration, trigger DB trên bảng job đang chạy) · Chế độ: A
 Hạng mục nâng: Gọi xác nhận · Sheet: chưa tạo · Ước lượng: 6–8 giờ
 Chỗ làm: bản sao `C:\Projects\_wt\m8\W-0553-du-lieu-luat` (archive `da306952`, commit `goc` `cabfdec`) · Base SHA: `da306952`
 Quyết định: D-m8-143…147 · Thiết kế: [luat-goi-thiet-ke.md](luat-goi-thiet-ke.md) §2 và §6 · Theo dõi chung: `modules/lead/wp/theo-doi-luat-goi.md` (hàng L-02)

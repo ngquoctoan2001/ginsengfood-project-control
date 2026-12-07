@@ -7,7 +7,7 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 
 ## Bước kế tiếp đề xuất
 
-**07/12, sóng 1:** V62 đã soạn nội bộ (M8-074). V55 đã chuẩn bị phiếu 08/12 (M8-075), chưa thay chứng thư; Toàn xác nhận giờ và nơi ký hai CA. V52 trên `9138ebf6` đỏ 8 test và 4 cổng thường (M8-069); xử lý các mục đỏ trước khi chấm lại V39. V57/V13 chờ Phúc lên bản và nạp tồn thử. [Kế hoạch hai sóng](SAN_SANG.md#hai-sóng-và-đường-găng).
+**07/12, sóng 1:** V52 đã xanh trên `713c6cc7` và chấm lại V39 (M8-069). V62 đã soạn nội bộ (M8-074). V55 đã chuẩn bị phiếu 08/12 (M8-075), chưa thay chứng thư; Toàn xác nhận giờ và nơi ký hai CA. V41 đọc V39, V57/V13 chờ Phúc lên bản và nạp tồn thử. [Kế hoạch hai sóng](SAN_SANG.md#hai-sóng-và-đường-găng).
 
 **05/12:** .99 đã chạy `05ff02ce` từ 04/12 21:52 (6 commit 04/12). m8.171 đưa `79210b26` (Giờ Vàng gọi lại sáng hôm sau) lên và chép đồng bộ 6 tệp máy đang cũ (`compose.yml` thiếu dòng chặn bắt đầu cuộc 120 giây, lớp phủ thử nội bộ còn trần 20/1.200). Kế tiếp: Phúc làm G-006 tồn thử và duyệt V61 ([tin nháp](ra-soat/2026-12-05-tin-phuc-ton-thu-luat-goi.md)) → V57 gọi lại bấm 1 → V13. Song song là V62.
 
@@ -22,7 +22,6 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 | # | Mã | Việc | Hạn | Ghi chú |
 |---|---|---|---|---|
 | 1 | V62 | Bản thảo nội bộ đã ghi giờ cấm 22:30–08:00 và luật Giờ Vàng: mốc cuộc đầu, khung 09:00–09:15 và khi hết hạn. Đề xuất khung sáng dành riêng cho lượt gọi lại. | bản thảo xong 07/12; áp sau khi kiểm | Giờ Vàng bản 1 chưa bật luật mới. Cấu hình hiện dùng chung khung cuộc đầu và gọi lại, cần tách và mô phỏng cả hai. [Phiếu V62](wp/V62-luat-goi-gio-vang.md). |
-| 2 | V52 | Chụp bộ đủ Linux và `--extended`; xác nhận 3 dòng giấy tờ (W-0606, W-0609, W-0610) + W-0611 | 07/12 đã chạy trên `9138ebf6` | 5.281 đạt, 8 hỏng, 0 bỏ qua. Hai lượt cổng riêng: thường 48/52, mở rộng 8/8. Collector dừng trước bước chấm V39, giữ bằng chứng lần cũ. [WP-HS](wp/WP-HS.md). |
 
 ## B. Chờ Toàn (một lời hoặc một buổi của Toàn)
 
@@ -33,7 +32,7 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 | 3 | V26 | Diễn tập khôi phục DB trên schema hiện hành + tắt khẩn trên bản mới; duyệt RPO/RTO | buổi ngồi máy | 05/12 | DB cô lập diễn tập 03/12 đạt RTO 11,8 giây. Còn tắt khẩn trên bản hiện hành và duyệt RPO/RTO. Xem C05/C10 trong checklist 04/12 |
 | 4 | V53 | Đối soát CDR .64 với 2 cuộc gọi thật 01/12 | gõ sudo trên .64 (cùng buổi V26) | 05/12 | `cdr_tong_hop.py`, không in số |
 | 5 | V43 | Nghe tốc độ đọc trên màn M3, chọn tốc độ từng vùng, kích hoạt hồ sơ giọng | buổi ngồi máy | 05/12 | Hướng dẫn bên dưới |
-| 6 | V41 | Đọc danh sách nghiệm thu V39: 2 dòng ĐẠT trước, rồi 229 dòng XEM | đọc, báo m8 dòng nào nhận | 05/12 | [wp/V39-danh-sach-nghiem-thu.md](wp/V39-danh-sach-nghiem-thu.md) (sinh lại 02/12 trên `9301dbb5`) |
+| 6 | V41 | Đọc danh sách nghiệm thu V39: 2 dòng ĐẠT trước, rồi 240 dòng XEM | đọc, báo m8 dòng nào nhận | sau bộ đủ | [V39 trên `713c6cc7`](wp/V39-danh-sach-nghiem-thu.md); 2 hồ sơ luật còn thiếu bằng chứng |
 | 7 | V27 | Kênh cảnh báo email cho Phúc theo Q4, Toàn trực ca | chốt đường SMTP/Alertmanager và ca nhận mail | trước mở lô | .99 chưa có Alertmanager hoạt động. C09 trong checklist 04/12 |
 | 8 | V55 | Bảo mật phía M8 (WP-BM): thay hai chứng thư lá ARI, đo 401/403 32 tuyến mới trên .99, đọc trivy ảnh phụ | xác nhận giờ và quyền ký hai CA (m8.126) | chuẩn bị 08/12, mốc thay khoảng 14/12 | Phiếu chuẩn bị xong, chưa thay. Hai lá hiện hết 13/01/2027. [Phiếu V55](wp/V55-chuan-bi-chung-thu-ari.md). |
 | 9 | V28 | Lịch kiểm tự động hằng đêm | cấp khoá GitLab quyền `api` | 05/12 | X-08 |
@@ -106,7 +105,8 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 
 | Mã | Việc | Xong | Bằng chứng |
 |---|---|---|---|
-| V64 | Giờ cấm gọi 22:30–08:00 cho mọi chương trình (Codex của Toàn, Sheet M8-073) | 05/12 17:01; .99 07/12 07:43 | `9138ebf6` (28 tệp mã), Codex: 53/53 PostgreSQL, unit 687 + 203; .99 qua kiểm nhanh theo nhật ký lead 07/12. Bộ đủ V52 đã chạy, kết quả đỏ. V62 đã soạn bản thảo luật nội bộ. |
+| V52 | Sửa 8 test và 4 cổng thường, chạy bộ đủ, chấm lại V39 (W-0620, M8-069) | 07/12 17:07 | `713c6cc7`: 5.289/5.289 test, cổng thường 52/52, mở rộng 8/8. V39 có 2 ĐẠT, 240 XEM, 2 KHÔNG ĐẠT, 0 CHƯA KIỂM. [WP-HS](wp/WP-HS.md). |
+| V64 | Giờ cấm gọi 22:30–08:00 cho mọi chương trình (Codex của Toàn, Sheet M8-073) | 05/12 17:01; .99 07/12 07:43 | `9138ebf6` (28 tệp mã), Codex: 53/53 PostgreSQL, unit 687 + 203; .99 qua kiểm nhanh theo nhật ký lead 07/12. Bộ đủ trên SHA sửa xem V52. V62 đã soạn bản thảo luật nội bộ. |
 | V63 | Lên .99 bản `79210b26` (m8.171) + đồng bộ 6 tệp máy | 05/12 14:47 | Pipeline 3156960522 (`publish_images_fast` 42 phút), `trien-khai.sh` 5/5, không migration mới. Test lọc: unit 783, tích hợp 83, `deploy/m8/tests` 278, WP06 7. Kiểm nhanh: health 200, restarts 0, 0 lỗi, trần chỉ lấy từ `GLOBAL`, cờ pilot rev 6 không đổi |
 | V42 | Chặn số ngay tại tổng đài (Local + `[ra-nha-mang]`) | 03/12 12:12 | W-0614 `589f870e`+`b959371a` (verifier, 1 lỗi trung bình đã sửa); .64 release `8060f491` (03/12 07:5x); .99 `1dc4314e` (03/12 12:12). Cuộc gọi đầu qua Local sẽ là V57 |
 | V48c | Đẩy sóng 2 (W-0612…W-0615) lên GitLab + GitHub | 02/12 15:19 | GitLab = GitHub = `80cdb974`; W-0612…W-0614 lên remote ngoài phiên m8, `80cdb974` (W-0615 busybox r32, phát sinh khi quét) phiên m8 push; quét trước push PASS, gitleaks 0 |

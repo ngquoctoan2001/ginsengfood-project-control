@@ -1,6 +1,6 @@
 # W-0556 — Claim kiểm lại khung giờ luật, mốc phiên và trần cuộc/số/ngày (job chế độ luật) — L-04b của M8-WP08A
 
-Trạng thái: ĐANG LÀM (coder giao 21/11) · Rủi ro: R3 (đường claim, mọi cuộc gọi đi qua đây) · Chế độ: A
+Trạng thái: CHỜ NGHIỆM THU (đã nộp bằng chứng) (coder giao 21/11) · Rủi ro: R3 (đường claim, mọi cuộc gọi đi qua đây) · Chế độ: A
 Hạng mục nâng: Gọi xác nhận · Sheet: chưa tạo · Ước lượng: 4–7 giờ
 Chỗ làm: bản sao `C:\Projects\_wt\m8\W-0556-claim-kiem-lai` (archive `b37a0ade`, commit `goc` `2ae6e7b`) · Base SHA: `b37a0ade`
 Quyết định: D-m8-148 (Toàn: "sửa luôn chứ chấp nhận gì") trên D-m8-143…147 · Thiết kế: [luat-goi-thiet-ke.md](luat-goi-thiet-ke.md) §1–§2, §6 · Theo dõi chung: `modules/lead/wp/theo-doi-luat-goi.md` (hàng L-04b)

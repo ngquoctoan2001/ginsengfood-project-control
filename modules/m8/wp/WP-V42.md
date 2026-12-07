@@ -1,6 +1,6 @@
 # WP-V42 — Chặn số ngay tại tổng đài: M8 quay qua kênh nội bộ, dialplan chỉ cho di động trong nước
 
-Trạng thái: ĐANG LÀM · Mức: Nguy hiểm (quay số thật, chặn gian lận cước) · Mốc: sóng 2 · m8.165 = A (m8 chọn đề xuất theo lệ tự làm 02/12)
+Trạng thái: CHỜ NGHIỆM THU (W-0614 đã nộp bằng chứng) · Mức: Nguy hiểm (quay số thật, chặn gian lận cước) · Mốc: sóng 2 · m8.165 = A (02/12)
 Hạng mục nâng: Tổng đài MobiFone — điều kiện trước gọi khách thật (V42, V38) · Sheet: M8-072 · W-ID: W-0614
 Chỗ làm: checkout chính `C:\Projects\ginsengfood-ivr`, `main` · Base SHA: `b3d86a7f` · Khoá tệp: `src/Ivr.Infrastructure/Telephony/AsteriskAriSimGateway.cs`, `src/Ivr.Infrastructure/Telephony/SipTrunk*`, `tests/Ivr.UnitTests/Telephony`, `tests/Ivr.IntegrationTests/Telephony`, `deploy/telephony-vm/config/extensions.conf`, `deploy/telephony-vm/tests`, `deploy/telephony-vm/vm_deploy.py`, `deploy/release-candidate/components.lock.json`, `docs/evidence/W-0614` + `@bo-kiem-du`
 
@@ -17,6 +17,7 @@ Chỗ làm: checkout chính `C:\Projects\ginsengfood-ivr`, `main` · Base SHA: `
 
 ## Diễn biến
 - 02/12 giao coder.
+- 03/12 · Sổ V42 ghi .64 release `8060f491`, lớp Local đã lên .99 từ `1dc4314e`. Ca thử đầu qua cấu hình này còn V57.
 
 ## Bước kế tiếp chính xác
-Coder báo → phiên chính đọc diff, commit W-0614; áp .64 cần Toàn gõ sudo; verifier cổng trước gọi khách thật.
+Chạy V57 trên cặp đã chốt, lấy bằng chứng kết quả phím, tương quan cuộc gọi và đối soát với M3. [Việc còn lại](../VIEC_CON_LAI.md).

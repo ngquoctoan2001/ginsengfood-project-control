@@ -1,6 +1,6 @@
 # W-0577 — Ma trận hành vi API từ 61 lên 87 thao tác: `IT-API-MATRIX-38` chứng minh 26 tuyến giọng/nghe thử/kho cụm/trần chạy thật
 
-Trạng thái: ĐANG LÀM (26/11) · Mức: Thường (harness test + kịch bản kiểm; không đổi mã sản phẩm) · KE_HOACH G-12 phần còn lại
+Trạng thái: CHỜ NGHIỆM THU (đã nộp bằng chứng) (26/11) · Mức: Thường (harness test + kịch bản kiểm; không đổi mã sản phẩm) · KE_HOACH G-12 phần còn lại
 Khoá tệp: agent tự khai `m8/W-0577` · Base: HEAD `8da39af2`
 
 ## Brief

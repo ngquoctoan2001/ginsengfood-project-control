@@ -1,6 +1,6 @@
 # W-0564 — Hợp đồng draft.50 (giọng, nghe thử, kho cụm, trần cuộc/ngày) + "nối 0" các tệp nóng (KE_HOACH G-02)
 
-Trạng thái: ĐANG LÀM (25/11 22:2x) · Mức: Thường (chỉ thêm hợp đồng + khung chưa chạy: handler tạm 501, chưa có hành vi) · Mốc: 26/11 sáng
+Trạng thái: CHỜ NGHIỆM THU (đã nộp bằng chứng) (25/11 22:2x) · Mức: Thường (chỉ thêm hợp đồng + khung chưa chạy: handler tạm 501, chưa có hành vi) · Mốc: 26/11 sáng
 Hạng mục nâng: Nối với M3 · Sheet: (cấp khi xong) · Ước lượng: 4 giờ
 Chỗ làm: checkout chính `C:\Projects\ginsengfood-ivr` `main` · Base SHA: `f375bfaf` (+ thay đổi dở của W-0563 trong `deploy/m8/**`, `closed-profile.example.json`, `InternalAdminApiService.cs`) · Khoá tệp: agent tự khai `m8/W-0564`
 

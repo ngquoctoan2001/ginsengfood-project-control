@@ -1,6 +1,6 @@
 # WP-HS — Gói bằng chứng nghiệm thu (--extended) trên commit cuối sóng 1
 
-Trạng thái: V52 ĐỎ trên `9138ebf6`, đã chạy hết phạm vi (gói cũ `9301dbb5` đã đạt) · Mức: Thường · Mốc: sóng 1 (07/12)
+Trạng thái: V52 ĐẠT, V39 đã chấm trên `713c6cc7` · Mức: Thường · Mốc: sóng 1 (07/12)
 Hạng mục nâng: Hồ sơ phát hành 30 → 50; Phần mềm lõi 75 → 90 (cùng V13, Toàn ký) · Sheet: M8-069 · Ước lượng: 2 giờ máy + Toàn đọc
 Chỗ làm: phiên chính, không coder. Bộ chụp clone **commit** HEAD vào volume `m8goi0112` (không lấy tệp đang sửa) · Khoá: `@bo-kiem-du` (sau WP-GV) · Kiểm: (SHA cuối sóng)
 
@@ -20,6 +20,14 @@ Chỗ làm: phiên chính, không coder. Bộ chụp clone **commit** HEAD vào 
 - 07/12 12:26 · Cổng mở rộng chạy riêng **8/8 đạt** (`extended-separate.log`). Chạy lại riêng ca `UT-REGION-PIN-07` trên cùng SHA **1/1 đạt** (`recheck-voice-turn-restored.log`), giữ số 8 đỏ của lượt đầy đủ. Collector từ chối gói nghiệm thu nên không có bản chấm V39 mới. M8-069 tiếp tục Đang làm.
 - 07/12 · W-0620 ghép thành commit local `71c240e7`: sửa 8 test đỏ, bổ sung thông báo tiếng Việt, đối chiếu và cập nhật hai ghim nguồn đang dùng, sinh lại bảng truy vết. Kiểm riêng 4 cổng đạt, hai mẫu duyệt tiếp tục ở `VALID_NOT_READY`. Chạy test lọc rồi thu bộ đầy đủ `--extended` trên đúng SHA mới.
 - 07/12 12:43 · Kiểm lọc trên `71c240e7`: unit 54/54, integration 50/50, 0 bỏ qua. Bắt đầu bộ đầy đủ Linux và `--extended`, thư mục `C:/Projects/_wt/_luu/m8-goi-0112/goi-ext-71c240e7/`.
+- 07/12 14:13 · Bộ .NET đầy đủ trên `71c240e7` đạt **5.289/5.289**, 0 bỏ qua. Unit 3.364, integration 1.851, contract 52, media 14, chaos 8. Collector chuyển sang hai lượt cổng kiểm.
+- 07/12 14:30 · `ACCEPTANCE_EVIDENCE_COLLECTED` trên `71c240e7`, cổng thường 52/52, mở rộng 8/8. V39 lần này **2 ĐẠT, 239 XEM, 3 KHÔNG ĐẠT, 0 CHƯA KIỂM**. W-0617/W-0619 thiếu gói luật. W-0620 thiếu dẫn tên bốn cổng trong README dù các kết quả đều đạt.
+- 07/12 14:32 · Bổ sung dẫn chiếu W-0620 trong README theo commit `bc8168ea`. Kiểm khai báo 9 mã test và 4 cổng đều nhận. Bắt đầu chụp bộ đầy đủ mới để V39 dùng bằng chứng đúng SHA, không gán gói `71c240e7` cho commit mới.
+- 07/12 15:31 · `bc8168ea` có **5.289/5.289** test đạt, cổng thường 51/52. Quét PII Linux khớp nhầm hai câu ở README W-0620 (dòng 21–22) vì chữ dùng để mô tả luồng kỹ thuật. Collector dừng ở cổng thường.
+- 07/12 15:32 · Chỉnh hai câu trong README ở `713c6cc7`, kiểm lại tệp bằng chính scanner Linux đạt. Bản này chỉ đổi README so với `71c240e7`. Chạy toàn bộ cổng thường trước, sau đó mới vào collector đầy đủ trên `713c6cc7`.
+- 07/12 15:36 · Cổng thường chạy trước test đạt 52/52 trên `713c6cc7`, gồm `scan-pii.sh`. Collector bắt đầu bộ đầy đủ sau cổng này.
+- 07/12 17:07 · `ACCEPTANCE_EVIDENCE_COLLECTED` trên `713c6cc7102dac774b38001e365c54ef2466b820`: unit 3.364, integration 1.851, contract 52, media 14, chaos 8, tổng **5.289/5.289**, 0 bỏ qua. Cổng thường **52/52**, mở rộng **8/8**. Bằng chứng `C:/Projects/_wt/_luu/m8-goi-0112/goi-ext-713c6cc7/acceptance-run.json`.
+- 07/12 17:07 · Chấm [V39](V39-danh-sach-nghiem-thu.md) bằng gói đúng SHA: **2 ĐẠT, 240 XEM, 2 KHÔNG ĐẠT, 0 CHƯA KIỂM**. W-0620 qua phần bằng chứng và test, ở XEM để Toàn đọc. W-0617/W-0619 thiếu gói chứng cứ của hồ sơ luật. V39 chưa chuyển dòng nào sang ACCEPTED.
 
 ## Phân loại 8 ca đỏ trên 9138ebf6
 
@@ -33,7 +41,7 @@ Chỗ làm: phiên chính, không coder. Bộ chụp clone **commit** HEAD vào 
 | 1 | Kiểm cấu hình | `CallRuleAdminVerifierTests.cs:531` mong khung rộng qua kiểm, bộ xác thực trả `WORST_PATH_EXCEEDS_HORIZON` khi cuộc đầu có thể bị đẩy 480 phút qua giờ cấm. |
 
 ## Bước kế tiếp chính xác
-Sửa các ca đỏ và đối chiếu các tệp ghim theo phạm vi được giao. Chạy lại bộ đầy đủ rồi chấm V39 và W-0606/0609/0610/0611 trên SHA mới có gói được collector chấp nhận.
+V41 Toàn đọc V39 và quyết nhận các mục. W-0617/W-0619 còn thiếu gói chứng cứ của hồ sơ luật.
 
 ## Còn lại / CẦN QUYẾT
-- Toàn đọc 2 dòng ĐẠT rồi 221 dòng XEM (V39). m8.170: sửa `gate-status.mjs` cho nấc 1.
+- Toàn đọc 2 dòng ĐẠT rồi 240 dòng XEM (V39). m8.170 còn mở.

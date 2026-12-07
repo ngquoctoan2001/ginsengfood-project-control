@@ -3,10 +3,11 @@
 ## Repo
 
 - `C:\Projects\ginsengfood-ivr`, **chỉ nhánh `main`**; `git push origin main` đẩy cùng lúc GitLab và GitHub (push chỉ khi Lead bảo).
+- GitLab công ty `.66` đã nhận bản sao nguồn M8 theo D-lead-076/077. Theo dõi bước chuyển repo, CI/registry và kết nối deploy trong [sổ lead](../lead/TRANG_THAI.md).
 - Dịch vụ .NET 10 độc lập (SDK 10.0.201): `src/Ivr.{Api,Worker,Infrastructure,Domain,Contracts,MediaReceiver}`; test
   `tests/{Unit,Integration,Contract,MediaReceiver}` + `tests/chaos`. Không có màn hình vận hành — M3 làm màn hình.
 - Tổng đài: Asterisk trên máy `.64` (`deploy/telephony-s5`, `telephony-vm`) nối trunk SIP MobiFone; ứng dụng M8 chạy trên `192.168.1.99` (D-lead-035–038, [bảng máy](../../chung/MAY_CHU.md)). Khi chưa có máy thử, kiểm M3 ↔ M8 trên .99 (D-lead-065).
-- Hợp đồng hiện hành với M3: `specs/api/openapi/ivr-order-confirmation.v1.yaml` draft.47 (`main` `680508c7`, 16/11; .99 còn chạy draft.45 tới khi `deploy_m8_99`) + `order-core-ivr-callback.target-v1.yaml` + IR-06/07/08. M8 **không** dùng `ginsengfood-contracts`; baseline draft.44 ghim hash vẫn giữ nguyên.
+- Hợp đồng M8 hiện hành là OpenAPI draft.52, trạng thái `TARGET_CONTRACT_V1=DRAFT`, M3 chưa ký. Đọc `docs/api-changelog.md`, OpenAPI và `order-core-ivr-callback.target-v1.yaml` trong repo IVR. SHA M8 được ghi nhận trên .99 `9138ebf6` chứa draft.52. Ghim và trạng thái sử dụng của M3 kiểm riêng ở m34; các baseline lịch sử tra theo hash của chúng.
 - Nhánh chú Dũng (`github/chudung/m8-*`, D-lead-051): rà, sửa cho xanh, gộp `main` (tua nhanh + một commit W của Toàn ở đầu để cổng `tts-provenance` thấy tác giả HEAD có trong `m8-builders.json`), giữ luật chú.
 - Lead đang tự xử lý M3 → M8 ở phiên m34; phiên m8 chỉ đọc để biết, không chủ động soạn/gửi gói hợp đồng hoặc theo việc phía M3 (D-m8-008).
 - D-m8-012: lấy JSON tỉnh/thành phố và phường/xã từ repo M3 chỉ đọc, ghim nguồn mới tại M8 và giữ namespace mã nội bộ M3 (không ghép mã hành chính trùng số); không sửa tích hợp M3 hoặc dùng nguồn mới để tự xác nhận audio L26 cũ.
@@ -19,7 +20,7 @@
 - **Chỉ `main`.** Cấm mọi lệnh tạo nhánh và **mọi dạng `git worktree add`**. Git hook `.githooks/reference-transaction`, `pre-push`
   vẫn chạy; `.claude/settings.json` và hook `no-new-branch.sh` của repo **không** chạy khi phiên mở ở Project Control → tự giữ luật.
   Không tắt hook.
-- GitNexus bắt buộc: `impact` trước khi sửa symbol, `detect_changes` trước mỗi commit.
+- Graphify theo D-lead-068 và CLAUDE.md §8. Hỏi đồ thị trước khi khảo sát mã, kiểm lại ở source và test, dùng `graphify affected` trước khi sửa symbol dùng chung.
 - Tracker: phiên chính chạy `node tools/task-tracker/sheet-sync.mjs log --id M8-NNN …` sau mỗi lệnh có chạm repo (subagent không chạy).
   Mã việc nội bộ `W-NNNN` (số tiếp theo ở `docs/release/work-register.md` §2) — chỉ phiên chính cấp số.
 - **Không chạy script máy thật** (`s5v4_host.py`, `run_lab.py`), không chạm trunk, `REAL_CUSTOMER_CALL_ALLOWED` luôn `NO`.
@@ -37,7 +38,7 @@
 
 ## Chạy song song: sửa thẳng trong checkout `main` (D-lead-063)
 
-- ivr chỉ có `main` (hook cấm nhánh và `git worktree add`): phiên và agent của m8 sửa thẳng trong `C:\Projects\ginsengfood-ivr`, khai khoá `tools/khoa_tep.py`, phiên chính commit theo đường dẫn vào `main` tuần tự (`CACH_LAM.md` §3); chạy `detect_changes` + test trước khi commit. Không còn bản sao `git archive`.
+- IVR chỉ có `main`. Phiên và agent sửa trên checkout chính `C:\Projects\ginsengfood-ivr`, khai khóa bằng `tools/khoa_tep.py`. Phiên chính kiểm diff/test, cập nhật Graphify sau khi sửa mã và commit theo đường dẫn từng gói (`CACH_LAM.md` §3).
 - **Bước gitleaks khi ghép (D-m8-037):** sau commit local, trước push: clone `main` trong container `dotnet/sdk:10.0.201`, chạy
   `gitleaks-linux git --config .gitleaks.toml --redact --log-opts="<cha>..HEAD"` và `--log-opts=HEAD` (như CI) — cả hai 0 mới được trình push.
   Nhị phân đã kiểm checksum 8.30.0: `C:\Projects\_wt\m8\ci-sec-job\_log\gitleaks-linux`; script mẫu `C:\Projects\_wt\m8\prep-w0501\gl\run.sh` (hai thư mục công cụ này GIỮ NGUYÊN, không phải bản sao, `tools/don_wt.py` không xoá).
@@ -57,7 +58,7 @@
   `values.yaml`, `appsettings*`, `docker-compose.sandbox.yml`.
 - **Tệp ghim hash — không sửa:** OpenAPI draft.44, ZIP r1/r2, IR-06 (ghim ở 9 chỗ), `ProviderPorts.cs`, bằng chứng bản ứng viên đã niêm
   phong, thiết lập LF trong `.gitattributes`.
-- Chỉ mục GitNexus dùng chung: subagent chỉ đọc (`impact`, `context`), không `analyze`.
+- Đồ thị Graphify dùng chung. Subagent truy vấn đồ thị, phiên chính chạy `graphify update .` sau khi ghép lô.
 
 ## Cách làm (D-m8-078, 11/11)
 

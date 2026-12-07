@@ -1,6 +1,6 @@
 # W-0587 — Tỉnh thuộc vùng: kho, kiểm sẵn sàng, làm nóng, áp dụng lô, API quản trị (gộp W-0587 + W-0588; G-13, gói 2)
 
-Trạng thái: ĐANG LÀM (26/11, D-m8-162, m8.152–154 mặc định A) · Mức: Nguy hiểm (đổi vùng của tỉnh = đổi giọng và cách đọc số khách nghe) · KE_HOACH G-13.2/G-13.3
+Trạng thái: CHỜ NGHIỆM THU (đã nộp bằng chứng) (26/11, D-m8-162, m8.152–154 mặc định A) · Mức: Nguy hiểm (đổi vùng của tỉnh = đổi giọng và cách đọc số khách nghe) · KE_HOACH G-13.2/G-13.3
 Khoá tệp: agent tự khai `m8/W-0587` · Thiết kế: [tinh-vung-thiet-ke.md](tinh-vung-thiet-ke.md) §C, §D, §E, §F (gói W-0587 và W-0588 gộp: kiểm sẵn sàng là cổng của áp dụng lô nên không tách) · Đã có (commit `3cc84574`, W-0586): bảng `ivr_region_provinces`/`ivr_region_table_state`, `IProvinceRegionSource`, `IProvinceRegionLookup`, `RegionalVoiceMap.ResolveRegion`, `ProvinceUnits`, cờ `RegionSource`.
 
 ## Brief

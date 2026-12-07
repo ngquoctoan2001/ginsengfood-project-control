@@ -1,6 +1,6 @@
 # Trạng thái — m8
 
-Mốc: **07/12/2026 12:43** (đồng hồ máy) · V52 đã sửa tại ivr `main` local **`71c240e7`** (W-0620), đang kiểm bộ đầy đủ; GitLab/GitHub ở mốc đầu phiên `9138ebf6`. Lịch sử: `nhat-ky/`. Việc còn lại: [VIEC_CON_LAI.md](VIEC_CON_LAI.md).
+Mốc: **07/12/2026 17:07** (đồng hồ máy) · V52 xanh, V39 chấm trên IVR `main` local **`713c6cc7`**. Sửa mã tại `71c240e7` (W-0620), bổ sung dẫn chiếu bằng chứng tới `713c6cc7`. Lần đối chiếu 14:30 thấy GitLab/GitHub ở `71c240e7`. Lịch sử: `nhat-ky/`. Việc còn lại: [VIEC_CON_LAI.md](VIEC_CON_LAI.md).
 
 ## Đổi từ mốc 05/12 15:10
 - `114339cc` (sửa 3 trích dẫn dòng, phiên m8) và `9138ebf6` (giờ cấm gọi 22:30–08:00, Codex của Toàn, Sheet M8-073) đã lên remote ngoài phiên m8.
@@ -23,7 +23,7 @@ Mốc: **07/12/2026 12:43** (đồng hồ máy) · V52 đã sửa tại ivr `mai
 - Bộ đủ Linux xanh lần cuối `9301dbb5` (02/12): unit 3.286, tích hợp 1.831, chaos 8, contract 52, media 14; gate 52/52.
 - `9138ebf6`: pipeline triển khai `3157884210` xanh theo nhật ký M8-073; 10/10 ca giờ gọi từ ảnh .99, 53/53 PostgreSQL và 217/217 ARI giả lập trước deploy.
 - V52 trên `9138ebf6`: **ĐỎ**, bộ .NET 5.281 đạt, 8 hỏng, 0 bỏ qua. Cổng thường 48/52, mở rộng 8/8 trong hai lượt riêng. Ca giọng đọc đồng thời chạy lại riêng đạt 1/1. Collector giữ 5 TRX và dừng trước bước chấm V39. [WP-HS](wp/WP-HS.md).
-- `71c240e7`: 54/54 unit và 50/50 integration lọc, 4 cổng kiểm riêng đạt. Chờ bộ đầy đủ mới để chấm V39. [WP-HS](wp/WP-HS.md).
+- `713c6cc7`: bộ đầy đủ đạt **5.289/5.289**, cổng thường **52/52**, mở rộng **8/8**. V39 chấm **2 ĐẠT, 240 XEM, 2 KHÔNG ĐẠT, 0 CHƯA KIỂM**. W-0620 ở XEM; W-0617/W-0619 thiếu hồ sơ bằng chứng luật. [WP-HS](wp/WP-HS.md) · [V39](wp/V39-danh-sach-nghiem-thu.md).
 - **CHƯA CHẠY:** đơn thử thật sau `9138ebf6`; gọi lại bấm 1 khi M3 có tồn thật (V57); E01–E10 cặp bản mới (V13); cuộc thật qua `ra-nha-mang`; đối soát CDR (V53); diễn tập khôi phục + tắt khẩn (V26); đo tải qua nhà mạng; Viettel/VinaPhone thật.
 
 ## Chặn
@@ -38,7 +38,7 @@ Mốc: **07/12/2026 12:43** (đồng hồ máy) · V52 đã sửa tại ivr `mai
 
 ## Quyết định đang hiệu lực
 - D-m8-181, D-m8-183, D-m8-184, D-m8-185 (phím/khung giờ), D-m8-186 (Toàn + Phúc duyệt), D-m8-187 (trần ngày); D-lead-060, 063, 064, 065, 066, 068, 069, 071, 074.
-- Số W: `NEXT_WORK_ID` theo `docs/release/work-register.md` §2 (W-0619 là số cuối có trong git).
+- Số W: `NEXT_WORK_ID` theo `docs/release/work-register.md` §2 (W-0620 là số cuối có trong Git).
 
 ## Nợ và sổ
 - Nợ nhẹ ở [cong-nguy-hiem.md](cong-nguy-hiem.md). Hộp thư đã gửi: [lead-2026-12-01-m8-ngoai-le-nhieu-container.md](../../hop-thu/lead-2026-12-01-m8-ngoai-le-nhieu-container.md). Không có `hop-thu/m8-*` mới.

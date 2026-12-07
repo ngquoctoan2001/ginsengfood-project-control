@@ -15,7 +15,7 @@
 | Giờ Vàng 5.000 đơn | 10 | 50 | W-0609 chạy mô phỏng `cd907fac`, 36 kênh, 2 CPS: 5.000/5.000, 0 giữ/lỗi, callback khớp, 77:46,5 với một worker. Bài dùng trần lab 20.000 lượt, thực tế 5.350 lượt và 102.029 giây nghe. W-0608 đã qua verifier V51. | V37/M8-WP08: đo đúng phạm vi được nhà mạng cấp và khung giờ áp dụng. Với trần hiện hành 1.000 lượt/ngày, nghiệm thu 5.000 đơn có gọi trong một ngày chưa khả thi; Toàn chốt quy mô pilot hoặc điều kiện đo mục tiêu |
 | Cài lên .99 và .64 | 10 | 75 | V50 đưa `LOP_PHU` vào lệnh deploy, V63 lên `79210b26` đạt 5/5, `9138ebf6` qua kiểm nhanh .99. V12 từng lùi trong 84 giây. | V54 lùi trên cặp mới giữ lớp giờ bấm; V56 phiên lead chốt ngoại lệ nhiều container |
 | Sao lưu và khôi phục | 5 | 75 | Sao lưu đêm trên .99. W-0606 `4e5f1ab1` sửa báo sai khác schema; khôi phục DB cô lập 03/12 đạt 11,8 giây. | V26 Toàn duyệt RPO/RTO, xác nhận bản sao lưu và diễn tập mất máy gồm DB, CA và media; V36 chốt sao lưu ngoài máy |
-| Hồ sơ phát hành | 5 | 30 | `docs/release/readiness-board.md:24–56` tại `9138ebf6`: nấc 0, 310/603 ACCEPTED, 242 EVIDENCE_SUBMITTED, 11 cổng BLOCKED_EXTERNAL. V39 trên `9301dbb5`: 2 ĐẠT, 229 XEM và 3 thiếu giấy ở SHA đó; các giấy đã được bổ sung sau. | V52 chấm lại trên SHA hiện hành; V41 Toàn đọc/chấp nhận bằng chứng; m8.170 quyết thay bộ sinh khi đủ điều kiện nấc 1 |
+| Hồ sơ phát hành | 5 | 30 | Bảng release ở nấc 0. V39 trên `713c6cc7`: 46/54 việc kế hoạch đã xong, 2 ĐẠT, 240 XEM, 2 KHÔNG ĐẠT (W-0617/W-0619 thiếu gói luật) và 0 CHƯA KIỂM. | V41 Toàn đọc/chấp nhận bằng chứng; bổ sung hai hồ sơ luật; m8.170 quyết thay bộ sinh khi đủ điều kiện nấc 1 |
 | **Tổng** | **100** | **70,25** | (85×75 + 10×50 + 5×30)/100 | |
 
 Nguồn ca chạy và kiểm: [sổ V](VIEC_CON_LAI.md), [đối chiếu release 04/12](ra-soat/2026-12-04-m8-doi-chieu-quyet-dinh-release.md), [WP-HS](wp/WP-HS.md), [M8-WP08](wp/M8-WP08.md). Kết quả CI, kiểm lọc và triển khai lấy theo mục M8-073 tại `C:/Projects/ginsengfood-ivr/docs/weekly-tracking/nguyen-quoc-toan.md:2271–2299`. Chi tiết bài 5.000 đơn tại `docs/reports/2026-12-ket-qua-5000-don-ban-hien-hanh.md:17–23` của repo IVR.
@@ -32,7 +32,7 @@ Nguồn ca chạy và kiểm: [sổ V](VIEC_CON_LAI.md), [đối chiếu release
 | G4 Dữ liệu | CHƯA | Khôi phục cô lập đã đạt. V26/V36 còn duyệt RPO/RTO, thử mất máy và chứng minh có bản sao ngoài .99. |
 | G5 Triển khai | CHƯA | Bản thử đã chạy; V54 diễn tập mở theo danh sách và lùi về pilot giữ giờ bấm, V56 chốt ngoại lệ với repo deploy. |
 | G6 Vận hành | CHƯA | Có runbook; còn V26 tắt khẩn trên bản mới, V53 CDR, V27 cảnh báo đến Phúc có nhận và xử lý; Toàn trực. |
-| G7 Kiểm thử | CHƯA | Gói xanh gần nhất `9301dbb5`: 5.191 test, gate 52/52, mở rộng 8/8. V52 trên `9138ebf6`: 5.281 đạt, 8 hỏng, 0 bỏ qua; hai lượt riêng cổng thường 48/52, mở rộng 8/8. Chưa có gói bằng chứng chấp nhận cho SHA mới. Phiếu trên cặp mới và thử tải qua nhà mạng còn mở. |
+| G7 Kiểm thử | CHƯA | V52 trên `713c6cc7`: 5.289/5.289 test, cổng thường 52/52, mở rộng 8/8. V39 đã chấm đúng SHA. Phiếu nghiệm thu cặp M3–M8 và thử tải qua nhà mạng còn mở. |
 | G8 Ngoài code | CHƯA | V60/V62 hồ sơ luật, X-01 MobiFone, X-02 định danh, X-03 quyền VieNeu, PIA và DF-03, phiếu mở khách thật của Toàn và Phúc. |
 
 ## Gói việc
@@ -41,7 +41,7 @@ Các mốc dưới đây dùng cho lập kế hoạch. Trạng thái lịch sử
 
 | WP / mã việc | Tiêu chí đạt | Phạm vi dự kiến ghi và tệp dùng chung | Mức, phụ thuộc và mốc | Ước lượng, trạng thái |
 |---|---|---|---|---|
-| WP-HS · V52, V41 | Bộ Linux và `--extended` trên đúng SHA, lưu số đạt/hỏng/bỏ qua, chấm lại ba hồ sơ thiếu giấy và W-0611, chuyển Toàn đọc V39 | Artifact lưu cục bộ, `wp/V39-danh-sach-nghiem-thu.md`; checkout chỉ đọc, một lượt dùng Docker | Thường; m8.173, chạy lúc runner/máy rảnh | V52 đỏ 8 test và 4 cổng thường. Mở rộng 8/8. Giữ V39 theo gói 02/12. [WP-HS](wp/WP-HS.md) |
+| WP-HS · V52, V41 | Bộ Linux và `--extended` trên đúng SHA, lưu số đạt/hỏng/bỏ qua, chấm hồ sơ và chuyển Toàn đọc V39 | Artifact lưu cục bộ, `wp/V39-danh-sach-nghiem-thu.md`; checkout chỉ đọc, một lượt dùng Docker | Thường; m8.173, chạy lúc runner/máy rảnh | V52 đạt; V39 chấm 2 ĐẠT, 240 XEM, 2 KHÔNG ĐẠT, 0 CHƯA KIỂM. V41 chờ Toàn đọc. [WP-HS](wp/WP-HS.md) |
 | V60/V62 · luật nghiệp vụ | Bản thảo ghi giờ cấm, mốc cuộc đầu, hết hạn và đề xuất 09:00–09:15 dành riêng cho lượt gọi lại. Tách và mô phỏng hai loại lượt trước khi Phúc duyệt cấu hình, Toàn áp dụng và đọc lại ACTIVE | `docs/quy-tac/goi-xac-nhan-don.md`, bằng chứng mô phỏng; cấu hình luật trên .99 sau duyệt | 24/7 bản 3 có thể xét riêng trong V61; Giờ Vàng chờ kiểm bản dự kiến | Bản thảo đã lưu nội bộ, M8-074. [Phiếu V62](wp/V62-luat-goi-gio-vang.md) |
 | WP-BM · V55 | Đọc hạn mới của hai chứng thư lá và kiểm ARI mTLS, có đường lùi; khép 32 tuyến quyền và quét ảnh phụ | cấu hình ARI .64/.99 và biên bản kết quả không có bí mật | Nguy hiểm khi thực hiện; Toàn chốt giờ và quyền ký hai CA, m8.126/m8.172; chuẩn bị 08/12, giữ mốc khoảng 14/12 | Chuẩn bị xong M8-075; chưa thay. [Phiếu V55](wp/V55-chuan-bi-chung-thu-ari.md) |
 | WP-SL · V26/V36 | Khôi phục từ nguồn sao lưu mới, kiểm schema và RTO, ghi RPO/RTO; thử tắt khẩn và xác nhận phạm vi khôi phục mất máy | `deploy/backup/dien-tap/`, hồ sơ diễn tập; dùng .99 theo buổi của Toàn | Thường cho DB cô lập, diễn tập máy theo phạm vi duyệt; gộp buổi V55 nếu đủ thời gian | 2–3 giờ, khôi phục cô lập đạt; phần mất máy chờ kho ngoài |
@@ -53,7 +53,7 @@ Các mốc dưới đây dùng cho lập kế hoạch. Trạng thái lịch sử
 
 ## Hai sóng và đường găng
 
-- **Sóng 1, Toàn duyệt thực hiện 07/12.** V62 đã soạn nội bộ. V52 chạy đủ phạm vi trên `9138ebf6`, kết quả đỏ, cần sửa trước khi chấm lại. V55 chuẩn bị cho 08/12, chưa thực hiện bước thay; Toàn xác nhận giờ và quyền ký trước buổi máy.
+- **Sóng 1, Toàn duyệt thực hiện 07/12.** V62 đã soạn nội bộ. V52 đã sửa, chạy đủ và chấm V39 trên `713c6cc7`. V55 chuẩn bị cho 08/12, chưa thực hiện bước thay; Toàn xác nhận giờ và quyền ký trước buổi máy.
 - **Sóng 2, sau khi Phúc báo G-003/G-006 và đọc lại .99.** Phúc duyệt V61, Toàn áp dụng theo thứ tự phiên bản đã chốt; luật Giờ Vàng cập nhật theo V62 chỉ áp dụng sau duyệt và mô phỏng. Ghim cặp M3–M8 và tồn của SKU thử → V57 → V13/V59 và ký phiếu. Mốc 08/12 của M3 có rủi ro trễ vì Phúc đề xuất lên bản 09/12 và kiểm giữ hàng 10/12; chờ Phúc xác nhận.
 - **Từ thử nội bộ đến mở cho khách.** Chốt V52/V13 và V55 trước bước nghiệm thu bản ứng viên. V54 xác minh mở lô và quay lui, cùng V27 về cảnh báo/vận hành và V56 về hợp đồng deploy. Song song, Toàn và các bên gỡ X-01, X-03, PIA/DF-03 và hồ sơ luật; X-02/WP06-05–07 thêm cho phạm vi ngoài mạng. Toàn và Phúc ký theo D-m8-186 trước quyết định V38.
 - **Mốc A–D cũ.** Các hạn 07–15/11 và 30/11 đã qua. Bản tối thiểu khi đó chỉ có các phần thử .99 (tích hợp quản trị và các ca hạn chế), chưa bàn giao vận hành. Bản tối thiểu hiện đã gọi được số thử nội mạng theo danh sách và trả kết quả về M3 ở lượt 01/12; trên cặp 07/12 mới có kiểm nhanh. Chưa có ngày mở khách thật hoặc đo tải qua nhà mạng. [Nhật ký 15/11](nhat-ky/2026-11-15.md) · [Checklist go-live](wp/checklist-go-live.md).

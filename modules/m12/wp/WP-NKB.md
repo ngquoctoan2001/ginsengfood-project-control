@@ -56,6 +56,8 @@ Ví dụ dữ liệu lab. Mỗi thùng 10 hộp, hiện có 7 hộp lẻ và m�
 | Giữ hộp từ tồn thực nghiệm | Hộp lẻ đủ, chỉ có thùng, thùng+hộp, nhiều lô/vị trí, kho và hạn dùng đúng. Kiểm lại lượng hộp ở cả availability, sổ kho và lô giữ. TPCN dùng đúng chủ thể lô nhập ngoài. |
 | Chặn và chịu lỗi | C9 bằng 0, sai kho/UOM, khóa bán/thu hồi, hết hạn lô, lô không hợp lệ. Song song tranh thùng cuối, gọi lặp sau timeout, lỗi sau khi lập bút toán và trước commit. Chứng minh không lặp sổ, không âm và không lệch lượng. |
 | Vòng đời kho | Sau giữ thành công, nhả khi hủy trước chốt. Thủ kho chốt rồi xuất với đúng số lượng từng lô. Hủy sau chốt dùng yêu cầu xử lý cho kho, xuất rồi đi theo quy trình trả hàng khi có. |
+
+**Nhóm «Huỷ cần nhả» trong giai đoạn test (D-m12-193).** Nguyễn Quốc Toàn phụ trách M12, Trương Công Phúc phụ trách M3. Chị Lan chưa tham gia. Phúc chuyển Toàn mã đơn M3 và mã phiếu giữ M12 nếu có. Hai bên rà lúc 08:00, 12:00 và 16:30 (giờ Việt Nam) vào ngày có test. Với đơn thử đã huỷ, Toàn nhả phiếu đã xác nhận và chưa xuất trên M12, ghi lý do rồi báo lại Phúc. Phiếu đã xuất đi theo quy trình trả hàng. [Quyết định](../QUYET_DINH.md) · [SOP kho](<C:/Projects/ginsengfood-ops-core/docs/runbooks/release/25-11-sop-kho-giu-hang-m3.md:104>)
 | Trần bảy ngày | Giữ/gia hạn qua 48 giờ, hết 26 giờ thông thường, chạm đúng bảy ngày, worker lặp hoặc timeout. Dùng đồng hồ kiểm thử, thử nhiều allocation cùng một dòng và chỉ một dòng mất giữ trong đơn nhiều dòng. |
 | Hai chiều và môi trường | Chạy các ca 24/7, Giờ Vàng, COD theo tuyến đã duyệt, hủy/quá hạn và thanh toán sandbox trên đúng cặp SHA. M12 cung cấp tồn đọc 23 SKU. Phúc chứng minh trang/giỏ/checkout phản ánh đúng và gọi giữ thật từ backend M3. |
 

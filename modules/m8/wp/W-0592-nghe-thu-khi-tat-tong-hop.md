@@ -1,6 +1,6 @@
 # W-0592 — Nghe thử bản co giãn của cụm đã có khi tổng hợp đang TẮT (nợ N-13 của W-0583)
 
-Trạng thái: ĐANG LÀM (26/11, song song W-0590/W-0591) · Mức: Nguy hiểm (nghe thử không bao giờ được phát cho khách; đụng cờ tổng hợp) · KE_HOACH G-11b (nợ N-13)
+Trạng thái: CHỜ NGHIỆM THU (đã nộp bằng chứng) (26/11, song song W-0590/W-0591) · Mức: Nguy hiểm (nghe thử không bao giờ được phát cho khách; đụng cờ tổng hợp) · KE_HOACH G-11b (nợ N-13)
 Khoá tệp: agent tự khai `m8/W-0592` · Nền: W-0568 (nghe thử), W-0583 (`IVoicePreviewClipSource`, co giãn sau `Finish`; báo cáo: `docs/evidence/W-0583/README.md`) · Quyết định: production giữ `Ivr__Voice__Preview__Synthesis=OFF` (không dựng mới), nhưng Toàn cần NGHE tốc độ 0.80–1.20 của cụm/câu đã có trước khi bật hồ sơ.
 
 ## Brief

@@ -1,6 +1,6 @@
 # W-0576 — Đóng băng hợp đồng draft.50: sửa YAML cho khớp mã thật của W-0565…W-0570, sinh lại mọi ghim
 
-Trạng thái: ĐANG LÀM (26/11) · Mức: Thường (chỉ chữ hợp đồng, ví dụ, mô hình sinh và ghim; KHÔNG đổi hành vi mã) · KE_HOACH G-02b
+Trạng thái: CHỜ NGHIỆM THU (đã nộp bằng chứng) (26/11) · Mức: Thường (chỉ chữ hợp đồng, ví dụ, mô hình sinh và ghim; KHÔNG đổi hành vi mã) · KE_HOACH G-02b
 Khoá tệp: agent tự khai `m8/W-0576` · Base: HEAD `8da39af2`
 
 ## Brief

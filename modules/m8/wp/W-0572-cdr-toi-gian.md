@@ -1,6 +1,6 @@
 # W-0572 — CDR tối giản trên tổng đài .64 (D-m8-136; KE_HOACH H-03)
 
-Trạng thái: ĐANG LÀM (25/11 23:xx) · Mức: Nguy hiểm (cấu hình tổng đài thật + ghi cước; chỉ SOẠN + kiểm bằng host giả, KHÔNG áp lên .64) · Mốc: trước cửa sổ bảo trì .64
+Trạng thái: CHỜ NGHIỆM THU (đã nộp bằng chứng) (25/11 23:xx) · Mức: Nguy hiểm (cấu hình tổng đài thật + ghi cước; chỉ SOẠN + kiểm bằng host giả, KHÔNG áp lên .64) · Mốc: trước cửa sổ bảo trì .64
 Hạng mục nâng: Tổng đài và nhà mạng (đối soát cước) · Sheet: (cấp khi xong) · Ước lượng: 6 giờ
 Khoá tệp: `m8/W-0572` (thư mục `deploy/telephony-vm/**` và test của nó) · Base: HEAD `f375bfaf` + dở của W-0563/W-0564/W-0565 (không đụng)
 

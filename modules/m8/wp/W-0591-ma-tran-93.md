@@ -1,6 +1,6 @@
 # W-0591 — Ma trận hành vi API từ 87 lên 93 thao tác (sáu tuyến draft.51)
 
-Trạng thái: ĐANG LÀM (26/11, song song W-0590) · Mức: Thường (harness test + kịch bản kiểm; không đổi mã sản phẩm) · KE_HOACH G-13.5
+Trạng thái: CHỜ NGHIỆM THU (đã nộp bằng chứng) (26/11, song song W-0590) · Mức: Thường (harness test + kịch bản kiểm; không đổi mã sản phẩm) · KE_HOACH G-13.5
 Khoá tệp: agent tự khai `m8/W-0591` · Tiền lệ: [W-0577](W-0577-ma-tran-hanh-vi-87.md) (làm y hệt, 61 → 87) · Phụ thuộc: **W-0590** (giữ khoá `m8/W-0590`: hợp đồng draft.51 + nối tuyến + sinh lại mô hình) · Đã có: dịch vụ + test host riêng của W-0587/W-0583
 
 ## Brief

@@ -1,6 +1,6 @@
 # W-0554 — Lịch gọi dùng bộ máy luật (job chế độ luật) — L-04 của M8-WP08A
 
-Trạng thái: ĐANG LÀM (coder giao 20/11 19:22) · Rủi ro: R3 (lõi lịch gọi + đường kết quả; mọi cuộc gọi đi qua đây) · Chế độ: A
+Trạng thái: CHỜ NGHIỆM THU (đã nộp bằng chứng) (coder giao 20/11 19:22) · Rủi ro: R3 (lõi lịch gọi + đường kết quả; mọi cuộc gọi đi qua đây) · Chế độ: A
 Hạng mục nâng: Gọi xác nhận · Sheet: chưa tạo · Ước lượng: 10–14 giờ
 Chỗ làm: bản sao `C:\Projects\_wt\m8\W-0554-lich-goi-luat` (archive `e20bc936`, commit `goc` `6d81e9f`) · Base SHA: `e20bc936`
 Quyết định: D-m8-143…147 · Thiết kế: [luat-goi-thiet-ke.md](luat-goi-thiet-ke.md) §1–§2, **§6 (tích hợp, đọc kỹ)** · Hợp đồng: [luat-goi-hop-dong-draft49.yaml](luat-goi-hop-dong-draft49.yaml) · Theo dõi chung: `modules/lead/wp/theo-doi-luat-goi.md` (hàng L-04)

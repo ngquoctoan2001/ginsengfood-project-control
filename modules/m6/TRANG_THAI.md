@@ -33,7 +33,7 @@ Sheet đọc 09:58: 12 task cần rà, 5 Cần sửa chưa cập nhật. Hạn c
 ## Cần quyết
 
 - m6.21 (= lead.126): DL-112 Tài đã ký 05/12, chờ Toàn cùng chốt. Đề xuất A cùng chốt nguyên văn.
-- m6.22: PR #212 phần M6 là câu hỏi luật nghiệp vụ → chú Dũng trả lời (§9). Đề xuất A: Tài gộp PR (chỉ docs) vào main ngay rồi gửi chú; phần M5 để phiên m5.
+- m6.22: PR #212 phần M6 là câu hỏi luật nghiệp vụ → chú Dũng trả lời (§9). Đề xuất A: Tài gộp (chỉ docs) vào main ngay rồi gửi chú; phần M5 để phiên m5. Từ 07/12 16:50 GitHub khoá (D-lead-078): gộp nhánh `m5/docs-quy-tac-0512` qua MR trên .66.
 - m6.20 (mốc họp 19–20/11) đã qua, chưa có biên bản; Go/No-go theo M6-125 sau 5B.
 
 ## Tiếp theo

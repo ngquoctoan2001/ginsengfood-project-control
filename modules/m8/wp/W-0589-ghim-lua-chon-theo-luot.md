@@ -1,6 +1,6 @@
 # W-0589 — Ghim lựa chọn giọng/vùng theo lượt quay (G-13, gói 4; cũng đóng cửa sổ trộn của hồ sơ giọng W-0566)
 
-Trạng thái: ĐANG LÀM (26/11) · Mức: Nguy hiểm (lời nói với khách: một lượt không được nói nửa vùng này nửa vùng kia) · KE_HOACH G-13.4
+Trạng thái: CHỜ NGHIỆM THU (đã nộp bằng chứng) (26/11) · Mức: Nguy hiểm (lời nói với khách: một lượt không được nói nửa vùng này nửa vùng kia) · KE_HOACH G-13.4
 Khoá tệp: agent tự khai `m8/W-0589` · Thiết kế: [tinh-vung-thiet-ke.md](tinh-vung-thiet-ke.md) §D6, §D7, §E (điều 6), §F (gói W-0589) · Đã có: W-0586 `3cc84574` (`RegionalVoiceMap.ResolveRegion`, nguồn vùng), W-0566 (nguồn hồ sơ giọng), W-0582 (luồng gọi dùng tốc độ)
 
 ## Brief

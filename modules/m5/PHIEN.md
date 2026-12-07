@@ -57,11 +57,14 @@ Tài còn đồng bộ DL-170/tài liệu/tracker và kiểm phần triển khai
 
 ## Repo
 
-- `C:\Projects\module5` (GitHub `sasamviet-ai/module5`), nhánh `main`. NestJS 11, TypeScript strict, Prisma 6, Postgres 16, Redis 7, Node 24.
+- `C:\Projects\module5` (từ 07/12 16:5x, D-lead-078: GitLab công ty .66 `ssavigroup/ginsengfood-marketing`, `origin` = `git@192.168.1.66:ssavigroup/ginsengfood-marketing.git`),
+  nhánh `main`. NestJS 11, TypeScript strict, Prisma 6, Postgres 16, Redis 7, Node 24.
+  GitHub `sasamviet-ai/module5` khoá chỉ đọc (lưu trữ), không lấy code ở đó nữa; số PR GitHub cũ (#1…#230) chỉ còn là lịch sử.
+  Repo trên .98 (`/data/ginsengfood-marketing/repo`) kéo từ .66 bằng khoá chỉ đọc.
   Từ 10/11 (DL-220, D-m5-025): M5 ở gốc, M6 ở `m6/` (luồng `m6` rà ở đây), UI quản trị chung `web/`; bản build M5 loại `m6/`.
   `C:\Projects\module6` / `sasamviet-ai/module6` chỉ còn để đọc lịch sử, không commit. Giữ tên `module5` tới sau 30/11 (D-m5-026).
 - Quy trình của Tài (sprint plan §2): mỗi task một phiên, worktree + nhánh `m5/M5-0xx-<tên>` từ `main` (worktree ở máy Tài `D:/M5-worktrees`),
-  PR vào `main`, Tài tự gộp PR của mình (Lead soát cuối tuần). Tác giả commit `claude-subagent/m5-0xx`.
+  MR vào `main` trên .66 (trước 07/12 là PR GitHub), Tài tự gộp MR của mình (Lead soát cuối tuần). Tác giả commit `claude-subagent/m5-0xx`.
 - Bản clone này của Lead: mỗi lượt rà kiểm sạch/nhánh/upstream rồi `git -C C:\Projects\module5 pull --ff-only --no-rebase`
   trên `main` theo dõi `origin/main`, theo bước đồng bộ của `.claude/commands/ra-soat.md`; ghim SHA dùng để kiểm.
   Không pull khi dirty hoặc có phiên đang dùng checkout; báo lý do, không tự đổi nhánh/stash/reset.
@@ -90,11 +93,10 @@ Tài còn đồng bộ DL-170/tài liệu/tracker và kiểm phần triển khai
 - DB mode: `M5_PROBE_DB=on npm test` — không chạy vào DB `module5` dùng chung khi rà. Chỉ chạy trong môi trường/schema và Redis
   đã xác minh tách biệt theo harness hiện hành; chưa đủ điều kiện thì dùng bằng chứng CI đúng SHA, ghi rõ chưa chạy local DB.
 - Tài liệu: `node scripts/docs-check/check-links.cjs`, `node scripts/trace/run.cjs --check`.
-- CI `.github/workflows/ci.yml`: typecheck/build, test không DB, test có Postgres 16 + Redis 7, kiểm tài liệu, docker build + khởi động thử.
-  GitHub Actions dừng từ 06/11; bằng chứng CI là CI local theo phần chạm tới (DL-220): ngoài `m6/` `node scripts/ci-local/run.cjs` (`GATE=ĐẠT`),
+- CI: `.github/workflows/ci.yml` cũ (GitHub Actions dừng từ 06/11); kho .66 đã bật CI nhưng chưa có `.gitlab-ci.yml` (07/12). Bằng chứng CI là CI local theo phần chạm tới (DL-220): ngoài `m6/` `node scripts/ci-local/run.cjs` (`GATE=ĐẠT`),
   trong `m6/` `scripts/ci_local.py` (`CI_LOCAL n/N`), chạm cả hai thì cả hai. Kết quả Tài dán là tự khai; khi rà chạy lại trên SHA ghim.
-  Điều kiện gộp PR M5 (D-m5-032): khối CI_LOCAL `GATE=ĐẠT` của commit cuối dán nguyên vào PR, chỉ gộp khi `GATE=ĐẠT`, chạm `web/` thì cổng chạy cả
-  typecheck/lint/vitest `web/`; không cần commit status `ci-local`. Khi rà, PR thiếu khối hoặc gộp lúc KHÔNG ĐẠT là trượt DoD điều 4.
+  Điều kiện gộp MR M5 (D-m5-032): khối CI_LOCAL `GATE=ĐẠT` của commit cuối dán nguyên vào MR, chỉ gộp khi `GATE=ĐẠT`, chạm `web/` thì cổng chạy cả
+  typecheck/lint/vitest `web/`; không cần commit status `ci-local`. Khi rà, MR thiếu khối hoặc gộp lúc KHÔNG ĐẠT là trượt DoD điều 4.
 
 ## Kế hoạch sprint (nguồn chính)
 

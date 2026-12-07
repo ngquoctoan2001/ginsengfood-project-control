@@ -1,7 +1,8 @@
 # Trạng thái — M5
 
 Cập nhật 07/12/2026 10:05 (Asia/Bangkok), phiên m5 mở lại (`/phien m5`).
-Code `module5/main` = `origin/main` = `c5f798aa` (07/12 07:48, PR #230), checkout sạch. M4-PLAN `ebe9da565` (27/11, Tài chưa cập nhật từ đó).
+Repo chuyển hẳn sang GitLab .66 `ssavigroup/ginsengfood-marketing` 07/12 16:5x (D-lead-078); GitHub `sasamviet-ai/module5` chỉ đọc.
+Fetch .66 lúc 16:52: `origin/main` = `db8e0a31`; checkout `c5f798aa` sạch, trễ 5 commit (chưa pull). M4-PLAN `ebe9da565` (27/11, Tài chưa cập nhật từ đó).
 Từ lượt rà 27/11 (`f9318df5`): 34 PR gộp `main`, trong đó 26 PR M5 (#197–#229). Quyết định mới nhất: D-m5-076 (05/12).
 Hạn chạy thật 30/11 đã qua; mốc đang áp là **hạn chót lô việc Tài 07/12** (D-lead-072). Chưa có Go cho khách thật.
 Sẵn sàng: chưa chấm lại theo thang chung (SAN_SANG bằng chứng 27/11); không dùng % cũ.
@@ -11,6 +12,8 @@ Sẵn sàng: chưa chấm lại theo thang chung (SAN_SANG bằng chứng 27/11)
 - 01–04/12: Tài gộp PR #201–#211: chính sách 1.1 (D-m5-074), DL-263/264 Messenger thử, bắt mã Messenger, FinalGuard G1/G2, hotline shop (M5-177, DL-268), nhánh chú Dũng CSKH-001 (#208).
 - 05–06/12 (lô 07/12): #213 M5-185 sink mail CSKH · #215 M5-188 egress M12 · #221 M5-181 mẫu env .98 · #225 M5-182 đưa SMK-006/007/008/014 vào phạm vi ·
   #226 M5-183 race đổi vai (lỗi 165) · #227 M5-184 đăng xuất giữa lúc làm mới (lỗi 168) · #228 M5-186 sổ cảnh báo · #229 M5-187 cổng tài liệu, PILOT_READINESS 0.7, Go/No-go 0.2.
+- 07/12 15:43 #231 M5-189 báo giá thử trên Page pilot qua biến `M5_QUOTE_ORDER_PAGE_IDS` (trống = tắt; chỉ chế độ gửi có phạm vi), DL-269 còn nháp.
+  Lệch D-m5-015/039 (chặn báo giá suốt pilot) và phiếu 4.19 (chờ chú chốt báo giá ở Hub): luật báo giá do chú duyệt (D-lead-069); rà ở lượt tới, chưa bật thì chưa chặn.
 - Chú Dũng đẩy nhánh mới 07/12 09:33 `chudung/m5-07122026-tai-lieu-phan-vai-facebook-va-fanpage` (tài liệu phân vai Facebook, 43 dòng), chưa gộp.
 - Sheet M5 (đọc 07/12 09:58): **16 cần rà** (M5-170…172, 174…178, 181…188), **28 Cần sửa chưa cập nhật** sau lượt 27/11.
 

@@ -6,7 +6,8 @@ Lead nhận một lát việc → `/quyet` ghi rõ, báo Tài, rồi mới `/son
 
 ## Repo
 
-- Từ 10/11 (DL-096 của M6, DL-220 của M5, D-m5-025): **`C:\Projects\module5` thư mục `m6/`**, GitHub `sasamviet-ai/module5`, nhánh `main`.
+- Từ 10/11 (DL-096 của M6, DL-220 của M5, D-m5-025): **`C:\Projects\module5` thư mục `m6/`**, nhánh `main`. Từ 07/12 16:50 (D-lead-078) kho chính là GitLab công ty .66
+  `ssavigroup/ginsengfood-marketing` (`origin` của bản clone máy Toàn); GitHub `sasamviet-ai/module5` khoá chỉ đọc, không nhận commit, PR #1–#230 cũ chỉ để tra.
   `module6` (`master` `e5e8cca` 10/11) nằm trọn trong đó, ngừng nhận commit, Lead lưu trữ: chỉ đọc.
 - Checkout `module5` dùng chung với phiên `m5` (không worktree, D-lead-063; hai phiên dùng chung checkout theo `CACH_LAM.md` §3). Phiên `m6` chỉ đọc/rà phần M6.
 - Mã M6 ở `m6/app/`, `m6/tests/`, `m6/migrations/` (0001–0029), `m6/pyproject.toml`, build bằng `m6/Dockerfile` (M5 build bỏ `m6/`).
@@ -23,7 +24,7 @@ Lead nhận một lát việc → `/quyet` ghi rõ, báo Tài, rồi mới `/son
   người uỷ quyền (D-m5-027, D-m6-013, `chung/CACH_LAM.md` §8; Lead đã nhận DL-097). Phạm vi pilot, Go/No-go, dữ liệu khách, bảo mật
   do Tài hoặc Lead chốt.
 - Mỗi task một worktree từ `origin/main` (`D:/M5-worktrees/M6-0xx`), nhánh `m6/M6-0xx-<tên>`. Phiên con commit, không push.
-  **PM của Tài đẩy nhánh `m6/*`, mở PR và gộp vào `main` bằng merge commit** (OWN-293); phần M6 không squash (phần M5 thì squash).
+  **PM của Tài đẩy nhánh `m6/*` lên .66, mở MR và gộp vào `main` bằng merge commit** (OWN-293); phần M6 không squash (phần M5 thì squash).
   Không force push, không đẩy thẳng `main`. Phiên giám sát không nhận quyền push/gộp này.
 - Cờ an toàn `m6/app/config.py:11-13`: `GLOBAL_GATEWAY_STATE` = BLOCKED, `PRODUCTION_FLAG` = OFF, `EXTERNAL_SEND` = OFF; cơ chế đọc cờ theo
   D-m6-007. Không chạm `m6/04-artifacts/state/`.
@@ -37,7 +38,7 @@ Lead nhận một lát việc → `/quyet` ghi rõ, báo Tài, rồi mới `/son
 - Đăng nhập UI quản trị: M6 dùng chung JWT của M5; bên mình tự sinh cặp khoá + tự phát token (D-m6-027; Tài đề xuất chỗ sinh + người phát,
   Toàn duyệt, D-m5-052); token có `iat`, vai, exp − iat ≤ 30 ngày (D-m6-021); mỗi người một `sub`, thu hồi khẩn = đổi khoá công khai → cả khu
   M5 lẫn Quảng cáo cùng đăng xuất (D-m5-050); M6 vẫn kiểm vai từng route (D-m6-018).
-  .98 kéo mã bằng deploy key chỉ đọc, đóng image theo commit (D-m6-019, D-m5-046); 18/11 Tài báo khoá đang có quyền ghi (TRK-93) → Toàn gắn lại.
+  .98 kéo mã từ .66 bằng khoá triển khai chỉ đọc (D-lead-078, thay GitHub của D-m6-019), đóng image theo commit (D-m5-046); deploy vẫn `python3 deploy/deploy.py`, Tài làm.
   Tag `m6-l1-done` đã gắn ở `d7fe04e` (14/11, OWN-368) → deploy không còn dừng mã 11.
 - Phiên mở ở Project Control không nạp `.claude/settings.json` của repo: tự giữ rào bí mật và `04-artifacts/state/`.
 - `TRACEABILITY.md` là tệp sinh, không sửa tay. Quy trình nhiều cửa sổ vai cũ là lịch sử (`_archive/pack-v1/`, DL-040).
@@ -62,7 +63,7 @@ Lead nhận một lát việc → `/quyet` ghi rõ, báo Tài, rồi mới `/son
 
 ## Danh mục kiểm khi rà soát
 
-- PR phần M6 gộp bằng merge commit, không squash; commit báo xong phải có trên `origin/main`.
+- MR (trước 07/12: PR GitHub) phần M6 gộp bằng merge commit, không squash; commit báo xong phải có trên `origin/main`.
 - Migration đánh số tuần tự trong `m6/migrations/`: hai nhánh song song cùng tạo một số — kiểm trùng.
 - Cờ an toàn giữ nguyên; `m6/04-artifacts/state/` không đổi; không có `m6/M6/` hay nội dung CH21 trong `module5`.
 - Mỗi quyết định kỹ thuật mới có dòng DL; DL do PM chốt chạm phạm vi pilot, Go/No-go, dữ liệu khách, bảo mật → Cần sửa
@@ -71,7 +72,7 @@ Lead nhận một lát việc → `/quyet` ghi rõ, báo Tài, rồi mới `/son
 
 ## Kiểm đầu phiên
 
-- `python "C:\Projects\Project Control\tools\git_tong_quan.py" --fetch m6` (module5 `main` so `origin/main`); PR M6 (`m6/M6-*`) và check run trên đúng SHA.
+- `python "C:\Projects\Project Control\tools\git_tong_quan.py" --fetch m6` (module5 `main` so `origin/main`, `origin` = .66); MR M6 (`m6/M6-*`) trên .66. Kho .66 chưa có `.gitlab-ci.yml`, GitHub Actions ngưng: điều kiện gộp là `ci-local` của Tài.
   Không lấy số task DONE làm % sẵn sàng.
 - `m6/docs/06-tracking/` (WORK_TRACKING, TRACKING_REPORT), Sheet `node "C:\Projects\Project Control\tools\sheet_lead.mjs" can-ra --module M6`,
   `m6/docs/00-overview/DECISION_LOG.md` 10 dòng cuối.

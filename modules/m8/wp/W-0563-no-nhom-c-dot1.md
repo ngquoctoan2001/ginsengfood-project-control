@@ -1,6 +1,6 @@
 # W-0563 — Nợ nhóm C đợt 1: số dòng ghim, mẫu 120 giây, tạm dừng nhiều hàng OPEN (KE_HOACH N-01, N-02, N-03 phần mã)
 
-Trạng thái: ĐANG LÀM (25/11 21:4x) · Mức: Thường (N-03 chạm đường tạm dừng hàng đợi nhưng không đổi hành vi khi chỉ có một hàng OPEN) · Mốc: trước 28/11
+Trạng thái: CHỜ NGHIỆM THU (đã nộp bằng chứng) (25/11 21:4x) · Mức: Thường (N-03 chạm đường tạm dừng hàng đợi nhưng không đổi hành vi khi chỉ có một hàng OPEN) · Mốc: trước 28/11
 Hạng mục nâng: Hồ sơ phát hành / vận hành · Sheet: (cấp khi xong) · Ước lượng: 2 giờ
 Chỗ làm: checkout chính `C:\Projects\ginsengfood-ivr`, nhánh `main` · Base SHA: `f375bfaf` · Khoá tệp: coder tự khai `m8/W-0563`
 

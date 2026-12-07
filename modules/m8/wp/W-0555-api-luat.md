@@ -1,6 +1,6 @@
 # W-0555 — API quản trị luật gọi + hợp đồng draft.49 (phần quản trị và đọc trạng thái) — L-06 của M8-WP08A
 
-Trạng thái: ĐANG LÀM (coder giao 20/11 19:22) · Rủi ro: R3 (API đổi hành vi gọi khách khi áp dụng luật; đổi hợp đồng ghim hash) · Chế độ: A
+Trạng thái: CHỜ NGHIỆM THU (đã nộp bằng chứng) (coder giao 20/11 19:22) · Rủi ro: R3 (API đổi hành vi gọi khách khi áp dụng luật; đổi hợp đồng ghim hash) · Chế độ: A
 Hạng mục nâng: Gọi xác nhận / vận hành · Sheet: chưa tạo · Ước lượng: 10–12 giờ
 Chỗ làm: bản sao `C:\Projects\_wt\m8\W-0555-api-luat` (archive `e20bc936`, commit `goc` `452d2d8`) · Base SHA: `e20bc936`
 Quyết định: D-m8-143…147 · Hợp đồng nguồn: [luat-goi-hop-dong-draft49.yaml](luat-goi-hop-dong-draft49.yaml) (mục 3, 6, 1 phần `ack_additions`/`status_additions`) · Thiết kế: [luat-goi-thiet-ke.md](luat-goi-thiet-ke.md) §3 · Theo dõi chung: `modules/lead/wp/theo-doi-luat-goi.md` (hàng L-06)

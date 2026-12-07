@@ -1,6 +1,6 @@
 # W-0594 — Nợ sau cổng phần tỉnh–vùng (N1, N2, N3, N4, N5, N7)
 
-Trạng thái: ĐANG LÀM (26/11) · Mức: Nguy hiểm (đổi vùng = đổi giọng và cách đọc số khách nghe) · Nguồn: [báo cáo rà tỉnh–vùng](../ra-soat/2026-11-26-cong-g13-tinh-vung.md) (verifier chỉ đọc, ĐẠT, 0 nặng 0 trung bình 8 nhẹ)
+Trạng thái: CHỜ NGHIỆM THU (đã nộp bằng chứng) (26/11) · Mức: Nguy hiểm (đổi vùng = đổi giọng và cách đọc số khách nghe) · Nguồn: [báo cáo rà tỉnh–vùng](../ra-soat/2026-11-26-cong-g13-tinh-vung.md) (verifier chỉ đọc, ĐẠT, 0 nặng 0 trung bình 8 nhẹ)
 Khoá tệp: agent tự khai `m8/W-0594` · Nền: W-0586, W-0587, W-0589, W-0590 (đã nối tuyến)
 
 ## Brief

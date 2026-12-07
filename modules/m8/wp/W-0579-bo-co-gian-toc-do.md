@@ -1,6 +1,6 @@
 # W-0579 — Bộ co giãn tốc độ WSOLA thuần C# + tập tốc độ hợp lệ + lệnh nghe thử (G-11b, sóng 1)
 
-Trạng thái: ĐANG LÀM (26/11, m8.130 = B, D-m8-161) · Mức: Thường (hàm thuần, chưa nối vào luồng gọi; là đầu vào của gói Nguy hiểm W-0581/W-0582/W-0583) · KE_HOACH G-11b
+Trạng thái: CHỜ NGHIỆM THU (đã nộp bằng chứng) (26/11, m8.130 = B, D-m8-161) · Mức: Thường (hàm thuần, chưa nối vào luồng gọi; là đầu vào của gói Nguy hiểm W-0581/W-0582/W-0583) · KE_HOACH G-11b
 Khoá tệp: agent tự khai `m8/W-0579` · Thiết kế: [giong-thuc-te-thiet-ke.md](giong-thuc-te-thiet-ke.md) §B1, §B6, §D
 
 ## Brief
