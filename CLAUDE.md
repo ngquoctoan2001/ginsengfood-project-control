@@ -11,7 +11,7 @@ Ngày giờ hiện tại: chạy `date`, không đoán.
 ## 1. Mở phiên
 
 - Lead gõ `/phien <mã>`. Chưa có mã thì hỏi đúng một câu "Phiên này là luồng nào?", không tự đoán.
-- Phiên chỉ nạp: `chung/CACH_LAM.md`, `modules/<mã>/PHIEN.md`, `modules/<mã>/SAN_SANG.md`, `modules/<mã>/TRANG_THAI.md`.
+- Phiên chỉ nạp: `chung/CACH_LAM.md`, @chung/THOI_QUEN.md (lời dặn của Toàn; Claude tự nạp, Codex đọc theo `AGENTS.md`), `modules/<mã>/PHIEN.md`, `modules/<mã>/SAN_SANG.md`, `modules/<mã>/TRANG_THAI.md`.
   Tài liệu khác chỉ đọc khi việc cần, và đọc đoạn cần (grep), không đọc trọn tệp lớn.
 - Lead chốt điều gì giữa chừng → ghi bằng `/quyet` (một dòng `QUYET_DINH.md` + sửa thẳng luật/kế hoạch bị ảnh hưởng).
 
@@ -163,3 +163,22 @@ Mục tiêu: Toàn luôn biết từng người đang làm gì, tới đâu, tr�
 - **Chú thấy đúng thực tế:** module Toàn code push lên nhánh chính cuối mỗi ngày làm việc (commit trên máy chú không thấy); push vẫn theo
   quét bí mật và luật repo đích.
 - **Nhịp:** sáng đọc bản tin + gửi tin nhắc (~10 phút); thứ 6 họp 30 phút với chú (bảng việc, luật chờ duyệt, việc trễ); báo cáo tuần lấy số từ sổ việc giao + bản tin.
+
+## 10. Git công ty: GitLab .66 (D-lead-076…079)
+
+Từ 07/12 nơi chính của code là GitLab công ty `http://192.168.1.66` (chỉ trong LAN), nhóm `ssavigroup`. Máy, runner, kho image: [bảng máy](chung/MAY_CHU.md).
+
+| Repo trên máy | Kho .66 | Tình trạng (07/12 tối) |
+|---|---|---|
+| `module5` (M5, M6) | `ginsengfood-marketing` | chuyển hẳn; .98 kéo từ .66 |
+| `ginsengfood-golden-hour-video` (M7) | `ginsengfood-golden-hour` | chuyển hẳn; .63 kéo từ .66 |
+| `ginsengfood-ivr` (M8) | `ginsengfood-ivr` | chuyển hẳn; CI/CD và deploy .99 chạy từ .66 |
+| `ginsengfood-ops-core` (M1–M2) | `ginsengfood-ops-core` | code ở .66; push còn kèm gitlab.com tới khi deploy .99 từ .66 đạt (WP-CI66) |
+| `ginsengfood-business-platform` (M3, M4, M9) | `ginsengfood-business-platform` | Phúc chuyển, hạn 08/12; tới lúc đó theo `modules/m34/PHIEN.md` |
+| `ginsengfood-contracts` | `ginsengfood-contracts` | chưa chuyển (submodule của nhiều repo); GitHub vẫn là nguồn, phiên `lead` chép sang .66 |
+| `deploy`, `bao-cao-tuan`, Project Control | (chưa có) | chưa chuyển |
+
+- **Đẩy:** `origin` = `git@192.168.1.66:ssavigroup/<kho>.git`, chỉ qua SSH bằng khoá. Repo đã chuyển thì không đẩy GitHub hay gitlab.com cũ (Toàn khoá Archive). Bản dự phòng sang gitlab.com nhóm `ssavigroup-group1` là gương tự chạy: không đẩy tay vào đó.
+- **Gộp:** MR trên .66 thay PR GitHub; số PR GitHub cũ chỉ còn để tra. Nhánh máy chú Dũng `chudung/...` đẩy lên .66, người gộp như cũ.
+- **CI/CD:** Auto DevOps tắt. Kho image `192.168.1.66:5050` chạy HTTP: máy dùng phải khai `insecure-registries`, service dind thêm `--insecure-registry`; dùng `docker` hoặc `skopeo`, không dùng `crane`. Repo chưa có `.gitlab-ci.yml` (marketing, golden-hour) thì điều kiện gộp vẫn là kiểm cục bộ.
+- **Quyền:** mỗi người một tài khoản .66; máy chủ kéo code bằng deploy key chỉ đọc; agent không gõ mật khẩu, không in token, không ghi chúng vào sổ. Bật CI, runner, deploy key là việc phiên `lead`. Xoá chỗ cũ (GitHub, gitlab.com): chủ repo làm sau khoảng một tuần chạy ổn, hỏi Toàn từng repo.

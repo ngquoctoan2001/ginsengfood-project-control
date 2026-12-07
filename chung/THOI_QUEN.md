@@ -1,0 +1,46 @@
+# Thói quen làm việc Toàn đã dặn (Claude và Codex dùng chung)
+
+Luật gốc ở `CLAUDE.md`. Tệp này gom các lời dặn về cách làm mà trước 07/12 chỉ nằm trong bộ nhớ riêng của Claude, để Claude và Codex làm giống nhau (D-lead-080).
+Toàn dặn thêm một cách làm chung → phiên `lead` ghi vào đây một dòng kèm ngày; phiên khác thả `hop-thu/lead-thoi-quen-<ngày>.md`. Bộ nhớ riêng của từng công cụ không thay được tệp này.
+Repo công khai: không ghi bí mật, mật khẩu, số điện thoại, dữ liệu khách, chuyện nhân sự.
+
+## Cách làm
+
+- **Tự làm, không hỏi** (09/11, 13/11): gói việc đã duyệt thì tự chọn phương án đề xuất, ghi "Toàn giao tự quyết" vào `QUYET_DINH.md` rồi làm tiếp. Toàn đã liệt kê các bước thì chạy liền, chỉ dừng khi lỗi thật, gặp bước ngoài danh sách hoặc chạm luật an toàn.
+- **Làm ngay, chỉ một bản** (D-m7-139, D-lead-074): việc Toàn yêu cầu hoặc tính năng cần thì làm trong lượt này, thay hẳn bản cũ (không "bản 2", "task sau", tên nháp). Không hoãn vì khối lượng: code bằng nhiều phiên agent, chỉ chia theo vùng tệp để không chồng nhau. Chỉ hoãn khi thiếu quyết định, thiếu phụ thuộc bên ngoài, hoặc việc chỉ cần khi có khách thật.
+- **Chạy thật trước, test vừa đủ** (D-m7-150, D-lead-064): ưu tiên luồng thật đầu-cuối để Toàn xem được; coder chỉ chạy test phần mình đổi, một lần.
+- **Ít việc nền, báo cái đã đổi** (10–11/11): chỉ mở agent cho việc trên đường găng, khoảng 2 agent nền một lúc. Báo cáo mở đầu bằng "cái gì đã khác" và việc Toàn phải làm kế tiếp; chặn thật nêu trước.
+- **Cấu hình trên giao diện** (D-m12-177): số liệu, danh sách nghiệp vụ có thể đổi (quy cách đóng gói, danh mục thiết bị, dung sai, hạn mức…) có màn quản trị kèm phân quyền và nhật ký đổi, không cứng trong code, seed hay env. Trừ bí mật, hạ tầng, rào an toàn.
+- **Đọc code trước khi giao hay chê việc** (05/12): mở tệp trên nhánh mới nhất, chia ba loại: code xong chờ production/môi trường · code còn thiếu · cấu hình người khác đặt. Chỉ "code còn thiếu" vào danh sách việc của người đó. Gửi một tệp, không gửi thư mục.
+- **Brief khớp quyết định**: trước khi soạn brief, grep sổ quyết định của repo đích theo mã task (M7: `DECISION_LOG.md`, `lat/`); quyết định đã duyệt thắng dòng kế hoạch.
+- **Không nhắc lại điều đã chốt:** rủi ro Toàn đã chấp nhận (ghi một lần vào sổ luồng); push lên remote mà không phiên nào chạy (ghi SHA rồi đi tiếp, D-m12-039); Model Gateway (bỏ 31/10, không đề xuất); SePay và QR tĩnh công ty (bỏ, M3 chỉ COD + VNPAY, D-lead-070/072/073). M7: Muse đang bị chặn, chỉ Google Flow làm clip; không nêu chuyện đăng nhập/IdP của Studio khi Toàn chưa hỏi (D-m7-200); `gen-video` chỉ là tham khảo.
+
+## Quyết định, sổ, tên
+
+- Câu cần Toàn quyết: trình bày ngay trong chat (bối cảnh, phương án và hệ quả, đề xuất kèm lý do, câu trả lời dán sẵn như "ok m12.5"). Ghi một dòng vào sổ là việc riêng, không thay phần trình bày.
+- Tên: luồng theo số module (`m12`, `m34`…), không dùng biệt danh repo. Trong tệp viết "Toàn" (không "anh Toàn") và "Anh Tuấn"; cột người trên Sheet ghi "Nguyễn Quốc Toàn".
+- Sheet: cập nhật ngay sau mỗi task commit (Hoàn thành, SHA, bằng chứng), không dồn tới cuối sóng (D-lead-032). Mỗi repo đủ `docs/06-tracking/TRACKING_REPORT.md`, `WORK_TRACKING.md` và tệp tuần cho từng người, kể cả Toàn.
+
+## Tin nhắn và tệp gửi người (bổ sung `CLAUDE.md` §7)
+
+- Toàn là chủ việc: viết "anh đã làm / anh đang làm", không "anh nhờ M12". Tệp gửi Phúc, Tài không nêu tên phiên hay mã sổ (`m12`, `D-…`).
+- Chuyển việc của người khác: ghi đúng người làm ("con nhắn giùm Tài", "Tài soạn"), không viết "con/tụi con".
+- Nhiều việc dồn lại: gửi một tin gộp, quyết hết để người nhận tự làm tiếp; không đòi "báo lại em" nếu không thật cần.
+- Tin Zalo khoảng 3 dòng: ghi nhận, việc gấp kèm hạn, "chi tiết anh để trong file". Tệp kèm đặt tên `<yyyy-mm-dd>_phieu-giao-viec_<Ten>.md` hoặc `<yyyy-mm-dd>_<chu-de>_<Ten>.md`, đầu tệp ghi "từ Toàn", không có chữ "lead".
+- Anh Tuấn: chỉ nhắn tin, không gửi tệp kèm, giọng nhờ. Chú (TGĐ): 2 đoạn ngắn, mềm, không gạch đầu dòng đòi việc. Báo cáo gửi Chú theo `chung/VAN_BAO_CAO.md`.
+
+## Git
+
+- Commit và push không bao giờ chung một lệnh; muốn xem trước thì dùng `git log origin/<nhánh>..HEAD` hoặc `git push --dry-run`. Push cuối ngày nhánh chính của m7, m12, m8 là quyền thường trực (quét bí mật trước); push khác cần lời Toàn cho đúng lần đó.
+- Git công ty (GitLab .66), nơi đẩy, MR, CI: `CLAUDE.md` §10.
+
+## Máy, trình duyệt, kỹ thuật
+
+- Không đăng nhập bằng mật khẩu, kể cả khi Toàn đưa mật khẩu. Dùng hồ sơ Chrome đã đăng nhập sẵn cho từng tài khoản ops, đổi hồ sơ để đổi người. SSH vào máy chủ chỉ bằng khoá; `sudo` cần Toàn tự gõ.
+- Thư mục ứng dụng trên máy chủ: `/data/<tên repo>`, sao lưu ở `/data/sao-luu/<repo>`; không dùng `~/m12`.
+- Brief cho agent có script gọi `ssh`, `scp`, `curl`: máy chủ giả `fake@fake.invalid`, shim đặt trên PATH đúng dạng shell đang dùng, in `type ssh` trước mỗi lần chạy.
+- Dọn Docker bằng tay: liệt kê trước, bỏ ra danh sách bảo vệ (`ginsengfood-postgres-local` và danh sách của `tools/don_may.ps1`), không dùng `-v`. `don_may.ps1` chạy không `-Dung` trước; dính `_wt/<luồng khác>/uat-*` thì nhắn luồng đó.
+- Đỏ hàng loạt ở test tích hợp với lỗi "Only one usage of each socket address": cạn cổng TCP vì nhiều `dotnet test` chạy cùng lúc. Chờ 60–90 giây, chạy lại riêng phần đỏ, mỗi lúc một tiến trình.
+- DNS: hỏi kèm dấu chấm cuối (`nslookup -type=A ten. 8.8.8.8`); máy Toàn gắn hậu tố `ssv.com` nên thiếu dấu chấm sẽ ra IP đỗ tên miền giả.
+- PowerShell máy Toàn định dạng vi-VN: `N0` in "13.269" là mười ba nghìn; in dung lượng bằng số nguyên.
+- Sửa sổ bằng script: viết tệp `.py` riêng (không nhét vào heredoc của Bash vì `\` bị nuốt), giữ kiểu xuống dòng của tệp, kiểm không còn ký tự điều khiển.

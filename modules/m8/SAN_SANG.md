@@ -4,7 +4,7 @@
 
 **Bản đang chạy thử theo sổ.** Kiểm nhanh ngày 07/12 ghi API, worker và ops-agent M8 trên .99 chạy `9138ebf6`, live/ready 200, 0 restart. Có 10/10 ca giờ gọi dùng mã lấy từ ảnh .99. Pipeline lên bản `3157884210`, job `18678956693` thành công theo nhật ký M8-073. M3 trên .99 còn `d8fdd64b3e9`. .64 theo sổ đang dùng `8060f491`. Đợt .99 ngày 05/12 lên `79210b26` và đồng bộ 6 tệp cấu hình (V63). Cấu hình thử nội bộ theo D-m8-183, với danh sách số thử riêng và gọi khách thật tắt. Luật ACTIVE ghi lần cuối là 24/7 bản 2 và Giờ Vàng bản 1. Hai remote ở `71c240e7` lúc fetch; V52/V39 ghim `713c6cc7`. [Nhật ký lead 07/12](../lead/nhat-ky/2026-12-07.md) · [Trạng thái M8](TRANG_THAI.md) · [Việc còn lại](VIEC_CON_LAI.md).
 
-**Điểm chặn sau rà 07/12.** V13 còn hai nhánh ảnh hưởng đơn thật gồm bấm 0 đầu trên đơn đã thanh toán và bấm sau hạn. QĐ-12 cần khép khung V61, trần +12 giờ, gọi lại thủ công và đặc tả trước khi bật. V54 cần bộ ứng viên cùng SHA để diễn tập lùi giữ lớp phủ. [Biên bản rà](ra-soat/2026-12-07-m8-doi-chieu-truoc-release.md).
+**Điểm chặn sau rà 07/12.** Hai nhánh V13 đạt kiểm cặp local M3 `251df81f9` / M8 `a37485dc`. Còn nghiệm thu E01–E10 trên .99. QĐ-12 cần khép khung V61, trần +12 giờ, gọi lại thủ công và đặc tả trước khi bật. V54 cần bộ ứng viên cùng SHA để diễn tập lùi giữ lớp phủ. [Phiếu V13](wp/V13-hai-loi-ket-qua.md) · [Biên bản rà](ra-soat/2026-12-07-m8-doi-chieu-truoc-release.md).
 
 ## Hạng mục lõi (tổng trọng số 100)
 

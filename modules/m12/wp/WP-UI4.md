@@ -46,3 +46,5 @@ Trạng thái: **XONG phần mã** · Mức: Thường · Quyết định: D-m12
 - 16:xx UI4d `2c1d329c7`: menu Sản xuất thêm 3 mục phiếu bảo dưỡng/vệ sinh (seed 48 upsert), "Nhu cầu / MRP" → "Kế hoạch / MRP". HDSD và catalog UAT còn tên cũ.
 - 16:xx UI4c `cf5b9234d`: các danh sách còn lại giữ URL, `page` thống nhất, bỏ hook chết, C14, 6.2, 1.8 và 3.6 phần lớn.
 - Còn lại: 1.8 ở phiếu vận hành/MISA/MRP/QC gate (test đang ghim router.push); 3.6 gom bảng nhãn chung (cỡ M); CSV toàn bộ cần endpoint máy chủ.
+- 20:5x · .99 chạy `bca0803e3`: 4 container healthy, ready 200, seed 48 chưa chạy (DB thiếu 3 màn) → m12.294.
+- 20:5x seed 48 chạy trên .99 (D-m12-196): 3 màn + 3 mục menu ACTIVE, nhãn "Kế hoạch / MRP".

@@ -10,6 +10,7 @@ Mở chat trong `C:\Projects\Project Control`. Gõ `/ke-hoach` để tìm skill 
 | --- | --- |
 | 10 lệnh trong `.claude/commands/` | 10 skill cùng tên, cùng dùng các file quy trình gốc. [Bảng lệnh](AGENTS.md#lệnh-dùng-trong-codex) |
 | `CLAUDE.md`, quy tắc nhánh và khóa tệp | `AGENTS.md` nạp hướng dẫn cho Codex. Hai bên dùng chung khóa, Graphify, tracker và sổ. `.codex/rules/` có quy tắc cho một số dạng lệnh Git trực tiếp. |
+| Bộ nhớ riêng của Claude (lời dặn của Toàn) | `chung/THOI_QUEN.md`, hai bên cùng đọc; lời dặn mới ghi vào đó. Git công ty GitLab .66: `CLAUDE.md` §10. |
 | Agent khảo sát, làm mã, rà và kiểm | Bốn vai cùng tên trong `.codex/agents/`. Phiên chính giao gói, ghép kết quả và ghi sổ. |
 | Phiên song song và bàn giao | Mở hoặc fork chat Codex ở chế độ Local. Khi chuyển từ Claude, chọn luồng và đọc phiếu WP, SHA, nhật ký và bước kế. Mã phiên dùng trong ứng dụng đã tạo phiên đó. |
 | Bản tin sáng, báo cáo, chạy thử | Các lệnh dùng lại công cụ sẵn có. Hẹn giờ thuộc nơi đang chạy lịch. Lượt chạy thử theo hướng dẫn module và checkout hiện hành. |

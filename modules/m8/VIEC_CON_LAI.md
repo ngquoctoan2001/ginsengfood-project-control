@@ -9,7 +9,7 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 
 **07/12, sóng 1:** V52 đã xanh trên `713c6cc7` và chấm lại V39 (M8-069). V62 đã soạn nội bộ (M8-074). V55 đã chuẩn bị phiếu 08/12 (M8-075), chưa thay chứng thư; Toàn xác nhận giờ và nơi ký hai CA. V41 đọc V39, V57/V13 chờ Phúc lên bản và nạp tồn thử. [Kế hoạch hai sóng](SAN_SANG.md#hai-sóng-và-đường-găng).
 
-**Rà trước release 07/12.** V13 cần xử lý lần bấm 0 đầu trên đơn đã thanh toán và kết quả bấm đúng hoặc sau hạn. V62 cần chốt khung gọi lại, trần +12 giờ, đơn cũ và đặc tả trước khi bật QĐ-12. V54 cần bộ ứng viên cùng SHA để kiểm lùi giữ lớp phủ. W-0621 thêm hồ sơ W-0617/W-0619. V39 sẽ nhận hồ sơ mới khi có bundle cùng SHA. [Biên bản rà](ra-soat/2026-12-07-m8-doi-chieu-truoc-release.md).
+**Rà trước release 07/12.** Hai lỗi V13 đã sửa và kiểm cặp local M3 `251df81f9` / M8 `a37485dc` đạt 4/4. E01–E10 và chữ ký trên .99 còn mở. V62 cần chốt khung gọi lại, trần +12 giờ, đơn cũ và đặc tả trước khi bật QĐ-12. V54 cần bộ ứng viên cùng SHA để kiểm lùi giữ lớp phủ. W-0621 thêm hồ sơ W-0617/W-0619. V39 sẽ nhận hồ sơ mới khi có bundle cùng SHA. [Phiếu V13](wp/V13-hai-loi-ket-qua.md) · [Biên bản rà](ra-soat/2026-12-07-m8-doi-chieu-truoc-release.md).
 
 **05/12:** .99 đã chạy `05ff02ce` từ 04/12 21:52 (6 commit 04/12). m8.171 đưa `79210b26` (Giờ Vàng gọi lại sáng hôm sau) lên và chép đồng bộ 6 tệp máy đang cũ (`compose.yml` thiếu dòng chặn bắt đầu cuộc 120 giây, lớp phủ thử nội bộ còn trần 20/1.200). Kế tiếp: Phúc làm G-006 tồn thử và duyệt V61 ([tin nháp](ra-soat/2026-12-05-tin-phuc-ton-thu-luat-goi.md)) → V57 gọi lại bấm 1 → V13. Song song là V62.
 
@@ -48,7 +48,7 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 |---|---|---|---|---|---|
 | 1 | V60 | Luật nghiệp vụ M8 trong `docs/quy-tac/` của ivr (4 tệp) | chú Dũng duyệt (D-lead-069) | khi chú đọc | Toàn chốt 3 câu 03/12 (D-m8-185, W-0619 `ef2ee1cf`): COD bấm 0 trong hạn thì huỷ, đơn online đã thanh toán theo IVR-17; khung 08–09, 13–14, 20–21; người duyệt thứ hai cho mở khách thật chuyển sang Phúc theo D-m8-186. Hồ sơ luật nghiệp vụ chờ chú Dũng duyệt theo D-lead-069 |
 | 2 | V32 | MobiFone xác nhận kênh đồng thời, công thức cước 6+1, chặn quốc tế | Toàn với MobiFone | quá hạn 24/11 | CHỜ (X-01); đã gọi thật nội mạng 01/12, chưa có xác nhận giấy |
-| 3 | V13 | Chạy lại bộ tình huống nối M3 → M8 (E01–E10, bấm 1/0), Toàn + M3 ký phiếu bậc 90 | Phúc lên bản M3 (m34 V49 ảnh tồn kho + `01fbf078b`), rồi m8 chạy | 05/12 | CHẶN bởi Phúc; bấm 1 hiện M3 trả `REVIEW_REQUIRED` |
+| 3 | V13 | Chạy lại bộ tình huống nối M3 → M8 (E01–E10, bấm 1/0), Toàn + M3 ký phiếu bậc 90 | Phúc lên bản M3 (m34 V49 ảnh tồn kho + `01fbf078b`), rồi m8 chạy | 05/12 | Hai lỗi đạt kiểm cặp local 4/4. Bản .99 và tồn thử còn chờ. [Phiếu V13](wp/V13-hai-loi-ket-qua.md). |
 | 4 | V34 | Pháp lý giọng đọc VieNeu | chú Dũng ký | trước bật thật | CHỜ (X-03) |
 | 5 | V35 | Xoay token Sheet 6 repo, đổi mật khẩu sudo đã lộ, chỗ giữ khoá CA tổng đài | phiên lead, Toàn | 05/12 | CHƯA LÀM (X-05) |
 | 6 | V36 | Sao lưu ra ngoài máy (.99 hiện chỉ tự sao lưu trên chính nó) | Anh Tuấn, Toàn | 05/12 | CHỜ |
@@ -64,11 +64,8 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 | V57 | Gọi lại số thử MobiFone đầu, bấm 1 (kỳ vọng M3 tự xác nhận; cũng là cuộc đầu đi qua Local `ra-nha-mang`) | m34 V49 (Phúc: tồn kho thật cho 19 sản phẩm trên .99, hạn 03/12) | Toàn 02/12 15:27: "xong hết rồi gọi lại luôn". 04/12 kiểm lại: M3 `.99` là `251c6abe8`, 5 dòng ảnh tồn DEMO, 0 SKU thật. Đơn 611 giữ 1 sản phẩm nhưng thiếu ảnh tồn đúng SKU/kho/thị trường, vẫn chờ nhân viên. M8 `.99` là `d64f1b08`, pilot sẵn sàng; chưa có cuộc mới sau triển khai. Phúc đồng bộ tồn và chỉ đúng SKU/kho thử, m8 đọc lại rồi báo Toàn đặt đơn |
 | V37 | Đo tải qua nhà mạng | V32 | Mô phỏng 5.000 đơn chế độ luật đã đạt 02/12 (W-0609); phần nhà mạng theo `wp/M8-WP08.md` |
 | V38 | Lên chạy thật, gọi khách thật | V54, V51, V42, V32, V34, PIA | Toàn quyết riêng `REAL_CUSTOMER_CALL_ALLOWED` |
-| V65 | Chuyển CI/CD ivr sang GitLab .66 (D-lead-076, phiên lead giao tối 07/12) | Phúc khai `insecure-registries` cho `192.168.1.66:5050` + khởi động lại Docker .99 (dự kiến 08/12), phiên lead báo; Toàn đăng ký runner .63 bằng sudo | Remote đã đổi 07/12: `origin` = .66, push thêm gitlab.com làm cầu nối. Hướng dẫn bên dưới |
 
 ## Hướng dẫn việc mở
-
-**V65 · Chuyển CI/CD sang .66.** Đã soát 07/12: tag runner `ginsengfood-docker` đã khớp runner .66; ảnh đi qua biến `CI_REGISTRY*` nên không ghi cứng. (1) 6 chỗ dind (`deploy/ci/cd.gitlab-ci.yml` ×3, `ci.gitlab-ci.yml` ×2, `tts.gitlab-ci.yml` ×1) thêm `--insecure-registry=192.168.1.66:5050`. (2) Biến CI trên kho .66: biến thường nhập lại; khoá `M8_99_DEPLOY_SSH_KEY` (và khoá .64 nếu có) tạo cặp mới phía máy chủ, không chép giá trị qua giao diện, không in. (3) .99: biến kho image trong `.env` (mẫu `deploy/m8/env.mau:4`) đổi sang .66, deploy token `read_registry` + `docker login 192.168.1.66:5050`. (4) Chạy pipeline trên .66 → `deploy_m8_99` thử → đạt thì bỏ push URL gitlab.com, báo lead khoá chỗ cũ. Mỗi bước chạm máy/biến bí mật cần Toàn duyệt.
 
 **V57 · Gọi lại số thử bấm 1.** Toàn nhắn người giữ máy "nghe máy bấm phím 1", rồi đặt đơn COD bằng số đó trên ginsengfood.vn. m8 theo dõi: task → cuộc gọi → `IVR_CONFIRMED` → kết quả M3 (hiện còn `REVIEW_REQUIRED` cho tới khi Phúc lên bản, xem V13). Dừng khẩn: `~/v17_ngat.py bat` trên .99.
 
@@ -110,6 +107,7 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 
 | Mã | Việc | Xong | Bằng chứng |
 |---|---|---|---|
+| V65 | Chuyển CI/CD ivr sang GitLab .66 (D-lead-076/079) | 07/12 21:02 | `103d1e75` (dind tin kho `192.168.1.66:5050`, cd-selftest PASS); pipeline .66 #31: `publish_images_fast` 9 phút trên runner .63, `deploy_m8_99` đạt, .99 chạy `103d1e75` kéo từ kho .66 (health 200, restarts 0, 0 lỗi, `REAL_CUSTOMER_CALL_ALLOWED=NO`); khoá deploy mới tạo trên .66, deploy token chỉ đọc; `origin` chỉ còn đẩy .66. Còn: gỡ khoá cũ `gitlab-ci-m8-99` trên .99 khi khoá chỗ cũ |
 | V52 | Sửa 8 test và 4 cổng thường, chạy bộ đủ, chấm lại V39 (W-0620, M8-069) | 07/12 17:07 | `713c6cc7`: 5.289/5.289 test, cổng thường 52/52, mở rộng 8/8. V39 có 2 ĐẠT, 240 XEM, 2 KHÔNG ĐẠT, 0 CHƯA KIỂM. [WP-HS](wp/WP-HS.md). |
 | V64 | Giờ cấm gọi 22:30–08:00 cho mọi chương trình (Codex của Toàn, Sheet M8-073) | 05/12 17:01; .99 07/12 07:43 | `9138ebf6` (28 tệp mã), Codex: 53/53 PostgreSQL, unit 687 + 203; .99 qua kiểm nhanh theo nhật ký lead 07/12. Bộ đủ trên SHA sửa xem V52. V62 đã soạn bản thảo luật nội bộ. |
 | V63 | Lên .99 bản `79210b26` (m8.171) + đồng bộ 6 tệp máy | 05/12 14:47 | Pipeline 3156960522 (`publish_images_fast` 42 phút), `trien-khai.sh` 5/5, không migration mới. Test lọc: unit 783, tích hợp 83, `deploy/m8/tests` 278, WP06 7. Kiểm nhanh: health 200, restarts 0, 0 lỗi, trần chỉ lấy từ `GLOBAL`, cờ pilot rev 6 không đổi |

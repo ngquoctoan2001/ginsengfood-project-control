@@ -8,7 +8,7 @@ Mốc **07/12/2026** · Đã đối chiếu mã, hợp đồng, quyết định 
 - V62 đã soạn bản thảo nội bộ trong `docs/quy-tac/goi-xac-nhan-don.md` (M8-074). Đề xuất dành 09:00–09:15 riêng cho lượt gọi lại Giờ Vàng; cần tách khung dùng chung hiện nay và mô phỏng trước khi trình duyệt cấu hình.
 
 ## Máy thật
-- **.99:** M8 **`9138ebf6`** qua kiểm nhanh lúc 07:43 07/12 (bằng chứng phiên lead, `modules/lead/nhat-ky/2026-12-07.md`); phiên m8 chưa đọc máy hôm nay. Từ 05/12: `LOP_PHU` = thử nội bộ + lượt thử + giờ bấm; trần `GLOBAL` 1.000/60.000; cờ `pilot` rev 6 (ngắt quay số TẮT, gọi khách thật TẮT), `prod` ngắt quay số BẬT. Dừng gọi: `~/v17_ngat.py bat`. Luật ACTIVE: 24/7 bản 2, Giờ Vàng bản 1; 24/7 bản 3 + Giờ Vàng bản 2 còn chờ Phúc duyệt (V61, theo sổ 05/12). M3 `d8fdd64b3e9`.
+- **.99:** M8 **`103d1e75`** từ 07/12 21:02, lần đầu deploy từ GitLab .66 (V65: pipeline .66 #31, image kéo từ kho `192.168.1.66:5050`, bản trước `9138ebf6`; đưa lên thêm W-0620/W-0621/W-0622 của Codex, 4 tệp mã, không migration). Kiểm nhanh: health live/ready 200, restarts 0, 0 lỗi, `REAL_CUSTOMER_CALL_ALLOWED=NO`. `.env` sao lưu `.env.bak-v65-20261207`. Từ 05/12: `LOP_PHU` = thử nội bộ + lượt thử + giờ bấm; trần `GLOBAL` 1.000/60.000; cờ `pilot` rev 6 (ngắt quay số TẮT, gọi khách thật TẮT), `prod` ngắt quay số BẬT. Dừng gọi: `~/v17_ngat.py bat`. Luật ACTIVE: 24/7 bản 2, Giờ Vàng bản 1; 24/7 bản 3 + Giờ Vàng bản 2 còn chờ Phúc duyệt (V61, theo sổ 05/12). M3 `d8fdd64b3e9`.
 - **.64:** release `8060f491`; lùi `67ca3fb2`. **Chứng thư lá ARI hết 13/01/2027, phải thay trước ~14/12 (còn 7 ngày)** — V55.
 
 ## Repo ivr (`main`)
@@ -25,13 +25,14 @@ Mốc **07/12/2026** · Đã đối chiếu mã, hợp đồng, quyết định 
 - V52 trên `9138ebf6`: **ĐỎ**, bộ .NET 5.281 đạt, 8 hỏng, 0 bỏ qua. Cổng thường 48/52, mở rộng 8/8 trong hai lượt riêng. Ca giọng đọc đồng thời chạy lại riêng đạt 1/1. Collector giữ 5 TRX và dừng trước bước chấm V39. [WP-HS](wp/WP-HS.md).
 - `713c6cc7`: bộ đầy đủ đạt **5.289/5.289**, cổng thường **52/52**, mở rộng **8/8**. V39 chấm **2 ĐẠT, 240 XEM, 2 KHÔNG ĐẠT, 0 CHƯA KIỂM**. W-0620 ở XEM; W-0617/W-0619 thiếu hồ sơ bằng chứng luật. [WP-HS](wp/WP-HS.md) · [V39](wp/V39-danh-sach-nghiem-thu.md).
 - W-0621 `05ab3199`: cổng thường **52/52** trên Linux ghim SHA. Test triển khai đạt 456 ca Linux và 23 ca `compose config` chạy bù. Kết quả V39 hiện hành dùng bundle `713c6cc7`.
+- V13 kiểm cặp local M3 `251df81f9` / M8 `a37485dc` đạt **4/4**. M8 đạt 24 ca tích hợp và 21 ca lời thoại trên SHA ghim. [Bằng chứng V13](wp/V13-hai-loi-ket-qua.md).
 - **CHƯA CHẠY:** đơn thử thật sau `9138ebf6`; gọi lại bấm 1 khi M3 có tồn thật (V57); E01–E10 cặp bản mới (V13); cuộc thật qua `ra-nha-mang`; đối soát CDR (V53); diễn tập khôi phục + tắt khẩn (V26); đo tải qua nhà mạng; Viettel/VinaPhone thật.
 
 ## Chặn
 - V57/V13: Phúc nạp tồn thử 19 SKU trên .99 (G-006, hạn 03/12, **trễ 4 ngày**).
 - V61: Phúc duyệt 24/7 bản 3 + Giờ Vàng bản 2, Toàn áp dụng (hạn 05/12, trễ 2 ngày).
 - V60/V62: lưu bản thảo nội bộ theo lệnh Toàn 07/12. Phần vận hành chờ cấu hình được kiểm và phiếu phê duyệt tương ứng.
-- V13 cần xử lý lần bấm 0 đầu trên đơn đã thanh toán và kết quả bấm sau hạn giữa M3–M8. Trước khi bật QĐ-12, V62 cần chốt khung 09:00–09:15, trần đóng phiên +12 giờ, gọi lại đơn cũ và hợp đồng kế tiếp draft.52.
+- V13 đã sửa hai nhánh kết quả ở cặp local. Nghiệm thu E01–E10, tồn thử và chữ ký trên .99 còn mở. Trước khi bật QĐ-12, V62 cần chốt khung 09:00–09:15, trần đóng phiên +12 giờ, gọi lại đơn cũ và hợp đồng kế tiếp draft.52.
 - Release cần bộ ứng viên cùng SHA, image digest và diễn tập lùi giữ các lớp cấu hình. Nguồn chính IVR đã chuyển sang .66 theo D-lead-079. Pipeline/registry của V65, cảnh báo V27, sao lưu ngoài máy và các phê duyệt release còn mở.
 
 ## CẦN TOÀN

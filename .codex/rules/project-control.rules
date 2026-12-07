@@ -38,3 +38,20 @@ prefix_rule(
     match = ["git commit --no-verify"],
     not_match = ["git commit -m example -- a.txt"],
 )
+
+# Như luật deny của Claude (.claude/settings.json): không đổi đường dẫn Git hook.
+prefix_rule(
+    pattern = [["git", "git.exe"], "config", "core.hooksPath"],
+    decision = "forbidden",
+    justification = "Giữ Git hook của repo đích.",
+    match = ["git config core.hooksPath /dev/null"],
+    not_match = ["git config user.name"],
+)
+
+prefix_rule(
+    pattern = [["git", "git.exe"], "config", ["--local", "--global", "--system"], "core.hooksPath"],
+    decision = "forbidden",
+    justification = "Giữ Git hook của repo đích.",
+    match = ["git config --local core.hooksPath x"],
+    not_match = ["git config --local user.name x"],
+)
