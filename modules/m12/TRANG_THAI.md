@@ -1,50 +1,45 @@
 # Trạng thái: m12
 
-Cập nhật 04/12/2026, giờ Việt Nam. Phiên M1–M2 Operational Core. Verifier chấm đạt phần mã NK-b trên M12 `359346380`. **Cổng bán thật M12–M3 chưa đạt.** [Nhật ký 04/12](nhat-ky/2026-12-04.md) · [Bằng chứng và điều kiện ghép](wp/WP-NKB.md) · [Đường găng đang theo dõi](SAN_SANG.md)
+Cập nhật sóng 1 ngày 07/12/2026 11:48, dùng mốc mở phiên 09:57. Phiên M1–M2 Operational Core. **Cổng bán thật M12–M3 chưa đạt.**
+Sẵn sàng **53%** (chấm lại 07/12, từ 48% ngày 01/12). Đóng gói chuẩn và kho thành phẩm lên bậc 75 sau 28 mẻ dữ liệu thử. Chạy thật 30/11: ĐỎ (trễ, xưởng chưa nghiệm thu).
+[Nhật ký 07/12](nhat-ky/2026-12-07.md) · [Dữ kiện báo cáo tuần 30/11–05/12](ra-soat/2026-12-05-du-kien-bao-cao-tuan.md) · [Đường găng](SAN_SANG.md)
 
-## Mốc kiểm trực tiếp sáng 04/12
+## Mốc dữ liệu 07/12 09:57
+- **Git:** ops-core `main` = `origin` = `gitlab` = `980984e66` (07/12 07:49). Từ mốc 05/12 15:33: 6 commit (Toàn/Codex 5, chú Dũng 1 `123d15b04`
+  bỏ số hộp điền sẵn khi tạo thùng, nhánh `chudung/m12-05122026-…` đã gộp). Không khoá tệp, 0 tệp stage.
+- **Tệp dở ops-core:** `apps/public-trace/app/manifest.ts` + `app/pwa-icon.png/` (icon PWA giữ chờ logo, D-m12-166, không commit);
+  `docs/weekly-tracking/nguyen-quoc-toan.md` +180 dòng sổ tuần 04–07/12 của các phiên cũ, chưa commit.
+- **`.99` chạy `df6cbf04c` từ 05/12 21:36** (theo sổ ops-core `docs/plans/2026-12-05-theo-doi-yeu-cau-chu-dung.md` và nhật ký lead 07:43):
+  pipeline GitLab 3157882970 kiểm nguồn + DB + dựng ảnh đạt, job deploy sao lưu + migrate. Theo dõi TO-01…11 trong hồ sơ riêng của M12, M7 và M8. Đọc lại 07/12:
+  4 dịch vụ khoẻ, `ready` 200, QR 4/4 đúng lô, dung sai ±2% 4/4 ca. Màn dung sai/quy cách thùng trên `.99` chưa mở bằng tài khoản có quyền.
+- **CI bộ đủ:** xanh gần nhất `3e84ab68b` (20/11), sau đó 191 commit chưa qua bộ đủ; CI đêm chưa có lịch.
+- Dọn máy đầu phiên: không dừng gì.
 
-- **Mã nguồn** ops-core hai remote ở `b35d2a37d` (câu báo NCC đăng nhập nhầm trang Quản trị; trước đó `d64bcf049` sửa 13–15 cổng NCC, `215703e0e` sửa 9–12, bản gộp chú Dũng `158aca679`). **Máy `.99` chạy `b35d2a37d` từ 05/12 09:55** (Toàn "Commit, push, lên .99"), không migration mới, migration cuối `20261204154500_BPublicTraceCompositionPrivacyLabel`; đường lui `trien-khai.sh d64bcf04979adc031fb8d4fa80c0a8166e2548bc`.
-- **Kho thành phẩm** đã nhập 28 mẻ, 41.200 hộp cháo trong sổ kho. 18/19 mã cháo có trạng thái bán được. C9 đã kích hoạt và hết hàng theo kế hoạch. Bốn mã TPCN có 3.380 hộp ở lô nhập ngoài. [Bàn giao nhập kho](../../hop-thu/m34-2026-12-04-m12-18-sku-nhap-kho-xong.md)
-- **Kết nối M3** có 23 liên kết SKU hoạt động và một kho mặc định đúng. M3 nhận 28 sự kiện nhập kho, 28 sự kiện tồn đổi và đọc được tồn theo SKU. Bản chiếu phục vụ website lệch 23/23 mã. C9 có 0 hộp theo M12 nhưng API website báo mua được. Cờ giữ hàng và ENFORCE đang tắt, làm mới tồn thử đang bật. Khép các lỗi NK-b và nghiệm thu trên đúng cặp SHA trước khi phục vụ khách. [Bằng chứng và ca kiểm](ra-soat/2026-12-04-m12-m3-san-sang-ban-that.md)
-- **Các phiên gần nhất** đã lên Việc cần làm M12-141 tối 03/12. Đợt truy xuất 3 đã chạy ảnh thu nhỏ và 26 QR mới có bằng chứng HTTP 200. Mốc `1a0816d55` bổ sung ảnh KCS trên hành trình. Mốc `da9df69be` đã lên hai remote cho bản sửa FEFO/MRP của fork 4. M12-142 còn Chờ review và kết luận KQCT chờ chú Dũng. [Việc cần làm](wp/WP-VIEC-CAN-LAM.md) · [Bàn giao fork 4](../../hop-thu/m12-2026-12-04-nhap-kho-18-sku-xong.md)
-
-## Mốc và quyết định ngày 03/12
-- **Git:** ops-core `main` = `origin` = `gitlab` = `e205426ce` (03/12: luật `7a8da81c0`…`e205426ce`, `672da6ab6` ghim webhook, `2652f48c6` WP-CFG2, `089d4e234` WP-TB2, `5265fd9eb` FRM-29, `f7b4c70c2` WP-CFG3).
-  Cây còn 2 tệp dở cố ý giữ: icon PWA trang truy xuất (`apps/public-trace/app/manifest.ts`, `…/pwa-icon.png/route.tsx`) — chờ logo thật (D-m12-166).
-- **`.99` Production `089d4e234`** từ 03/12 09:55: 168 migration, health 200, sao lưu trước `ops-pilot-daily-20261203T025245Z-cf794558.dump`. Đường lui
-  `trien-khai.sh 9e989c0ad79b22701cd114643c1bcd55c78f210c` (CSDL không tự lùi; Down 168 từ chối khi có dữ liệu). Webhook outbox → M3 bật 09:33.
-- **Giám sát:** lịch `Ginsengfood-M12-Giam-Sat-99` trên máy Toàn mỗi 15 phút (5 nhóm: M3, API + 3 trang, đĩa, sao lưu, chứng chỉ), toast +
-  mail (người nhận `C:\GinsengfoodMonitor\nguoi-nhan-canh-bao.txt`, hiện chỉ Toàn), nhật ký `C:\GinsengfoodMonitor\m12-giam-sat.jsonl`.
-- **Nhập kho theo danh mục 19 SKU** là đầu việc mở sáng 03/12. Kết quả đã cập nhật ở mốc 04/12. [Kế hoạch 19 SKU](wp/NHAP-KHO-19-SKU.md)
-
-## Xong 02–03/12
-- Sóng 1: HDSD + giáo án theo mẻ `b88006b5a`; catalog UAT `f724f4d5d` (lab chưa chạy).
-- WP-48H lưới giữ hàng 7 ngày (D-m12-168/169) `5897cf589` + `9e989c0ad`, lên `.99`; M3 (phiên m34) và M8 theo kế hoạch WP-48H.
-- WP-UI-ME `e54df775f` + `8cf0f424b` (chuỗi mẻ chạy thử tới lập lệnh ĐẠT), lên `.99`.
-- Sóng 2: giám sát `344199821` + mail `ef0b4c97e`; khôi phục thử ĐẠT (RTO 6,3 giây, 221/221 bảng); m12.277 = B (chấp nhận mất tới 24 giờ);
-  P7 xong (cookie Secure, mã email, khoá cất ngoài máy, khởi động lại có ảnh bằng chứng); 7 `.env` cũ đã xoá.
+## Kho và nối M3
+- Kho thành phẩm: 28 mẻ chạy thử, 41.200 hộp cháo / 18 mã bán được; C9 0 hộp; 4 TPCN 3.380 hộp.
+- M3 trên `.99` vẫn `d8fdd64b3e9`. Phúc đưa bản M3 mới lên rồi ghép U05 (phân phối), U06 (giữ/nhả đối chiếu hai sổ), U08 (thu hồi), U10 (IVR + tin huỷ).
+  Bản chiếu website phía M3 lệch 23/23 mã (đọc 04/12). [Hồ sơ nghiệm thu](ra-soat/2026-12-04-m12-m3-nghiem-thu.md) · [WP-NKB](wp/WP-NKB.md)
+- Webhook M12 → M3 bật từ 03/12 (D-m12-179). Giữ hàng 26 giờ mỗi lượt, trần tổng 7 ngày. Allowlist `/v1` còn `172.24.2.0/24`, siết `/32` khi được duyệt.
 
 ## Đang chờ
-- Mail cảnh báo tới hộp Toàn (Toàn xác nhận 03/12). Tin Phúc + tin chú Dũng **đã gửi 03/12**.
-- **Phúc:** trả lời nhận trực tới 07/12 và gửi mail nhận cảnh báo. Backend M3 trên .99 đã có IP cố định `172.24.2.7`; bước siết nguồn M3 trên M12 còn chờ cửa sổ kiểm.
-- **Chú Dũng đã trả lời (03/12, D-m12-174…178):** hộp 4 gói, thùng 10 hộp + màn cấu hình; 9 mặc định + 7 ngày giữ nguyên; phiếu BD/VS dãy số riêng,
-  màn danh mục thiết bị, Sang ghi xử lý; tập huấn khi xong. Nguyên tắc chung: số có thể đổi phải có màn cấu hình (D-m12-177). Đang khảo sát mã để code.
-- **Webhook M12 → M3 (D-m12-179): ĐẠT 03/12 12:58** — nhập kho A1 mẻ 1 sinh 2 sự kiện (receipt + inventory-available-changed), nginx m34 200, be xử lý; lùi = URL chỗ hứng + `.env.truoc-webhook-m3-20261203T023256Z`.
-- **Đã lên .99:** WP-TB2 (màn danh mục thiết bị, mã BD/VS, Sang ghi xử lý; verifier ĐẠT) + WP-CFG2 (seed thùng 10, số mẻ tối đa/dung sai trên UI) + WP-CFG3 (đổi quy cách ⇒ chính sách vật tư tự tính số hộp/thùng/mẻ) + sửa FRM-29 lưu nháp. 19 thùng đã đổi 6→10 (10:45–10:50), 19 chính sách B2 thùng tự về 180/mẻ.
-- **Luật nghiệp vụ (D-lead-069):** 5 tệp `docs/quy-tac/` ops-core **Chú duyệt 03/12/2026** (D-m12-182, `e205426ce`): KCS hai người (Khánh lập, chú hoàn tất — vai QC đã gán dung.ptn), quy cách 4 gói/10 hộp, phiếu thiết bị, sản xuất theo mẻ, giữ hàng 7 ngày (gồm phần M3). fork-3 cho chú hoàn tất KCS A1.
-- **Allowlist `/v1`** ngày 04/12 vẫn có dải M3 `172.24.2.0/24`. M12 và Phúc đối chiếu nguồn thực từ backend M3 trước khi áp `172.24.2.7/32` trong lượt cấu hình được duyệt, kiểm riêng các nguồn tích hợp khác.
+- **Phúc:** lên M3 + U05/U06/U08/U10; nhận trực + mail cảnh báo (mail hiện chỉ tới Toàn).
+- **Xưởng / chú Dũng:** chốt quy cách thùng sau Pilot, GTIN, tem, số gói cấp theo lô (TO-03, TO-08), kết luận KQCT của WP-ME2, mẫu giao nhận, mã máy và đơn vị áp suất (TO-06).
+- **Trưởng ngày:** xác nhận FRM-01 ca A1 `DEM-01012027-000001` để kiểm MRP/QR/đơn ngoài kế hoạch trên `.99` (M12-145 Bị chặn).
+- **Phúc/Tài:** lịch sử bán đã xác minh cho tồn mục tiêu (TO-09, U12).
+- Hypercare theo sổ hết hôm nay 07/12: phiên giữ lịch giám sát 15 phút chạy tiếp tới nghiệm thu xưởng (kỹ thuật, tự chọn).
 
-## Cần Toàn quyết
-- **m12.278** cổng QTM: ghi nhận đủ / chạy verifier lượt 3 trước mẻ thật.
-- **m12.279 / V26** Toàn duyệt Phúc bật ngay cờ dev/test theo D-m34-171. Dùng SKU có tồn thực M12 để thử đơn nội bộ, giữ theo dòng và đối soát sổ. C9 là ca đối chiếu phụ. [Hồ sơ nghiệm thu](ra-soat/2026-12-04-m12-m3-nghiem-thu.md)
+## Sóng 1 ngày 07/12
+- m12.289 · Pipeline bộ đủ `3162170462` đúng `980984e66`, bốn job đỏ lúc 11:48 (JWT, Pester, backend-core, frontend). JWT `RECEIPT_BINDING`: đối chiếu 5 finding, verifier chờ 3. Các job khác còn chạy/chờ, deploy manual. [WP-CI](wp/WP-CI.md)
+- m12.290 · Toàn chọn API nếu có quyền. API trả 403 với quyền Git hiện có. Form lịch 01:30 Asia/Bangkok trên `main` đã điền sẵn trong Chrome.
+- WP-TO · Đã đọc hai màn bằng quyền Quản trị hệ thống. Dung sai mặc định ±2%, ngưỡng 20 mẻ; mở form yêu cầu lý do và form tạo thùng ô số hộp để trống. Đã hủy form, chờ quy cách xưởng cho lượt lưu. [WP-TO](wp/WP-TO.md)
 
 ## Còn lại theo SAN_SANG
-- **Nối kho M12–M3** Phúc xác nhận chưa có đơn M3 chạy giữ thật từ kho M12. Toàn đã duyệt bật cờ để Phúc kiểm ngay. Ghim hợp đồng và xử lý sự kiện mới chạy song song. [Đầu vào và SHA M12](../../hop-thu/m34-2026-12-04-m12-nkb-provider.md)
-- WP-ME2 đã có bằng chứng mẻ và nhập kho. Còn WP-NT2 nghiệm thu lại, WP-NKB trước giữ hàng thật, lab UAT 109 ca,
-  WP-SO2 (chấm 16 việc Chờ review trên Sheet). Sổ tay kiểm thử UI (catalog/Excel) còn chữ "Chốt pilot" và 48 giờ.
+- Cổng bán M12–M3 (đơn giữ thật + đối chiếu sổ) — chờ Phúc lên M3.
+- WP-NT2 tập huấn + nghiệm thu M12-010 (0/11, 0/3 chữ ký) kèm mẻ chạy thử (D-m12-178, không hẹn ngày cứng); 5 ca camera Android.
+- WP-UAT-ME: Integration 10/10, sửa hai fixture, seed đủ 80 tệp hai lượt và kiểm nhanh 3 tình huống UI trên lab riêng. Còn chấm bộ 109 ca theo vai và E2E-01. [WP-UAT-ME](wp/WP-UAT-ME.md)
+- WP-SO2 đã rà 7 task ưu tiên và ghi M12-142 Đạt. Đã cập nhật 5 phiếu tháng 11. Còn WP12g, WP24, WP27 và WP30–33 theo phạm vi còn mở trong [WP-SO2](wp/WP-SO2.md).
 
 ## Nợ đã biết (không chặn bản tối thiểu)
-- Giám sát: nhóm sao lưu không tách bản lúc deploy với bản đêm; mail theo lịch mới thử máy giả. 3 nợ S3 (D-m12-145), SEC-11, cổng 80/HSTS, quét image.
-- QTM: duyệt hai lá bỏ qua kiểm tách người ở lá đầu (cổng vẫn chặn); PRODUCTION thiếu F ⇒ không xét lệch; đề nghị ghi đè trùng băm làm mẻ kẹt.
-- Pipeline đủ xanh gần nhất `3e84ab68b` (20/11); CI đêm chưa lịch. Fixture khác còn đơn vị COUNT/WEIGHT (DemandMrp, C37, ExternalFinishedGoods).
+- QTM: duyệt hai lá bỏ kiểm tách người ở lá đầu (cổng vẫn chặn); PRODUCTION thiếu F ⇒ không xét lệch; đề nghị ghi đè trùng băm làm mẻ kẹt.
+- Fixture còn đơn vị COUNT/WEIGHT (DemandMrp, C37, ExternalFinishedGoods). Giám sát: nhóm sao lưu không tách bản deploy với bản đêm.
+- 3 nợ S3 (D-m12-145), SEC-11, cổng 80/HSTS, quét image. TO-08 combo + TO-09 tồn mục tiêu vướng dữ liệu.

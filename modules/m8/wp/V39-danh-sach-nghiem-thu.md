@@ -1,5 +1,7 @@
 # V39 · Danh sách dòng chờ Toàn đọc để nghiệm thu (M8)
 
+**07/12:** Giữ bản chấm dưới đây theo `9301dbb5`. V52 trên `9138ebf6` có 8 test đỏ và cổng thường 48/52. Cổng mở rộng chạy riêng đạt 8/8. Collector từ chối gói nên lượt này chưa chấm lại. [WP-HS](WP-HS.md).
+
 Sinh lại 02/12/2026 bằng `deploy/ci/scripts/acceptance-batches.mjs --evidence` trên commit `9301dbb5` (repo `ginsengfood-ivr`, chỉ đọc), với gói bằng chứng `--extended` chụp trong Linux cùng commit (`C:\Projects\_wt\_luu\m8-goi-0112\goi-ext-9301dbb5\acceptance-run.json`): unit 3.286/3.286, tích hợp 1.831/1.831, chaos 8/8, contract 52/52, media 14/14; gate sweep 52/52; mở rộng 8/8. Bản chấm đầy đủ: `C:\Projects\_wt\_luu\m8-goi-0112\cham-9301dbb5.txt`. Nấc 1: 46/54 việc kế hoạch đã xong, 0 BLOCKED_INTERNAL.
 
 ## Tóm tắt

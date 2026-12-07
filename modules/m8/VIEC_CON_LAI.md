@@ -1,11 +1,13 @@
 # M8 — Theo dõi việc còn lại
 
-Cập nhật: **05/12/2026 14:30** (đồng hồ máy) · phiên m8 · m8.171 lên .99 `79210b26`. M8 sẵn sàng 73% (`SAN_SANG.md`, chấm 02/12).
+Cập nhật: **07/12/2026 09:57** (đồng hồ máy) · phiên m8 `/phien m8` · .99 chạy `9138ebf6`. M8 sẵn sàng 73% (`SAN_SANG.md`, chấm 02/12).
 Luật tệp: việc **mở ở trên**, chia nhóm A (m8 làm được ngay) → B (chờ Toàn) → C (chờ người khác, việc ngoài) → D (chặn bởi việc khác), trong nhóm xếp theo ưu tiên;
 việc **xong xuống cuối**, mỗi việc một dòng. Mỗi lượt phiên m8 trả lời đều nhắc tệp này và đề xuất việc kế tiếp. Mã mới lấy số kế tiếp (bỏ V49 cho khỏi lẫn V49 của m34).
 Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà mạng vào tệp này.
 
 ## Bước kế tiếp đề xuất
+
+**07/12, sóng 1:** V62 đã soạn nội bộ (M8-074). V55 đã chuẩn bị phiếu 08/12 (M8-075), chưa thay chứng thư; Toàn xác nhận giờ và nơi ký hai CA. V52 trên `9138ebf6` đỏ 8 test và 4 cổng thường (M8-069); xử lý các mục đỏ trước khi chấm lại V39. V57/V13 chờ Phúc lên bản và nạp tồn thử. [Kế hoạch hai sóng](SAN_SANG.md#hai-sóng-và-đường-găng).
 
 **05/12:** .99 đã chạy `05ff02ce` từ 04/12 21:52 (6 commit 04/12). m8.171 đưa `79210b26` (Giờ Vàng gọi lại sáng hôm sau) lên và chép đồng bộ 6 tệp máy đang cũ (`compose.yml` thiếu dòng chặn bắt đầu cuộc 120 giây, lớp phủ thử nội bộ còn trần 20/1.200). Kế tiếp: Phúc làm G-006 tồn thử và duyệt V61 ([tin nháp](ra-soat/2026-12-05-tin-phuc-ton-thu-luat-goi.md)) → V57 gọi lại bấm 1 → V13. Song song là V62.
 
@@ -19,8 +21,8 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 
 | # | Mã | Việc | Hạn | Ghi chú |
 |---|---|---|---|---|
-| 1 | V62 | Giờ Vàng gọi lại sáng hôm sau (`79210b26`): viết luật vào `docs/quy-tac/goi-xac-nhan-don.md` (cuộc đầu trong 60 phút, không nghe thì gọi lại tối đa 3 lần 09:00–09:15 sáng hôm sau trong hạn giữ). Chú Dũng duyệt rồi tạo bản Giờ Vàng có `limits.golden_hour_next_morning` từ mẫu `BuiltInRuleSets.GoldenHourNextMorningJson`, Phúc duyệt, Toàn áp dụng | sau V61 | Mã đã ở .99 nhưng chưa có hiệu lực: bản luật ACTIVE (Giờ Vàng bản 1) chưa bật giới hạn này. Chưa duyệt thì không vận hành (D-lead-069) |
-| 2 | V52 | Chụp lại gói `--extended` để xác nhận 3 dòng giấy tờ (W-0606, W-0609, W-0610) + W-0611 | tối 02/12 | 02/12 trên `ebe10814` 2 lượt hỏng do môi trường, không do mã (Postgres thử báo "Network is unreachable" qua IPv6 sau khi Docker Desktop bật lại; test đo thời gian chậm khi máy bận); chạy riêng các test đỏ đều xanh. Đã ép IPv4 trong script chụp; chạy lại khi máy rảnh (tối), ~1 giờ |
+| 1 | V62 | Bản thảo nội bộ đã ghi giờ cấm 22:30–08:00 và luật Giờ Vàng: mốc cuộc đầu, khung 09:00–09:15 và khi hết hạn. Đề xuất khung sáng dành riêng cho lượt gọi lại. | bản thảo xong 07/12; áp sau khi kiểm | Giờ Vàng bản 1 chưa bật luật mới. Cấu hình hiện dùng chung khung cuộc đầu và gọi lại, cần tách và mô phỏng cả hai. [Phiếu V62](wp/V62-luat-goi-gio-vang.md). |
+| 2 | V52 | Chụp bộ đủ Linux và `--extended`; xác nhận 3 dòng giấy tờ (W-0606, W-0609, W-0610) + W-0611 | 07/12 đã chạy trên `9138ebf6` | 5.281 đạt, 8 hỏng, 0 bỏ qua. Hai lượt cổng riêng: thường 48/52, mở rộng 8/8. Collector dừng trước bước chấm V39, giữ bằng chứng lần cũ. [WP-HS](wp/WP-HS.md). |
 
 ## B. Chờ Toàn (một lời hoặc một buổi của Toàn)
 
@@ -33,7 +35,7 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 | 5 | V43 | Nghe tốc độ đọc trên màn M3, chọn tốc độ từng vùng, kích hoạt hồ sơ giọng | buổi ngồi máy | 05/12 | Hướng dẫn bên dưới |
 | 6 | V41 | Đọc danh sách nghiệm thu V39: 2 dòng ĐẠT trước, rồi 229 dòng XEM | đọc, báo m8 dòng nào nhận | 05/12 | [wp/V39-danh-sach-nghiem-thu.md](wp/V39-danh-sach-nghiem-thu.md) (sinh lại 02/12 trên `9301dbb5`) |
 | 7 | V27 | Kênh cảnh báo email cho Phúc theo Q4, Toàn trực ca | chốt đường SMTP/Alertmanager và ca nhận mail | trước mở lô | .99 chưa có Alertmanager hoạt động. C09 trong checklist 04/12 |
-| 8 | V55 | Bảo mật phía M8 (WP-BM): thay chứng thư lá ARI, đo 401/403 32 tuyến mới trên .99, đọc trivy ảnh phụ | cho chạy sóng 2; chỉ chỗ khoá CA (m8.126) | chứng thư trước ~14/12 | Chứng thư hiện hết 13/01/2027 |
+| 8 | V55 | Bảo mật phía M8 (WP-BM): thay hai chứng thư lá ARI, đo 401/403 32 tuyến mới trên .99, đọc trivy ảnh phụ | xác nhận giờ và quyền ký hai CA (m8.126) | chuẩn bị 08/12, mốc thay khoảng 14/12 | Phiếu chuẩn bị xong, chưa thay. Hai lá hiện hết 13/01/2027. [Phiếu V55](wp/V55-chuan-bi-chung-thu-ari.md). |
 | 9 | V28 | Lịch kiểm tự động hằng đêm | cấp khoá GitLab quyền `api` | 05/12 | X-08 |
 | 10 | V11 | Phần còn lại của lượt 2 đơn thử: đơn khách chỉ có email (không sang M8, vào thẳng hàng chờ nhân viên) | đặt 1 đơn chỉ email | 05/12 | Đơn số thử đã xong 01/12 |
 | 11 | V58 | Kết thúc đợt thử nội bộ: Phúc gỡ OTP 50/ngày + dòng số thử; m8 bật lại ngắt quay số nếu dừng thường trực | báo "xong đợt thử" | khi xong đợt | Hiện thường trực theo D-m8-183 |
@@ -104,6 +106,8 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 
 | Mã | Việc | Xong | Bằng chứng |
 |---|---|---|---|
+| V64 | Giờ cấm gọi 22:30–08:00 cho mọi chương trình (Codex của Toàn, Sheet M8-073) | 05/12 17:01; .99 07/12 07:43 | `9138ebf6` (28 tệp mã), Codex: 53/53 PostgreSQL, unit 687 + 203; .99 qua kiểm nhanh theo nhật ký lead 07/12. Bộ đủ V52 đã chạy, kết quả đỏ. V62 đã soạn bản thảo luật nội bộ. |
+| V63 | Lên .99 bản `79210b26` (m8.171) + đồng bộ 6 tệp máy | 05/12 14:47 | Pipeline 3156960522 (`publish_images_fast` 42 phút), `trien-khai.sh` 5/5, không migration mới. Test lọc: unit 783, tích hợp 83, `deploy/m8/tests` 278, WP06 7. Kiểm nhanh: health 200, restarts 0, 0 lỗi, trần chỉ lấy từ `GLOBAL`, cờ pilot rev 6 không đổi |
 | V42 | Chặn số ngay tại tổng đài (Local + `[ra-nha-mang]`) | 03/12 12:12 | W-0614 `589f870e`+`b959371a` (verifier, 1 lỗi trung bình đã sửa); .64 release `8060f491` (03/12 07:5x); .99 `1dc4314e` (03/12 12:12). Cuộc gọi đầu qua Local sẽ là V57 |
 | V48c | Đẩy sóng 2 (W-0612…W-0615) lên GitLab + GitHub | 02/12 15:19 | GitLab = GitHub = `80cdb974`; W-0612…W-0614 lên remote ngoài phiên m8, `80cdb974` (W-0615 busybox r32, phát sinh khi quét) phiên m8 push; quét trước push PASS, gitleaks 0 |
 | V50 | Lên .99 bản `ebe10814` + `LOP_PHU` giữ lớp phủ thử nội bộ | 02/12 13:56 | pipeline 3141325469; `trien-khai.sh` 5/5 với `COMPOSE_FILE` từ `LOP_PHU` (lần đầu chạy thật), api/worker `ebe10814` healthy, lịch BẬT, cờ pilot rev 6, ngắt quay số pilot TẮT, health/ready 200 |

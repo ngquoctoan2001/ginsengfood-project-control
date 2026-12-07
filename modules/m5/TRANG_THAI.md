@@ -1,49 +1,44 @@
 # Trạng thái — M5
 
-Cập nhật 27/11/2026 13:10 (Asia/Bangkok), phiên Codex rà Tài.
-Code `module5/main` = `origin/main` = `f9318df5c1efd8abff980d7837eaf232656e90b6`, đã pull ff-only, checkout sạch.
-PLAN ghim `a1245e55`; checkout được đồng bộ trong lúc phiên M34 đang dùng, phiên này chỉ đọc git object.
-Quyết định mới nhất đã đọc: D-m5-070 (25/11). Mốc chạy thật 30/11; chưa có kết luận Go cho khách thật trong lượt rà này.
+Cập nhật 07/12/2026 10:05 (Asia/Bangkok), phiên m5 mở lại (`/phien m5`).
+Code `module5/main` = `origin/main` = `c5f798aa` (07/12 07:48, PR #230), checkout sạch. M4-PLAN `ebe9da565` (27/11, Tài chưa cập nhật từ đó).
+Từ lượt rà 27/11 (`f9318df5`): 34 PR gộp `main`, trong đó 26 PR M5 (#197–#229). Quyết định mới nhất: D-m5-076 (05/12).
+Hạn chạy thật 30/11 đã qua; mốc đang áp là **hạn chót lô việc Tài 07/12** (D-lead-072). Chưa có Go cho khách thật.
+Sẵn sàng: chưa chấm lại theo thang chung (SAN_SANG bằng chứng 27/11); không dùng % cũ.
 
-## Kết quả rà
+## Thay đổi từ 27/11
 
-- 32/32 task cần rà: **10 Đạt, 22 Cần sửa**; 6 task chờ Tài cập nhật sau lần trả lại trước.
-- Đã ghi cột W/X bằng `sheet_lead.mjs`, `ok:true`, **verified32/32**; giữ trạng thái của người làm và ghi chú cũ.
-- Đạt: 007,133,134,139,143,146,152,163,164,167.
-- Chờ sửa từ lượt cũ: 036,042,051,053,104,135; không rà hoặc ghi lại các dòng này.
-- Sheet toàn tab: 122 task; 57 Hoàn thành,35 Chờ review,15 Đang làm,14 Chưa bắt đầu,1 Hủy. Không tính readiness theo số task.
-- Báo cáo: [rà 27/11](ra-soat/2026-11-27-tai.md); [đủ 32 dòng](ra-soat/evidence/2026-11-27-tai/bang-tung-task.md); [tin nháp](ra-soat/2026-11-27-tai-tin-nhan-nhap.md), chưa gửi.
+- 01–04/12: Tài gộp PR #201–#211: chính sách 1.1 (D-m5-074), DL-263/264 Messenger thử, bắt mã Messenger, FinalGuard G1/G2, hotline shop (M5-177, DL-268), nhánh chú Dũng CSKH-001 (#208).
+- 05–06/12 (lô 07/12): #213 M5-185 sink mail CSKH · #215 M5-188 egress M12 · #221 M5-181 mẫu env .98 · #225 M5-182 đưa SMK-006/007/008/014 vào phạm vi ·
+  #226 M5-183 race đổi vai (lỗi 165) · #227 M5-184 đăng xuất giữa lúc làm mới (lỗi 168) · #228 M5-186 sổ cảnh báo · #229 M5-187 cổng tài liệu, PILOT_READINESS 0.7, Go/No-go 0.2.
+- Chú Dũng đẩy nhánh mới 07/12 09:33 `chudung/m5-07122026-tai-lieu-phan-vai-facebook-va-fanpage` (tài liệu phân vai Facebook, 43 dòng), chưa gộp.
+- Sheet M5 (đọc 07/12 09:58): **16 cần rà** (M5-170…172, 174…178, 181…188), **28 Cần sửa chưa cập nhật** sau lượt 27/11.
 
-## Thay đổi và bằng chứng
+## Việc giao M5 (sổ `modules/lead/viec-giao.md`) đối chiếu git 07/12
 
-- Từ lượt rà16/11: thêm69 PR trong repo chung M5/M6. M5 có đăng nhập mail, quản lý người dùng/quyền, refresh cookie, AppShell/nhãn Việt;
-  nền dữ liệu/OAuth YouTube, sink mail, policy, sửa masking/webhook/JWT, backup15phút, runbook pilot và công cụ SMK/load.
-- Kiểm tại đúng SHA: typecheck source/test, Prisma validate, docs links/trace PASS; root **217 PASS /34 SKIP /0 FAIL**;
-  web typecheck/lint PASS, **525/525 PASS**.34 probe DB/Redis không chạy. Không truy cập server/Meta/Google thật.
-- Repro mới P2:165 audit sai vai cũ khi sửa đồng thời;168 refresh đến muộn phục hồi state/token UI sau logout.
-  Hai ca dùng source thật và dữ liệu giả; chưa kết luận lỗi phân quyền backend từ repro UI.
+| Việc | Hạn | Thấy trong git | Còn thiếu |
+|---|---|---|---|
+| G-034 luật đang chạy vào `docs/quy-tac` trên main, gửi chú | 05/12 | nhánh `m5/docs-quy-tac-0512` (05/12 10:27), **chưa gộp main** | tệp ghi "người duyệt là Toàn, Tài không gửi thẳng chú" (m5.66) |
+| G-035 câu hotline + sửa 165/168 | 07/12 | 165/168 gộp (#226, #227) | câu hotline nguyên văn + số chưa thấy gửi Toàn; verifier Nguy hiểm trước khi bật |
+| G-036 sink CSKH + cảnh báo + diễn tập cờ dừng + 1 ngày pilot | 07/12 | #213, #228 gộp | chưa thấy số đo diễn tập ≤ 5 giây, ngày pilot, mail thử |
+| G-037 ký DL, KPI pilot, cổng tài liệu M5-121 | 07/12 | #229 gộp | `main` còn **30 DL "CẦN XÁC NHẬN"**, gồm DL-257 (D-m5-075 bắt ký trước App Review) |
+| G-023 nộp App Review `pages_messaging` | 06/12 | — | chưa có biên nhận Meta; DL-257 chưa ký |
+| G-024 SMK 16 ca .98 + Go/No-go có SHA ứng viên | 06/12 | bộ chạy đã sửa (#225) | Go/No-go 07/12 còn DRAFT 0.2, chờ SMK RU-24 + SHA ứng viên |
+| G-015 / G-048 token cổng trạng thái đơn (Tài .98 / Phúc .99) | 06/12 | mẫu env #221 | SMK-014 PASS chưa thấy; phụ thuộc G-064 (Toàn mở cổng 8446) |
+| G-038 7 việc cho khách thật | chưa ép hạn | — | sau G-035…037 |
 
-## Cần bạn quyết (01/12)
+## Cần bạn quyết
 
-- 12:36 Toàn chốt m5.57 (= lead.116) = **B** → **D-m5-071** (thay D-m5-069): làm Tech Provider + Advanced Access `pages_messaging` từ 01/12 (không CSKH nên bỏ A);
-  bước bấm đăng ký sau khi Tài gửi nguyên văn lỗi #10 trong ngày (tài liệu Meta: Page của mình không cần xét duyệt). Tin `ra-soat/2026-12-01-tin-tai-meta-messenger.md` **đã gửi 12:51**.
-- 13:1x Tài báo: lỗi #10 không do khung giờ/cấu hình; đã đăng ký Tech Provider (không ô khai sai); hồ sơ App Review nháp. 13:18 Toàn duyệt **m5.58–63 → D-m5-072**: bên xử lý (khai Anthropic, sửa
-  trang chính sách mục 2) · nhà nước (a) Không (b) "Không phương án nào" · quyền (5 quyền đã gọi thử, bỏ business_management) · Tài quay video · tài khoản Facebook mới đứng tên
-  người thật, vai Người dùng thử, chỉ Page pilot, mật khẩu chỉ nhập form.
-  13:20 **D-m5-073**: cảnh báo chỉ qua mail, không Telegram (đã sửa tin). Tin `ra-soat/2026-12-01-tin-tai-app-review.md` **đã gửi 13:22**. Sau đó: Toàn đọc câu khai AI mới trên trang chính sách trước khi Tài đăng.
+- **m5.66** Luật M5 `docs/quy-tac`: A Tài gộp lên `main` hôm nay, chú tự kéo đọc và duyệt (đúng D-lead-069), bạn đọc song song ·
+  B giữ ngoài `main` tới khi bạn duyệt rồi bạn chuyển chú (như Tài đang ghi). Đề xuất A. Hạn 07/12; trễ thì luật đang chạy trên .98 vẫn chưa ai duyệt.
+- Đã chốt trước đây: m5.57–65 (D-m5-071…076). Không hỏi lại nhãn "nhân viên tư vấn" (D-m5-075) và hotline thay người trực (D-m5-076).
 
-- 13:39 Toàn "ok 64" → **D-m5-074**: câu khai AI trang chính sách 1.1 (Tài gửi 01/12): duyệt kèm 2 sửa — "câu mẫu đã duyệt" ghi rõ trên Trang Facebook (YouTube sẽ có câu AI, D-m5-055); dòng Anthropic mục 6 thêm "việc che có thể bỏ sót". Tin `ra-soat/2026-12-01-tin-tai-chinh-sach-ai.md` **đã gửi 13:43**; sau đó Tài đăng trang + nộp App Review.
-- **m5.65** (Tài hỏi 02/12): khách hỏi mua mà không có người trực → A AI tư vấn món + chỉ đặt qua hotline công ty (không giá, không link, không nhận đơn trong chat), thay phần "chuyển người trực" của D-m5-015/039/060 · B giữ chuyển người. Đề xuất A, câu chỉ hotline Toàn duyệt nguyên văn, hotline phải có người nghe.
 ## Việc chặn và bước tiếp
 
-- Tài sửa165/168, thêm test race; hoàn tất luật cảnh báo081, diễn tập cờ dừng083, backup ngoài máy/cảnh báo092.
-- M5-110: Sheet còn SMK.98 ngày24/11 =1 PASS/14 FAIL/1 NOT_RUN; cần bộ nghiệm thu đúng ứng viên.
-- M5-114 Go/No-go còn DRAFT, mốc20/11/HTTPS/sink lỗi thời; điều kiện dừng phải áp D-m5-067.
-- Meta: áp D-m5-070/071. Tài làm Tech Provider + App Review `pages_messaging` từ 01/12, tự xử lý từng bước; khai đúng sự thật.
-  Tới30/11 chưa được Meta duyệt thì chỉ phạm vi nội bộ theo quyết định đã có; task102 chưa có receipt mới trong nguồn đã kiểm.
-- Policy101/169: nhãn code mới và policy lệch; DL-257/cách trả lời người hay máy cần chốt trung thực. Pháp chế103 chưa có receipt gửi/kết luận.
-- YouTube 154–161 vẫn Chưa bắt đầu trên Sheet; phần152/153 chưa chứng minh đủ luồng bình luận. Nhập D-m5-059/060/061 đã chốt vào sổ.
-- Còn các xác nhận/receipt trên từng task, gồm duyệt diff162, DL-251/gate153; không đồng nhất22 Cần sửa với22 lỗi code.
-- M5-004 còn ghi máy .60, phải cập nhật theo hạ tầng.98 đã giao. Không dùng lại giả định chưa deploy ngày22/10.
+- Lô 07/12 hôm nay: còn thiếu bằng chứng ở 6/8 việc M5 (bảng trên); Tài commit M5 cuối 06/12 02:42.
+- App Review: chặn bởi DL-257 chưa ký + video; khách thật vẫn chờ pháp chế đợt 2 + bạn duyệt (D-m5-072/074).
+- Go/No-go: chờ SMK RU-24 trên `main` mới + SHA ứng viên; 4 ca SMK đã đưa vào phạm vi (#225).
+- Rà: 16 task chưa rà (lượt mới), 28 task Cần sửa chờ Tài cập nhật dòng Sheet.
+- Phiếu M5-162 (làn UI của bạn) Tài đã nhận và gộp PR #160 (`f574a2f5`); còn Cần sửa trên Sheet từ 27/11 (receipt duyệt diff R3).
 
-Sẵn sàng chưa chấm lại theo thang chung; không dùng % lịch sử25% làm mức hiện tại. [SAN_SANG](SAN_SANG.md) cập nhật theo bằng chứng lượt này.
+Bằng chứng lượt trước: [rà 27/11](ra-soat/2026-11-27-tai.md). [SAN_SANG](SAN_SANG.md) giữ bằng chứng 27/11, cần chấm lại sau lượt rà mới.

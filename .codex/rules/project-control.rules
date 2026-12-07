@@ -1,0 +1,40 @@
+# Các dạng lệnh Git trực tiếp thuộc nhóm cấm ở CLAUDE.md §3–4.
+prefix_rule(
+    pattern = [["git", "git.exe"], "push", ["--force", "--force-with-lease", "-f", "--delete", "-d", "--no-verify"]],
+    decision = "forbidden",
+    justification = "Project Control cấm ép push, xóa nhánh và bỏ Git hook.",
+    match = ["git push --force origin main", "git.exe push --force-with-lease origin main"],
+    not_match = ["git push origin main"],
+)
+
+prefix_rule(
+    pattern = [["git", "git.exe"], "reset", "--hard"],
+    decision = "forbidden",
+    justification = "Giữ công việc trên checkout dùng chung.",
+    match = ["git reset --hard HEAD"],
+    not_match = ["git status --short"],
+)
+
+prefix_rule(
+    pattern = [["git", "git.exe"], "clean", ["--force", "-f", "-fd", "-df", "-fdx", "-xdf"]],
+    decision = "forbidden",
+    justification = "Giữ tệp chưa theo dõi của các phiên khác.",
+    match = ["git clean -fdx"],
+    not_match = ["git clean -n"],
+)
+
+prefix_rule(
+    pattern = [["git", "git.exe"], "branch", ["--delete", "-d", "-D"]],
+    decision = "forbidden",
+    justification = "Project Control cấm xóa nhánh.",
+    match = ["git branch -D example"],
+    not_match = ["git branch --show-current"],
+)
+
+prefix_rule(
+    pattern = [["git", "git.exe"], "commit", "--no-verify"],
+    decision = "forbidden",
+    justification = "Giữ Git hook của repo đích.",
+    match = ["git commit --no-verify"],
+    not_match = ["git commit -m example -- a.txt"],
+)

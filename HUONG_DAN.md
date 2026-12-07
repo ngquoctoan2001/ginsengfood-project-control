@@ -2,6 +2,20 @@
 
 Đọc một lần. Sau đó mỗi ngày chỉ cần các câu lệnh ngắn ở mục 3.
 
+## Dùng Codex
+
+Mở chat trong `C:\Projects\Project Control`. Gõ `/ke-hoach` để tìm skill trong danh sách lệnh hoặc chọn bằng `$ke-hoach`. Có thể gửi `$phien m12` rồi `$ke-hoach ưu tiên nối M3`. Trong chat mới, gửi `/ke-hoach m12 ưu tiên nối M3` hoặc `$ke-hoach m12 ưu tiên nối M3` để vào thẳng kế hoạch M12. [Lệnh trong ứng dụng](https://learn.chatgpt.com/docs/reference/slash-commands) · [Cách Codex nạp skills](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
+
+| Phần trong Claude | Cách dùng trong Codex |
+| --- | --- |
+| 10 lệnh trong `.claude/commands/` | 10 skill cùng tên, cùng dùng các file quy trình gốc. [Bảng lệnh](AGENTS.md#lệnh-dùng-trong-codex) |
+| `CLAUDE.md`, quy tắc nhánh và khóa tệp | `AGENTS.md` nạp hướng dẫn cho Codex. Hai bên dùng chung khóa, Graphify, tracker và sổ. `.codex/rules/` có quy tắc cho một số dạng lệnh Git trực tiếp. |
+| Agent khảo sát, làm mã, rà và kiểm | Bốn vai cùng tên trong `.codex/agents/`. Phiên chính giao gói, ghép kết quả và ghi sổ. |
+| Phiên song song và bàn giao | Mở hoặc fork chat Codex ở chế độ Local. Khi chuyển từ Claude, chọn luồng và đọc phiếu WP, SHA, nhật ký và bước kế. Mã phiên dùng trong ứng dụng đã tạo phiên đó. |
+| Bản tin sáng, báo cáo, chạy thử | Các lệnh dùng lại công cụ sẵn có. Hẹn giờ thuộc nơi đang chạy lịch. Lượt chạy thử theo hướng dẫn module và checkout hiện hành. |
+
+Một chat đang mở có thể cần nạp lại phiên hoặc mở chat mới để thấy danh sách skill mới. Khi gọi bằng tên, gửi nguyên câu lệnh với đối số cần làm.
+
 ## 1. Cài đặt một lần
 
 1. Claude app → tab Code → chọn thư mục `C:\Projects\Project Control`. Chỉ mở thư mục này; các repo khác đã được cấp quyền

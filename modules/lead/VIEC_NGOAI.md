@@ -2,6 +2,23 @@
 
 Việc chờ bên ngoài chặn chạy thật dù mã xong. Phiên `lead` gom từ mục việc ngoài code trong `modules/*/SAN_SANG.md` mỗi sáng;
 quá hạn hoặc còn ≤ 2 ngày → đưa lên bảng đầu phiên. Chỉ soạn tin khi bạn yêu cầu (D-lead-005).
+## Việc đang ảnh hưởng mốc 07–08/12
+
+Mốc đối chiếu 07/12/2026 09:21 (+07): sổ SAN_SANG/TRANG_THAI các luồng, bằng chứng .99 trong ops-core `980984e66`, Sheet 12 hàng mang nhãn Bị chặn. Các mốc chưa có xác nhận giữ theo sổ.
+
+| Việc | Ai gỡ | Mốc | Trạng thái |
+|---|---|---|---|
+| M3 lên .99, kiểm U05/U06/U08/U10 giữa M12–M3–M8, có mã đơn/giữ từ hai sổ | Phúc, Toàn, Tài | G-003 05/12; nghiệm thu 08/12 | M12 `df6cbf04c`, M8 `9138ebf6` khỏe; M3 lúc 07:43 còn `d8fdd64b3e9`. Phúc đề xuất lên 09/12, giữ hàng 10/12; chờ xác nhận lịch. |
+| Chốt quy cách thùng sau Pilot, mẫu in, GTIN; tập huấn, Android và 3 chữ ký nghiệm thu M12 | Xưởng, Lan, Sang, Khánh, Toàn, chú Dũng | Sổ M12 ghi 05/12 | Quy cách đã có luồng trên .99; xưởng còn xác nhận quy cách, tem và phiếu. Sổ M12 ghi 0/3 chữ ký. |
+| VNPAY thông số thật + IP IPN, GHN tài khoản/báo giá, SPX hợp đồng và URL thử | Tài, chị Lan, các hãng; Phúc lên .99 | Trước bật từng tích hợp thật; G-013 07/12 | Có bằng chứng kỹ thuật sandbox/nền mã; chờ xác nhận thông số thật và ca nhận tin SPX trên .99. |
+| M5 App Review, SMK .98 và cửa trạng thái đơn; M6 S4 .98, nguồn doanh thu và người nhận bản khai | Tài, Phúc, Toàn; Meta | G-024/G-064 06/12, Go/No-go 07/12 | M5/M6 có mã mới trong main; chờ log .98 và quyết lead.125/126. GitHub CI main chưa khởi chạy do Billing. |
+| Luật M4-A và an toàn YDH, câu công dụng/TPCN, câu hotline M5/M4 | Tài, Toàn, chú Dũng theo thẩm quyền | Lô 07/12 | Có bản nháp luật trong dev; sổ lead và repo ghi khác đường chuyển duyệt. Câu hỏi lead.132. |
+| Sao lưu .99 ra ngoài máy, máy thử bản sao .99, máy video M7 | Anh Tuấn; Toàn theo dõi | Sao lưu/máy thử 05/12; máy M7 chưa chốt ngày | Chưa thấy xác nhận bàn giao hoặc bằng chứng sao lưu ngoài máy. M7 còn người duyệt video và UAT. |
+| MobiFone xác nhận kênh/CPS/ngoại mạng, định danh, pháp lý VieNeu, PIA, lời thoại và cảnh báo | Toàn, MobiFone, đơn vị dịch vụ, người duyệt pháp lý | MobiFone 24/11 đã qua; phần còn lại trước gọi khách thật | Có hai cuộc nội mạng 01/12 theo sổ M8; chưa có văn bản, ngoại mạng, ký pháp lý/PIA. Chứng thư ARI cần lịch thay trước khoảng 14/12. |
+| Xoay token Sheet sáu repo, ngoại lệ nhiều container M8 | Toàn và phiên lead | Hộp thư 01/12, sổ M8 05/12 | Chưa thấy bằng chứng hoàn tất. |
+
+## Mốc đối chiếu 02/11 (lịch sử)
+
 Mốc đối chiếu sổ: 02/11/2026 09:52; nguồn: SAN_SANG/TRANG_THAI các luồng, quyết định và hộp thư m12/m34; Sheet đọc mới 242 task, 3 Bị chặn (M5-004/032/100).
 
 | # | Việc | Luồng | Ai gỡ | Cần trước | Trạng thái |

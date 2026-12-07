@@ -233,3 +233,7 @@ D-m7-215 · 03/12 20:5x · "/thu-vien/boi-canh/moi … popup thông báo khi cli
 D-m7-216 · 03/12 21:3x · "A là ngừng dùng cả 12" (m7.321; sau khi phiên đính chính 'ngừng dùng' không bật lại được trên giao diện, Toàn vẫn chọn ngừng cả 12) · Ngừng dùng (RETIRE cả bộ, EP image-sets/{id}/action) 12 bộ bối cảnh kiểu cũ 4 góc 9:16 tạo lúc 18:39:00 và 18:39:04 (6 bộ trùng do bấm hai lần). Ảnh + bản ghi giữ trong DB.
 
 D-m7-217 · 04/12/2026 · Toàn chốt xử lý m7.322 và phản hồi SV-20261203-004 · Cấm bao bì giả. Codex tạo ảnh cả cảnh với tham chiếu sản phẩm thật, sản phẩm hòa vào không gian, bỏ cách dán packshot lên nền. Mỗi cảnh gửi ảnh hộp/túi/tô/viên phù hợp sang Flow và Muse. Cảnh rót nước phải có viên cháo khô trong tô, cháo chỉ nở sau khi rót. Tạm ẩn riêng chữ địa chỉ ở bản xem dev mới. Flow tải đúng 720p, kiểm số hình mờ từng clip, giữ hình mờ gốc. Sau sửa chạy một video Flow dev mới để Toàn duyệt · `ra-soat/2026-12-04-sv004-feedback/PHAN_HOI.md`.
+
+D-m7-218 · 07/12 11:02 · Toàn chốt m7.323 · Đồng bộ đúng ba commit lên `818ad0f8` và dựng lại dev .63.
+D-m7-219 · 07/12 11:02 · Toàn chốt m7.325 A · Ghi biên nhận clip nạp tay có danh tính người nạp và SHA-256 của clip để M7 nhận ở bước dựng. Áp dụng để dựng lại SV-20261204-002.
+D-m7-220 · 07/12 11:02 · Toàn dặn m7.324 chờ · Chỉ thử một cảnh Flow 360p sau khi Toàn kiểm tra tài khoản và báo lại.

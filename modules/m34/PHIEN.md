@@ -74,6 +74,7 @@ git branch --set-upstream-to=gitlab/toandeptrai toandeptrai
 | `phuc` — M3 bán hàng | Trương Công Phúc · `PhucApu`, truongphuc056@gmail.com | front-end `src/features/*` trừ phần M4 và checkout/kết quả thanh toán/cài đặt vận chuyển; back-end M3 lõi (order, cart, customer, promotion, membership, collaborator…) trừ `shipping/` và lớp VNPAY/SePay. Phần máy chủ nhận lại từ Nguyễn Đức Mạnh (BÀN GIAO) |
 | `tai-m3` — M3 vận chuyển + thanh toán | Nguyễn Phát Tài · `Nguyenphattai020904`, tác giả `claude-subagent/*` trên `dev015` | back-end `shipping/` (carrier/ghn, carrier/viettelpost, carrier/shipment, webhook); lớp VNPAY/SePay trong `order/` (`VnpayGatewayAdapter`, `VnpayPaymentWebhookVerifier`, `VnpayReturnLogController`, `config/VnpayIpnProxyTrustGuard`, `Sepay*`); front-end checkout, trang kết quả thanh toán, cài đặt vận chuyển |
 | `tai-m4` — M4 AI tư vấn | Nguyễn Phát Tài | back-end `ai/`, `advisorsales/`; front-end `src/features/ai_operation_brain`, `m4-testing`, `src/app/chatbot` |
+| `tai-ydh` — M3 Siêu trí tuệ y dược (YDH, `M3-YDH-*`, D-m34-172, D-lead-070) | Nguyễn Phát Tài | back-end `ydh/` (hỏi đáp nội bộ trên kho bài báo, gọi Claude), migration V444 `ydh_knowledge_qa`; luật `docs/quy-tac/ydh-sieu-tri-tue-an-toan.md`; màn hỏi đáp, quản lý gói, cấu hình (G-026, G-031, G-032); cờ `YDH_ENABLED`/`YDH_CLAUDE_ENABLED`. Việc giao G-025…027, G-031…033 (`modules/lead/viec-giao.md`) |
 | `toan` — M3 kết nối M8 (Lead code) | Nguyễn Quốc Toàn · `toandeptrai`, ngquoctoan2001@gmail.com | đẩy đơn M3 sang M8 (gọi xác nhận đơn tự động) và nhận kết quả về đơn. Chạm tệp order lõi của Phúc → báo Phúc trước; hợp đồng API/sự kiện ở `ginsengfood-contracts` (phiên `lead`); phía M8 ở `ginsengfood-ivr` (phiên `m8`). Sheet M3-023, người phụ trách "Nguyễn Quốc Toàn" |
 
 Bảng phân phạm vi gốc: `tools/task-tracker/bao-cao-tuan/bao-cao.json`.
@@ -107,11 +108,15 @@ dữ liệu tham chiếu đóng khi lỗi; dựng lại vận đơn sau huỷ (`
 không có audit NoOp im lặng; lớp chặn câu trả lời cuối; test ranh giới module. So sánh khối lượng: 107 commit gần đây chủ yếu là
 luật chữ an toàn chat — hỏi: đường tới chạy thật của M4 (REL-001, chủ dự án ký) đang ở đâu.
 
+`tai-ydh` (rà chung auditor `tai-m4`): luật an toàn có dòng duyệt (Toàn/chú) trước khi bật cho nội bộ trên .99; chỉ người có quyền `YDH.ASK`
+hỏi được; câu trả lời dẫn nguồn (bài, đoạn), câu khẩn cấp/liều dùng theo câu cố định đã duyệt; trần tiền ngày/tháng và giới hạn nhịp
+cấu hình trên màn có nhật ký (D-lead-071), không cứng trong mã; khoá Claude không lộ ra log/FE; cờ tắt mặc định; số ca bộ tấn công tự khai đếm lại.
+
 Liên ngành (auditor thứ tư khi `all`): xung đột migration giữa `dev015` và `dev`; trạng thái CI các PR gần nhất; `dev` build/test có xanh.
 
 ## Rà soát (`/ra-soat`)
 
-Mặc định `all` = 3 auditor (`phuc`, `tai-m3`, `tai-m4`) + 1 liên ngành, chạy nền cùng lúc. Nguồn đối chiếu mỗi người:
+Mặc định `all` = 3 auditor (`phuc`, `tai-m3`, `tai-m4` kèm `tai-ydh`) + 1 liên ngành, chạy nền cùng lúc. Nguồn đối chiếu mỗi người:
 báo cáo tuần trong `docs/weekly-tracking/bao-cao/`, nhật ký `docs/weekly-tracking/<người>.md`,
 Sheet `node tools/task-tracker/sheet-sync.mjs list --module M3|M4`, và (Tài) sổ `C:\Projects\M4-PLAN` theo đoạn ở trên.
 Áp bước đồng bộ của `.claude/commands/ra-soat.md`: kiểm checkout sạch, không có phiên đang dùng; pull `--ff-only --no-rebase`

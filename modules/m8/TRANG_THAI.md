@@ -1,39 +1,45 @@
 # Trạng thái — m8
 
-Mốc: **05/12/2026 13:45** (đồng hồ máy) · phiên m8 (`/phien m8` + dữ kiện báo cáo tuần) · ivr `main` = GitLab = GitHub = `79210b26` (05/12 10:40). Lịch sử: `nhat-ky/`. Việc còn lại: [VIEC_CON_LAI.md](VIEC_CON_LAI.md). Dữ kiện tuần 30/11–05/12: [ra-soat/2026-12-05-du-kien-bao-cao-tuan.md](ra-soat/2026-12-05-du-kien-bao-cao-tuan.md).
+Mốc: **07/12/2026 12:43** (đồng hồ máy) · V52 đã sửa tại ivr `main` local **`71c240e7`** (W-0620), đang kiểm bộ đầy đủ; GitLab/GitHub ở mốc đầu phiên `9138ebf6`. Lịch sử: `nhat-ky/`. Việc còn lại: [VIEC_CON_LAI.md](VIEC_CON_LAI.md).
 
-## Máy thật (theo sổ 04/12, hôm nay chưa đọc máy)
-- **.99:** M8 `d64f1b08` + lớp phủ thử nội bộ thường trực (D-m8-183): lịch BẬT, ngắt quay số TẮT, chỉ quay số trong danh sách dấu 2 số, `REAL_CUSTOMER_CALL_ALLOWED=NO`. Dừng gọi: `~/v17_ngat.py bat`. M3 `251c6abe8`, 5 ảnh tồn DEMO, 0 SKU thật. Trần `GLOBAL` 1.000 lượt / 60.000 giây (D-m8-187).
-- **.64:** release `8060f491` (chặn số lớp 2, chỉ di động VN qua `ra-nha-mang`); lùi về `67ca3fb2`. Chứng thư lá ARI hết 13/01/2027, thay trước ~14/12.
-- **Chưa lên .99:** `ccbc08b7` (Phúc duyệt thứ hai), `a06c4cee` (rào release + trần), `ba8a0218` (chọn tuyến theo mạng, cờ tắt), khoá gói `b217bfce` `05ff02ce`, `79210b26` (Giờ Vàng gọi lại sáng hôm sau).
+## Đổi từ mốc 05/12 15:10
+- `114339cc` (sửa 3 trích dẫn dòng, phiên m8) và `9138ebf6` (giờ cấm gọi 22:30–08:00, Codex của Toàn, Sheet M8-073) đã lên remote ngoài phiên m8.
+- `9138ebf6`: mọi chương trình chỉ bắt đầu gọi 08:00–trước 22:30 giờ VN; kiểm lại ngay trước khi quay số; lượt chưa quay trả về hàng đợi giữ hạn; hết hạn ghi `IVR_CONFIRMATION_WINDOW_EXPIRED` để đối soát. 28 tệp mã (đường gọi). Codex kiểm lọc 53/53 PostgreSQL, unit 687 + 203; sóng 1 đã chạy bộ đầy đủ, kết quả bên dưới.
+- V62 đã soạn bản thảo nội bộ trong `docs/quy-tac/goi-xac-nhan-don.md` (M8-074). Đề xuất dành 09:00–09:15 riêng cho lượt gọi lại Giờ Vàng; cần tách khung dùng chung hiện nay và mô phỏng trước khi trình duyệt cấu hình.
+
+## Máy thật
+- **.99:** M8 **`9138ebf6`** qua kiểm nhanh lúc 07:43 07/12 (bằng chứng phiên lead, `modules/lead/nhat-ky/2026-12-07.md`); phiên m8 chưa đọc máy hôm nay. Từ 05/12: `LOP_PHU` = thử nội bộ + lượt thử + giờ bấm; trần `GLOBAL` 1.000/60.000; cờ `pilot` rev 6 (ngắt quay số TẮT, gọi khách thật TẮT), `prod` ngắt quay số BẬT. Dừng gọi: `~/v17_ngat.py bat`. Luật ACTIVE: 24/7 bản 2, Giờ Vàng bản 1; 24/7 bản 3 + Giờ Vàng bản 2 còn chờ Phúc duyệt (V61, theo sổ 05/12). M3 `d8fdd64b3e9`.
+- **.64:** release `8060f491`; lùi `67ca3fb2`. **Chứng thư lá ARI hết 13/01/2027, phải thay trước ~14/12 (còn 7 ngày)** — V55.
 
 ## Repo ivr (`main`)
-- Tuần 30/11–05/12: 48 commit, đã push hết. 04–05/12 có 7 commit, nhật ký m8 hai ngày đó không có (đọc từ git): `ccbc08b7`, `a06c4cee`, `fbc646bf` (lab 3 trunk), `ba8a0218`, `b217bfce`, `05ff02ce`, `79210b26`.
-- Dirty không phải của phiên: `docs/weekly-tracking/nguyen-quoc-toan.md` (để nguyên).
+- Bản thảo V62 còn ở checkout chính. Nhật ký tuần có các mục Sheet của sóng 1 được nối vào sau phần đã có của phiên khác. Bộ kiểm đọc SHA riêng trong volume bằng chứng.
+- Dọn máy 09:57: 0 tiến trình, 0 container phải dừng.
+- 23 phiếu `wp/*.md` (W-0553…W-0590, K99) còn ghi `ĐANG LÀM` từ 20–28/11 dù mã đã gộp từ lâu: phiếu cũ chưa đóng, không phải việc dở.
 
 ## Sẵn sàng
-- **73%** (chấm 02/12, chưa chấm lại sau sóng 2 và 04–05/12). Gọi khách thật: **ĐỎ**. `production_accepted=false`, `deployable=false`. Chi tiết [SAN_SANG.md](SAN_SANG.md).
+- **70,25%** (chấm lại 07/12, giữ trọng số; Giờ Vàng 5.000 đơn từ 75 xuống 50 theo bằng chứng mô phỏng, mốc cũ 72,75%). Gọi khách thật: **ĐỎ**. `production_accepted=false`, `deployable=false`. Chi tiết [SAN_SANG.md](SAN_SANG.md).
 
 ## Kiểm
 - Bộ đủ Linux xanh lần cuối `9301dbb5` (02/12): unit 3.286, tích hợp 1.831, chaos 8, contract 52, media 14; gate 52/52.
-- Mô phỏng 5.000 đơn chế độ luật `cd907fac`: 1 worker 77:46,5 (hạn 82), 2 worker 0 deadlock.
-- **CHƯA CHẠY:** bộ đủ trên commit 03–05/12; test của `79210b26` (sổ chưa ghi); gọi lại bấm 1 khi M3 có tồn thật (V57); E01–E10 cặp bản mới (V13); cuộc thật qua `ra-nha-mang`; đối soát CDR 2 cuộc 01/12 (V53); diễn tập khôi phục + tắt khẩn trên .99 (V26); đo tải qua nhà mạng; tuyến Viettel/VinaPhone thật (WP06 mới có lab).
+- `9138ebf6`: pipeline triển khai `3157884210` xanh theo nhật ký M8-073; 10/10 ca giờ gọi từ ảnh .99, 53/53 PostgreSQL và 217/217 ARI giả lập trước deploy.
+- V52 trên `9138ebf6`: **ĐỎ**, bộ .NET 5.281 đạt, 8 hỏng, 0 bỏ qua. Cổng thường 48/52, mở rộng 8/8 trong hai lượt riêng. Ca giọng đọc đồng thời chạy lại riêng đạt 1/1. Collector giữ 5 TRX và dừng trước bước chấm V39. [WP-HS](wp/WP-HS.md).
+- `71c240e7`: 54/54 unit và 50/50 integration lọc, 4 cổng kiểm riêng đạt. Chờ bộ đầy đủ mới để chấm V39. [WP-HS](wp/WP-HS.md).
+- **CHƯA CHẠY:** đơn thử thật sau `9138ebf6`; gọi lại bấm 1 khi M3 có tồn thật (V57); E01–E10 cặp bản mới (V13); cuộc thật qua `ra-nha-mang`; đối soát CDR (V53); diễn tập khôi phục + tắt khẩn (V26); đo tải qua nhà mạng; Viettel/VinaPhone thật.
 
 ## Chặn
-- V57/V13: Phúc nạp tồn thử 19 SKU trên .99 (G-006, hạn 03/12, trễ 2 ngày).
-- V61: Phúc duyệt 24/7 bản 3 + Giờ Vàng bản 2, Toàn áp dụng (hạn 05/12).
-- V60: chú Dũng duyệt `docs/quy-tac/` (D-lead-069) trước khi vận hành thật.
+- V57/V13: Phúc nạp tồn thử 19 SKU trên .99 (G-006, hạn 03/12, **trễ 4 ngày**).
+- V61: Phúc duyệt 24/7 bản 3 + Giờ Vàng bản 2, Toàn áp dụng (hạn 05/12, trễ 2 ngày).
+- V60/V62: lưu bản thảo nội bộ theo lệnh Toàn 07/12. Phần vận hành chờ cấu hình được kiểm và phiếu phê duyệt tương ứng.
 
 ## CẦN TOÀN
 - m8.170 Sửa `gate-status.mjs` để ghi được nấc 1: có (đề xuất) / không.
-- m8.171 Lên .99 bản `79210b26` (pipeline rút gọn + `deploy_m8_99`, giữ `LOP_PHU`), trước đó chạy test lọc của các commit 04–05/12: có (đề xuất) / không.
-- Buổi ngồi máy (gộp): V26, V53 (sudo .64), V43 nghe tốc độ, V41 đọc V39.
-- Việc ngoài: X-01 MobiFone, X-02 định danh, X-03 pháp lý VieNeu, PIA, X-04 kênh cảnh báo, X-05 xoay token/khoá CA (m8.126).
+- m8.172 Phần chuẩn bị V55 xong cho 08/12 (M8-075), chưa thay hai lá ARI. Còn chốt giờ, nơi ký cả hai CA và cách tạo lại riêng dịch vụ `ari` trên .99. [Phiếu V55](wp/V55-chuan-bi-chung-thu-ari.md).
+- Việc ngoài: X-01 MobiFone, X-02 định danh, X-03 pháp lý VieNeu, PIA, X-04 kênh cảnh báo, X-05 xoay token/khoá CA.
 
 ## Quyết định đang hiệu lực
-- D-m8-181, D-m8-183, D-m8-184, D-m8-185 (phần phím/khung giờ), D-m8-186 (Toàn + Phúc duyệt), D-m8-187 (trần ngày); D-lead-060, 063, 064, 065, 066, 068, 069.
+- D-m8-181, D-m8-183, D-m8-184, D-m8-185 (phím/khung giờ), D-m8-186 (Toàn + Phúc duyệt), D-m8-187 (trần ngày); D-lead-060, 063, 064, 065, 066, 068, 069, 071, 074.
 - Số W: `NEXT_WORK_ID` theo `docs/release/work-register.md` §2 (W-0619 là số cuối có trong git).
 
 ## Nợ và sổ
-- Nợ nhẹ ở [cong-nguy-hiem.md](cong-nguy-hiem.md). Hộp thư đã gửi: [lead-2026-12-01-m8-ngoai-le-nhieu-container.md](../../hop-thu/lead-2026-12-01-m8-ngoai-le-nhieu-container.md).
-- Sổ lệch git: 04–05/12 thiếu nhật ký; `SAN_SANG.md` và `VIEC_CON_LAI.md` chưa ghi WP06 lab, trần 1.000/60.000 đã sửa mã, Giờ Vàng sáng hôm sau.
+- Nợ nhẹ ở [cong-nguy-hiem.md](cong-nguy-hiem.md). Hộp thư đã gửi: [lead-2026-12-01-m8-ngoai-le-nhieu-container.md](../../hop-thu/lead-2026-12-01-m8-ngoai-le-nhieu-container.md). Không có `hop-thu/m8-*` mới.
+- `9138ebf6` làm ngoài phiên m8 (Codex), sổ m8 ghi bù 07/12 từ git + tệp tuần trong repo.

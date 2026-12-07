@@ -1,6 +1,8 @@
 # M12 — UAT v1 phần còn lại, chia sóng (16/11)
 
-Trạng thái: **SÓNG 0 ĐANG LÀM** · Rủi ro: R2 (chạy ca, ghi sổ) · Lệnh: Toàn 16/11 "xem lại bảng uat hơn 2k3 case, chia wave và làm tiếp nhé"
+**Mốc lịch sử** theo rà soát 07/12. Sổ UAT 27/11 ghi 2.253 Đạt, 68 Không áp dụng, 5 Bị chặn vì thiết bị. Hồi quy bản theo mẻ và ca thiết bị theo [WP-UAT-ME](WP-UAT-ME.md) và [kế hoạch nghiệm thu](../SAN_SANG.md).
+
+Mốc trước lượt rà 07/12: **SÓNG 0 ĐANG LÀM** · Rủi ro: R2 (chạy ca, ghi sổ) · Lệnh: Toàn 16/11 "xem lại bảng uat hơn 2k3 case, chia wave và làm tiếp nhé"
 Sổ: `docs/evidence/27-10-14-30-uat-chay-nhanh/results-2710.jsonl` (2.576 dòng, dòng cuối mỗi ca thắng) · catalog v1 `tools/uat/function-catalog/catalog.json`
 (2.304 ca, 14 ca ngừng ⇒ **2.290 ca hiệu lực**). Catalog v2 (2.395 ca, 15/10) chưa dùng, không tương ứng 1-1, giữ nguyên.
 

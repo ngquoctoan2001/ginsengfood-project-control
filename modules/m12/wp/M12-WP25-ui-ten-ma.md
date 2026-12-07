@@ -1,6 +1,8 @@
 # M12-WP25 — Giao diện admin-web: tên trên mã dưới (StackedCell) + phông mã đồng bộ
 
-Trạng thái: ĐANG LÀM · Rủi ro: R1 (giao diện) / R2 (đợt 2 thêm trường API chỉ đọc) · Chế độ: S · Quyết định: D-m12-117 (m12.140–143 A) · Sheet: M12-113
+**ĐÓNG phần mã** theo rà soát 07/12. Các commit `a77e0f43e`, `dc85cf96f`, `7370b01b2` và `8b1d4cbde` có trong lịch sử `main`. Phần dưới lưu mốc lúc triển khai. [Hồ sơ rà 24/11](../ra-soat/2026-11-24-6-phieu-bo-do.md)
+
+Mốc trước lượt rà 07/12: ĐANG LÀM · Rủi ro: R1 (giao diện) / R2 (đợt 2 thêm trường API chỉ đọc) · Chế độ: S · Quyết định: D-m12-117 (m12.140–143 A) · Sheet: M12-113
 Nguồn: lệnh Toàn 18/11 + bản rà [ra-soat/2026-11-18-ui-ten-ma-phong.md](../ra-soat/2026-11-18-ui-ten-ma-phong.md) (số # theo bản rà).
 
 ## Mục tiêu · tiêu chí đạt
