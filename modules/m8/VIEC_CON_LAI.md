@@ -1,6 +1,6 @@
 # M8 — Theo dõi việc còn lại
 
-Cập nhật: **07/12/2026 09:57** (đồng hồ máy) · phiên m8 `/phien m8` · .99 chạy `9138ebf6`. M8 sẵn sàng 73% (`SAN_SANG.md`, chấm 02/12).
+Cập nhật **07/12/2026** · .99 ghi nhận chạy `9138ebf6`. M8 sẵn sàng **70,25%** theo [bảng sẵn sàng 07/12](SAN_SANG.md). Gọi khách thật còn đỏ.
 Luật tệp: việc **mở ở trên**, chia nhóm A (m8 làm được ngay) → B (chờ Toàn) → C (chờ người khác, việc ngoài) → D (chặn bởi việc khác), trong nhóm xếp theo ưu tiên;
 việc **xong xuống cuối**, mỗi việc một dòng. Mỗi lượt phiên m8 trả lời đều nhắc tệp này và đề xuất việc kế tiếp. Mã mới lấy số kế tiếp (bỏ V49 cho khỏi lẫn V49 của m34).
 Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà mạng vào tệp này.
@@ -8,6 +8,8 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 ## Bước kế tiếp đề xuất
 
 **07/12, sóng 1:** V52 đã xanh trên `713c6cc7` và chấm lại V39 (M8-069). V62 đã soạn nội bộ (M8-074). V55 đã chuẩn bị phiếu 08/12 (M8-075), chưa thay chứng thư; Toàn xác nhận giờ và nơi ký hai CA. V41 đọc V39, V57/V13 chờ Phúc lên bản và nạp tồn thử. [Kế hoạch hai sóng](SAN_SANG.md#hai-sóng-và-đường-găng).
+
+**Rà trước release 07/12.** V13 cần xử lý lần bấm 0 đầu trên đơn đã thanh toán và kết quả bấm đúng hoặc sau hạn. V62 cần chốt khung gọi lại, trần +12 giờ, đơn cũ và đặc tả trước khi bật QĐ-12. V54 cần bộ ứng viên cùng SHA để kiểm lùi giữ lớp phủ. W-0621 thêm hồ sơ W-0617/W-0619. V39 sẽ nhận hồ sơ mới khi có bundle cùng SHA. [Biên bản rà](ra-soat/2026-12-07-m8-doi-chieu-truoc-release.md).
 
 **05/12:** .99 đã chạy `05ff02ce` từ 04/12 21:52 (6 commit 04/12). m8.171 đưa `79210b26` (Giờ Vàng gọi lại sáng hôm sau) lên và chép đồng bộ 6 tệp máy đang cũ (`compose.yml` thiếu dòng chặn bắt đầu cuộc 120 giây, lớp phủ thử nội bộ còn trần 20/1.200). Kế tiếp: Phúc làm G-006 tồn thử và duyệt V61 ([tin nháp](ra-soat/2026-12-05-tin-phuc-ton-thu-luat-goi.md)) → V57 gọi lại bấm 1 → V13. Song song là V62.
 
@@ -62,8 +64,11 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 | V57 | Gọi lại số thử MobiFone đầu, bấm 1 (kỳ vọng M3 tự xác nhận; cũng là cuộc đầu đi qua Local `ra-nha-mang`) | m34 V49 (Phúc: tồn kho thật cho 19 sản phẩm trên .99, hạn 03/12) | Toàn 02/12 15:27: "xong hết rồi gọi lại luôn". 04/12 kiểm lại: M3 `.99` là `251c6abe8`, 5 dòng ảnh tồn DEMO, 0 SKU thật. Đơn 611 giữ 1 sản phẩm nhưng thiếu ảnh tồn đúng SKU/kho/thị trường, vẫn chờ nhân viên. M8 `.99` là `d64f1b08`, pilot sẵn sàng; chưa có cuộc mới sau triển khai. Phúc đồng bộ tồn và chỉ đúng SKU/kho thử, m8 đọc lại rồi báo Toàn đặt đơn |
 | V37 | Đo tải qua nhà mạng | V32 | Mô phỏng 5.000 đơn chế độ luật đã đạt 02/12 (W-0609); phần nhà mạng theo `wp/M8-WP08.md` |
 | V38 | Lên chạy thật, gọi khách thật | V54, V51, V42, V32, V34, PIA | Toàn quyết riêng `REAL_CUSTOMER_CALL_ALLOWED` |
+| V65 | Chuyển CI/CD ivr sang GitLab .66 (D-lead-076, phiên lead giao tối 07/12) | Phúc khai `insecure-registries` cho `192.168.1.66:5050` + khởi động lại Docker .99 (dự kiến 08/12), phiên lead báo; Toàn đăng ký runner .63 bằng sudo | Remote đã đổi 07/12: `origin` = .66, push thêm gitlab.com làm cầu nối. Hướng dẫn bên dưới |
 
 ## Hướng dẫn việc mở
+
+**V65 · Chuyển CI/CD sang .66.** Đã soát 07/12: tag runner `ginsengfood-docker` đã khớp runner .66; ảnh đi qua biến `CI_REGISTRY*` nên không ghi cứng. (1) 6 chỗ dind (`deploy/ci/cd.gitlab-ci.yml` ×3, `ci.gitlab-ci.yml` ×2, `tts.gitlab-ci.yml` ×1) thêm `--insecure-registry=192.168.1.66:5050`. (2) Biến CI trên kho .66: biến thường nhập lại; khoá `M8_99_DEPLOY_SSH_KEY` (và khoá .64 nếu có) tạo cặp mới phía máy chủ, không chép giá trị qua giao diện, không in. (3) .99: biến kho image trong `.env` (mẫu `deploy/m8/env.mau:4`) đổi sang .66, deploy token `read_registry` + `docker login 192.168.1.66:5050`. (4) Chạy pipeline trên .66 → `deploy_m8_99` thử → đạt thì bỏ push URL gitlab.com, báo lead khoá chỗ cũ. Mỗi bước chạm máy/biến bí mật cần Toàn duyệt.
 
 **V57 · Gọi lại số thử bấm 1.** Toàn nhắn người giữ máy "nghe máy bấm phím 1", rồi đặt đơn COD bằng số đó trên ginsengfood.vn. m8 theo dõi: task → cuộc gọi → `IVR_CONFIRMED` → kết quả M3 (hiện còn `REVIEW_REQUIRED` cho tới khi Phúc lên bản, xem V13). Dừng khẩn: `~/v17_ngat.py bat` trên .99.
 

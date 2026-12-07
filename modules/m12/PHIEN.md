@@ -2,7 +2,7 @@
 
 ## Repo
 
-- `C:\Projects\ginsengfood-ops-core`, **chỉ nhánh `main`** (remote `origin` GitHub + `gitlab`, cùng SHA).
+- `C:\Projects\ginsengfood-ops-core`, **chỉ nhánh `main`**. Từ 07/12 (D-lead-076) `origin` fetch = GitLab công ty `.66` (`git@192.168.1.66:ssavigroup/ginsengfood-ops-core.git`), push 2 URL: .66 + gitlab.com (cầu nối, CI/CD và `deploy-99` vẫn chạy trên gitlab.com tới khi chuyển CI). GitHub không còn đẩy. Submodule `ginsengfood-contracts` (repo của phiên lead): commit trỏ submodule mới chỉ push được khi commit contracts đã lên remote.
 - .NET 10 (SDK 10.0.201, một API kèm Worker), Postgres 18 (151 migration EF), Redis 8.8, 3 app Next.js 16, pnpm 11.3, GitLab CI.
 - Phạm vi: dữ liệu gốc, công thức G1/G2+, lệnh sản xuất, xuất nguyên liệu, QC và phát hành, kho, truy xuất và thu hồi, QR/GS1,
   biểu mẫu vận hành FRM-01…30, cầu nối MISA.

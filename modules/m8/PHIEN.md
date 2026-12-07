@@ -2,8 +2,8 @@
 
 ## Repo
 
-- `C:\Projects\ginsengfood-ivr`, **chỉ nhánh `main`**; `git push origin main` đẩy cùng lúc GitLab và GitHub (push chỉ khi Lead bảo).
-- GitLab công ty `.66` đã nhận bản sao nguồn M8 theo D-lead-076/077. Theo dõi bước chuyển repo, CI/registry và kết nối deploy trong [sổ lead](../lead/TRANG_THAI.md).
+- `C:\Projects\ginsengfood-ivr`, **chỉ nhánh `main`**. D-lead-076/079 chuyển nguồn chính sang GitLab công ty **.66** tối 07/12. `origin` fetch từ .66 và có hai đích push (.66 và gitlab.com `nqt20102001` để giữ CI/CD trong lúc chuyển V65). Remote `github` chỉ dùng để fetch. Push `main` theo phạm vi đã giao và quét trước push theo D-lead-069.
+- Chuyển CI/CD sang .66 (V65 trong [VIEC_CON_LAI.md](VIEC_CON_LAI.md)): kho image `192.168.1.66:5050` (HTTP), runner dự án tag `ginsengfood-docker` (trùng tag `default` trong `.gitlab-ci.yml`). Chỉ làm sau khi phiên lead báo .99 đã tin kho image .66. Đạt thì bỏ push URL gitlab.com, báo lead khoá chỗ cũ.
 - Dịch vụ .NET 10 độc lập (SDK 10.0.201): `src/Ivr.{Api,Worker,Infrastructure,Domain,Contracts,MediaReceiver}`; test
   `tests/{Unit,Integration,Contract,MediaReceiver}` + `tests/chaos`. Không có màn hình vận hành — M3 làm màn hình.
 - Tổng đài: Asterisk trên máy `.64` (`deploy/telephony-s5`, `telephony-vm`) nối trunk SIP MobiFone; ứng dụng M8 chạy trên `192.168.1.99` (D-lead-035–038, [bảng máy](../../chung/MAY_CHU.md)). Khi chưa có máy thử, kiểm M3 ↔ M8 trên .99 (D-lead-065).

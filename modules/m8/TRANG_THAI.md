@@ -1,6 +1,6 @@
 # Trạng thái — m8
 
-Mốc: **07/12/2026 17:07** (đồng hồ máy) · V52 xanh, V39 chấm trên IVR `main` local **`713c6cc7`**. Sửa mã tại `71c240e7` (W-0620), bổ sung dẫn chiếu bằng chứng tới `713c6cc7`. Lần đối chiếu 14:30 thấy GitLab/GitHub ở `71c240e7`. Lịch sử: `nhat-ky/`. Việc còn lại: [VIEC_CON_LAI.md](VIEC_CON_LAI.md).
+Mốc **07/12/2026** · Đã đối chiếu mã, hợp đồng, quyết định và runbook trước release. V52 và V39 giữ bằng chứng trên `713c6cc7`. GitLab .66 và GitHub cùng `71c240e7` khi đọc lại. [Biên bản rà](ra-soat/2026-12-07-m8-doi-chieu-truoc-release.md) · [Việc còn lại](VIEC_CON_LAI.md).
 
 ## Đổi từ mốc 05/12 15:10
 - `114339cc` (sửa 3 trích dẫn dòng, phiên m8) và `9138ebf6` (giờ cấm gọi 22:30–08:00, Codex của Toàn, Sheet M8-073) đã lên remote ngoài phiên m8.
@@ -14,22 +14,25 @@ Mốc: **07/12/2026 17:07** (đồng hồ máy) · V52 xanh, V39 chấm trên IV
 ## Repo ivr (`main`)
 - Bản thảo V62 còn ở checkout chính. Nhật ký tuần có các mục Sheet của sóng 1 được nối vào sau phần đã có của phiên khác. Bộ kiểm đọc SHA riêng trong volume bằng chứng.
 - Dọn máy 09:57: 0 tiến trình, 0 container phải dừng.
-- 23 phiếu `wp/*.md` (W-0553…W-0590, K99) còn ghi `ĐANG LÀM` từ 20–28/11 dù mã đã gộp từ lâu: phiếu cũ chưa đóng, không phải việc dở.
+- W-0621 commit local `05ab3199` (M8-076, Chờ review) đồng bộ hướng dẫn và chặn lệnh sandbox MOCK trên hồ sơ pilot/prod. Đã bổ sung bằng chứng tài liệu W-0617/W-0619 và đồng bộ 24 phiếu sang chờ nghiệm thu. K99/E99 còn mở cho V13/V57/V59.
 
 ## Sẵn sàng
 - **70,25%** (chấm lại 07/12, giữ trọng số; Giờ Vàng 5.000 đơn từ 75 xuống 50 theo bằng chứng mô phỏng, mốc cũ 72,75%). Gọi khách thật: **ĐỎ**. `production_accepted=false`, `deployable=false`. Chi tiết [SAN_SANG.md](SAN_SANG.md).
 
 ## Kiểm
-- Bộ đủ Linux xanh lần cuối `9301dbb5` (02/12): unit 3.286, tích hợp 1.831, chaos 8, contract 52, media 14; gate 52/52.
+- Mốc bộ đủ Linux `9301dbb5` (02/12) đạt unit 3.286, tích hợp 1.831, chaos 8, contract 52, media 14 và cổng 52/52.
 - `9138ebf6`: pipeline triển khai `3157884210` xanh theo nhật ký M8-073; 10/10 ca giờ gọi từ ảnh .99, 53/53 PostgreSQL và 217/217 ARI giả lập trước deploy.
 - V52 trên `9138ebf6`: **ĐỎ**, bộ .NET 5.281 đạt, 8 hỏng, 0 bỏ qua. Cổng thường 48/52, mở rộng 8/8 trong hai lượt riêng. Ca giọng đọc đồng thời chạy lại riêng đạt 1/1. Collector giữ 5 TRX và dừng trước bước chấm V39. [WP-HS](wp/WP-HS.md).
 - `713c6cc7`: bộ đầy đủ đạt **5.289/5.289**, cổng thường **52/52**, mở rộng **8/8**. V39 chấm **2 ĐẠT, 240 XEM, 2 KHÔNG ĐẠT, 0 CHƯA KIỂM**. W-0620 ở XEM; W-0617/W-0619 thiếu hồ sơ bằng chứng luật. [WP-HS](wp/WP-HS.md) · [V39](wp/V39-danh-sach-nghiem-thu.md).
+- W-0621 `05ab3199`: cổng thường **52/52** trên Linux ghim SHA. Test triển khai đạt 456 ca Linux và 23 ca `compose config` chạy bù. Kết quả V39 hiện hành dùng bundle `713c6cc7`.
 - **CHƯA CHẠY:** đơn thử thật sau `9138ebf6`; gọi lại bấm 1 khi M3 có tồn thật (V57); E01–E10 cặp bản mới (V13); cuộc thật qua `ra-nha-mang`; đối soát CDR (V53); diễn tập khôi phục + tắt khẩn (V26); đo tải qua nhà mạng; Viettel/VinaPhone thật.
 
 ## Chặn
 - V57/V13: Phúc nạp tồn thử 19 SKU trên .99 (G-006, hạn 03/12, **trễ 4 ngày**).
 - V61: Phúc duyệt 24/7 bản 3 + Giờ Vàng bản 2, Toàn áp dụng (hạn 05/12, trễ 2 ngày).
 - V60/V62: lưu bản thảo nội bộ theo lệnh Toàn 07/12. Phần vận hành chờ cấu hình được kiểm và phiếu phê duyệt tương ứng.
+- V13 cần xử lý lần bấm 0 đầu trên đơn đã thanh toán và kết quả bấm sau hạn giữa M3–M8. Trước khi bật QĐ-12, V62 cần chốt khung 09:00–09:15, trần đóng phiên +12 giờ, gọi lại đơn cũ và hợp đồng kế tiếp draft.52.
+- Release cần bộ ứng viên cùng SHA, image digest và diễn tập lùi giữ các lớp cấu hình. Nguồn chính IVR đã chuyển sang .66 theo D-lead-079. Pipeline/registry của V65, cảnh báo V27, sao lưu ngoài máy và các phê duyệt release còn mở.
 
 ## CẦN TOÀN
 - m8.170 Sửa `gate-status.mjs` để ghi được nấc 1: có (đề xuất) / không.

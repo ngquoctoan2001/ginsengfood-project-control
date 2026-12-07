@@ -2,7 +2,10 @@
 
 ## Repo
 
-- **Nguồn chính:** `C:\Projects\ginsengfood-golden-hour-video` (GitHub `ngquoctoan2001/ginsengfood-golden-hour-video`), nhánh `main`.
+- **Nguồn chính:** `C:\Projects\ginsengfood-golden-hour-video`, nhánh `main`. **Từ 07/12 19:5x remote là GitLab công ty .66** (D-lead-076):
+  `origin` = `git@192.168.1.66:ssavigroup/ginsengfood-golden-hour.git` (kho `ginsengfood-golden-hour`); GitHub `ngquoctoan2001/ginsengfood-golden-hour-video`
+  thôi nhận push, Toàn khoá. Trên .63 checkout `~/dev/ginsengfood-golden-hour-video` kéo từ .66 qua bí danh SSH `gitlab66-m7` (khoá chỉ đọc trên .66):
+  .63 chỉ fetch/pull, không push được; push lên .66 từ máy Toàn. Cấu hình SSH cũ của .63 lưu `~/.ssh/config.bak-20261207`.
   Tên module mới: "Golden Hour AI Video Program Orchestrator" — dựng chương trình 70 phút (master đúng 4.200 giây) cho mỗi phiên Giờ Vàng
   M3 mở (DL-001, DL-029 trong `docs/00-overview/DECISION_LOG.md`).
 - Đã duyệt docs v2 và thiết kế L0; T001 commit `d82f8fd`. T002 khung solution .NET 10 đã commit `274bfd6` (D-m7-019),
@@ -44,7 +47,8 @@
   → `dotnet test -c Release --no-build` → `dotnet format --verify-no-changes`. Không chạy build đồng thời trên checkout này.
 - **Dev hiện tại: CI tạm dừng (D-m7-023 / DL-093).** Dùng các lệnh build/test/format thủ công phía trên; kiểm docs nếu sửa docs.
   D-m7-067 ngày 09/11/2026: m7.112 không được duyệt bật lại; tiếp tục tắt CI. Không tự gọi `run-ci.ps1`, kể cả `-Group test` (nhóm đó còn kéo scanner); không coi CI tạm dừng là PASS. Giữ engine/pins để bật lại khi Lead yêu cầu.
-  Workflow bỏ push/schedule, khóa job bằng điều kiện false. GitHub kiểm 02/11 13:37 có 0 workflow; chưa push thay đổi local.
+  `.github/workflows/ci.yml` không còn chạy từ 07/12 (không push GitHub nữa). CI trên .66 đã bật nhưng repo chưa có `.gitlab-ci.yml`; CI vẫn tắt theo D-m7-023,
+  kiểm bằng các lệnh build/test/format thủ công như trên. Muốn CI máy chủ thì thêm `.gitlab-ci.yml` chạy runner tag `may-66` (chỉ khi Toàn yêu cầu).
   Finding lịch sử tracker còn mở theo lượt kiểm trước; phần cấu hình đã ĐẠT 17 kiểm độc lập, không đồng nghĩa credential đã thu hồi.
 
 ## Chạy song song: chỉ nhánh `main`, sửa thẳng checkout chính (D-m7-013, D-lead-063)

@@ -37,8 +37,9 @@ Sẵn sàng **53%** (chấm lại 07/12, từ 48% ngày 01/12). Đóng gói chu�
 - Rà UI toàn diện tại `b569d24b6`: 13 Cao, 47 Vừa, 35 Thấp. [Bản rà](ra-soat/2026-12-07-ra-soat-ui-toan-dien.md)
 - UI1–UI3 (D-m12-190) và UI4–UI6 (D-m12-195) xong phần mã. **Đã push** (`6f020db5b`, rồi `bca0803e3`).
   [UI4](wp/WP-UI4.md) `ed36c201e` `92e8524f7` `2c1d329c7` `cf5b9234d` · [UI5](wp/WP-UI5.md) `b8f46733c` `11b3d9626` · [UI6](wp/WP-UI6.md) `22ae4bffa`
-- Trọn bộ test trên cây đủ: admin 6939/6940, ca đỏ do quá giờ, chạy riêng 42/42 đạt; app xưởng 1600/1604, 4 ca do test giả camera, đã sửa ở `f367724cc` (chưa push); trang truy xuất 420/423, 3 ca do tệp icon dở của phiên khác; typecheck 3 app đạt.
+- Trọn bộ test trên cây đủ: admin 6939/6940, ca đỏ do quá giờ, chạy riêng 42/42 đạt; app xưởng 1600/1604, 4 ca do test giả camera, đã sửa ở `f367724cc`; trang truy xuất 420/423, 3 ca do tệp icon dở của phiên khác; typecheck 3 app đạt.
 - Governance đã kiểm lọc 58/58 trên `7c88ee9b6`. Chưa có kết quả bộ đủ trên ứng viên.
+- **Remote mới (D-lead-076):** `origin` = GitLab .66 + gitlab.com (cầu nối); WP-CI66 chuyển CI/CD chờ .99 tin kho image .66 ([SAN_SANG](SAN_SANG.md)).
 - Đã push `bca0803e3` lên .66 + gitlab.com (gồm sửa test `f367724cc`); contracts `8447884` đã lên remote.
 - **Mốc release:** `bca0803e3` được rà cục bộ. Bản chỉnh sau rà `4095c572a` đi trước hai remote bốn commit. Còn bộ đủ đúng ứng viên, diễn tập phục hồi và nghiệm thu xưởng/M3. [Đối chiếu trước release](ra-soat/2026-12-07-m12-doi-chieu-truoc-release.md).
 - m12.292 · Cần người nhập hotline/Zalo/mail ở Cấu hình vận hành › Truy xuất công khai; chưa nhập thì khối liên hệ ẩn.
