@@ -49,4 +49,4 @@ Chỗ làm: Project Control, phiếu V55 · Nguồn runtime gần nhất: checkl
 
 ## Bước kế tiếp
 
-Gói GPG khoá CA mới (Toàn đặt mật khẩu, cất riêng). Lần thay lá kế tiếp trước 08/03/2027: sinh khoá lá trên từng máy, ký bằng cặp CA 08/12 ở máy Lead (`ca-ari-lead.sh ky`), đổi hai đầu như lượt này. Cặp CA hết 08/12/2027.
+Gói GPG khoá CA mới xong 08/12 22:07 (sha256 `e2e2a339…2541`, [custody](custody-khoa-m8.md)). Lần thay lá kế tiếp trước 08/03/2027: sinh khoá lá trên từng máy, ký bằng cặp CA 08/12 ở máy Lead bằng `deploy/telephony-link/ky-la-ari.sh` của ivr (W-0623, README mục "Thay lá định kỳ"), đổi hai đầu như lượt này. Cặp CA hết 08/12/2027.

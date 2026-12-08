@@ -76,6 +76,6 @@ Các mốc dưới đây dùng cho lập kế hoạch. Trạng thái lịch sử
 ## Rủi ro và câu cần quyết
 
 1. **V62, khung riêng cho lượt gọi lại.** Khung 09:00–09:15 nằm ngoài ba khung V61. Thêm nó vào bảng dùng chung cũng mở cuộc đầu trong khung này. Bản thảo đề xuất tách khung, kiểm mốc cuộc đầu +60 phút tính từ khi chốt và đối soát nếu hết hạn. Phiên đóng lúc 21:00 chạm hạn của phiên lúc 09:00 hôm sau. Nguồn IVR: `src/Ivr.Domain/CallRules/CallRuleEngine.cs:272,478–502`, `BuiltInRuleSets.cs:73–89`, `docs/operations/call-rules-intake.md:167–188`.
-2. **V55 xong 08/12 21:32** (D-m8-189): cặp CA ARI mới, kiểm sau đổi đạt; còn gói GPG khoá CA do Toàn cất.
+2. **V55 xong 08/12 21:32** (D-m8-189): cặp CA ARI mới, kiểm sau đổi đạt; gói GPG khoá CA xong 22:07.
 3. **V37, đề xuất Toàn chốt quy mô thử tải Giờ Vàng với MobiFone.** Bài 5.000 đơn cần 5.350 lượt, trần ngày .99 hiện là 1.000 lượt và 60.000 giây nghe. Xác định quy mô pilot trong trần hiện hành hoặc cấu hình đo riêng được duyệt trước khi xếp V37.
 4. **m8.170, còn mở.** Sửa bộ sinh hồ sơ để phản ánh được nấc 1 khi có đủ bằng chứng và trạng thái nghiệm thu. [Phiếu WP-HS](wp/WP-HS.md).

@@ -37,7 +37,7 @@ Mốc **07/12/2026** · Đã đối chiếu mã, hợp đồng, quyết định 
 
 ## CẦN TOÀN
 - m8.170 Sửa `gate-status.mjs` để ghi được nấc 1: có (đề xuất) / không.
-- Gói dự phòng khoá CA ARI mới (D-m8-124): Toàn đặt mật khẩu GPG ở tab đang mở, rồi chép gói + mật khẩu sang chỗ cất riêng và thử giải mã một lần. [Custody](wp/custody-khoa-m8.md).
+- Không gấp: chép hai gói dự phòng 08/12 (khoá CA ARI, khoá M8 .99) ra USB hoặc ổ riêng; hiện cả hai cùng máy Lead với khoá gốc. [Custody](wp/custody-khoa-m8.md).
 - Việc ngoài: X-01 MobiFone, X-02 định danh, X-03 pháp lý VieNeu, PIA, X-04 kênh cảnh báo, X-05 xoay token/khoá CA.
 
 ## Quyết định đang hiệu lực
