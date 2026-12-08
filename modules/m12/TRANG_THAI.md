@@ -12,7 +12,7 @@ Sẵn sàng **53%** (chấm lại 07/12, từ 48% ngày 01/12). Đóng gói chu�
 - **`.99` chạy `df6cbf04c` từ 05/12 21:36** (theo sổ ops-core `docs/plans/2026-12-05-theo-doi-yeu-cau-chu-dung.md` và nhật ký lead 07:43):
   pipeline GitLab 3157882970 kiểm nguồn + DB + dựng ảnh đạt, job deploy sao lưu + migrate. Theo dõi TO-01…11 trong hồ sơ riêng của M12, M7 và M8. Đọc lại 07/12:
   4 dịch vụ khoẻ, `ready` 200, QR 4/4 đúng lô, dung sai ±2% 4/4 ca. Màn dung sai/quy cách thùng trên `.99` chưa mở bằng tài khoản có quyền.
-- **CI bộ đủ:** xanh gần nhất `3e84ab68b` (20/11), sau đó 191 commit chưa qua bộ đủ; CI đêm chưa có lịch.
+- **CI bộ đủ: XANH trên .66 #46 `cf3c277ee` (08/12 03:49, 13/13 job, 3 giờ 7 phút)** sau 1 lượt đỏ (#35, 4 lỗi đã sửa gốc). Lịch đêm trên .66 chưa tạo.
 - Dọn máy đầu phiên: không dừng gì.
 
 ## Kho và nối M3
@@ -39,14 +39,14 @@ Sẵn sàng **53%** (chấm lại 07/12, từ 48% ngày 01/12). Đóng gói chu�
   [UI4](wp/WP-UI4.md) `ed36c201e` `92e8524f7` `2c1d329c7` `cf5b9234d` · [UI5](wp/WP-UI5.md) `b8f46733c` `11b3d9626` · [UI6](wp/WP-UI6.md) `22ae4bffa`
 - Trọn bộ test trên cây đủ: admin 6939/6940, ca đỏ do quá giờ, chạy riêng 42/42 đạt; app xưởng 1600/1604, 4 ca do test giả camera, đã sửa ở `f367724cc`; trang truy xuất 420/423, 3 ca do tệp icon dở của phiên khác; typecheck 3 app đạt.
 - Governance đã kiểm lọc 58/58 trên `7c88ee9b6`. Chưa có kết quả bộ đủ trên ứng viên.
-- **Remote mới (D-lead-076):** `origin` = GitLab .66 + gitlab.com (cầu nối). WP-CI66: sửa CI `2352b16b4` (chưa push), .99 đã tin kho .66, runner 7 chưa liên lạc; m12.295 chờ Toàn duyệt bước máy chủ ([SAN_SANG](SAN_SANG.md)).
-- Đã push `bca0803e3` lên .66 + gitlab.com (gồm sửa test `f367724cc`); contracts `8447884` đã lên remote.
-- **.99 chạy `bca0803e3`** từ 20:32 (gitlab.com #3164274998, Toàn bấm deploy-99): sao lưu CSDL, 0 migration, 4 container healthy, ready 200 (MISA_SYNC hoãn như cũ), `trace-contact` 200 rỗng, trang truy xuất có og, PWA có SW mới.
+- **Remote (D-lead-076, D-lead-081):** `origin` fetch .66, push .66 + GitHub; gitlab.com thôi đẩy. **WP-CI66 xong (D-m12-197):** CI/CD chạy trên .66, runner `may-63-docker`, kho image `192.168.1.66:5050` ([SAN_SANG](SAN_SANG.md)).
+- Đã push `2352b16b4` lên .66 + GitHub (gitlab.com lần cuối), gồm 5 commit rà release: hạn giữ hàng, seed 45 vai QC (chú Dũng đã có sẵn 2 vai trên .99), fixture UAT, tài liệu.
+- **.99 chạy `2352b16b4`** từ 21:26 (lần đầu deploy từ .66, #33): sao lưu CSDL, 0 migration, 4 container healthy, ready 200, `trace-contact` 200. Bản trước `bca0803e3` đã gắn tên kho .66 để lui.
 - Seed 48 đã chạy trên .99 (D-m12-196, 20:5x, hai lượt, 76 dòng menu): 3 màn phiếu thiết bị ACTIVE + 3 mục menu Sản xuất, nhãn "Kế hoạch / MRP".
-- **Mốc release:** `bca0803e3` được rà cục bộ. Bản chỉnh sau rà `4095c572a` đi trước hai remote bốn commit. Còn bộ đủ đúng ứng viên, diễn tập phục hồi và nghiệm thu xưởng/M3. [Đối chiếu trước release](ra-soat/2026-12-07-m12-doi-chieu-truoc-release.md).
+- **Mốc release:** `bca0803e3` được rà cục bộ. Bản chỉnh sau rà `4095c572a` đã lên remote và chạy trên .99 trong `2352b16b4`. Còn bộ đủ đúng ứng viên, diễn tập phục hồi và nghiệm thu xưởng/M3. [Đối chiếu trước release](ra-soat/2026-12-07-m12-doi-chieu-truoc-release.md).
 - m12.292 · Cần người nhập hotline/Zalo/mail ở Cấu hình vận hành › Truy xuất công khai; chưa nhập thì khối liên hệ ẩn.
 - 08/12 · Toàn duyệt triển khai NSX, cảnh báo thu hồi và phiếu chạy thử theo D-m12-199–201. Mã cục bộ đến `88cb0f4d2`. Tích hợp PostgreSQL 11/11. Xưởng và KCS đối chiếu tem, ký kết quả Pilot thật. QR đã công khai cảnh báo đúng lô. Phần combo chờ QR gắn với lô thực cấp theo TO-08. Chưa deploy.
-- Còn: A10 thẻ việc app xưởng cần API thêm trường; HDSD + catalog UAT còn tên "Nhu cầu / MRP".
+- Còn: A10 thẻ việc app xưởng cần API thêm trường; HDSD + catalog UAT còn tên "Nhu cầu / MRP"; WP-CI66 dọn chỗ cũ gitlab.com 14/12; ApiContract 84 phút (tìm ca chậm).
 
 ## Còn lại theo SAN_SANG
 - Cổng bán M12–M3 (đơn giữ thật + đối chiếu sổ) — chờ Phúc lên M3.

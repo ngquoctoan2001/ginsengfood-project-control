@@ -12,7 +12,8 @@ Repo công khai: không ghi bí mật, mật khẩu, số điện thoại, dữ 
 - **Ít việc nền, báo cái đã đổi** (10–11/11): chỉ mở agent cho việc trên đường găng, khoảng 2 agent nền một lúc. Báo cáo mở đầu bằng "cái gì đã khác" và việc Toàn phải làm kế tiếp; chặn thật nêu trước.
 - **Cấu hình trên giao diện** (D-m12-177): số liệu, danh sách nghiệp vụ có thể đổi (quy cách đóng gói, danh mục thiết bị, dung sai, hạn mức…) có màn quản trị kèm phân quyền và nhật ký đổi, không cứng trong code, seed hay env. Trừ bí mật, hạ tầng, rào an toàn.
 - **Đọc code trước khi giao hay chê việc** (05/12): mở tệp trên nhánh mới nhất, chia ba loại: code xong chờ production/môi trường · code còn thiếu · cấu hình người khác đặt. Chỉ "code còn thiếu" vào danh sách việc của người đó. Gửi một tệp, không gửi thư mục.
-- **Brief khớp quyết định**: trước khi soạn brief, grep sổ quyết định của repo đích theo mã task (M7: `DECISION_LOG.md`, `lat/`); quyết định đã duyệt thắng dòng kế hoạch.
+- **Brief khớp quyết định**: trước khi soạn brief, grep sổ quyết định của repo đích theo mã task (M7: `DECISION_LOG.md`, `lat/`); quyết định đã duyệt thắng dòng kế hoạch. Bảng quy tắc chú chốt trong `quan-ly-he-thong/modules/<mã>/HO-SO.md` thắng cả hai (D-lead-083).
+- **Không ghi số ngày ước tính** (08/12, cách làm chung với chú): kế hoạch, phiếu, tin giao việc ghi đầu mối, "bắt đầu khi" (ngay / sau việc nào), "xong khi" (đầu ra kiểm được); không ghi "mất 3 ngày". Hạn Toàn đặt trong sổ việc giao vẫn giữ.
 - **Không nhắc lại điều đã chốt:** rủi ro Toàn đã chấp nhận (ghi một lần vào sổ luồng); push lên remote mà không phiên nào chạy (ghi SHA rồi đi tiếp, D-m12-039); Model Gateway (bỏ 31/10, không đề xuất); SePay và QR tĩnh công ty (bỏ, M3 chỉ COD + VNPAY, D-lead-070/072/073). M7: Muse đang bị chặn, chỉ Google Flow làm clip; không nêu chuyện đăng nhập/IdP của Studio khi Toàn chưa hỏi (D-m7-200); `gen-video` chỉ là tham khảo.
 
 ## Quyết định, sổ, tên

@@ -90,12 +90,13 @@ Hai làn có thể chạy cùng lúc gồm lab/CI và chuẩn bị quyền, tài
 - 15/11 và 30/11 đã trễ do xưởng thiếu dữ liệu và người chạy theo phiếu, luồng theo mẻ đổi, và cặp bán hàng chưa đủ bằng chứng. Phần kho chạy thử đã tiến lên từ 04/12. Mốc mới theo hai sóng và điều kiện ở trên.
 - Bản tối thiểu cho **xưởng** gồm mẻ Pilot do đúng vai thao tác đến nhập kho, truy xuất đúng lô, biên bản có chữ ký, người trực và đường phục hồi. Phần **bán M3** cần thêm kết quả cổng WP-NKB trên đúng cặp, gồm dùng tồn M12 và ghi giữ/nhả đúng sổ. In tem và MISA theo quyết định hoãn.
 
-## WP-CI66 — chuyển CI/CD ops-core sang GitLab .66 (lead giao 07/12; bước 1 xong, chờ Toàn duyệt m12.295)
+## WP-CI66 — chuyển CI/CD ops-core sang GitLab .66 (lead giao 07/12; **XONG** 21:2x, D-m12-197)
 .99 đã tin kho `192.168.1.66:5050` (đọc 07/12 20:5x). Runner 7 `may-63-docker` chưa liên lạc (chờ Toàn register, cần privileged cho dind).
-1. `.gitlab-ci.yml`: dind `--insecure-registry=192.168.1.66:5050`; đổi tag job `historical-jwt-source-receipt-preview` (đang `saas-linux-small-amd64`); bỏ chỗ ghi cứng registry.gitlab.com; Pester ghim CI. Runner `may-63-docker` tag `ops-core-linux`/`ginsengfood-docker`. Đẩy image bằng skopeo (crane từ chối realm IP nội bộ). **Xong `2352b16b4`**: build-images dùng `docker push` trong dind nên chỉ cần cờ dind; registry.gitlab.com chỉ còn trong chú thích compose/chuyen-99. Job JWT trên pipeline đủ ở .66 vẫn đỏ vì bộ kiểm ghim host gitlab.com + id dự án 84508457 (việc sau, không chặn đường rút gọn).
+1. `.gitlab-ci.yml`: dind `--insecure-registry=192.168.1.66:5050`; đổi tag job `historical-jwt-source-receipt-preview` (đang `saas-linux-small-amd64`); bỏ chỗ ghi cứng registry.gitlab.com; Pester ghim CI. Runner `may-63-docker` tag `ops-core-linux`/`ginsengfood-docker`. Đẩy image bằng skopeo (crane từ chối realm IP nội bộ). **Xong `2352b16b4`**: build-images dùng `docker push` trong dind nên chỉ cần cờ dind; registry.gitlab.com chỉ còn trong chú thích compose/chuyen-99. Job JWT trên pipeline đủ ở .66 vẫn đỏ vì bộ kiểm ghim host gitlab.com + id dự án 84508457 → đã sửa `caf95b3ae` (08/12).
 2. Biến CI kho .66: nhập lại biến không bí mật; khoá CD .99 tạo cặp mới (forced command `/data/ginsengfood-ops-core/cd-entry.sh`), `M12_99_SSH_KEY`/`M12_99_KNOWN_HOSTS` File, scope `m12-99`, Protected, tạo phía máy chủ, không in khoá.
 3. .99: deploy token `read_registry` + `docker login 192.168.1.66:5050` cho user của `trien-khai.sh`.
-4. Pipeline main + deploy-99 qua .66 đạt → bỏ push URL gitlab.com, báo lead khoá chỗ cũ. CI kho .66 đang tắt, bật thì báo lead.
+4. Pipeline main + deploy-99 qua .66 đạt → bỏ push URL gitlab.com, báo lead khoá chỗ cũ. **Xong:** CI .66 bật; pipeline #33 `2352b16b4` xanh (source-boundary 194 s, database-runtime 808 s, build-images 1368 s, deploy-99 104 s); push = .66 + GitHub (D-lead-081).
+5. Pipeline **đủ** trên .66 xanh 08/12: #46 `cf3c277ee` 13/13 job (sửa JWT ghim danh tính .66 `caf95b3ae`, profile seed `0cffeb50f`, test Unit `616d80471`, trần ApiContract 120 phút `cf3c277ee` D-m12-198). Còn: lịch đêm trên .66; 14/12 gỡ dòng khoá `m12-cd-99` cũ và đăng nhập registry.gitlab.com trên .99, biến CI trên gitlab.com; chú thích compose/chuyen-99 còn nhắc registry.gitlab.com.
 
 ## Việc triển khai đã duyệt ngày 08/12
 

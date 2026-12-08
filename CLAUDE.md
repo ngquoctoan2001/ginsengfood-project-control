@@ -13,6 +13,9 @@ Ngày giờ hiện tại: chạy `date`, không đoán.
 - Lead gõ `/phien <mã>`. Chưa có mã thì hỏi đúng một câu "Phiên này là luồng nào?", không tự đoán.
 - Phiên chỉ nạp: `chung/CACH_LAM.md`, @chung/THOI_QUEN.md (lời dặn của Toàn; Claude tự nạp, Codex đọc theo `AGENTS.md`), `modules/<mã>/PHIEN.md`, `modules/<mã>/SAN_SANG.md`, `modules/<mã>/TRANG_THAI.md`.
   Tài liệu khác chỉ đọc khi việc cần, và đọc đoạn cần (grep), không đọc trọn tệp lớn.
+- Phiên có code hoặc rà code nạp thêm phần quy tắc của chú, đọc trước khi code (D-lead-083). Nguồn: bảng "Quy tắc nghiệp vụ chú Dũng đã chốt" trong
+  `C:\Projects\quan-ly-he-thong\modules\<mã chú>\HO-SO.md` và góp ý còn mở trong `SO-GOP-Y.md` cùng thư mục. Mã chú là `m12`…`m9`; luồng `m34` = `m3` + `m4`.
+  Đầu phiên chạy `git -C C:\Projects\quan-ly-he-thong pull --ff-only`. Kho đó chỉ đọc.
 - Lead chốt điều gì giữa chừng → ghi bằng `/quyet` (một dòng `QUYET_DINH.md` + sửa thẳng luật/kế hoạch bị ảnh hưởng).
 
 ## 2. Luồng việc
@@ -20,7 +23,7 @@ Ngày giờ hiện tại: chạy `date`, không đoán.
 | Mã | Luồng | Repo chính (`C:\Projects\…`) | Người làm | Lead dùng phiên để |
 |---|---|---|---|---|
 | `m12` | M1–M2 Operational Core | `ginsengfood-ops-core` | Lead | code |
-| `m34` | M3 bán hàng (Phúc) · M3 vận chuyển + thanh toán (Tài) · M4 AI tư vấn (Tài) · M3 Siêu trí tuệ y dược YDH, `M3-YDH-*` (Tài, D-lead-070) · M3 → M8 + gói NK-b (Lead) · nhánh chú Dũng: Phúc rà + gộp vào `dev` (D-lead-054) | `ginsengfood-business-platform` (+ `M4-PLAN` để đối chiếu) | Phúc, Tài, Lead | rà soát, báo cáo; code M3 → M8 + gói NK-b trên `toandeptrai`, tự gộp vào `dev`; giữ `dev` GitHub có code mới nhất của Lead và `toandeptrai` có code mới nhất của `dev` (D-m34-003, D-lead-054). **Lên .99 (bản mới, `.env`, compose, cờ) chỉ Phúc làm (D-lead-060)**: phiên chỉ đọc .99, cần gì thì nhắn Phúc |
+| `m34` | M3 bán hàng (Phúc) · M3 vận chuyển + thanh toán (Tài) · M4 AI tư vấn (Tài) · M3 Siêu trí tuệ y dược YDH, `M3-YDH-*` (Tài, D-lead-070) · M3 → M8 + gói NK-b (Lead) · nhánh `chudung/*`: người review theo phần sửa (§10) | `ginsengfood-business-platform` (+ `M4-PLAN` để đối chiếu) | Phúc, Tài, Lead | rà soát, báo cáo; code M3 → M8 + gói NK-b trên `toandeptrai`, tự gộp vào `dev`; giữ `dev` trên .66 có code mới nhất của Lead và `toandeptrai` có code mới nhất của `dev` (D-m34-003, D-lead-054). **Lên .99 (bản mới, `.env`, compose, cờ) chỉ Phúc làm (D-lead-060)**: phiên chỉ đọc .99, cần gì thì nhắn Phúc |
 | `m5` | M5 Facebook Gateway | `module5` (gốc; UI quản trị `web/` chung với M6) | Tài | giám sát, rà soát, quyết |
 | `m6` | M6 Đo quảng cáo / ROAS | `module5` thư mục `m6/` (từ 10/11, D-m5-025; `module6` = lưu trữ, chỉ đọc) | Tài | giám sát, rà soát, quyết |
 | `m7` | M7 Video Giờ Vàng | `ginsengfood-golden-hour-video` (`module7`, `module7-qa` = lưu trữ, chỉ đọc) | Lead | code |
@@ -29,7 +32,8 @@ Ngày giờ hiện tại: chạy `date`, không đoán.
 | `lead` | Toàn hệ thống: tổng quan, nối liên module, báo cáo Chú | đọc mọi repo | Lead | điều phối |
 
 Repo dùng chung: `ginsengfood-contracts` (hợp đồng API/sự kiện), `deploy` (bộ triển khai chung, `MODULE_DEPLOY_CONTRACT.md`),
-`bao-cao-tuan` (báo cáo tuần). **Không dùng worktree, bản sao hay clone (D-lead-063):** mọi phiên và agent sửa thẳng trong
+`bao-cao-tuan` (báo cáo tuần), `quan-ly-he-thong` (hồ sơ chú Dũng trên .66; máy chú tự ghi và tự đẩy; mọi phiên chỉ đọc bản ở
+`C:\Projects\quan-ly-he-thong`, không commit; muốn sửa hồ sơ thì nhắn để làm trên máy chú). **Không dùng worktree, bản sao hay clone (D-lead-063):** mọi phiên và agent sửa thẳng trong
 checkout chính của repo; nhiều phiên cùng lúc giữ nhau bằng `tools/khoa_tep.py` (§3 mục 8, `chung/CACH_LAM.md` §3).
 `ginsengfood-contracts` và `deploy` thuộc phiên `lead`; luồng khác cần sửa thì thả `hop-thu/lead-…`.
 Trạng thái git: `python "C:\Projects\Project Control\tools\git_tong_quan.py" [luồng] [--fetch] [--luu]` (chỉ đọc, vài giây,
@@ -151,34 +155,49 @@ Thay GitNexus (gỡ 01/12, D-lead-068). Mỗi repo module có đồ thị code d
 Mục tiêu: Toàn luôn biết từng người đang làm gì, tới đâu, trễ gì; luật nghiệp vụ được chú Dũng duyệt trước khi vận hành.
 - **Giao việc thẳng qua Zalo.** Mỗi việc giao có đúng một dòng trong sổ `modules/lead/viec-giao.md` (ai, việc, xong khi, hạn, trạng thái):
   Toàn nhắn phiên lead `/giao …` hoặc dán tin Zalo vừa gửi. **Sheet chỉ để các bạn tự ghi việc mình làm**, không giao việc trên Sheet.
-- **Bản tin sáng** 8:00 thứ 2–7 (tác vụ hẹn giờ `ban-tin-sang-team`, script `tools/ban_tin_sang.py`, lưu `modules/lead/ban-tin/<ngày>.md`):
-  mỗi người một khối — việc giao và hạn, commit thật 24 giờ (mọi nhánh remote), Sheet (mở/quá hạn/chờ duyệt), cờ im lặng 2 ngày, tin nhắc
-  soạn sẵn cho việc trễ. Hỏi giữa ngày: `/tinh-hinh`.
+- **Bản tin sáng** 8:00 thứ 2–7 (tác vụ hẹn giờ `ban-tin-sang`, script `tools/ban_tin_sang.py`, lưu `modules/lead/ban-tin/<ngày>.md`).
+  Mỗi người một khối: việc giao và hạn; góp ý `GY-*` của chú còn mở; commit thật 24 giờ (mọi nhánh remote); Sheet (mở, quá hạn, chờ duyệt);
+  cờ im lặng 2 ngày; tin nhắc soạn sẵn cho việc trễ.
+  Khối hồ sơ chú (D-lead-083) gồm tệp đổi 24 giờ và nhánh `chudung/*` chưa gộp. Mỗi nhánh ghi người review và số tệp còn khác nhánh chính.
+  Tác vụ còn tóm tắt chú làm gì và chốt quy tắc nào, rồi đối chiếu quy tắc mới với code M1–M2, M7, M8. Hỏi giữa ngày: `/tinh-hinh`.
 - **Ép hạn:** trễ 1 ngày nhắc nhẹ; trễ 3 ngày đòi lý do + ngày xong mới; đổi hạn lần 2 đưa vào họp tuần với chú.
   "Xong" chỉ khi có bằng chứng như cột Xong khi (code trên nhánh chính, lên .99…), báo miệng không tính.
-- **Luật trước, giao diện sau:** luật nghiệp vụ mới/sửa viết vào `docs/quy-tac/` của repo module trên **nhánh chính** trước khi code
-  (mẫu `chung/MAU_QUY_TAC.md`), để máy chú Dũng tự kéo về đọc. Chú duyệt (Zalo) → ghi "Chú duyệt dd/mm" vào tệp luật → mới code.
-  **Chưa duyệt thì không vận hành trên giao diện thật** (.99). Câu hỏi về luật nghiệp vụ (ai ký, trần, quy cách…) chuyển chú, không để phiên tự chốt.
+- **Luật trước, giao diện sau:** quy tắc chú đã chốt nằm trong `quan-ly-he-thong/modules/<mã>/HO-SO.md`, bảng "Quy tắc nghiệp vụ chú Dũng đã chốt".
+  Quy tắc liên module nằm ở `nhat-ky-chung/HO-SO-CHUNG.md`. Bảng này thắng tài liệu cũ (D-lead-083).
+  Luật mới hoặc sửa do mình đề xuất viết vào `docs/quy-tac/` của repo module trên **nhánh chính** trước khi code (mẫu `chung/MAU_QUY_TAC.md`), để máy chú kéo về đọc.
+  Chú chốt thì máy chú ghi một dòng vào HO-SO.md (hoặc chú duyệt qua Zalo). Khi đó ghi "Chú duyệt dd/mm" kèm mã dòng vào tệp luật rồi mới code.
+  **Chưa chốt thì không vận hành trên giao diện thật** (.99). Câu hỏi về luật nghiệp vụ (ai ký, trần, quy cách…) chuyển chú qua Toàn hoặc phiếu trên .66, không để phiên tự chốt.
+  Góp ý `GY-*` trong `SO-GOP-Y.md` là việc chú giao, và chỉ chú chốt Xong.
 - **Ba mức quyết định:** luật nghiệp vụ → chú Dũng; phạm vi, mốc, người làm → Toàn; kỹ thuật → phiên tự chọn mặc định rồi ghi, không hỏi.
 - **Chú thấy đúng thực tế:** module Toàn code push lên nhánh chính cuối mỗi ngày làm việc (commit trên máy chú không thấy); push vẫn theo
   quét bí mật và luật repo đích.
 - **Nhịp:** sáng đọc bản tin + gửi tin nhắc (~10 phút); thứ 6 họp 30 phút với chú (bảng việc, luật chờ duyệt, việc trễ); báo cáo tuần lấy số từ sổ việc giao + bản tin.
 
-## 10. Git công ty: GitLab .66 (D-lead-076…079)
+## 10. Git công ty: GitLab .66 (D-lead-076…079, 083)
 
 Từ 07/12 nơi chính của code là GitLab công ty `http://192.168.1.66` (chỉ trong LAN), nhóm `ssavigroup`. Máy, runner, kho image: [bảng máy](chung/MAY_CHU.md).
 
-| Repo trên máy | Kho .66 | Tình trạng (07/12 tối) |
+| Repo trên máy | Kho .66 | Tình trạng (08/12) |
 |---|---|---|
 | `module5` (M5, M6) | `ginsengfood-marketing` | chuyển hẳn; .98 kéo từ .66 |
-| `ginsengfood-golden-hour-video` (M7) | `ginsengfood-golden-hour` | chuyển hẳn; .63 kéo từ .66 |
-| `ginsengfood-ivr` (M8) | `ginsengfood-ivr` | chuyển hẳn; CI/CD và deploy .99 chạy từ .66 |
-| `ginsengfood-ops-core` (M1–M2) | `ginsengfood-ops-core` | code ở .66; push còn kèm gitlab.com tới khi deploy .99 từ .66 đạt (WP-CI66) |
-| `ginsengfood-business-platform` (M3, M4, M9) | `ginsengfood-business-platform` | Phúc chuyển, hạn 08/12; tới lúc đó theo `modules/m34/PHIEN.md` |
-| `ginsengfood-contracts` | `ginsengfood-contracts` | chưa chuyển (submodule của nhiều repo); GitHub vẫn là nguồn, phiên `lead` chép sang .66 |
+| `ginsengfood-golden-hour-video` (M7) | `ginsengfood-golden-hour` | chuyển hẳn; .63 kéo từ .66; đẩy kèm GitHub |
+| `ginsengfood-ivr` (M8) | `ginsengfood-ivr` | chuyển hẳn; CI/CD và deploy .99 chạy từ .66; đẩy kèm GitHub |
+| `ginsengfood-ops-core` (M1–M2) | `ginsengfood-ops-core` | code ở .66, đẩy kèm GitHub; push còn kèm gitlab.com tới khi deploy .99 từ .66 đạt (WP-CI66) |
+| `ginsengfood-business-platform` (M3, M4, M9) | `ginsengfood-business-platform` | chuyển hẳn 08/12 (`dev` .66 đi trước gitlab.com). `origin` lấy và đẩy .66. Remote `gitlab` (gitlab.com PhucApu) giữ cho CI/CD cũ của Phúc tới khi Phúc bỏ |
+| `ginsengfood-contracts` | `ginsengfood-contracts` | `origin` lấy .66, đẩy cùng lúc .66 và GitHub `sasamviet-ai` (`.gitmodules` các repo còn trỏ GitHub). Submodule của BP trên máy Toàn đã lấy từ .66. Đổi `.gitmodules` sang .66 qua MR là việc Toàn |
+| (không có checkout code) | `quan-ly-he-thong` | hồ sơ chú, máy chú tự đẩy; Toàn là Owner nhưng không đẩy tay, vì đẩy tay làm lần tự lưu của máy chú bị từ chối |
 | `deploy`, `bao-cao-tuan`, Project Control | (chưa có) | chưa chuyển |
 
-- **Đẩy:** `origin` = `git@192.168.1.66:ssavigroup/<kho>.git`, chỉ qua SSH bằng khoá. Repo đã chuyển thì không đẩy GitHub hay gitlab.com cũ (Toàn khoá Archive). Bản dự phòng sang gitlab.com nhóm `ssavigroup-group1` là gương tự chạy: không đẩy tay vào đó.
-- **Gộp:** MR trên .66 thay PR GitHub; số PR GitHub cũ chỉ còn để tra. Nhánh máy chú Dũng `chudung/...` đẩy lên .66, người gộp như cũ.
+- **Đẩy:** `origin` = `git@192.168.1.66:ssavigroup/<kho>.git`, chỉ qua SSH bằng khoá. M1–M2, M7, M8: `origin` đẩy cùng lúc lên .66 và GitHub `ngquoctoan2001` (giữ GitHub như cũ, D-lead-081), `.66` là nơi lấy về. module5: GitHub `sasamviet-ai/module5` đã Archive, chỉ đẩy .66. gitlab.com cá nhân (cầu nối CI) bỏ sau khi chuyển CI. Bản dự phòng sang gitlab.com nhóm `ssavigroup-group1` là gương tự chạy: không đẩy tay vào đó.
+- **Gộp:** MR trên .66 thay PR GitHub; số PR GitHub cũ chỉ còn để tra. Nhánh chính mọi kho đã khoá, chỉ Maintainer đẩy và gộp:
+  ops-core, golden-hour, ivr, contracts là Toàn; business-platform là Toàn, Phúc, Tài; marketing là Toàn, Tài.
+- **Nhánh của chú:** máy chú đẩy nhánh `chudung/<mã>-<ngày>-<mô tả>` lên .66. Người review theo phần sửa, rồi mới gộp (QĐ-2 chú 08/12, Toàn chỉnh D-lead-085, thay D-lead-054):
+  - Toàn: M1–M2, M7, M8.
+  - Phúc: M3, kể cả phần M3 nối M8 và M1–M2 (thu hồi, tồn, gọi xác nhận), và M9.
+  - Tài: M3 thanh toán và vận chuyển, M4, M5, M6.
+
+  Cột "Người review" trong `quan-ly-he-thong/nhat-ky-chung/NHAT-KY-SUA-CODE.md` ghi người review của từng nhánh. Phiên rà và báo; gộp khi người review quyết.
+  "Chưa gộp" theo git chưa chắc nội dung chưa vào, vì nhóm hay cherry-pick: so nội dung với nhánh chính trước (bản tin in "còn khác k/n tệp").
+  Gộp hay trả lại đều ghi lý do trong MR: tệp nào, quy tắc nào, cần sửa gì.
 - **CI/CD:** Auto DevOps tắt. Kho image `192.168.1.66:5050` chạy HTTP: máy dùng phải khai `insecure-registries`, service dind thêm `--insecure-registry`; dùng `docker` hoặc `skopeo`, không dùng `crane`. Repo chưa có `.gitlab-ci.yml` (marketing, golden-hour) thì điều kiện gộp vẫn là kiểm cục bộ.
-- **Quyền:** mỗi người một tài khoản .66; máy chủ kéo code bằng deploy key chỉ đọc; agent không gõ mật khẩu, không in token, không ghi chúng vào sổ. Bật CI, runner, deploy key là việc phiên `lead`. Xoá chỗ cũ (GitHub, gitlab.com): chủ repo làm sau khoảng một tuần chạy ổn, hỏi Toàn từng repo.
+- **Quyền:** mỗi người một tài khoản .66; máy chủ kéo code bằng deploy key chỉ đọc; agent không gõ mật khẩu, không in token, không ghi chúng vào sổ. Bật CI, runner, deploy key là việc phiên `lead`. Xoá chỗ cũ (gitlab.com cầu nối, GitHub đã Archive): chủ repo làm sau khoảng một tuần chạy ổn, hỏi Toàn từng repo.

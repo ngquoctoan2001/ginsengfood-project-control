@@ -1,16 +1,7 @@
 {
- "_luc": "2026-12-07 09:59",
+ "_luc": "2026-12-08 15:36",
  "ginsengfood-ops-core": {
-  "gitlab/main": "980984e66c589b6a2c6c34b98e07dfc97ce51e77",
-  "origin/chudung/m12-03122026-loai-hang-ve-tre-khi-tinh-nhu-cau-vat-tu": "40d4848366c712b3674959b3953d26dbbcde42af",
-  "origin/chudung/m12-04122026-ghi-nguon-don-dot-xuat-tren-ke-hoach-san": "b617847ea842368381f208dac72882270f0f2009",
-  "origin/chudung/m12-04122026-quy-tac-van-hanh-da-chot-va-bao-ve-du-li": "0d749cdc614c72b21272d1f41319ff2d6504cd62",
-  "origin/chudung/m12-05122026-nhap-quy-cach-thung-theo-ket-qua-pilot": "123d15b04eb2044d64ff7bf4215be0cc0c228ba0",
-  "origin/chudung/m12-15112026-an-gia-frm-12-frm-14-theo-vai-tro-giu-ha": "ea8f8d5d209a17b1e1be1f09f99ce35a279483c0",
-  "origin/chudung/m12-15112026-kho-chi-cong-ton-khi-kiem-dat-an-gia-phi": "27e322c1ffbdc57d1758fbcb63980a5399549e4f",
-  "origin/chudung/m12-16112026-ke-toan-dong-phieu-nhap-an-gia-phieu-bao": "f6000082b9dab136ea2ee3eb3a61fbbb1006fa32",
-  "origin/chudung/m12-17112026-app-hien-truong-tao-nha-cung-cap-phieu-d": "b49a97c8a622c4ed7887b09a56ecc27f4f7c95dc",
-  "origin/chudung/m12-30112026-phieu-bao-duong-sua-chua-thiet-bi-theo-k": "f6ceb4a9c1f48a1255f686d0f8eda94bd2b474f7",
-  "origin/main": "980984e66c589b6a2c6c34b98e07dfc97ce51e77"
+  "gitlab/main": "2352b16b4be3abba54cfdf6804fd4be1d98f4385",
+  "origin/main": "cf3c277ee44ce398436d5297ba8fb2f053d52125"
  }
 }

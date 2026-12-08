@@ -1,9 +1,9 @@
 # Phiên `m34` — rà soát M3 và M4 trong business-platform
 
 Lead dùng phiên này để **đọc, kiểm tra, rà soát, báo cáo** ba mảng việc chạy song song, và để **code phần kết nối đơn hàng
-M3 → M8** (D-m34-003). Từ 16/11 (D-m34-091): Phúc rà + gộp các nhánh chú Dũng vào `dev`; code của Toàn trên `toandeptrai` Toàn tự gộp vào `dev` (đẩy thẳng lên GitLab, mục "Git của repo bán hàng" bên dưới). Khi rà việc Phúc/Tài: đồng bộ checkout an toàn theo quy trình rồi đọc/kiểm; không sửa mã, commit, push hay tạo merge commit trừ khi Lead lệnh rõ
+M3 → M8** (D-m34-003). Từ 16/11 (D-m34-091): Phúc rà + gộp các nhánh chú Dũng vào `dev`; code của Toàn trên `toandeptrai` Toàn tự gộp vào `dev` (đẩy lên GitLab .66, mục "Git của repo bán hàng" bên dưới). Khi rà việc Phúc/Tài: đồng bộ checkout an toàn theo quy trình rồi đọc/kiểm; không sửa mã, commit, push hay tạo merge commit trừ khi Lead lệnh rõ
 (và báo người làm trước). Phần M3 → M8: commit trên nhánh `toandeptrai`; push/PR/merge khác vẫn hỏi Lead từng lần.
-**Đẩy ở đâu và "đồng bộ dev" làm thế nào: xem mục "Git của repo bán hàng" bên dưới (D-m34-112, 116, 117). Tóm tắt: chỉ đẩy lên GitLab; GitHub nhận qua gương; lệnh đẩy chỉ chạy khi Toàn nói đúng việc đó.**
+**Đẩy ở đâu và "đồng bộ dev" làm thế nào: xem mục "Git của repo bán hàng" bên dưới (D-m34-179). Tóm tắt: `origin` = GitLab .66, không đẩy `gitlab` (gitlab.com); lệnh đẩy chỉ chạy khi Toàn nói đúng việc đó.**
 
 **Máy .99 (D-m34-108, D-lead-060, thay phần "m34 deploy .99" của D-m34-092): phiên này CHỈ ĐỌC .99.** Mọi thay đổi trên .99 của repo bán hàng
 (đưa bản mới, `.env`, compose, cờ, `cong-khai-99.sh lui|tat`, tạo lại container, sửa dữ liệu) chỉ Phúc làm, bằng image CI + `trien-khai.sh`, giữ lớp
@@ -18,46 +18,36 @@ Luật này cũng nằm ở `CLAUDE.local.md` (gốc repo, loại khỏi git) v�
 - Luật nghiệp vụ M3/M4/M9 mới hoặc sửa: viết vào `docs/quy-tac/` của repo bán hàng trên `dev` (mẫu `chung/MAU_QUY_TAC.md`) trước khi code; chú Dũng duyệt (ghi "Chú duyệt dd/mm") rồi mới code/vận hành trên .99. Câu hỏi luật nghiệp vụ chuyển chú, phiên không tự chốt; câu kỹ thuật phiên tự chọn mặc định rồi ghi.
 - Việc giao Phúc/Tài qua Zalo: sổ `modules/lead/viec-giao.md` do phiên lead ghi; Sheet chỉ để Phúc/Tài tự ghi. m34 thấy việc xong hoặc dòng sai thì báo phiên lead.
 
-## Git của repo bán hàng — đẩy ở đâu, đồng bộ dev thế nào (D-m34-112, D-m34-116, D-m34-117; cập nhật 26/11)
+## Git của repo bán hàng — đẩy ở đâu, đồng bộ dev thế nào (D-m34-179, thay phần nơi đẩy của D-m34-112/116/117; cập nhật 08/12)
 
-**Đẩy ở đâu: CHỈ GitLab** (`gitlab` = `https://gitlab.com/PhucApu/ginsengfood-business-platform`, nơi Phúc chạy CI và deploy trên nhánh `dev`).
-GitHub (`origin`) chỉ để lấy về; GitHub nhận code qua **gương GitLab → GitHub** (gương giữ "Keep divergent refs": KHÔNG tắt, tắt là gương ghi đè ép và mất commit).
-Hai lệnh đẩy hợp lệ: `git push gitlab toandeptrai:dev` (vào `dev`) và `git push gitlab toandeptrai` (nhánh của Toàn). Mọi lệnh đẩy: khi Toàn nói "đồng bộ dev" (cả hai lệnh trên), **và cuối mỗi ngày làm việc phiên m34 tự đồng bộ dev nếu `toandeptrai` có commit chưa lên `dev`** (D-lead-069: chú thấy đúng thực tế; vẫn đủ các bước kiểm dưới, quét bí mật); chạy riêng, không nối với lệnh khác; không force; không đẩy nhánh khác; không mở PR; không `git push origin`.
-Tài và Toàn cùng đẩy thẳng vào `dev` trên GitLab (không còn PR; D-m34-019/056 cũ hết hiệu lực). Lên .99 vẫn chỉ Phúc.
+**Nguồn và nơi đẩy: GitLab công ty .66** (`origin` = `git@192.168.1.66:ssavigroup/ginsengfood-business-platform.git`, SSH bằng khoá, chỉ trong LAN; `CLAUDE.md` §10).
+Hai lệnh đẩy hợp lệ: `git push origin toandeptrai:dev` (vào `dev`) và `git push origin toandeptrai` (nhánh của Toàn), **chỉ khi Toàn nói cho đúng lần đó** ("đồng bộ dev" = cả hai lệnh); chạy riêng, không nối với lệnh khác; không force; không đẩy nhánh khác.
+**Không đẩy remote `gitlab`** (gitlab.com PhucApu): chỉ còn để Phúc chạy CI/CD cũ tới khi Phúc bỏ; lấy về để so thì được. Gộp vào `dev` của người khác đi qua MR trên .66; nhánh `chudung/*`: người review theo phần sửa (`CLAUDE.md` §10, thay D-lead-054). Lên .99 vẫn chỉ Phúc.
 
-Cấu hình trong checkout (đã đặt 26/11): `remote.pushDefault=gitlab`; `origin` có địa chỉ đẩy đặt sai cố ý nên lỡ `git push origin` báo lỗi; `toandeptrai` theo dõi `gitlab/toandeptrai`. Nếu `git remote -v` thiếu `gitlab` hoặc `origin` đẩy được thật (checkout mới, cấu hình mất) thì dựng lại:
-
-```
-git remote add gitlab https://gitlab.com/PhucApu/ginsengfood-business-platform.git
-git config remote.pushDefault gitlab
-git config remote.origin.pushurl KHONG_DAY_LEN_GITHUB__chi_day_len_gitlab_github_nhan_qua_guong
-git branch --set-upstream-to=gitlab/toandeptrai toandeptrai
-```
-
-(GitLab là kho riêng tư: `git fetch/push` dùng thông tin đăng nhập đã lưu của Toàn trên máy; API và pipeline không đọc được nếu không có token, không dùng cách khác để đọc.)
+Cấu hình trong checkout (Lead đặt 08/12): `origin` lấy và đẩy .66, `remote.pushDefault=origin`, `toandeptrai` theo dõi `origin/toandeptrai`, submodule `ginsengfood-contracts` lấy từ .66. Kiểm bằng `git remote -v` và `git rev-parse --abbrev-ref toandeptrai@{u}`; lệch thì báo Lead, không tự đặt lại.
 
 **"Đồng bộ dev" (Toàn nói đúng cụm này) làm theo thứ tự:**
 
-1. `git branch --show-current` phải là `toandeptrai`; `git status` chỉ được dở hai tệp của Toàn (`.gitignore`, `docs/weekly-tracking/nguyen-quoc-toan.md`): không commit, không stash.
-2. Khai khoá: `python tools/khoa_tep.py khai --repo ginsengfood-business-platform --chu m34/dong-bo-<ngày> --tep @dong-bo <thư mục sẽ đổi>`; thoát mã 2 (chồng khoá) thì dừng. Rồi `git fetch gitlab` và `git fetch origin`.
-3. Đọc lệch trước khi gộp: `git rev-list --left-right --count gitlab/dev...origin/dev` và `git log toandeptrai..gitlab/dev`. GitLab `dev` là nguồn thật. GitHub `dev` có commit mà GitLab không có thì báo Lead (gương đang lệch), không tự xử bằng force.
-4. Gộp `gitlab/dev` vào `toandeptrai`: `git merge --ff-only gitlab/dev` khi toandeptrai không có commit riêng, nếu không `git merge --no-ff gitlab/dev -m "merge: gộp gitlab/dev (<sha>) vào toandeptrai"`. Xung đột thì tự giải như coder; không chắc cách giải thì dừng và hỏi.
-5. **Git gộp sạch về chữ chưa đủ** (bài học 26/11: hai nhánh cùng đặt V410, git không báo, `be` không khởi động): chạy `python back-end/scripts/ci/kiem_migration.py` (trùng/thiếu số Flyway) và `python back-end/scripts/ci/docker_tests.py --check`; xem số migration cao nhất bằng `git ls-tree -r --name-only HEAD -- back-end/src/main/resources/db/migration`. Máy này dùng `python`, KHÔNG dùng `python3` (là bản giả của Windows). Rồi kiểm nhanh biên dịch + test hợp đồng lọc dưới khoá `@bo-kiem-du`; Toàn có thể dặn "khỏi test" từng lần: khi đó ghi CHƯA CHẠY vào nhật ký và vào tin cho Phúc. Bộ đủ BE/FE chạy MỘT lần trước khi báo Phúc lên .99 (D-lead-064), không bắt buộc trước khi đẩy `dev` (đẩy chỉ làm GitLab dựng ảnh, Phúc deploy tay).
+1. `git branch --show-current` phải là `toandeptrai`; `git status` chỉ được dở các tệp nhật ký tuần (`docs/weekly-tracking/*.md`): không commit, không stash.
+2. Khai khoá: `python tools/khoa_tep.py khai --repo business-platform --chu m34/dong-bo-<ngày> --tep @dong-bo <tệp sẽ đổi>`; thoát mã 2 (chồng khoá) thì dừng. Rồi `git fetch origin`.
+3. Đọc lệch: `git rev-list --left-right --count toandeptrai...origin/dev` và `git log toandeptrai..origin/dev`.
+4. Gộp `origin/dev` vào `toandeptrai`: `git merge --ff-only origin/dev` khi toandeptrai không có commit riêng, nếu không `git merge --no-ff origin/dev -m "merge: gộp origin/dev (<sha>) vào toandeptrai"`. Xung đột thì tự giải như coder; không chắc cách giải thì dừng và hỏi.
+5. **Git gộp sạch về chữ chưa đủ** (bài học 26/11: hai nhánh cùng đặt V410, git không báo, `be` không khởi động): chạy `python back-end/scripts/ci/kiem_migration.py` (trùng/thiếu số Flyway) và `python back-end/scripts/ci/docker_tests.py --check`; xem số migration cao nhất bằng `git ls-tree -r --name-only HEAD -- back-end/src/main/resources/db/migration`. Máy này dùng `python`, KHÔNG dùng `python3` (là bản giả của Windows). Rồi kiểm nhanh biên dịch + test hợp đồng lọc dưới khoá `@bo-kiem-du`; Toàn có thể dặn "khỏi test" từng lần: khi đó ghi CHƯA CHẠY vào nhật ký và vào tin cho Phúc. Bộ đủ BE/FE chạy MỘT lần trước khi báo Phúc lên .99 (D-lead-064), không bắt buộc trước khi đẩy `dev`.
 6. Quét bí mật các dòng mình thêm (khoá, token, số từ 10 chữ số trở lên; số điện thoại giả trong test bộ lọc lý do là chấp nhận được).
-7. Ngay trước khi đẩy: `git fetch gitlab` lần nữa; `gitlab/dev` phải là tổ tiên của HEAD. Nếu có người đẩy xen (Phúc/Tài) hoặc lệnh đẩy báo "fetch first" thì fetch, gộp tiếp, chạy lại bước 5, rồi đẩy lại; không force.
-8. `git push gitlab toandeptrai:dev` (và `git push gitlab toandeptrai` khi Toàn cho). Kiểm `git ls-remote gitlab` và `git ls-remote origin`: gương cập nhật GitHub sau ít phút; bốn ref (`dev` và `toandeptrai` ở hai nơi) phải trùng nhau.
+7. Ngay trước khi đẩy: `git fetch origin` lần nữa; `origin/dev` phải là tổ tiên của HEAD. Có người đẩy xen hoặc lệnh đẩy báo "fetch first" thì fetch, gộp tiếp, chạy lại bước 5, rồi đẩy lại; không force.
+8. `git push origin toandeptrai:dev` (và `git push origin toandeptrai` khi Toàn cho). Kiểm `git ls-remote origin dev toandeptrai`: hai ref phải trùng HEAD.
 9. Giải khoá, ghi `nhat-ky` (SHA trước và sau, gì đã kiểm, gì CHƯA CHẠY), nhắn Toàn để báo Phúc nếu có migration mới hoặc đổi số.
 
-**Số migration:** trước khi viết migration mới kiểm cả `origin/*` và `gitlab/*` (`git ls-tree -r --name-only <ref> -- back-end/src/main/resources/db/migration`); cao nhất V411 ngày 26/11, lần sau lấy từ V412; hỏi Tài/Phúc nếu họ có nhánh đang dở. .99 Flyway `out-of-order=false`, nên số mới luôn phải lớn hơn mọi số đã có ở cả hai nhánh.
+**Số migration:** trước khi viết migration mới kiểm `origin/*` (`git ls-tree -r --name-only <ref> -- back-end/src/main/resources/db/migration`) và hỏi Tài/Phúc nếu họ có nhánh đang dở. Số tới 08/12 (D-m34-181): dev cao nhất V476 (4 migration của Toàn đã đổi V456–V459 → V473–V476; V468–V469 bỏ trống); đang chờ gộp V467 (PhucApu), V472 (chudung M9); số mới từ V477. .99 Flyway `out-of-order=false`, nên số mới luôn phải lớn hơn mọi số đã có trên `dev`.
 
-**Phúc hay gộp tay nhánh của Toàn vào `PhucApu`:** sau khi đẩy lên GitLab `dev`, báo Phúc là đã đẩy và đừng gộp thêm; nếu Phúc đã gộp (như 26/11 10:47) thì lấy `gitlab/dev` về gộp tiếp trước khi đẩy.
+**Phúc hay gộp tay nhánh của Toàn vào `PhucApu`:** sau khi đẩy `dev`, báo Phúc là đã đẩy và đừng gộp thêm; nếu Phúc đã gộp thì lấy `origin/dev` về gộp tiếp trước khi đẩy.
 
 ## Repo và nguồn
 
-- Repo: `C:\Projects\ginsengfood-business-platform` (GitLab `PhucApu/ginsengfood-business-platform` là nơi đẩy, CI và deploy; GitHub cùng tên chỉ nhận qua gương). Spring Boot `back-end/` + Next.js `front-end/`.
+- Repo: `C:\Projects\ginsengfood-business-platform` (`origin` = GitLab .66 `ssavigroup/ginsengfood-business-platform`, nguồn chính từ 08/12; `gitlab` = gitlab.com PhucApu, Phúc còn chạy CI/CD cũ tới khi chuyển xong). Spring Boot `back-end/` + Next.js `front-end/`.
 - Nhánh: `dev` (chung) · `dev015` (Tài, PR `dev015 → dev`, Tài tự gộp PR của mình, Lead soát cuối tuần) · `PhucApu` (Phúc) ·
-  `toandeptrai` (Lead, M3 → M8, tạo 02/11, checkout chính đang ở nhánh này; theo dõi `gitlab/toandeptrai`) ·
-  `master` (cũ, sau `dev` hơn 1.600 commit, không dùng). CI: GitLab chạy `kiem-tra-khuon` + `build-images` khi đẩy `dev`; test BE/FE không chạy tự động (D-lead-064); CI GitHub kẹt Billing từ 17/11, không dùng.
+  `toandeptrai` (Lead, M3 → M8, tạo 02/11, checkout chính đang ở nhánh này; theo dõi `origin/toandeptrai`) ·
+  `master` (cũ, sau `dev` hơn 1.600 commit, không dùng). CI: gitlab.com của Phúc chạy `kiem-tra-khuon` + `build-images` khi đẩy `dev` (tới khi Phúc chuyển CI sang .66); test BE/FE không chạy tự động (D-lead-064); CI GitHub kẹt Billing từ 17/11, không dùng.
 - (Lịch sử, HẾT HIỆU LỰC từ 21–26/11, thay bằng mục "Git của repo bán hàng":) D-m34-019 (03/11): mọi lần vào `dev` qua PR (Phúc `PhucApu → dev`, Tài `dev015 → dev`, Toàn `toandeptrai → dev`, cả sổ tracker); trước đó
   từ PR #145 (30/10) Phúc và sổ tracker đẩy thẳng `dev` → CI không chạy. Rà: lần vào `dev` không có "Merge pull request #" là vi phạm.
 - (Lịch sử, hết hiệu lực như dòng trên) D-m34-056 (10/11, m34.81 A): PR vào `dev` cần **CI bộ nhanh xanh + 1 người soát (Toàn)**; không tự gộp PR của mình khi CI đỏ. Hiện `dev` đỏ sẵn 21 test (hậu kiểm RS1 10/11)
@@ -120,7 +110,7 @@ Mặc định `all` = 3 auditor (`phuc`, `tai-m3`, `tai-m4` kèm `tai-ydh`) + 1 
 báo cáo tuần trong `docs/weekly-tracking/bao-cao/`, nhật ký `docs/weekly-tracking/<người>.md`,
 Sheet `node tools/task-tracker/sheet-sync.mjs list --module M3|M4`, và (Tài) sổ `C:\Projects\M4-PLAN` theo đoạn ở trên.
 Áp bước đồng bộ của `.claude/commands/ra-soat.md`: kiểm checkout sạch, không có phiên đang dùng; pull `--ff-only --no-rebase`
-trên `toandeptrai` từ `gitlab/toandeptrai` và pull an toàn M4-PLAN. Sai nhánh dừng hỏi Lead; không checkout sang dev/dev015/PhucApu.
+trên `toandeptrai` từ `origin/toandeptrai` và pull an toàn M4-PLAN. Sai nhánh dừng hỏi Lead; không checkout sang dev/dev015/PhucApu.
 Rà từng SHA của task/PR trên nhánh nguồn/đích tương ứng, không dùng HEAD toandeptrai thay cho mọi task của Phúc/Tài.
 Rà toàn bộ DONE/REVIEW theo từng ID/tiêu chí/code/PR/test, ghim SHA;
 kiểm không thiếu/lặp và đọc lại cuối lượt. Phiên chính cập nhật Lead duyệt: ĐẠT PHẠM VI → Đạt; CẦN SỬA → Cần sửa;
@@ -135,7 +125,7 @@ Kết luận task không thay quyền merge/deploy. `bao-cao`/`lien-module` gi�
 
 ## Kiểm đầu phiên
 
-- `git -C <repo> fetch --all --prune`; đầu `gitlab/dev`, `gitlab/dev015`, `gitlab/PhucApu` (và `origin/*` để so gương); commit mới mỗi nhánh từ mốc trong
+- `git -C <repo> fetch --all --prune`; đầu `origin/dev`, `origin/dev015`, `origin/PhucApu` (GitLab .66; `gitlab/*` chỉ để so); commit mới mỗi nhánh từ mốc trong
   `TRANG_THAI.md` (`git log --format='%h %an %ad %s' --date=short <mốc>..origin/<nhánh>`); PR mới (dòng "Merge pull request #").
 - Sổ Tài: pull, đọc báo cáo đầu ngày mới nhất (mục "Cần anh làm", "Vướng").
 - Sheet M3/M4: việc trễ hạn, bị chặn.

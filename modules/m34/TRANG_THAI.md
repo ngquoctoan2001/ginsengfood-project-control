@@ -1,9 +1,10 @@
 # Trạng thái — m34
 
-Mốc: **07/12/2026 10:0x (+07)** · Việc còn lại: [VIEC_CON_LAI.md](VIEC_CON_LAI.md) (cập nhật cuối 03/12) · Phiên chỉ đọc .99 (D-lead-060).
-· BP: **`gitlab/dev` = `origin/dev` = `ad3c7a68e`** (07/12 02:01, Tài gộp dev015); `dev015` `8a560d8b8`, `PhucApu` `de1f7ae1d` đều đã trong dev. Migration cao nhất trên dev **V465** (V456–V459, V464 trống).
-· **`toandeptrai` = `gitlab/toandeptrai` = `72fe06840`** (05/12 14:14, Codex của Toàn, 87 tệp: đơn phân phối M3, M4 nhắc mua lại + số liệu ngày, M9; thuộc kế hoạch PH-01…07 của m12): **trước dev 1, sau dev 25 commit**. Thử gộp (`merge-tree`): 8 tệp xung đột (M4 `M4CareNoticeDelivery`, `OpsCoreWebhookEventRouting/Processor`, `OrderRecallStopScanJdbcRepository`, `application.yml`, 3 test) + submodule hợp đồng (lấy `1216e0659`, con cháu của `be9cb2125` trên dev). **V456–V458 của `72fe06840` phải đổi lên V466–V468** (dev đã V465, Flyway out-of-order false). Tài báo dùng V456 → V469+.
-· Checkout `toandeptrai` sạch trừ 2 tệp nhật ký tuần (`nguyen-phat-tai.md`, `nguyen-quoc-toan.md`); không khoá tệp nào.
+Mốc: **07/12/2026 10:0x (+07)**, sửa phần git **08/12 20:1x** · Việc còn lại: [VIEC_CON_LAI.md](VIEC_CON_LAI.md) (cập nhật cuối 03/12) · Phiên chỉ đọc .99 (D-lead-060).
+· **08/12 D-m34-179: BP chuyển hẳn sang GitLab .66** (`origin` lấy + đẩy .66, `toandeptrai` theo `origin/toandeptrai`, submodule hợp đồng từ .66; không đẩy `gitlab` nữa; đẩy vẫn cần lời Toàn từng lần). `PHIEN.md` mục Git đã sửa 08/12.
+· **Đồng bộ dev 08/12 20:1x (Toàn "đồng bộ dev đi"): `origin/dev` = `origin/toandeptrai` = `toandeptrai` = `a04b6266e`** (gộp `b9535c5dd` của Tài: hoàn tiền VNPAY a1–a3, M4 diễn đạt lại claim; không xung đột, không migration mới). Lần trước 15:2x (D-m34-181) đổi số migration. Migration trên dev: …V466, V470, V471, **V473–V476** (của Toàn); V468–V469 bỏ trống; chờ gộp V467 (PhucApu), V472 (chudung M9); số mới từ V477.
+· Test: ladder migration còn đỏ (thiếu V467, V472, chờ hai nhánh trên). M3-277 đã xử lý và **đã lên dev**: `6f1f5de34` sửa test; `df8b33f57` công tắc `IVR_PAID_FIRST_ZERO_REVIEW` mặc định tắt vì IVR-17 lệch quy tắc chú (D-m34-182; đơn đã trả bấm 0 huỷ + hoàn như cũ). Test sau gộp 20:1x: 620 ca, đỏ 1 = `M9ReportsOpenApiContractTest` (đỏ sẵn trên dev từ `72fe06840` 05/12, test thiếu bean `OrderDemandHistoryJdbcRepository`, không do gộp); FE CHƯA CHẠY. Phúc cần biết: V467 của PhucApu phải vào dev trước lượt .99 kế (hoặc đổi số ≥ V477).
+· Checkout `toandeptrai` trùng `origin/toandeptrai`, sạch trừ 2 tệp nhật ký tuần (`nguyen-phat-tai.md`, `nguyen-quoc-toan.md`, không phải của phiên); không khoá tệp nào.
 · **.99 M3 `d8fdd64b3`** (Flyway V455, ghim hợp đồng cũ `a3b4bbf84`, có nền YDH chưa bật; theo phiên lead 07:43). M8 `9138ebf6`, M12 `df6cbf04c`.
 Sẵn sàng: **46%** (chấm 01/12, chưa chấm lại) · Chạy thật: ĐỎ · Mốc: nghiệm thu bản tối thiểu **08/12** (D-m34-160), còn 1 ngày: ĐỎ (Phúc dời lên .99 09/12, giữ hàng thật 10/12 theo báo cáo tổng hợp 05/12).
 
@@ -32,7 +33,7 @@ Sẵn sàng: **46%** (chấm 01/12, chưa chấm lại) · Chạy thật: ĐỎ 
 
 ## Câu chờ Toàn
 - m34.180 (05/12): gỡ khối by-code cổng 80 cho .98 (M3-191)? A gỡ sau khi đọc log nginx .99 thấy 7 ngày không còn lượt by-code; B giữ. Đề xuất A.
-- m34.181 (07/12): `72fe06840` vào dev tối nay (A, đề xuất: theo nhịp D-lead-069, kèm tệp luật `docs/quy-tac` cho phần đơn phân phối/M4 nhắc mua lại, màn chưa dùng tới khi chú duyệt) hay giữ trên `toandeptrai` tới khi chú duyệt (B)?
+- m34.181: ĐÃ CHỐT 08/12 (Toàn "đồng bộ dev m34 đi") → D-m34-181, dev .66 = `5074ce259`.
 - m34.182 (07/12): luật YDH (Tài đổi người duyệt thành Toàn): A bạn duyệt rồi chuyển chú (giữ D-m34-172 + §9), m34 tóm 1 trang các câu cần quyết; B bạn duyệt là đủ. Đề xuất A.
 - m34.183 (07/12): nghiệm thu bản tối thiểu: A dời 10/12 (sau lượt .99 của Phúc 09/12); B giữ 08/12, chạy phần NT-99 chạy được trên `d8fdd64b3`. Đề xuất A.
 

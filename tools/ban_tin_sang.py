@@ -34,6 +34,8 @@ NGUOI = {
 }
 AGENT = {"module5": "Tài", "ginsengfood-business-platform": None}  # commit claude-subagent/*: theo chủ repo, mặc định Toàn
 SHEET_MO = {"Chưa bắt đầu", "Đang làm", "Bị chặn"}
+QL = GOC / "quan-ly-he-thong"  # hồ sơ chú Dũng, máy chú tự đẩy; chỉ đọc (D-lead-083)
+NHANH_CHINH = {"ginsengfood-business-platform": "dev"}
 
 
 def doc_so(text):
@@ -44,6 +46,45 @@ def doc_so(text):
             rows.append(dict(ma=c[0], ngay=c[1], nguoi=c[2], module=c[3], viec=c[4], xong_khi=c[5], han=c[6], tt=c[7],
                              ghi=c[8] if len(c) > 8 else ""))
     return rows
+
+
+def bang(text):
+    """Dòng bảng markdown thành danh sách ô (bỏ dòng kẻ)."""
+    return [[x.strip() for x in l.strip().strip("|").split("|")] for l in text.splitlines()
+            if l.startswith("|") and not l.startswith("|---")]
+
+
+def gy_mo(rows):
+    """Góp ý GY của chú mà người được giao còn phải làm: (mã, giao cho, trạng thái)."""
+    return [(c[0], c[5], c[7]) for c in rows if len(c) >= 8 and c[0].startswith("GY-")
+            and c[7] not in ("Xong", "Huỷ", "Hủy", "Chờ chú duyệt")]
+
+
+def ho_so_chu(fetch, since):
+    """D-lead-083: hồ sơ chú Dũng trên .66 (chỉ đọc): tệp đổi 24 giờ, nhánh chudung/* chưa gộp, góp ý GY còn mở."""
+    out = ["\n== Hồ sơ chú Dũng (quan-ly-he-thong, chỉ đọc) =="]
+    if not (QL / ".git").exists():
+        return out + [r"- chưa clone: git clone git@192.168.1.66:ssavigroup/quan-ly-he-thong.git vào C:\Projects"], []
+    if fetch:
+        git(QL, "pull", "--ff-only", "--quiet", timeout=180)
+    log = git(QL, "log", f"--since={since}", "--name-only", "--format=@%h").splitlines()
+    tep = sorted({l for l in log if l and not l.startswith("@")})
+    chinh = [t for t in tep if t.endswith(("HO-SO.md", "SO-GOP-Y.md", "HO-SO-CHUNG.md"))]
+    out.append(f"- 24 giờ qua: {sum(l.startswith('@') for l in log)} lần lưu, {len(tep)} tệp đổi"
+               + (f"; quy tắc/góp ý đổi: {', '.join(chinh)}" if chinh else ""))
+    rv = {c[2].strip("`"): c[4] for c in bang((QL / "nhat-ky-chung" / "NHAT-KY-SUA-CODE.md").read_text(encoding="utf-8"))
+          if len(c) > 4 and c[2].startswith("`chudung/")}
+    for _, d in REPO:
+        nh = "origin/" + NHANH_CHINH.get(d, "main")
+        for br in git(GOC / d, "branch", "-r", "--no-merged", nh, "--list", "origin/chudung/*").split():
+            doi = git(GOC / d, "diff", "--name-only", f"{nh}...{br}").split()
+            khac = git(GOC / d, "diff", "--name-only", nh, br, "--", *doi).split() if 0 < len(doi) <= 300 else doi
+            sha = git(GOC / d, "rev-parse", "--short", br).strip()
+            ten = br.removeprefix("origin/")
+            out.append(f"- {d}: {ten} @{sha} · review: {rv.get(ten, '?')} · còn khác {len(khac)}/{len(doi)} tệp so {nh}"
+                       + (" → nội dung đã vào, đóng được" if doi and not khac else ""))
+    gy = gy_mo([c for f in sorted((QL / "modules").glob("*/SO-GOP-Y.md")) for c in bang(f.read_text(encoding="utf-8"))])
+    return out, gy
 
 
 def con_ngay(han, today):
@@ -124,6 +165,7 @@ def ban_tin(args):
     hom_qua = (now - dt.timedelta(hours=24)).strftime("%Y-%m-%d %H:%M")
     hai_ngay = (now - dt.timedelta(hours=48)).strftime("%Y-%m-%d %H:%M")
     out = [f"BẢN TIN SÁNG · {now:%d/%m/%Y %H:%M}" + (f" · module {args.module}" if args.module else "")]
+    chu, gy = ho_so_chu(not args.khong_fetch, since24)
     if sheet is None:
         out.append("(Sheet: không đọc được lượt này)")
     nhac = []
@@ -141,6 +183,9 @@ def ban_tin(args):
             out.append(f"- [{r['ma']}] {r['viec']} — {nhan_han(con_ngay(r['han'], today))} (xong khi: {r['xong_khi']})")
         if not giao:
             out.append("- Việc giao đang mở: không có trong sổ")
+        cua = [g for g in gy if ten in g[1] and (not args.module or args.module.lower() in g[0].lower())]
+        if cua:
+            out.append(f"- Góp ý chú (GY) còn mở: {len(cua)} — " + ", ".join(f"{m} {t}" for m, _, t in cua))
         theo_repo = {}
         for d, _ in c24:
             theo_repo[d] = theo_repo.get(d, 0) + 1
@@ -161,6 +206,8 @@ def ban_tin(args):
         tre_giao = [r for r in giao if (con_ngay(r["han"], today) or 1) < 0]
         if tre_giao and NGUOI[ten][2]:
             nhac.append((ten, tin_nhac(ten, tre_giao)))
+    if not args.nguoi:
+        out += chu
     hop = len([p for p in (PC / "hop-thu").glob("lead-*.md")])
     out.append(f"\nChờ bạn: hộp thư lead {hop} mục chưa xử lý.")
     if nhac:
@@ -182,6 +229,9 @@ def tu_kiem():
     assert nhan_han(0) == "HẠN HÔM NAY" and nhan_han(3) == "còn 3 ngày" and con_ngay("", d) is None
     assert ai_cua("claude-subagent/m5-1", "module5") == "Tài" and ai_cua("PhucApu", "x") == "Phúc"
     assert ai_cua("claude-subagent/x", "ginsengfood-business-platform") is None and ai_cua("manhth197", "x") is None
+    gy = gy_mo(bang("| Mã | Ngày |\n|---|---|\n| GY-M8-001 | 15/11 | x | L | Cao | Nguyễn Quốc Toàn | — | Đã giao | b |\n"
+                    "| GY-M8-002 | 16/11 | x | L | Cao | Claude sửa; Nguyễn Quốc Toàn review | — | Chờ chú duyệt | b |"))
+    assert gy == [("GY-M8-001", "Nguyễn Quốc Toàn", "Đã giao")], gy
     print("ban_tin_sang: tự kiểm đạt")
 
 

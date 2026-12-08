@@ -2,15 +2,15 @@
 
 ## Repo
 
-- **Nguồn chính:** `C:\Projects\ginsengfood-golden-hour-video`, nhánh `main`. **Từ 07/12 19:5x remote là GitLab công ty .66** (D-lead-076):
-  `origin` = `git@192.168.1.66:ssavigroup/ginsengfood-golden-hour.git` (kho `ginsengfood-golden-hour`); GitHub `ngquoctoan2001/ginsengfood-golden-hour-video`
-  thôi nhận push, Toàn khoá. Trên .63 checkout `~/dev/ginsengfood-golden-hour-video` kéo từ .66 qua bí danh SSH `gitlab66-m7` (khoá chỉ đọc trên .66):
-  .63 chỉ fetch/pull, không push được; push lên .66 từ máy Toàn. Cấu hình SSH cũ của .63 lưu `~/.ssh/config.bak-20261207`.
+- **Nguồn chính:** `C:\Projects\ginsengfood-golden-hour-video`, nhánh `main`. **`origin` lấy về từ GitLab công ty .66 và đẩy cùng lúc lên hai đích**
+  (D-lead-076, D-lead-081): `git@192.168.1.66:ssavigroup/ginsengfood-golden-hour.git` (kho `ginsengfood-golden-hour`) và GitHub
+  `https://github.com/ngquoctoan2001/ginsengfood-golden-hour-video.git` (giữ, không khoá, vẫn nhận `main`); một lệnh `git push origin main` đẩy cả hai. Trên .63 checkout `~/dev/ginsengfood-golden-hour-video` kéo từ .66 qua bí danh SSH `gitlab66-m7` (khoá chỉ đọc trên .66):
+  .63 chỉ fetch/pull, không push được; push từ máy Toàn (lên cả .66 và GitHub). Cấu hình SSH cũ của .63 lưu `~/.ssh/config.bak-20261207`.
   Tên module mới: "Golden Hour AI Video Program Orchestrator" — dựng chương trình 70 phút (master đúng 4.200 giây) cho mỗi phiên Giờ Vàng
   M3 mở (DL-001, DL-029 trong `docs/00-overview/DECISION_LOG.md`).
 - Đã duyệt docs v2 và thiết kế L0; T001 commit `d82f8fd`. T002 khung solution .NET 10 đã commit `274bfd6` (D-m7-019),
   remote main đã ở mốc này theo kiểm chỉ đọc 02/11 11:26; phiên T003 không push, không suy tác nhân cập nhật remote. Chưa có nghiệp vụ.
-  T003 CI: mã commit nguyên trạng `056639b` (D-m7-051), CI vẫn tạm dừng theo D-m7-023, chạy build/test thủ công.
+  T003 CI: mã commit nguyên trạng `056639b` (D-m7-051), CI chạy lại trên GitLab .66 từ 07/12 (D-m7-221).
   T004 đã commit `7db0c81`; T005 đã commit `e6f0bf8` theo lệnh Lead ngày 03/11/2026. Candidate sạch 219/219 và 278/278 test đạt.
   Mốc hiện tại 10/11/2026: main `2060a0a`; T025 `8b6fef7`, T013 `dcff00b` (48 tệp), T039 `2060a0a` (64 tệp) đã commit local theo m7.145/D-m7-069; Sheet cả ba DONE, chưa push. Chi tiết xem `TRANG_THAI.md`. Các số Sheet ở đoạn L0 là lịch sử ngày 03/11/2026.
   m7.25 A/DL-094 cho seed bootstrap hẹp; m7.26 A/DL-095 gắn quyết định SETTING_CHANGE với phiên bản kết quả.
@@ -45,10 +45,13 @@
 - Tài liệu: `python docs/_tools/check_docs.py` · `python docs/_tools/gen_traceability.py --check`.
 - Khung T002 (theo README): `dotnet tool restore` → `dotnet restore --locked-mode` → `dotnet build -c Release --no-restore`
   → `dotnet test -c Release --no-build` → `dotnet format --verify-no-changes`. Không chạy build đồng thời trên checkout này.
-- **Dev hiện tại: CI tạm dừng (D-m7-023 / DL-093).** Dùng các lệnh build/test/format thủ công phía trên; kiểm docs nếu sửa docs.
-  D-m7-067 ngày 09/11/2026: m7.112 không được duyệt bật lại; tiếp tục tắt CI. Không tự gọi `run-ci.ps1`, kể cả `-Group test` (nhóm đó còn kéo scanner); không coi CI tạm dừng là PASS. Giữ engine/pins để bật lại khi Lead yêu cầu.
-  `.github/workflows/ci.yml` không còn chạy từ 07/12 (không push GitHub nữa). CI trên .66 đã bật nhưng repo chưa có `.gitlab-ci.yml`; CI vẫn tắt theo D-m7-023,
-  kiểm bằng các lệnh build/test/format thủ công như trên. Muốn CI máy chủ thì thêm `.gitlab-ci.yml` chạy runner tag `may-66` (chỉ khi Toàn yêu cầu).
+- **CI bật trên GitLab .66 (D-m7-221, DL-440, thay D-m7-023/D-m7-067/DL-093).** `.gitlab-ci.yml` chạy mỗi push `main`, bấm tay, lịch:
+  validate (bộ test `tools/ci`, docs, traceability, format, build Release) · unit-tests 5 dự án (chạy bằng người dùng `app`, không root) · integration-tests
+  (runner `ginsengfood-docker` trên .63, dind riêng của job, cũng chạy bằng `app`, không chạm Studio) · web (typecheck, lint, prettier, vitest, build, npm audit) · security
+  (source, gitleaks cả lịch sử, SBOM, NuGet audit, giấy phép, qua `tools/ci/gitlab_steps.py`). Không job nào deploy hay gọi dịch vụ trả phí.
+  Đọc pipeline: script `/tmp/doc_ci66.rb` của lead trên .66 (project 5), 5–10 phút một lần. `.github/workflows/ci.yml` vẫn khoá; không gọi `run-ci.ps1`.
+  Bước `secrets`: token Sheet thật trong lịch sử (`sheet.json`, commit `f4fcdcc6` 30/10) được miễn đúng commit + đường dẫn ở `tools/ci/gitleaks.toml`
+  (D-m7-222, DL-442); bộ quét vẫn tắt `.gitleaksignore`. Job `integration-tests` không bị huỷ khi có push mới; runner .63 dùng chung 3 chỗ nên có thể chờ lâu.
   Finding lịch sử tracker còn mở theo lượt kiểm trước; phần cấu hình đã ĐẠT 17 kiểm độc lập, không đồng nghĩa credential đã thu hồi.
 
 ## Chạy song song: chỉ nhánh `main`, sửa thẳng checkout chính (D-m7-013, D-lead-063)

@@ -9,7 +9,7 @@ Mốc **07/12/2026** · Đã đối chiếu mã, hợp đồng, quyết định 
 
 ## Máy thật
 - **.99:** M8 **`103d1e75`** từ 07/12 21:02, lần đầu deploy từ GitLab .66 (V65: pipeline .66 #31, image kéo từ kho `192.168.1.66:5050`, bản trước `9138ebf6`; đưa lên thêm W-0620/W-0621/W-0622 của Codex, 4 tệp mã, không migration). Kiểm nhanh: health live/ready 200, restarts 0, 0 lỗi, `REAL_CUSTOMER_CALL_ALLOWED=NO`. `.env` sao lưu `.env.bak-v65-20261207`. Từ 05/12: `LOP_PHU` = thử nội bộ + lượt thử + giờ bấm; trần `GLOBAL` 1.000/60.000; cờ `pilot` rev 6 (ngắt quay số TẮT, gọi khách thật TẮT), `prod` ngắt quay số BẬT. Dừng gọi: `~/v17_ngat.py bat`. Luật ACTIVE: 24/7 bản 2, Giờ Vàng bản 1; 24/7 bản 3 + Giờ Vàng bản 2 còn chờ Phúc duyệt (V61, theo sổ 05/12). M3 `d8fdd64b3e9`.
-- **.64:** release `8060f491`; lùi `67ca3fb2`. **Chứng thư lá ARI hết 13/01/2027, phải thay trước ~14/12 (còn 7 ngày)** — V55.
+- **.64:** release `8060f491`; lùi `67ca3fb2`. **Cầu ARI chạy cặp CA mới từ 08/12 21:32** (D-m8-189): lá hết 08/03/2027, CA hết 08/12/2027, kiểm sau đổi đạt (`/healthz` 200, ARI không xác thực 401, log `200 200`). Bộ cũ giữ để lùi tới 13/01/2027. [Phiếu V55](wp/V55-chuan-bi-chung-thu-ari.md).
 
 ## Repo ivr (`main`)
 - Bản thảo V62 còn ở checkout chính. Nhật ký tuần có các mục Sheet của sóng 1 được nối vào sau phần đã có của phiên khác. Bộ kiểm đọc SHA riêng trong volume bằng chứng.
@@ -37,7 +37,7 @@ Mốc **07/12/2026** · Đã đối chiếu mã, hợp đồng, quyết định 
 
 ## CẦN TOÀN
 - m8.170 Sửa `gate-status.mjs` để ghi được nấc 1: có (đề xuất) / không.
-- m8.172 Phần chuẩn bị V55 xong cho 08/12 (M8-075), chưa thay hai lá ARI. Còn chốt giờ, nơi ký cả hai CA và cách tạo lại riêng dịch vụ `ari` trên .99. [Phiếu V55](wp/V55-chuan-bi-chung-thu-ari.md).
+- Gói dự phòng khoá CA ARI mới (D-m8-124): Toàn đặt mật khẩu GPG ở tab đang mở, rồi chép gói + mật khẩu sang chỗ cất riêng và thử giải mã một lần. [Custody](wp/custody-khoa-m8.md).
 - Việc ngoài: X-01 MobiFone, X-02 định danh, X-03 pháp lý VieNeu, PIA, X-04 kênh cảnh báo, X-05 xoay token/khoá CA.
 
 ## Quyết định đang hiệu lực

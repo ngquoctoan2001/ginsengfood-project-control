@@ -7,7 +7,7 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 
 ## Bước kế tiếp đề xuất
 
-**07/12, sóng 1:** V52 đã xanh trên `713c6cc7` và chấm lại V39 (M8-069). V62 đã soạn nội bộ (M8-074). V55 đã chuẩn bị phiếu 08/12 (M8-075), chưa thay chứng thư; Toàn xác nhận giờ và nơi ký hai CA. V41 đọc V39, V57/V13 chờ Phúc lên bản và nạp tồn thử. [Kế hoạch hai sóng](SAN_SANG.md#hai-sóng-và-đường-găng).
+**07/12, sóng 1:** V52 đã xanh trên `713c6cc7` và chấm lại V39 (M8-069). V62 đã soạn nội bộ (M8-074). V55 xong 08/12 21:32: cầu ARI chạy cặp CA mới, lá tới 08/03/2027. V41 đọc V39, V57/V13 chờ Phúc lên bản và nạp tồn thử. [Kế hoạch hai sóng](SAN_SANG.md#hai-sóng-và-đường-găng).
 
 **Rà trước release 07/12.** Hai lỗi V13 đã sửa và kiểm cặp local M3 `251df81f9` / M8 `a37485dc` đạt 4/4. E01–E10 và chữ ký trên .99 còn mở. V62 cần chốt khung gọi lại, trần +12 giờ, đơn cũ và đặc tả trước khi bật QĐ-12. V54 cần bộ ứng viên cùng SHA để kiểm lùi giữ lớp phủ. W-0621 thêm hồ sơ W-0617/W-0619. V39 sẽ nhận hồ sơ mới khi có bundle cùng SHA. [Phiếu V13](wp/V13-hai-loi-ket-qua.md) · [Biên bản rà](ra-soat/2026-12-07-m8-doi-chieu-truoc-release.md).
 
@@ -36,11 +36,10 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 | 5 | V43 | Nghe tốc độ đọc trên màn M3, chọn tốc độ từng vùng, kích hoạt hồ sơ giọng | buổi ngồi máy | 05/12 | Hướng dẫn bên dưới |
 | 6 | V41 | Đọc danh sách nghiệm thu V39: 2 dòng ĐẠT trước, rồi 240 dòng XEM | đọc, báo m8 dòng nào nhận | sau bộ đủ | [V39 trên `713c6cc7`](wp/V39-danh-sach-nghiem-thu.md); 2 hồ sơ luật còn thiếu bằng chứng |
 | 7 | V27 | Kênh cảnh báo email cho Phúc theo Q4, Toàn trực ca | chốt đường SMTP/Alertmanager và ca nhận mail | trước mở lô | .99 chưa có Alertmanager hoạt động. C09 trong checklist 04/12 |
-| 8 | V55 | Bảo mật phía M8 (WP-BM): thay hai chứng thư lá ARI, đo 401/403 32 tuyến mới trên .99, đọc trivy ảnh phụ | xác nhận giờ và quyền ký hai CA (m8.126) | chuẩn bị 08/12, mốc thay khoảng 14/12 | Phiếu chuẩn bị xong, chưa thay. Hai lá hiện hết 13/01/2027. [Phiếu V55](wp/V55-chuan-bi-chung-thu-ari.md). |
-| 9 | V28 | Lịch kiểm tự động hằng đêm | cấp khoá GitLab quyền `api` | 05/12 | X-08 |
-| 10 | V11 | Phần còn lại của lượt 2 đơn thử: đơn khách chỉ có email (không sang M8, vào thẳng hàng chờ nhân viên) | đặt 1 đơn chỉ email | 05/12 | Đơn số thử đã xong 01/12 |
-| 11 | V58 | Kết thúc đợt thử nội bộ: Phúc gỡ OTP 50/ngày + dòng số thử; m8 bật lại ngắt quay số nếu dừng thường trực | báo "xong đợt thử" | khi xong đợt | Hiện thường trực theo D-m8-183 |
-| 12 | V44 | Bộ giọng 9 cặp để đổi giọng giữa vùng | trả lời m8.166 | khi cần | Đề xuất B: hoãn |
+| 8 | V28 | Lịch kiểm tự động hằng đêm | cấp khoá GitLab quyền `api` | 05/12 | X-08 |
+| 9 | V11 | Phần còn lại của lượt 2 đơn thử: đơn khách chỉ có email (không sang M8, vào thẳng hàng chờ nhân viên) | đặt 1 đơn chỉ email | 05/12 | Đơn số thử đã xong 01/12 |
+| 10 | V58 | Kết thúc đợt thử nội bộ: Phúc gỡ OTP 50/ngày + dòng số thử; m8 bật lại ngắt quay số nếu dừng thường trực | báo "xong đợt thử" | khi xong đợt | Hiện thường trực theo D-m8-183 |
+| 11 | V44 | Bộ giọng 9 cặp để đổi giọng giữa vùng | trả lời m8.166 | khi cần | Đề xuất B: hoãn |
 
 ## C. Chờ người khác, việc ngoài
 
@@ -85,8 +84,6 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 
 **V42 · Chặn số ở tổng đài (đã xong 03/12; ghi để tra).** M8 gọi `PJSIP/<đường dây>/<số>` thẳng qua ARI nên bảng quay số Asterisk không dùng. A: gọi qua `Local/<số>@ra-nha-mang`, bối cảnh chỉ cho di động trong nước (sửa mã gọi, Nguy hiểm, ~1 ngày). B: giữ như hiện tại cho thử nội bộ. Đề xuất: A trước gọi khách thật.
 
-**V55 · Bảo mật phía M8.** Thay chứng thư lá ARI (`ra-soat/kich-ban-64-bao-tri/kiem-han-chung-thu-tu-99.sh` kiểm hạn); `do_loi_vao.py` 32 tuyến draft.50/51 trên .99; đọc trivy job `publish_images_fast` và quét ảnh phụ.
-
 **V28 · Lịch đêm.** Toàn cấp khoá GitLab quyền `api`; m8 chạy `tao-lich-dem.sh` tạo lịch 03:30, kiểm lượt đầu.
 
 **V11 · Đơn chỉ email.** Toàn đặt 1 đơn COD khách mới chỉ có email; kỳ vọng không sang M8, đơn vào thẳng hàng chờ nhân viên; m8 kiểm trên .99 (chỉ đọc).
@@ -107,7 +104,9 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 
 | Mã | Việc | Xong | Bằng chứng |
 |---|---|---|---|
-| V65 | Chuyển CI/CD ivr sang GitLab .66 (D-lead-076/079) | 07/12 21:02 | `103d1e75` (dind tin kho `192.168.1.66:5050`, cd-selftest PASS); pipeline .66 #31: `publish_images_fast` 9 phút trên runner .63, `deploy_m8_99` đạt, .99 chạy `103d1e75` kéo từ kho .66 (health 200, restarts 0, 0 lỗi, `REAL_CUSTOMER_CALL_ALLOWED=NO`); khoá deploy mới tạo trên .66, deploy token chỉ đọc; `origin` chỉ còn đẩy .66. Còn: gỡ khoá cũ `gitlab-ci-m8-99` trên .99 khi khoá chỗ cũ |
+| V55 | Bảo mật phía M8: cặp CA ARI mới + hai lá, đổi hai đầu (D-m8-189); 32 tuyến quyền trên .99 (D-m8-188); trivy ảnh phụ | 08/12 21:32 | `kiem-han-chung-thu-tu-99.sh --cau-day-du` `KET_QUA=DAT` (lá tới 08/03/2027, `/healthz` 200, ARI 401); log `ari` `200 200`; lối vào 345 ĐẠT / 0 KHÔNG ĐẠT; trivy #62 0 HIGH/CRITICAL; khoá CA cũ không còn (tìm sudo .64: 0/34). [Phiếu](wp/V55-chuan-bi-chung-thu-ari.md) |
+| V66 | CI đầy đủ ivr trên GitLab .66 qua đêm 07→08/12 (Toàn giao 21:2x) | 08/12 11:52 | Pipeline .66 #62 (iid 9) trên `53d02e53` XANH 9/9 job tự chạy, tổng 9.305 giây: governance 842, api_contract_diff 11, observability_rules 13, tts_candidate_selftest 317, `dotnet` 5.741 (unit 3.373, tích hợp, chaos, contract, media, lượt không ICU), security_scan 322, pii_scan 17, publish_images 1.571, publish_aux_images 2.306; `deploy_m8_99` để tay, không bấm. 8 pipeline (#34 #41 #47 #50 #53 #56 #57 #62), 9 commit sửa: `103d1e75` dind, `f81d01d2` định dạng, `1bd894b7` khoá ICU, `6f44f743` test W-0622, `c475eb62` dotnet 2 giờ, `8e739bde` + `71e5ba03` chữ tổ hợp không ICU (lỗi thật image production), `740d8bc0` log test VX-13, `64384c22` bản Python địa bàn, `53d02e53` khoá `libexpat1`. Chi tiết: nhat-ky/2026-12-08.md |
+| V65 | Chuyển CI/CD ivr sang GitLab .66 (D-lead-076/079) | 07/12 21:02 | `103d1e75` (dind tin kho `192.168.1.66:5050`, cd-selftest PASS); pipeline .66 #31: `publish_images_fast` 9 phút trên runner .63, `deploy_m8_99` đạt, .99 chạy `103d1e75` kéo từ kho .66 (health 200, restarts 0, 0 lỗi, `REAL_CUSTOMER_CALL_ALLOWED=NO`); khoá deploy mới tạo trên .66, deploy token chỉ đọc; `origin` đẩy .66 + GitHub (D-lead-081), không còn gitlab.com `nqt20102001`. Còn: gỡ khoá cũ `gitlab-ci-m8-99` trên .99 khi khoá chỗ cũ |
 | V52 | Sửa 8 test và 4 cổng thường, chạy bộ đủ, chấm lại V39 (W-0620, M8-069) | 07/12 17:07 | `713c6cc7`: 5.289/5.289 test, cổng thường 52/52, mở rộng 8/8. V39 có 2 ĐẠT, 240 XEM, 2 KHÔNG ĐẠT, 0 CHƯA KIỂM. [WP-HS](wp/WP-HS.md). |
 | V64 | Giờ cấm gọi 22:30–08:00 cho mọi chương trình (Codex của Toàn, Sheet M8-073) | 05/12 17:01; .99 07/12 07:43 | `9138ebf6` (28 tệp mã), Codex: 53/53 PostgreSQL, unit 687 + 203; .99 qua kiểm nhanh theo nhật ký lead 07/12. Bộ đủ trên SHA sửa xem V52. V62 đã soạn bản thảo luật nội bộ. |
 | V63 | Lên .99 bản `79210b26` (m8.171) + đồng bộ 6 tệp máy | 05/12 14:47 | Pipeline 3156960522 (`publish_images_fast` 42 phút), `trien-khai.sh` 5/5, không migration mới. Test lọc: unit 783, tích hợp 83, `deploy/m8/tests` 278, WP06 7. Kiểm nhanh: health 200, restarts 0, 0 lỗi, trần chỉ lấy từ `GLOBAL`, cờ pilot rev 6 không đổi |
