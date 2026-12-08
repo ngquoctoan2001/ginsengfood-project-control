@@ -45,7 +45,7 @@ Sẵn sàng **53%** (chấm lại 07/12, từ 48% ngày 01/12). Đóng gói chu�
 - Seed 48 đã chạy trên .99 (D-m12-196, 20:5x, hai lượt, 76 dòng menu): 3 màn phiếu thiết bị ACTIVE + 3 mục menu Sản xuất, nhãn "Kế hoạch / MRP".
 - **Mốc release:** `bca0803e3` được rà cục bộ. Bản chỉnh sau rà `4095c572a` đi trước hai remote bốn commit. Còn bộ đủ đúng ứng viên, diễn tập phục hồi và nghiệm thu xưởng/M3. [Đối chiếu trước release](ra-soat/2026-12-07-m12-doi-chieu-truoc-release.md).
 - m12.292 · Cần người nhập hotline/Zalo/mail ở Cấu hình vận hành › Truy xuất công khai; chưa nhập thì khối liên hệ ẩn.
-- Hỏi chú Dũng: luật B1 (trang báo lô thu hồi) và NSX nên là ngày nào (ngày tạo mẻ / ngày xong công đoạn / ngày trong mã lô).
+- 08/12 · Toàn duyệt triển khai NSX, cảnh báo thu hồi và phiếu chạy thử theo D-m12-199–201. Mã cục bộ đến `88cb0f4d2`. Tích hợp PostgreSQL 11/11. Xưởng và KCS đối chiếu tem, ký kết quả Pilot thật. QR đã công khai cảnh báo đúng lô. Phần combo chờ QR gắn với lô thực cấp theo TO-08. Chưa deploy.
 - Còn: A10 thẻ việc app xưởng cần API thêm trường; HDSD + catalog UAT còn tên "Nhu cầu / MRP".
 
 ## Còn lại theo SAN_SANG

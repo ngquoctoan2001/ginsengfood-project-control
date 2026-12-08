@@ -96,3 +96,9 @@ Hai làn có thể chạy cùng lúc gồm lab/CI và chuẩn bị quyền, tài
 2. Biến CI kho .66: nhập lại biến không bí mật; khoá CD .99 tạo cặp mới (forced command `/data/ginsengfood-ops-core/cd-entry.sh`), `M12_99_SSH_KEY`/`M12_99_KNOWN_HOSTS` File, scope `m12-99`, Protected, tạo phía máy chủ, không in khoá.
 3. .99: deploy token `read_registry` + `docker login 192.168.1.66:5050` cho user của `trien-khai.sh`.
 4. Pipeline main + deploy-99 qua .66 đạt → bỏ push URL gitlab.com, báo lead khoá chỗ cũ. CI kho .66 đang tắt, bật thì báo lead.
+
+## Việc triển khai đã duyệt ngày 08/12
+
+- [WP-NSX-TEM-QR](wp/WP-NSX-TEM-QR.md) · D-m12-199. Đã kiểm lab ca qua nửa đêm và QR có dữ liệu cũ lệch ngày. Chờ xưởng và KCS đối chiếu tem thật.
+- [WP-CANH-BAO-THU-HOI](wp/WP-CANH-BAO-THU-HOI.md) · D-m12-200. Cảnh báo QR đúng lô đã kiểm lab và được rà độc lập. Combo còn thiếu QR gắn với lô thực cấp đã ký theo TO-08.
+- [WP-KQCT-PILOT](wp/WP-KQCT-PILOT.md) · D-m12-201. Đã kiểm lab dữ liệu mẻ, máy, KCS, hai vai ký và cổng phát hành. Xưởng nhập số liệu thật để ký phiếu và trình chú Dũng duyệt công thức chính thức.

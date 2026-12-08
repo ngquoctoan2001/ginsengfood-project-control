@@ -19,7 +19,7 @@ Trạng thái: **XONG phần mã** · Mức: Thường · Quyết định: D-m12
   - đổi tên mục "Định vị sản phẩm";
   - nhãn video trùng và lộ mã;
   - "Ảnh minh hoạ" chỉ ghi một lần mỗi khối.
-- **B1 lô thu hồi:** chỉ soạn luật đề xuất ở `docs/quy-tac/truy-xuat-cong-khai.md` chờ chú Dũng duyệt.
+- **B1 lô thu hồi:** Toàn duyệt triển khai theo D-m12-200, chuyển sang [WP-CANH-BAO-THU-HOI](WP-CANH-BAO-THU-HOI.md). Ngày sản xuất theo [WP-NSX-TEM-QR](WP-NSX-TEM-QR.md).
 - **Không làm:** B12 (manifest, phiên khác đang làm icon).
 
 ## Nhật ký
