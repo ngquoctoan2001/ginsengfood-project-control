@@ -2,6 +2,11 @@
 
 Mốc **07/12/2026** · Đã đối chiếu mã, hợp đồng, quyết định và runbook trước release. V52 và V39 giữ bằng chứng trên `713c6cc7`. GitLab .66 và GitHub cùng `71c240e7` khi đọc lại. [Biên bản rà](ra-soat/2026-12-07-m8-doi-chieu-truoc-release.md) · [Việc còn lại](VIEC_CON_LAI.md).
 
+## Rà quy tắc chú Dũng 09/12
+- [Báo cáo](ra-soat/2026-12-09-quy-tac-chu/doi-chieu.md): bảng M8 trong HO-SO của chú trống; chú không có nhánh sửa M8 mới sau 16/11. Quy tắc mới sau 16/11 chạm M8: QT-CHUNG-030 (05/12: cấm gọi 22:30–08:00, Giờ Vàng giữ tối đa 12 giờ, miễn gọi theo QĐ-13 A), 031, 034, M3-QT-046/047 và bốn dòng M8 trong bản mô tả 09/12.
+- M8 khớp phần thuộc M8 (giờ bấm, giờ cấm, khung gọi lại, bấm trễ, thu hồi, tách lỗi kỹ thuật). **Lệch hoặc chờ chú:** giữ đơn (D-m8-182/184 trái QT-CHUNG-011/016/030); hằng V62 (60 phút, 09:00–09:15, 3 lần) không phải lời chú; "chỉ gọi lại khách không nghe máy" (code vẫn gọi lại nghe không bấm, bấm sai); tiêu chí miễn gọi (QĐ-13 A, CHT-01).
+- Việc mới V68–V73 ở [VIEC_CON_LAI](VIEC_CON_LAI.md). Không đổi %, không đổi mã, không đổi cờ.
+
 ## Đổi từ mốc 05/12 15:10
 - `114339cc` (sửa 3 trích dẫn dòng, phiên m8) và `9138ebf6` (giờ cấm gọi 22:30–08:00, Codex của Toàn, Sheet M8-073) đã lên remote ngoài phiên m8.
 - `9138ebf6`: mọi chương trình chỉ bắt đầu gọi 08:00–trước 22:30 giờ VN; kiểm lại ngay trước khi quay số; lượt chưa quay trả về hàng đợi giữ hạn; hết hạn ghi `IVR_CONFIRMATION_WINDOW_EXPIRED` để đối soát. 28 tệp mã (đường gọi). Codex kiểm lọc 53/53 PostgreSQL, unit 687 + 203; sóng 1 đã chạy bộ đầy đủ, kết quả bên dưới.
@@ -36,6 +41,8 @@ Mốc **07/12/2026** · Đã đối chiếu mã, hợp đồng, quyết định 
 - Release cần bộ ứng viên cùng SHA, image digest và diễn tập lùi giữ các lớp cấu hình. Nguồn chính IVR đã chuyển sang .66 theo D-lead-079. Pipeline/registry của V65, cảnh báo V27, sao lưu ngoài máy và các phê duyệt release còn mở.
 
 ## CẦN TOÀN
+- m8.176 Mang bốn câu sang chú buổi thứ 6: lịch và hết hạn Giờ Vàng, duyệt 4 tệp luật + mẫu câu báo huỷ, nghe không bấm có gọi lại không, ghi bảng M8 vào HO-SO: có (đề xuất) / không.
+- m8.177 V62: A đưa hằng sang hàng luật (đề xuất) / B bỏ V62, theo QT-CHUNG-015.
 - m8.170 Sửa `gate-status.mjs` để ghi được nấc 1: có (đề xuất) / không.
 - Không gấp: chép hai gói dự phòng 08/12 (khoá CA ARI, khoá M8 .99) ra USB hoặc ổ riêng; hiện cả hai cùng máy Lead với khoá gốc. [Custody](wp/custody-khoa-m8.md).
 - Việc ngoài: X-01 MobiFone, X-02 định danh, X-03 pháp lý VieNeu, PIA, X-04 kênh cảnh báo, X-05 xoay token/khoá CA.

@@ -1,11 +1,13 @@
 # M8 — Theo dõi việc còn lại
 
-Cập nhật **07/12/2026** · .99 ghi nhận chạy `9138ebf6`. M8 sẵn sàng **70,25%** theo [bảng sẵn sàng 07/12](SAN_SANG.md). Gọi khách thật còn đỏ.
+Cập nhật **09/12/2026** · .99 chạy `103d1e75` (từ 07/12 21:02). M8 sẵn sàng **70,25%** theo [bảng sẵn sàng](SAN_SANG.md) (chấm 07/12, không đổi sau rà quy tắc chú 09/12). Gọi khách thật còn đỏ.
 Luật tệp: việc **mở ở trên**, chia nhóm A (m8 làm được ngay) → B (chờ Toàn) → C (chờ người khác, việc ngoài) → D (chặn bởi việc khác), trong nhóm xếp theo ưu tiên;
 việc **xong xuống cuối**, mỗi việc một dòng. Mỗi lượt phiên m8 trả lời đều nhắc tệp này và đề xuất việc kế tiếp. Mã mới lấy số kế tiếp (bỏ V49 cho khỏi lẫn V49 của m34).
 Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà mạng vào tệp này.
 
 ## Bước kế tiếp đề xuất
+
+**09/12, rà quy tắc chú Dũng** ([báo cáo](ra-soat/2026-12-09-quy-tac-chu/doi-chieu.md)): M8 khớp phần thuộc M8; lệch ở giữ đơn, hằng số V62 và "chỉ gọi lại khách không nghe máy". Kế tiếp đề xuất: V70 và V71 làm ngay (không chờ ai); V68 sau khi Toàn trả lời m8.177; Toàn mang bốn câu sang chú ở buổi thứ 6 (m8.176). Tới khi chú trả lời, giữ V61 làm lịch hiệu lực và V62 chưa ACTIVE.
 
 **07/12, sóng 1:** V52 đã xanh trên `713c6cc7` và chấm lại V39 (M8-069). V62 đã soạn nội bộ (M8-074). V55 xong 08/12 21:32: cầu ARI chạy cặp CA mới, lá tới 08/03/2027. V41 đọc V39, V57/V13 chờ Phúc lên bản và nạp tồn thử. [Kế hoạch hai sóng](SAN_SANG.md#hai-sóng-và-đường-găng).
 
@@ -24,6 +26,9 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 | # | Mã | Việc | Hạn | Ghi chú |
 |---|---|---|---|---|
 | 1 | V62 | Bản thảo nội bộ đã ghi giờ cấm 22:30–08:00 và luật Giờ Vàng: mốc cuộc đầu, khung 09:00–09:15 và khi hết hạn. Đề xuất khung sáng dành riêng cho lượt gọi lại. | bản thảo xong 07/12; áp sau khi kiểm | Giờ Vàng bản 1 chưa bật luật mới. Cấu hình hiện dùng chung khung cuộc đầu và gọi lại, cần tách và mô phỏng cả hai. [Phiếu V62](wp/V62-luat-goi-gio-vang.md). |
+| 2 | V68 | Đưa hằng V62 (cuộc đầu ≤ 60 phút từ lúc chốt, ≤ 3 lần gọi lại, khung 09:00–09:15, trần đóng phiên +12 giờ) vào hàng luật `golden_hour_next_morning` đổi được trên màn Luật gọi; giữ trần cứng (giờ cấm 22:30–08:00, tối đa 4 cuộc); mô phỏng bốn bộ số | sau m8.177 | Chú dặn số vận hành đổi trên giao diện (QT-CHUNG-013 (5)); các số V62 không phải lời chú. Màn M3 do m34; ivr thêm trường và hợp đồng ở bản nháp kế tiếp |
+| 3 | V70 | Bảng mã kết quả/lý do M8 → câu báo khách (thành công, huỷ do khách, hết hạn không nghe, lỗi kỹ thuật, hết hàng…) làm dự thảo để chú duyệt mẫu câu (CHT-22 ý 3) | ngay | Dòng 1538 mô tả 09/12 của chú; M3 hiện chỉ có 2 lý do, M4 gửi tin cờ tắt |
+| 4 | V71 | Sửa dòng 11 `docs/chudung/2026-11-16-khung-goi-lai-moi.md`: bấm sai không mang `customer_input_at` (mã đúng, tài liệu ghi ngược) | ngay | `CallbackOutboxSnapshotFactory.cs:57-61` |
 
 ## B. Chờ Toàn (một lời hoặc một buổi của Toàn)
 
@@ -40,6 +45,8 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 | 9 | V11 | Phần còn lại của lượt 2 đơn thử: đơn khách chỉ có email (không sang M8, vào thẳng hàng chờ nhân viên) | đặt 1 đơn chỉ email | 05/12 | Đơn số thử đã xong 01/12 |
 | 10 | V58 | Kết thúc đợt thử nội bộ: Phúc gỡ OTP 50/ngày + dòng số thử; m8 bật lại ngắt quay số nếu dừng thường trực | báo "xong đợt thử" | khi xong đợt | Hiện thường trực theo D-m8-183 |
 | 11 | V44 | Bộ giọng 9 cặp để đổi giọng giữa vùng | trả lời m8.166 | khi cần | Đề xuất B: hoãn |
+| 12 | m8.176 | Mang bốn câu sang chú ở buổi thứ 6 (11/12): (1) lịch Giờ Vàng và hết hạn tự huỷ hay chờ nhân viên (CC-04); (2) duyệt 4 tệp `docs/quy-tac/` và mẫu câu báo huỷ (CHT-22/CC-05); (3) khách nghe không bấm hoặc bấm sai có gọi lại không; (4) ghi bảng M8 vào HO-SO (8 dòng đã chốt ở §7 báo cáo rà) | "ok m8.176" | buổi thứ 6 | Tới khi chú trả lời: giữ D-m8-182/184 và V61, V62 chưa ACTIVE |
+| 13 | m8.177 | V62: A) đưa hằng sang hàng luật (V68), B) bỏ V62 và theo QT-CHUNG-015 nguyên văn | "ok m8.177 A" | — | Đề xuất A: số nào chú chốt cũng chỉnh được, không sửa mã lần nữa |
 
 ## C. Chờ người khác, việc ngoài
 
@@ -55,6 +62,8 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 | 8 | V56 | Ghi ngoại lệ nhiều container của M8 vào `MODULE_DEPLOY_CONTRACT.md` | phiên lead | không gấp | CHỜ (`hop-thu/lead-2026-12-01-m8-ngoai-le-nhieu-container.md`) |
 | 9 | V33 | Giấy định danh gọi ngoài mạng MobiFone | đơn vị dịch vụ | chưa có ngày | CHỜ (X-02); chưa có thì chỉ gọi khách MobiFone |
 | 10 | V59 | Nghiệm thu chung giữ hàng (D-m8-184): đơn thử `M8_RULES` khách không nghe máy → hàng chờ nhân viên → giữ hàng còn sau 48 giờ (đồng hồ giả lập hoặc trần ngắn ở lab) → nhân viên chốt → M12 thấy CONFIRMED / RELEASED đúng | m12 (M12-1…7), Phúc (M3), m8 kiểm phía M8 | trước 07/12 | CHẶN bởi M12 + M3 làm xong; phía M8 không sửa mã |
+| 11 | V72 | Chú chốt: CC-04, CHT-22/CC-05, CHT-01 (biếu), "nghe không bấm", gắn định nghĩa "New" vào luật gọi, nút START-OFF (M9-QT-034) có dừng gọi lại IVR không, chốt Xong GY-M8-001/002, 455 phường/xã và lời thoại ba miền | chú Dũng (qua Toàn, m8.176) | buổi thứ 6 | CHỜ; [báo cáo rà 09/12](ra-soat/2026-12-09-quy-tac-chu/doi-chieu.md) |
+| 12 | V73 | Phía M3/M4/M12: cờ QĐ-13 A (tắt), `GIFT_ONLINE` so CHT-01, gửi tin lý do huỷ (M3 có 2 lý do, M4 cờ tắt), hiệu lực 00:00 hôm sau của M3-QT-036, race thu hồi và bấm 1, trần giữ hàng theo lịch chú chốt | m34, Phúc, Tài, m12 | không gấp | CHỜ; ivr không sửa |
 
 ## D. Chặn bởi việc khác
 
@@ -63,6 +72,7 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 | V57 | Gọi lại số thử MobiFone đầu, bấm 1 (kỳ vọng M3 tự xác nhận; cũng là cuộc đầu đi qua Local `ra-nha-mang`) | m34 V49 (Phúc: tồn kho thật cho 19 sản phẩm trên .99, hạn 03/12) | Toàn 02/12 15:27: "xong hết rồi gọi lại luôn". 04/12 kiểm lại: M3 `.99` là `251c6abe8`, 5 dòng ảnh tồn DEMO, 0 SKU thật. Đơn 611 giữ 1 sản phẩm nhưng thiếu ảnh tồn đúng SKU/kho/thị trường, vẫn chờ nhân viên. M8 `.99` là `d64f1b08`, pilot sẵn sàng; chưa có cuộc mới sau triển khai. Phúc đồng bộ tồn và chỉ đúng SKU/kho thử, m8 đọc lại rồi báo Toàn đặt đơn |
 | V37 | Đo tải qua nhà mạng | V32 | Mô phỏng 5.000 đơn chế độ luật đã đạt 02/12 (W-0609); phần nhà mạng theo `wp/M8-WP08.md` |
 | V38 | Lên chạy thật, gọi khách thật | V54, V51, V42, V32, V34, PIA | Toàn quyết riêng `REAL_CUSTOMER_CALL_ALLOWED` |
+| V69 | Đổi gọi lại cho khách nghe không bấm hoặc bấm sai theo trả lời chú ("chỉ gọi lại khách không nghe máy", QT-CHUNG-015) | V72 (chú trả lời m8.176 câu 3) | Hiện bảng v4/V61 vẫn gọi lại các ca này (`DispositionMapper.cs:97-111,168-173`); chỉ V62 dừng chuỗi |
 
 ## Hướng dẫn việc mở
 
@@ -104,6 +114,7 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 
 | Mã | Việc | Xong | Bằng chứng |
 |---|---|---|---|
+| V74 | Rà quy tắc chú Dũng trong `quan-ly-he-thong` liên quan M8 (lệnh Toàn 09/12) | 09/12 | [Báo cáo](ra-soat/2026-12-09-quy-tac-chu/doi-chieu.md): 8 scout chỉ-đọc, kho chú `ffaae5e`, ivr `39d9eb67`; 20 dòng đối chiếu, 5 chỗ lệch hoặc chờ chú. Sinh V68–V73 và m8.176–177 |
 | V67 | Script ký lá ARI vào `deploy/telephony-link/` của ivr, cho lần thay lá trước 08/03/2027 | 08/12 22:3x | W-0623 `ba2014d8` + `95f604fb`, M8-079; unittest 10 đạt / 3 bỏ qua, đột biến 3/3 đỏ. Thêm `39d9eb67` (kho Ubuntu đổi `linux-libc-dev` 6.8.0-151 → 155, quét trước push bắt). Quét trước push đạt (bỏ dựng image), gitleaks 0; đã đẩy .66 + GitHub `53d02e53..39d9eb67` 08/12 22:5x. Ảnh Asterisk dựng lại trên máy (không cache) + trivy đạt; CI .66 xem sáng 09/12. |
 | V55 | Bảo mật phía M8: cặp CA ARI mới + hai lá, đổi hai đầu (D-m8-189); 32 tuyến quyền trên .99 (D-m8-188); trivy ảnh phụ | 08/12 21:32 | `kiem-han-chung-thu-tu-99.sh --cau-day-du` `KET_QUA=DAT` (lá tới 08/03/2027, `/healthz` 200, ARI 401); log `ari` `200 200`; lối vào 345 ĐẠT / 0 KHÔNG ĐẠT; trivy #62 0 HIGH/CRITICAL; khoá CA cũ không còn (tìm sudo .64: 0/34); gói GPG khoá CA mới sha256 `e2e2a339…2541`. [Phiếu](wp/V55-chuan-bi-chung-thu-ari.md) |
 | V66 | CI đầy đủ ivr trên GitLab .66 qua đêm 07→08/12 (Toàn giao 21:2x) | 08/12 11:52 | Pipeline .66 #62 (iid 9) trên `53d02e53` XANH 9/9 job tự chạy, tổng 9.305 giây: governance 842, api_contract_diff 11, observability_rules 13, tts_candidate_selftest 317, `dotnet` 5.741 (unit 3.373, tích hợp, chaos, contract, media, lượt không ICU), security_scan 322, pii_scan 17, publish_images 1.571, publish_aux_images 2.306; `deploy_m8_99` để tay, không bấm. 8 pipeline (#34 #41 #47 #50 #53 #56 #57 #62), 9 commit sửa: `103d1e75` dind, `f81d01d2` định dạng, `1bd894b7` khoá ICU, `6f44f743` test W-0622, `c475eb62` dotnet 2 giờ, `8e739bde` + `71e5ba03` chữ tổ hợp không ICU (lỗi thật image production), `740d8bc0` log test VX-13, `64384c22` bản Python địa bàn, `53d02e53` khoá `libexpat1`. Chi tiết: nhat-ky/2026-12-08.md |

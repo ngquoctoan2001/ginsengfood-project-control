@@ -19,7 +19,7 @@ Mọi trang và module vẫn dev/test (D-lead-066): lỗi là lỗi thử, khôn
 ## Đang dở và việc chặn
 
 - **Bàn giao 11:00 (đổi tài khoản), kiểm 11:0x:** (1) tệp mã API `~chudung/.gitlab66_token` **còn nguyên** (52 byte, 600), token `may-chu-dung-102_pc` của `dungptn` **chưa dùng lần nào** (`last_used` rỗng) → Toàn chưa dán câu vào máy chú. dungptn: Developer 7 kho code, Maintainer `quan-ly-he-thong`, 0 MR (D-lead-092/093). (2) Máy chú chưa đẩy nhánh `chudung/*` mới. (3) Trả lời CC-24..CC-40 (phần Toàn trong bản tổng hợp 09/12 của chú): chờ Toàn muốn. (4) Tin Tài (luật + MISA): Toàn tự gửi. (5) Sổ lead đã sửa D-lead-091 theo m9; QUYET_DINH, nhật ký còn chưa commit.
-- **Thư m12 → lead (`hop-thu/lead-2026-12-09-m12-giu-hang-48-gio.md`), chưa làm:** sửa `ginsengfood-contracts` `openapi/ops-core/inventory.v1.yaml` (dòng 450, 469, 473, 520, 531, 546, 568: "7 ngày/10080" → 24 giờ mỗi lượt, tổng 48 giờ, D-m12-202/QT-CHUNG-016) + `events/ops-core/inventory/allocation-total-hold-cap-released.v1.json:6` + thêm mã `TOTAL_HOLD_CAP_REACHED` + loại `FINISHED_GOODS_COMBO_BAG`. Kho contracts sạch, `main 8447884`. Phần cho Phúc (xin giữ ≤ 24 giờ, nhắc giờ 24, đỏ giờ 40) đưa vào tin Phúc.
+- **Thư m12 → m12 (D-lead-094 B, D-m12-211):** phiên m12 tự sửa `ginsengfood-contracts` (giữ hàng 48 giờ, mã `TOTAL_HOLD_CAP_REACHED`, túi combo), thư đổi tên `hop-thu/m12-2026-12-09-hop-dong-giu-hang-48-gio.md`. Kiểm 11:1x sau khi Toàn dán câu: tệp mã API trên .66 vẫn còn, token chưa `last_used` → máy chú chưa chạy tới lệnh đó. Đang chạy: .99 M1–M2 `196453cd0`, bán hàng `e93655727` (lên khoảng 09:0x), M8 `103d1e754`; .98 M5 `573ee322`, M6 `6664b202f`.
 - Sổ việc giao 09/12 08:02: Phúc 21 việc, Tài 40 việc, G-064 của Toàn trễ 3 ngày (cổng 8446 .99 cho .98, gộp hợp đồng doanh thu, tên CRM/Diamond, câu hotline, token .98 ↔ .99). Phúc G-003 trễ 4 ngày (lên .99 bản `dev`). Sheet: Phúc 18 quá hạn, Tài 74. Phiên app: m12, m7, m8 vẫn chạy trong ngày (có commit 09/12); m5, m6, m9 không có phiên mới.
 - GitLab .66: CI ops-core, ivr, golden-hour xanh (D-lead-082), .63 dọn xong (D-lead-086, còn 2,8 GB tệp root chờ Toàn gõ sudo; lưu ý `ssv@192.168.1.66` nay NOPASSWD, đã sửa `chung/MAY_CHU.md`). `deploy`, `bao-cao-tuan` chưa chuyển.
 - Checkout dở khi fetch: ops-core 2 sửa + 1 chưa theo dõi (phiên m12 đang làm), BP 2 sửa, M7 1, M8 2; không khoá tệp. Sổ lead: `QUYET_DINH.md`, `nhat-ky/2026-12-09.md`, `chung/MAY_CHU.md` chưa commit. Hộp thư lead: 1 tệp mới chưa làm (m12), 1 đã xử lý (m9, chuyển `xong/`).
@@ -28,14 +28,15 @@ Mọi trang và module vẫn dev/test (D-lead-066): lỗi là lỗi thử, khôn
 
 | Mã | Việc và đề xuất | Hạn / ảnh hưởng |
 |---|---|---|
-| lead.151 | Sửa hợp đồng giữ hàng 48 giờ trong `ginsengfood-contracts` theo thư m12 (7 chỗ + mã `TOTAL_HOLD_CAP_REACHED` + loại túi combo): A làm và commit trên máy, push khi Toàn nói (đề xuất); B để m12 tự sửa. | M3 ghim hợp đồng sai 7 ngày |
-| lead.152 | Dán câu mã API vào máy chú (việc của Toàn): A dán rồi phiên kiểm lại tệp đã xoá + `last_used` (đề xuất); B hoãn. | Máy chú chưa tạo được MR |
-| lead.153 | Có soạn trả lời CC-24..CC-40 (phần kỹ thuật của Toàn trong bản tổng hợp 09/12 của chú) không: A có, soạn vào `ra-soat/` rồi Toàn đọc (đề xuất); B không. | Chú đối chiếu mô tả hệ thống |
 | còn mở từ 07/12 (chưa thấy quyết) | lead.125 bản khai M6 (A lưu repo); lead.127 DL-122 (A chấp nhận một lần); lead.128 YouTube M5 (A dời sau pilot Messenger); m34.180 route by-code 80 (A gỡ khi log 7 ngày sạch); m7.307–311; m8.170 (nấc 1, đề xuất có). | các hạn cũ đã qua |
 
-Đã đóng: lead.139 (BP chuyển hẳn .66 08/12), lead.140–150 (D-lead-082…093). Tồn chưa kiểm lại: lead.103–111, 115, 117–119.
+Đã đóng: lead.139 (BP chuyển hẳn .66 08/12), lead.140–150 (D-lead-082…093), lead.151–153 (D-lead-094: m12 tự sửa contracts, D-m12-211; Toàn đã dán câu mã API; lead soạn trả lời CC-24..CC-40). Tồn chưa kiểm lại: lead.103–111, 115, 117–119.
+
+## Rủi ro mới thấy khi soạn CC (báo Phúc qua Toàn)
+
+- M3 compose xin giữ PT26H > 24 giờ mới của M1–M2 → 422 khi bật giữ hàng .99; V472 nhánh chú M9 nhỏ hơn V473–V476, `out-of-order` tắt → be dừng nếu gộp nguyên số; cờ chính sách tháng 12 và `DAILY_BRIEF_*` không có dòng compose.
 
 ## Kế tiếp
 
-- Phiên `lead`: lead.151 (sửa contracts, khoá `contracts`), rà `chudung/*` khi máy chú đẩy, tin Phúc gộp phần M3 giữ hàng. `SAN_SANG.md` của lead ghi 25/11 (35%), lệch hẳn thực tế: nên `/ke-hoach` dựng lại theo mốc mới Toàn đặt.
+- Phiên `lead`: bản trả lời CC-24..CC-40 đã soạn xong (`ra-soat/2026-12-09-cc-chu/2026-12-09_tra-loi-cc24-cc40_chu-Dung.md`), chờ Toàn đọc rồi dán vào máy chú; kiểm lại tệp mã API trên .66 (11:18 vẫn chưa dùng); rà `chudung/*` khi máy chú đẩy, tin Phúc gộp phần M3 giữ hàng. `SAN_SANG.md` của lead ghi 25/11 (35%), lệch hẳn thực tế: nên `/ke-hoach` dựng lại theo mốc mới Toàn đặt.
 - Luồng khác: `/phien m34` (bản + lịch .99 với Phúc), `/phien m5`, `/phien m6` (SHA mới, bằng chứng .98), `/ke-hoach m9` khi có mốc MISA.

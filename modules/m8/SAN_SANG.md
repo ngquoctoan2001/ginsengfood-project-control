@@ -6,6 +6,8 @@
 
 **Điểm chặn sau rà 07/12.** Hai nhánh V13 đạt kiểm cặp local M3 `251df81f9` / M8 `a37485dc`. Còn nghiệm thu E01–E10 trên .99. QĐ-12 cần khép khung V61, trần +12 giờ, gọi lại thủ công và đặc tả trước khi bật. V54 cần bộ ứng viên cùng SHA để diễn tập lùi giữ lớp phủ. [Phiếu V13](wp/V13-hai-loi-ket-qua.md) · [Biên bản rà](ra-soat/2026-12-07-m8-doi-chieu-truoc-release.md).
 
+**Rà quy tắc chú Dũng 09/12** ([báo cáo](ra-soat/2026-12-09-quy-tac-chu/doi-chieu.md)). Bảng M8 trong HO-SO của chú vẫn trống, chú không có nhánh sửa M8 nào sau 16/11. Trên 20 dòng đối chiếu: 8 khớp, 3 lệch một phần, 4 không áp dụng ở M8 (M3 quyết), 4 chờ chú hoặc nợ cũ, 1 chưa kiểm. Lệch và chờ: giữ đơn (D-m8-182/184 trái QT-CHUNG-011/016/030), hằng số V62 (60 phút, 09:00–09:15, 3 lần) không phải lời chú, "chỉ gọi lại khách không nghe máy", tiêu chí miễn gọi (QĐ-13 A, CHT-01). % không đổi (không có bằng chứng chạy mới), G1 và G8 vẫn CHƯA.
+
 ## Hạng mục lõi (tổng trọng số 100)
 
 | Hạng mục | Trọng số | Bậc | Bằng chứng | Để lên bậc kế |
@@ -52,6 +54,7 @@ Các mốc dưới đây dùng cho lập kế hoạch. Trạng thái lịch sử
 | WP-GIONG · V43 | Toàn nghe duyệt từng vùng, hồ sơ ACTIVE và ghi các cụm đã duyệt | màn quản trị và phiếu V43; khung dùng máy của Toàn | Thường, trước nghiệm thu giọng; V44 hoãn theo đề xuất nếu chưa cần đổi ngân hàng clip | 1–2 giờ + Toàn; chờ Toàn |
 | WP-GV · V37/M8-WP08 | Ghim quy mô, trần, kênh/CPS và khung giờ; đo qua nhà mạng trong phạm vi đã cấp, đối soát đủ đơn và callback | `tools/capacity-sim/`, hồ sơ tải; tệp dùng chung telephony và scheduling để riêng buổi | Nguy hiểm phần trần/tải nhà mạng; X-01, quy mô Toàn chốt và cấu hình đã nghiệm thu | Khoảng 6 giờ chuẩn bị/kiểm, chưa tính thời gian đo; mô phỏng và verifier V51 đạt |
 | WP-PROD · V54/V38 | Phiếu Toàn + Phúc, chỉ số trong danh sách lô hợp lệ, xác nhận cổng chặn OPEN, trần thiếu và số ngoài lô; lùi về pilot giữ giờ bấm. V38 cần quyết định phát hành riêng | `deploy/m8/compose*.yml`, runbook, hồ sơ lô và bằng chứng; dùng .99/.64 | Nguy hiểm; sau V52, V55, V57/V13 và các cổng liên quan; mở khách thật sau X-01, X-03, PIA, DF-03 | Một buổi diễn tập, chưa có lịch; mã cổng và hồ sơ đã có |
+| WP-QT · V68, V70, V71 (V69 chờ chú) | Hằng V62 (cuộc đầu ≤ N phút từ lúc chốt, số lần gọi lại, khung sáng, trần đóng phiên) đọc từ hàng luật `golden_hour_next_morning` trên màn Luật gọi, giữ trần cứng (giờ cấm 22:30–08:00, tối đa 4 cuộc); mô phỏng bốn bộ số (A của AI, QT-CHUNG-015, V61, số chú nói sau); bảng mã kết quả/lý do M8 → câu báo khách làm dự thảo cho chú duyệt mẫu; sửa dòng 11 `docs/chudung/2026-11-16-khung-goi-lai-moi.md` cho khớp mã | `src/Ivr.Domain/CallRules/` (`CallRuleEngine.cs`, `GoldenHourNextMorningPolicy.cs`, `CallRuleValidator.cs`), `docs/quy-tac/` (bản thảo V62 đang dirty của phiên m8), `docs/chudung/`; tệp nóng engine/scheduler, không chồng WP-HS và WP-M3; màn sửa luật ở repo bán hàng do m34 | Thường. V70 và V71 bắt đầu ngay; V68 bắt đầu khi Toàn trả lời m8.177; V69 bắt đầu khi chú trả lời "nghe không bấm / bấm sai"; luật vẫn qua chú trước khi ACTIVE | ĐỀ XUẤT 09/12 |
 
 ## Hai sóng và đường găng
 
@@ -79,3 +82,5 @@ Các mốc dưới đây dùng cho lập kế hoạch. Trạng thái lịch sử
 2. **V55 xong 08/12 21:32** (D-m8-189): cặp CA ARI mới, kiểm sau đổi đạt; gói GPG khoá CA xong 22:07.
 3. **V37, đề xuất Toàn chốt quy mô thử tải Giờ Vàng với MobiFone.** Bài 5.000 đơn cần 5.350 lượt, trần ngày .99 hiện là 1.000 lượt và 60.000 giây nghe. Xác định quy mô pilot trong trần hiện hành hoặc cấu hình đo riêng được duyệt trước khi xếp V37.
 4. **m8.170, còn mở.** Sửa bộ sinh hồ sơ để phản ánh được nấc 1 khi có đủ bằng chứng và trạng thái nghiệm thu. [Phiếu WP-HS](wp/WP-HS.md).
+5. **Ba lịch Giờ Vàng và giữ đơn lệch nhau (rà 09/12).** QT-CHUNG-015 (+10 phút, ba khung, giữ 24 giờ), V61 của Toàn (ba khung, tầm xa 720 phút, giữ tới khi có kết quả theo D-m8-182/184) và mẫu QĐ-12 / V62 (60 phút, 09:00–09:15, 12 giờ, tự huỷ). Chú chưa ghi QĐ-12 thay dòng nào; CC-04 phương án A chỉ là đề xuất của AI. Bật sai thì đơn chờ nhiều ngày hoặc bị huỷ sớm; chờ chú (m8.176), tới đó giữ V61 và để V62 chưa ACTIVE.
+6. **Luật M8 chưa có chữ chú.** 4 tệp `docs/quy-tac/` CHỜ DUYỆT, bảng M8 của chú trống, GY-M8-001 "Đã giao" và GY-M8-002 "Chờ chú duyệt" chưa Xong, lời thoại và 455 tên phường/xã chờ từ 10/11. Ca U10 và V13 đang chạy trên luật chưa chốt nên có thể phải chạy lại.
