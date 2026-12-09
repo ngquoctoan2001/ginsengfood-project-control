@@ -5,8 +5,8 @@ Sẵn sàng **53%** (chấm 07/12, chưa chấm lại). Chạy thật 30/11: Đ�
 [Nhật ký 09/12](nhat-ky/2026-12-09.md) · [Đối chiếu quy tắc chú](ra-soat/2026-12-08-doi-chieu-quy-tac-chu-dung.md) (mục 8: sau sóng) · [Cổng QT](wp/WP-QT-CONG.md) · [Đường găng](SAN_SANG.md)
 
 ## Mốc dữ liệu 09/12 10:1x
-- **Git:** ops-core `main` = `196453cd0`, `origin` = `bfe21aeb8` (phiên m12 kia push 07:41, D-m12-209). **9 commit chưa push** (`51d7893f2`…`196453cd0`: sửa sau cổng, dọn đỏ, bản đối chiếu, nợ nhẹ).
-- **`.99` chạy `bfe21aeb8`** (pipeline .66 [#75](http://192.168.1.66/ssavigroup/ginsengfood-ops-core/-/pipelines/75), 7 migration 08–09/12, seed 01, 02, 18, 20, 21, 25 lúc 07:4x). Bản sửa sau cổng **chưa lên `.99`** (có migration `20261209083000`, seed 02 đổi).
+- **Git:** ops-core `main` = `origin` = `196453cd0` (push 10:3x lên .66 + GitHub, D-m12-210).
+- **`.99` chạy `196453cd0`** (09/12 11:00, pipeline .66 [#77](http://192.168.1.66/ssavigroup/ginsengfood-ops-core/-/pipelines/77) rút gọn: build-images 1344 s, database-runtime 665 s, deploy-99 95 s; 4 container healthy, migration `20261209083000` đã áp, `factory-overview` 401). Seed 02 chạy lại 11:0x: R-SALES-MGR đủ 3 quyền đọc (cấp quyền ACTIVE 984 → 985, lượt 2 không đổi). Không có phiếu KCS nào đang chờ trên `.99`.
 - CI bộ đủ xanh .66 #46 `cf3c277ee` (08/12); lịch đêm .66 chưa tạo. Hồ sơ chú `quan-ly-he-thong` `3cd9287`; HO-SO dừng ở M12-QT-026.
 - Tệp dở không thuộc sóng: icon PWA + manifest trang truy xuất (3 vitest public-trace đỏ vì chúng), sổ tuần Toàn.
 
@@ -18,8 +18,6 @@ Sẵn sàng **53%** (chấm 07/12, chưa chấm lại). Chạy thật 30/11: Đ�
 - Tự quyết đã ghi (D-m12-207/208): quyền khoá SKU và duyệt số vận hành seed chỉ R-BOD (gán chú trên màn Vai/Quyền); hoàn tất KCS phải trùng kết quả gửi; quản lý kinh doanh đọc tồn thành phẩm; mốc 48 giờ theo dòng đơn M3.
 
 ## Cần bạn quyết
-- **m12.302** · Push 9 commit ops-core `main` (.66 + GitHub) ngay, hay chờ lượt push cuối ngày? Đề xuất: push ngay; push không kích pipeline (workflow chỉ chạy web/lịch). Trả lời: "ok m12.302".
-- **m12.303** · Deploy bản sửa sau cổng lên `.99` (pipeline rút gọn, migration `20261209083000`, sao lưu trước, chạy lại seed 02)? Phiếu KCS thành phẩm đang chờ hoàn tất trên `.99` phải Trả lại rồi gửi lại. Đề xuất: có, sau m12.302. Trả lời: "ok m12.303".
 - m12.300 (phiên kia) · cấp DASHBOARD_VIEW cho R-BOD/R-PLAN/R-SALES-MGR.
 
 ## Đang chờ

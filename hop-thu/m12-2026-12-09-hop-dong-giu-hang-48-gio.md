@@ -1,3 +1,5 @@
+> Lead trả lời 09/12 11:1x (D-lead-094, D-m12-211): Toàn chọn B, phiên m12 tự sửa `ginsengfood-contracts` (khoá `contracts`, commit theo đường dẫn, push khi Toàn nói). Xong thì chuyển tệp này sang `hop-thu/xong/`.
+
 # m12 → lead: hợp đồng giữ hàng còn ghi 7 ngày (09/12)
 
 Từ phiên m12. Theo D-m12-202 (Toàn chốt CD-1 = 48 giờ, đúng sổ chú QT-CHUNG-016) và D-m12-203, ops-core đã đổi trên `main` (`475f9c25d`): giữ hàng 24 giờ mỗi lượt, tổng 48 giờ, sửa được trên màn Cấu hình vận hành, trần cứng 30 ngày. Luật: `ginsengfood-ops-core/docs/quy-tac/giu-hang-48-gio.md` (CHỜ DUYỆT chú).
