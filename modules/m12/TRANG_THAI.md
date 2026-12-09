@@ -1,11 +1,16 @@
 # Trạng thái: m12
 
-Cập nhật 09/12/2026 10:1x. Phiên M1–M2 Operational Core. **Cổng bán thật M12–M3 chưa đạt.**
+Cập nhật 09/12/2026 13:4x. Phiên M1–M2 Operational Core. **Cổng bán thật M12–M3 chưa đạt.**
 Sẵn sàng **53%** (chấm lại 09/12 11:2x bằng `/ke-hoach`: không hạng mục nào đổi bậc). Chạy thật 30/11: ĐỎ (trễ, xưởng chưa nghiệm thu).
 [Nhật ký 09/12](nhat-ky/2026-12-09.md) · [Đối chiếu quy tắc chú](ra-soat/2026-12-08-doi-chieu-quy-tac-chu-dung.md) (mục 8: sau sóng) · [Cổng QT](wp/WP-QT-CONG.md) · [Đường găng](SAN_SANG.md)
 
-## Mốc dữ liệu 09/12 10:1x
-- **Git:** ops-core `main` = `origin` = `196453cd0` (push 10:3x lên .66 + GitHub, D-m12-210).
+## Sóng 1 (D-m12-212, 09/12 chiều) — XONG code, chưa push, không CI
+- **WP-HD48:** contracts `8ca4e92` (24 giờ/lượt, tổng 48 giờ từ lần giữ đầu, `TOTAL_HOLD_CAP_REACHED`, sổ kho có `FINISHED_GOODS_COMBO_BAG`); ops-core `622622237` trả mã mới, ghim submodule `8ca4e92`. Tệp gửi Phúc: [giữ hàng 24/48 giờ](ra-soat/2026-12-09_giu-hang-24-48-gio_Phuc.md).
+- **WP-YC6 (6 mục sửa ngay của chú):** `7210473a6` YC-38 % theo gạo, YC-42 Tổng quan theo ngày/tuần/tháng/năm, YC-43 việc duyệt số vận hành quá hạn; `17edefa40` YC-02 danh mục dược liệu (khoá `source.cultivation_crops`), YC-04 m³ + kỳ ngày, YC-07 lô trồng trong truy vết (migration `20261209130000`, seed 01 đổi).
+- Giới hạn: người không có quyền xem cấu hình thấy danh mục cây mặc định (máy chủ vẫn chặn theo cấu hình thật); bảng hiện mã "m3".
+
+## Mốc dữ liệu 09/12 13:4x
+- **Git:** ops-core `origin` = `196453cd0`; `main` cục bộ đi trước 3 commit (`7210473a6`, `622622237`, `17edefa40`). contracts `main` cục bộ `8ca4e92`, `origin` `8447884`.
 - **`.99` chạy `196453cd0`** (09/12 11:00, pipeline .66 [#77](http://192.168.1.66/ssavigroup/ginsengfood-ops-core/-/pipelines/77) rút gọn: build-images 1344 s, database-runtime 665 s, deploy-99 95 s; 4 container healthy, migration `20261209083000` đã áp, `factory-overview` 401). Seed 02 chạy lại 11:0x: R-SALES-MGR đủ 3 quyền đọc (cấp quyền ACTIVE 984 → 985, lượt 2 không đổi). Không có phiếu KCS nào đang chờ trên `.99`.
 - CI bộ đủ xanh .66 #46 `cf3c277ee` (08/12); lịch đêm .66 chưa tạo. Hồ sơ chú `quan-ly-he-thong` `3cd9287`; HO-SO dừng ở M12-QT-026.
 - Tệp dở không thuộc sóng: icon PWA + manifest trang truy xuất (3 vitest public-trace đỏ vì chúng), sổ tuần Toàn.
@@ -21,13 +26,13 @@ Sẵn sàng **53%** (chấm lại 09/12 11:2x bằng `/ke-hoach`: không hạng 
 - m12.300 (phiên kia) · cấp DASHBOARD_VIEW cho R-BOD/R-PLAN/R-SALES-MGR.
 - m12.304 · 18 tệp luật chưa chú duyệt mà mã đã lên `.99` (trái D-m12-203): A giữ bản, báo xưởng chưa dùng các màn luật mới tới khi chú duyệt (đề xuất) · B tắt quyền các màn đó · C lùi bản.
 - m12.305 · đọc `.99` chỉ đọc: log API có 422 giữ hàng từ 11:00 không (M3 đặt PT26H, M12 nay trần 24 giờ).
-- m12.306 · chạy bộ đủ CI .66 trên `196453cd0` và tạo lịch đêm 01:30 trên .66.
+- m12.306 · bộ đủ CI + lịch đêm .66: Toàn hoãn tới khi xong hết việc (D-m12-212).
+- m12.307 · push contracts `8ca4e92` (.66 + GitHub) để ops-core push được 3 commit sóng 1; đề xuất có.
 
 ## Đang chờ
 - **Toàn:** m12.297 gửi chú tệp `ra-soat/2026-12-08_luat-cho-duyet_chu-Dung.md` (18 tệp luật, 12 câu) kèm tin Zalo (bản nháp ở nhật ký 09/12); gán quyền khoá SKU + duyệt số vận hành cho tài khoản chú trên màn Vai/Quyền.
 - **Chú Dũng:** duyệt 15 tệp luật CHỜ DUYỆT + 12 câu; P2 cao chiết; QĐ-1 tài khoản cổng NCC; HO-SO thêm ngoại lệ quản lý kinh doanh xem giá vốn.
-- **Phúc** (qua hộp thư lead `hop-thu/m12-2026-12-09-hop-dong-giu-hang-48-gio.md`; M3 `.99` đặt `EXTEND_HOLD=PT26H` từ 07/12, phải về ≤ 24 giờ): M3 giữ ≤ 24 giờ mỗi lượt, tổng 48 giờ tính từ lần giữ đầu; khoá SKU qua `/v1` cần `OwnerDecisionId`; lên M3 + U05/U06/U08/U10.
-- **Lead** (`ginsengfood-contracts`): `inventory.v1.yaml` 7 ngày → 24/48 giờ, mã lý do trần tổng, loại sổ túi combo.
+- **Toàn → Phúc:** gửi tin + [tệp giữ hàng 24/48 giờ](ra-soat/2026-12-09_giu-hang-24-48-gio_Phuc.md) (hạ hạn giữ ≤ 23 giờ 50 phút, xử lý `TOTAL_HOLD_CAP_REACHED`, nhắc giờ 24/đỏ giờ 40 làm cấu hình, ID phân bổ khi chạy thử); lên M3 + U05/U06/U08/U10.
 - **Xưởng / R&D:** số Pilot theo máy sấy, giới hạn cấp đông theo SKU × máy, GTIN, mẫu tem thùng/túi combo, quy trình chiết cao.
 
 ## Kho và nối M3
