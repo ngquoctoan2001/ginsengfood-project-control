@@ -1,6 +1,6 @@
 # WP-QT-RAO — Rào QC, thu hồi và quyền
 
-Trạng thái CẦN SỬA · Mức **Nguy hiểm** (phân quyền, cổng phát hành, dữ liệu tồn): verifier độc lập một lần ở cổng trước `.99` · Sóng 1 · Sheet M12-162 · D-m12-202 · Nền `3c543edeb`.
+Trạng thái XONG · Mức **Nguy hiểm** (phân quyền, cổng phát hành, dữ liệu tồn): verifier độc lập một lần ở cổng trước `.99` · Sóng 1 · Sheet M12-162 · D-m12-202 · Nền `3c543edeb`.
 
 ## Brief
 
@@ -42,3 +42,7 @@ Brief: repo ops-core `main` (nền HEAD lúc giao). Sửa theo [WP-QT-CONG](WP-Q
 2. Nợ: `RawLotResponse` trả lý do trả lại + số đã gửi để người gửi sửa tiếp (admin + app hiện ra); xoá `OpQcInspection.Sign` chết (kiểm không ai gọi); `DecisionNo` giới hạn độ dài (theo cột DB); app không báo "Đã ký" khi máy chủ chặn chính người gửi (hiện câu lỗi); web chặn gửi thêm phiếu KCS khi đã có phiếu chờ hoàn tất (như app; máy chủ cũng chặn); test thiếu lý do / số quyết định khi khoá và gỡ khoá SKU.
 Kiểm: test lọc + đột biến lại chỗ 1, integration dưới `@bo-kiem-du`. Đổi API thì sinh lại openapi/kiểu theo lệnh repo, không kiểu tạm.
 - 09/12 07:xx · Cổng V1: CẦN SỬA (người hoàn tất KCS thành phẩm tự đổi kết quả). Phiếu sửa: mục Vòng 3.
+- 09/12 08:xx · Vòng 3 xong mã (chưa commit, chờ SUA-V3 để tách snapshot + tệp sinh chung): cột `proposed_qc_result` (migration `20261209083000_QtRaoQcProposedResultReturn`), 4 đường gửi ghi kết quả đề xuất, hoàn tất khác đề xuất bị chặn ở handler + domain + trigger DB, Trả lại có lý do về DRAFT; web chặn gửi phiếu thứ hai (409); lô NL bị trả hiện lý do + số cũ (admin điền sẵn, app hiện); xoá `OpQcInspection.Sign`; DecisionNo ≤ 160; app không báo "Đã ký" khi chính người gửi; test thiếu lý do khoá/gỡ SKU. Unit 2890/2890, integration 206/207, vitest 45+54+16, tsc 0; đột biến đổi kết quả → 3 đỏ. Đỏ còn: `AfterDryingQcSignRetryDeferredBridge…` (cầu nối sau sấy đòi `qc_result` khác null, từ vòng 1 app chỉ gửi) → sửa sau commit.
+- 09/12 08:xx · Commit vòng 3 `a763370b6` (59 tệp, migration `20261209083000`; openapi/kiểu đi cùng commit SUA-V3). Giao tiếp: sửa cầu nối KCS sau sấy (phiếu mới gửi thì hoãn, hoàn tất mới áp dụng).
+- 09/12 09:xx · Cầu nối KCS sau sấy: mã đã đúng luật hai người (phiếu mới gửi → hoãn, hoàn tất → áp dụng, không đọc kết quả đề xuất); test cũ chờ APPLIED ngay sau khi app gửi là sai luật → sửa test (hoãn → người khác hoàn tất → APPLIED → DUPLICATE), 1/1. Schema-smoke lọc 262/262 (manifest `qt-rao` đã BREAKING đúng). Inventory: mô tả Down mới của hai migration NHAP/QR. Commit `9198595a0`. 8 ca đóng gói đỏ do luật NSX `4a64cfe4b` → giao CHOT phần C.
+- 09/12 10:xx · Cổng V4 ĐẠT tại `08b399267` (xem [WP-QT-CONG](WP-QT-CONG.md)). Bản sửa sau cổng chưa lên `.99`.

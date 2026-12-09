@@ -1,6 +1,6 @@
 # WP-QT-QR — QR khách ba cấp, túi combo và tự bật QR
 
-Trạng thái CẦN SỬA · Mức **Nguy hiểm** (tồn combo, cân đối mẻ, trang công khai): verifier ở cổng · Sóng 2 · **Giữ suất migration sóng 2** · Sheet M12-169 · D-m12-202/203.
+Trạng thái XONG · Mức **Nguy hiểm** (tồn combo, cân đối mẻ, trang công khai): verifier ở cổng · Sóng 2 · **Giữ suất migration sóng 2** · Sheet M12-169 · D-m12-202/203.
 
 ## Brief
 
@@ -49,3 +49,5 @@ Brief: repo ops-core `main` (nền HEAD lúc giao). Sửa đúng lỗi V3 ở [W
 6. Huỷ phiếu combo nháp (người lập hoặc người có quyền ký), nhả số gói cấp combo; có nhật ký; nút trên `ComboSlipsPanel.tsx`; test.
 7. Mốc 48 giờ: chỉ ghi chú (đã quyết theo dòng đơn của M3), không sửa.
 Kiểm: test lọc + đột biến lại chỗ 2, integration dưới `@bo-kiem-du`. Tệp sinh (openapi/kiểu) nếu đổi thì sinh lại luôn theo lệnh repo (`gen:api`), không dùng kiểu tạm.
+- 09/12 09:xx · Vòng 4 (sửa sau cổng V3): rào Down hai migration; test điều kiện tự bật QR túi (âm + dương) + bật tay ở handler; bỏ FG-HOLD-01 mặc định; túi bị chặn khi lô thành phần giữ/khoá/thu hồi; trang QR túi đòi nội dung công khai đã duyệt; huỷ phiếu combo nháp (người lập/người ký, nhật ký `PACKAGING_COMBO_SLIP_CANCELLED`). Integration 15/15, governance lọc 17/17, vitest 5/5, docs:api:check đạt; đột biến 7/7 đỏ (M6 nay đỏ 4 ca). Commit `0e520c493` (25 tệp, kèm openapi/kiểu sinh lại). Đỏ trước chưa có (build bị chặn bởi tệp dở SUA-V1) → thay bằng UI HEAD 2/5 đỏ + đột biến.
+- 09/12 10:xx · Cổng V4 ĐẠT tại `08b399267` (xem [WP-QT-CONG](WP-QT-CONG.md)). Bản sửa sau cổng chưa lên `.99`.

@@ -1,6 +1,6 @@
 # WP-DASH-A — Trang Tổng quan điều hành theo mẫu A
 
-Trạng thái: ĐẠT, chờ sinh mã openapi/types + deploy · Mức: Thường, riêng phần ẩn số tiền theo vai là Nguy hiểm (kiểm độc lập trước khi deploy) · Quyết định: D-m12-204 · Sheet: M12-171
+Trạng thái: ĐẠT, đã lên `.99` (chưa xem bằng tài khoản) · Mức: Thường, riêng phần ẩn số tiền theo vai là Nguy hiểm (kiểm độc lập trước khi deploy) · Quyết định: D-m12-204 · Sheet: M12-171
 Chỗ làm: checkout chính `C:\Projects\ginsengfood-ops-core`, nhánh `main` · Base SHA: `f81ad70a8` · Khoá tệp: `m12/WP-DASH-A` (+ `-be`, `-fe` của agent)
 
 ## Brief
@@ -27,14 +27,14 @@ Chỗ làm: checkout chính `C:\Projects\ginsengfood-ops-core`, nhánh `main` ·
 - 09/12 · Ghép: commit `da1924e8d` (54 tệp, quét bí mật 0 phát hiện). Vitest dashboard 27/27. Chưa kèm openapi.json/types.ts: bản sinh trong cây lẫn phần MRP chưa commit (WP-QT-MRP). Đã nhắn hai phiên đang chạy nhưng tin bị giữ, chưa tới.
 - 09/12 · Verifier `da1924e8d`: ĐẠT. Tiêu chí 1–4 có bằng chứng (unit 18/18, integration 2/2, vitest 8/8). Đột biến bắt 3/3: handler, repo, giao diện. Lượt đầu bị chặn vì khoá của phiên chính còn giữ; đã giải khoá rồi chạy lại.
 - 09/12 · Sửa `830fcb198`: câu trên ô khoá ghi theo quyền, không liệt kê vai. Lý do: từ `63a3f5473` (CD-20) quản lý kinh doanh cũng giữ COST_FIGURE_VIEW. Vitest 14/14.
+- 09/12 07:1x · openapi/types vào `bfe21aeb8`, do phiên m12 kia sinh lại cả cây, có `factory-overview`. Toàn "push 34 commit trên cây và deploy luôn nhé".
+  Quét bí mật sạch. Push `3c543edeb..bfe21aeb8` lên .66 + GitHub. Pipeline [#75](http://192.168.1.66/ssavigroup/ginsengfood-ops-core/-/pipelines/75) rút gọn: source-boundary 204 s, database-runtime 666 s, build-images 1.342 s, deploy-99 110 s.
+  Trên `.99`: 4 container `bfe21aeb8` healthy, 7 migration đã áp, `/factory-overview` trả 401 khi chưa đăng nhập. Chưa xem trang bằng tài khoản vì hai hồ sơ Chrome đều hết phiên.
 
 ## Bước kế tiếp chính xác
-Khi gói WP-QT-MRP commit phần hợp đồng `DemandMrp/*Contracts.cs`, kiểm `packages/api-contracts/openapi.json` ở HEAD đã có `/api/v1/admin/dashboard/factory-overview`.
-Nếu có (phiên MRP sinh lại cả cây) thì xong. Nếu chưa thì chạy `npm run api:export` + `corepack pnpm -r --if-present run gen:api` và commit openapi.json + `apps/*/src/lib/api/generated/types.ts`.
-Sau đó deploy `.99` khi Toàn duyệt (m12.299).
+Toàn đăng nhập ops trên Chrome rồi mở `/admin/dashboard`; phiên chụp trang làm bằng chứng. Khi Toàn duyệt m12.300 thì sửa seed 02 và chạy trên `.99`.
 
 ## Còn lại / CẦN QUYẾT
-- m12.299 · Deploy `.99`: chưa duyệt.
 - m12.300 · Cấp DASHBOARD_VIEW cho ban giám đốc R-BOD, kế hoạch R-PLAN, quản lý kinh doanh R-SALES-MGR? Hiện chỉ R-ADMIN, R-OPS-MGR, R-DEVOPS, R-AUDITOR có quyền này. Sửa seed 02 sau khi WP-QT-RAO nhả khoá.
 - Nợ nhẹ (verifier):
   - Chưa test 401/403 cho `/factory-overview`.

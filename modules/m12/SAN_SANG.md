@@ -110,19 +110,19 @@ Kế hoạch ở [bản đối chiếu](ra-soat/2026-12-08-doi-chieu-quy-tac-chu
 
 | WP | Sheet | Mức | Sóng | Trạng thái |
 |---|---|---|---|---|
-| [WP-QT-RAO](wp/WP-QT-RAO.md) | M12-162 | Nguy hiểm | 1 | CẦN SỬA |
-| [WP-QT-NHAP](wp/WP-QT-NHAP.md) | M12-163 | Thường, migration | 1 | CẦN SỬA |
-| [WP-QT-GIAVON](wp/WP-QT-GIAVON.md) | M12-164 | Nguy hiểm | 1 | CHỜ CỔNG |
+| [WP-QT-RAO](wp/WP-QT-RAO.md) | M12-162 | Nguy hiểm | 1 | XONG |
+| [WP-QT-NHAP](wp/WP-QT-NHAP.md) | M12-163 | Thường, migration | 1 | XONG |
+| [WP-QT-GIAVON](wp/WP-QT-GIAVON.md) | M12-164 | Nguy hiểm | 1 | XONG |
 | [WP-QT-HOI](wp/WP-QT-HOI.md) | M12-165 | Tài liệu | 1 | XONG |
-| [WP-QT-QR](wp/WP-QT-QR.md) | M12-169 | Nguy hiểm, migration | 2 | CẦN SỬA |
+| [WP-QT-QR](wp/WP-QT-QR.md) | M12-169 | Nguy hiểm, migration | 2 | XONG |
 | [WP-QT-THIETBI](wp/WP-QT-THIETBI.md) | M12-166 | Thường | 2 | XONG |
 | [WP-QT-MRP](wp/WP-QT-MRP.md) | M12-168 | Thường | 2 | XONG |
-| [WP-QT-PHIENBAN](wp/WP-QT-PHIENBAN.md) | M12-179 | Nguy hiểm, migration | 4 | CHỜ CỔNG |
+| [WP-QT-PHIENBAN](wp/WP-QT-PHIENBAN.md) | M12-179 | Nguy hiểm, migration | 4 | XONG |
 | [WP-QT-NGUON](wp/WP-QT-NGUON.md) | M12-178 | Thường, migration | 3 | XONG |
 | [WP-QT-BS1](wp/WP-QT-BS1.md) | M12-174 | Nguy hiểm | bổ sung (rà lại V1–V3) | XONG |
 | [WP-QT-TAILIEU](wp/WP-QT-TAILIEU.md) | — | Tài liệu | bổ sung (V11–V12) | XONG |
 | [WP-QT-BS2](wp/WP-QT-BS2.md) | M12-177 | Thường | bổ sung (V6–V8, V10) | XONG |
 | [WP-QT-CHOT](wp/WP-QT-CHOT.md) | M12-180 | Thường | chốt (A: nốt nhỏ + governance; B: sinh lại + kiểm toàn bộ) | XONG |
-| [WP-QT-CONG](wp/WP-QT-CONG.md) | — | Nguy hiểm | cổng (3 verifier) | CHƯA |
+| [WP-QT-CONG](wp/WP-QT-CONG.md) | — | Nguy hiểm | cổng (3 verifier) | XONG |
 
 Rà lại sau sóng 1–2: [báo cáo 09/12](ra-soat/2026-12-09-ra-lai-song-qt.md), 42 mục: 13 đủ, 13 thiếu, 7 lệch luật, 9 đang làm; việc V1–V12 gom vào BS1, BS2, TAILIEU, NHAP vòng 3 (V4, V5), THIETBI vòng 3 (V9), D-m12-207.

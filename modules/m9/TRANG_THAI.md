@@ -13,6 +13,8 @@ Sẵn sàng: chưa chấm (`SAN_SANG.md` vẫn bản nháp 17/11, lỗi thời).
   (V451, `6a4caac7e` ghi "đang dở", thiết kế `docs/m9/chinh-sach-thue-tncn-vong-doi-thiet-ke.md`, làm như màn VAT, đúng D-lead-071).
 - Chú Dũng: 1 commit [M9] từ 30/11 (`1a4791e82` 04/12, voucher đã dùng/còn/hết hạn trên báo cáo); nhánh `chudung/m9-04122026-…` trùng nội dung, khỏi gộp.
   `docs/quy-tac/` chưa có tệp M9 nào.
+- 08–09/12: Tài mở nhánh `m9/MISA-01-cong-api-amis` (chưa vào `dev`); kế toán cấp AMIS (tài khoản Phúc, giới hạn 3); Toàn lập nhóm Zalo MISA (chú Dũng, chị Giang, chị Lan, Tài).
+  D-m9-008: M9 thử trên bộ AMIS "testing" (dùng chung M1–M2), Tài tự quyết trong bộ đó, câu AMIS hỏi chị Giang trong nhóm, câu M1–M2 đọc repo trước.
 - Sheet: không có tab M9 (0 task); việc M9 nằm rải: M3-262 TA-08 (Chờ review), M6-134/137 (Chờ review), M12-012 (Bị chặn). Từ D-lead-069 Sheet chỉ theo dõi.
 
 ## Việc giao đang mở (sổ `modules/lead/viec-giao.md`)
@@ -20,7 +22,7 @@ Sẵn sàng: chưa chấm (`SAN_SANG.md` vẫn bản nháp 17/11, lỗi thời).
 | Mã | Người | Việc | Hạn | Thực tế 07/12 10:02 |
 |---|---|---|---|---|
 | G-019 | Tài | bảng ngày MISA-00…08 + xin chị Giang AMIS + nộp ClientID | 05/12 | trễ 2 ngày; bảng ngày có (18/12), tài khoản/ClientID chưa |
-| G-004 | Tài | MISA-00 rồi PR MISA-01 (bộ gửi `api`, WireMock) vào `dev` | 07/12 | hạn hôm nay, 0 commit, không nhánh remote |
+| G-004 | Tài | MISA-00 rồi PR MISA-01 (bộ gửi `api`, WireMock) vào `dev` | 07/12 | 09/12: đã có nhánh `m9/MISA-01-cong-api-amis` (`f0c394521` 08/12, có WIP), chưa vào `dev` |
 | G-055 | Phúc | token M9 ↔ M6 trong `deploy/m34/compose.yml`, đặt trên .99 | 06/12 | trễ 1 ngày, compose `dev` chưa có biến |
 
 ## Việc chặn

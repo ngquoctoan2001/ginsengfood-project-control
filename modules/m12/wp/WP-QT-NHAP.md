@@ -1,6 +1,6 @@
 # WP-QT-NHAP — Xưởng và kho nhập đúng
 
-Trạng thái CẦN SỬA · Mức Thường · Sóng 1 · **Giữ suất migration của sóng 1** · Sheet M12-163 · D-m12-202 · Nền `3c543edeb`.
+Trạng thái XONG · Mức Thường · Sóng 1 · **Giữ suất migration của sóng 1** · Sheet M12-163 · D-m12-202 · Nền `3c543edeb`.
 
 ## Brief
 
@@ -43,3 +43,5 @@ Phạm vi ghi: `ApplyInventoryAdjustmentHandler*`, `InventoryAdjustmentCommandSu
 - 09/12 00:5x · Giao coder vòng 3 (V4, V5), nền `c8de4f916`.
 - 09/12 01:5x · Vòng 3 ĐẠT (V4, V5): đường điều chỉnh chung từ chối lý do trả hàng và đảo dòng xuất cấp (422/409); lô thuộc hồ sơ thu hồi đã đóng tăng thì vào hold; hàng chờ KCS chuyển sang vị trí chờ KCS (`inventory.return_qc_hold_location_codes`, mặc định RAW-QC-HOLD-01, FG-HOLD-01; kho thiếu vị trí → 409), nhả cần quyền ký KCS + khác người lập; mốc 48 giờ tính từ lần giữ đầu của dòng đơn, web đọc cấu hình 24/48 và bắt hạn. Đỏ trước thật: unit 20/100, integration 3/3, vitest 5. Sau: unit lọc 520/520 (rộng 1541/1541), integration 13/13, vitest 15/15. Phiên chính thêm khoá cấu hình mới vào test khai báo khoá. Commit `3a789be6e` (27 tệp), giải khoá. Còn cuối sóng: route nhả hold vị trí KCS chấp nhận quyền ký KCS (khỏi cấp INVENTORY_ADJUSTMENT_CREATE cho KCS); nối kết quả KCS thật thay số EvidenceRef (`shortcut:`); màn Điều chỉnh kho ẩn lý do trả hàng (UX khoá); tài liệu tạo vị trí chờ KCS cho kho khác; hợp đồng thêm mã lỗi quá mốc 48 giờ (lead).
 - 09/12 07:xx · Cổng V3: CẦN SỬA (Down migration không rào; FG-HOLD-01 trong mặc định). Chi tiết ở [WP-QT-CONG](WP-QT-CONG.md).
+- 09/12 09:xx · Sửa sau cổng V3 trong commit chung `0e520c493`: rào Down `20261208220000` (chặn khi đã có kết luận trả dư/cờ kiểm/mục đích), bỏ FG-HOLD-01 khỏi mặc định vị trí chờ KCS hàng trả. Đột biến 2/2 đỏ.
+- 09/12 10:xx · Cổng V4 ĐẠT tại `08b399267` (xem [WP-QT-CONG](WP-QT-CONG.md)). Bản sửa sau cổng chưa lên `.99`.

@@ -12,6 +12,10 @@ Tách khỏi luồng `m34` (trước đó M9 nằm trong `m34`, D-lead-052). Lea
 | Tài (Nguyễn Phát Tài) | làm kết nối MISA theo tài liệu chú | `dev015` (hoặc nhánh Tài báo) → PR vào `dev`; sổ `C:\Projects\M4-PLAN` |
 | Toàn (Lead) | rà tài liệu/mã, chốt câu hỏi, giao việc, duyệt | Project Control (phiên này) |
 
+**Tài hỏi Toàn về MISA (D-m9-008):** soạn trả lời để Tài tự làm. Câu AMIS (bộ dữ liệu, Open API, đồng bộ, định khoản) → Tài hỏi chị Giang trong nhóm Zalo MISA
+(chú Dũng, chị Giang, chị Lan, Tài, Toàn) hoặc hỗ trợ MISA; câu dính M1–M2 → Tài đọc repo ops-core trước. Trong bộ AMIS "testing" Tài tự quyết; chỉ dừng khi đụng sổ
+SSAVIGROUP hoặc thao tác ảnh hưởng ứng dụng kế toán đang chạy (hỏi chị Giang trước).
+
 Gọi người bằng tên; tin cho Tài/Phúc giọng miền Tây, anh/em, kỹ thuật để trong tệp `.md` kèm (`chung/MAU.md` §3). Không nhắn chú Dũng trừ khi Toàn bảo
 (khi đó con/chú). Luật tiền M9 của chú cần chị Giang (kế toán trưởng) duyệt trước khi bật thật (D-m34-083).
 

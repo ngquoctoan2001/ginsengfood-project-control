@@ -1,6 +1,6 @@
 # WP-QT-GIAVON — Đường đọc giá vốn tạm tính
 
-Trạng thái CHỜ CỔNG · Mức **Nguy hiểm** (số tiền, phân quyền): verifier ở cổng · Sóng 1 · Không migration · Sheet M12-164 · D-m12-202 · Nền `3c543edeb`.
+Trạng thái XONG · Mức **Nguy hiểm** (số tiền, phân quyền): verifier ở cổng · Sóng 1 · Không migration · Sheet M12-164 · D-m12-202 · Nền `3c543edeb`.
 
 ## Brief
 
@@ -16,3 +16,7 @@ Trạng thái CHỜ CỔNG · Mức **Nguy hiểm** (số tiền, phân quyền)
 ## Diễn biến
 - 08/12 21:5x · Giao coder sóng 1.
 - 08/12 22:4x · Coder ĐẠT: route `GET receipts/{id}/provisional-cost`, che số theo COST_FIGURE_VIEW, thẻ trên màn chi tiết phiếu nhập. Unit 24/24 (đỏ trước 5/24), integration 2/2, vitest 89/89. Commit `248fe7e7d`. Tệp sinh chưa commit (sinh lại cuối sóng). Còn: số theo lô ở màn tồn. Sheet REVIEW, chờ verifier cổng.
+- 09/12 07:xx · Cổng V2: ĐẠT phần đã làm (đột biến 3/3). Còn luật mục 5: hiện giá vốn ở màn tồn kho → làm trong vòng sửa chung PHIENBAN (WP-QT-SUA-V2).
+- 09/12 08:xx · Màn tồn kho thành phẩm có cột Giá vốn tạm tính chỉ khi giữ COST_FIGURE_VIEW (cùng đường che máy chủ), test R-SALES-MGR. Commit `51d7893f2`.
+- 09/12 08:xx · Seed 02: R-SALES-MGR thêm quyền đọc tồn kho thành phẩm (Toàn giao tự quyết, luật mục 5); sửa liên kết chuông cho việc KCS/lô NL/thu hồi (BS2). Unit 718/718 (lượt này chạy thật các ca vai R-SALES-MGR/quản trị/kho — lượt trước lọc sai tên nên chưa chạy), seed manifest 14/14, vitest 27/27. Commit `b2cd157a4`.
+- 09/12 10:xx · Cổng V4 ĐẠT tại `08b399267` (xem [WP-QT-CONG](WP-QT-CONG.md)). Bản sửa sau cổng chưa lên `.99`.

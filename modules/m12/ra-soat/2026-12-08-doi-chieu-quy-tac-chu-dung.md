@@ -288,28 +288,28 @@ Không code: CD-9, 10, 18, 19, 28, 29. Chờ đợt MISA: CD-21 và ba mục MIS
 
 ## 8. Tình trạng sau sóng QT (09/12/2026)
 
-Toàn "chốt hết" 08/12 (m12.296 A, D-m12-203); rà lại giữa sóng ([ra-soat 09/12](2026-12-09-ra-lai-song-qt.md), V1–V12, D-m12-207). Mọi mục dưới đã có mã trên ops-core `main` (commit trong ngoặc), **chưa vận hành trên `.99`** cho tới khi chú duyệt tệp luật tương ứng (mục 1 tệp gửi chú). Cột "Cổng": gói Nguy hiểm chờ verifier độc lập (WP-QT-CONG).
+Toàn "chốt hết" 08/12 (m12.296 A, D-m12-203); rà lại giữa sóng ([ra-soat 09/12](2026-12-09-ra-lai-song-qt.md), V1–V12, D-m12-207). Mọi mục dưới đã có mã trên ops-core `main` (commit trong ngoặc), **chưa vận hành trên `.99`** cho tới khi chú duyệt tệp luật tương ứng (mục 1 tệp gửi chú). Cột "Cổng": gói Nguy hiểm qua verifier độc lập (WP-QT-CONG): lượt đầu tại `bfe21aeb8` ra 6 lỗi trung bình, đã sửa (`51d7893f2`, `b2cd157a4`, `a763370b6`, `9198595a0`, `0e520c493`), lượt chấm lại tại `08b399267` ĐẠT cả năm gói (integration 426/426, đột biến 10/10). Thêm sau cổng: hoàn tất KCS thành phẩm phải trùng kết quả người gửi; luật chéo số vận hành kiểm ở mọi giờ hiệu lực về sau; bản chờ duyệt vào chuông; giá vốn ở màn tồn thành phẩm; huỷ phiếu combo nháp; túi combo bị chặn theo lô thành phần. `.99` chạy `bfe21aeb8` (D-m12-209); bản sửa sau cổng chưa lên `.99`.
 
 | Mục | Đã làm | Commit | Cổng |
 |---|---|---|---|
-| K1, K2 · KCS hai người (app, web, nguyên liệu, FRM-20) | App chỉ gửi, người khác hoàn tất; chặn người lập/người sửa kết quả ký; người ký NL ký hoặc trả lại | `16969cfd9`, `63a3f5473`, `0d5ac1a7b` | chờ |
-| K3 · hàng thu hồi vào cách ly | Phiếu nhận trả lô đang/đã thu hồi vào giữ/cách ly; lô thu hồi đã đóng tăng tồn cũng vào giữ | `16969cfd9`, `63a3f5473`, `3a789be6e` | chờ |
-| K4 + CD-5 · khoá/gỡ khoá toàn SKU | Quyền riêng `RECALL_SALE_LOCK_SKU_APPLY` (seed R-BOD), bắt buộc lý do + số quyết định, gỡ đối xứng | `16969cfd9`, `0d5ac1a7b` | chờ |
-| K5 · báo người phụ trách | Việc cần làm theo vai khi khoá bán | `16969cfd9`, `e64e4d4e0` | chờ |
-| CD-17 · đóng phiếu nhập kẹt | Quản trị đóng có lý do | `16969cfd9` | chờ |
-| K6 + CD-11 · trả dư theo mẻ | Chọn mẻ → dòng đã cấp; người ký chọn kết luận; ba cờ bắt buộc; chặn đường điều chỉnh chung | `475f9c25d`, `c8de4f916`, `3a789be6e` | chờ |
+| K1, K2 · KCS hai người (app, web, nguyên liệu, FRM-20) | App chỉ gửi, người khác hoàn tất; chặn người lập/người sửa kết quả ký; người ký NL ký hoặc trả lại | `16969cfd9`, `63a3f5473`, `0d5ac1a7b` | ĐẠT |
+| K3 · hàng thu hồi vào cách ly | Phiếu nhận trả lô đang/đã thu hồi vào giữ/cách ly; lô thu hồi đã đóng tăng tồn cũng vào giữ | `16969cfd9`, `63a3f5473`, `3a789be6e` | ĐẠT |
+| K4 + CD-5 · khoá/gỡ khoá toàn SKU | Quyền riêng `RECALL_SALE_LOCK_SKU_APPLY` (seed R-BOD), bắt buộc lý do + số quyết định, gỡ đối xứng | `16969cfd9`, `0d5ac1a7b` | ĐẠT |
+| K5 · báo người phụ trách | Việc cần làm theo vai khi khoá bán | `16969cfd9`, `e64e4d4e0` | ĐẠT |
+| CD-17 · đóng phiếu nhập kẹt | Quản trị đóng có lý do | `16969cfd9` | ĐẠT |
+| K6 + CD-11 · trả dư theo mẻ | Chọn mẻ → dòng đã cấp; người ký chọn kết luận; ba cờ bắt buộc; chặn đường điều chỉnh chung | `475f9c25d`, `c8de4f916`, `3a789be6e` | ĐẠT |
 | K7, K8, K13 · ô thiết bị, gợi ý chữ, chú thích | | `475f9c25d`, `38276facf` | — |
-| K9 + CD-1 · giữ hàng 24/48 giờ trên màn | Cấu hình vận hành; tổng 48 giờ tính từ lần giữ đầu | `475f9c25d`, `3a789be6e` | chờ |
+| K9 + CD-1 · giữ hàng 24/48 giờ trên màn | Cấu hình vận hành; tổng 48 giờ tính từ lần giữ đầu | `475f9c25d`, `3a789be6e` | ĐẠT |
 | CD-12, CD-22 · loại phát sinh + mục đích; NCC không bắt buộc tài khoản cổng | | `475f9c25d`, `e64e4d4e0` | — |
 | K10 + CD-6, CD-13 · Pilot theo máy ±2%, viên/gói | Chuẩn theo máy sấy, máy chưa duyệt bị chặn, viên/gói ở KQCT và mẻ đại trà | `c0551bb40`, `fcb8c8d2a` | — |
 | CD-26 · giới hạn cấp đông | Đề nghị/duyệt trên công thức Pilot, app điền sẵn, sửa phải lý do + cờ lệch | `fcb8c8d2a` | — |
 | K11 · vùng trồng | Tổng hợp tuần/tháng/năm; phiếu bàn giao SSAVIMEFA → iCHM hai người, nối phiếu nhập | `fcb8c8d2a` | — |
-| K12 + CD-20 · giá vốn tạm tính | Đường đọc che theo `COST_FIGURE_VIEW`; thêm vai quản lý kinh doanh | `248fe7e7d`, `63a3f5473` | chờ |
-| CD-3, CD-4, CD-8 · QR ba cấp, combo | QR tự bật (công tắc), QR thùng; phiếu combo 4/6/9 từ mẻ đã phát hành, ký người thứ hai, túi vào tồn, QR túi | `e0814031d`, `708d4954e`, `ffe184a7a` | chờ |
+| K12 + CD-20 · giá vốn tạm tính | Đường đọc che theo `COST_FIGURE_VIEW`; thêm vai quản lý kinh doanh | `248fe7e7d`, `63a3f5473` | ĐẠT |
+| CD-3, CD-4, CD-8 · QR ba cấp, combo | QR tự bật (công tắc), QR thùng; phiếu combo 4/6/9 từ mẻ đã phát hành, ký người thứ hai, túi vào tồn, QR túi | `e0814031d`, `708d4954e`, `ffe184a7a` | ĐẠT |
 | CD-14 · đợt MRP | Đóng đợt, số ngày giữ trên cấu hình, quyền cho Kế hoạch | `2041f2abd`, `e64e4d4e0` | — |
 | CD-16 · dự báo | Đề nghị/duyệt bật dự báo khi đủ 28 ngày bán thật | `2041f2abd`, `38276facf` | — |
 | CD-23, CD-24, CD-27 · thiết bị | Danh mục chung (dây chuyền, trọng yếu), phiếu thiết bị trên app (kể cả ngoại tuyến), kiểm tra/bàn giao tách bước | `bfaade9dd`, `2f76f9dc1`, `38276facf`, `067287b97` | — |
-| CD-25 · số vận hành có phiên bản | Lý do bắt buộc, giờ hiệu lực, người duyệt khác người trình, quyền seed R-BOD | `ff0175ff3`, `5723d9302` | chờ |
+| CD-25 · số vận hành có phiên bản | Lý do bắt buộc, giờ hiệu lực, người duyệt khác người trình, quyền seed R-BOD | `ff0175ff3`, `5723d9302` | ĐẠT |
 | Luật + tài liệu | 18 tệp `docs/quy-tac/` (CHỜ DUYỆT), sổ tay người dùng, SOP | `c4a6cbdb4`, `f81ad70a8`, `0744cadf6` | — |
 
 Không code (giữ như mục 7): CD-9, 10, 18, 19, 28, 29; CD-21 và ba mục MISA chờ đợt MISA; CD-15 chờ R&D.

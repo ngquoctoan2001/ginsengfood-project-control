@@ -42,6 +42,7 @@ Phần mềm đang làm theo các luật này nhưng **chưa dùng trên máy ch
 9. **Tạo nhanh nhà cung cấp trên app** không bắt buộc tài khoản cổng (câu QĐ-1 ngày 17/11, chú chưa trả lời).
 10. **Gỡ khoá toàn sản phẩm:** con đề xuất làm giống lúc khoá, tức chỉ chú và ban giám đốc được gỡ, phải ghi số quyết định và lý do. Quyền này con chỉ để cho vai ban giám đốc, tài khoản của chú con gán riêng. Được không chú?
 11. **Kiểm nhận bao bì khi nhập kho** có cần hai người khác nhau (một người kiểm, một người ký) như phiếu KCS không, hay một người là đủ?
+12. **Giá mua trên phiếu nhập:** quản lý kinh doanh được xem giá vốn tạm tính nên mở phiếu nhập kho cũng thấy luôn giá mua nguyên liệu, bao bì. Con để vậy được hông chú, hay chỉ cho thấy giá vốn, còn giá mua chỉ kế toán, kế hoạch, ban giám đốc?
 
 ## 3. Sổ của chú nhờ máy chú cập nhật
 
