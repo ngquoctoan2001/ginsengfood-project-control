@@ -54,7 +54,7 @@
 |---|---|---|---|
 | CD-1 | Trần tổng giữ hàng một đơn: **48 giờ** (QT-CHUNG-016, 16/11) hay **7 ngày, trần cứng 30 ngày** (`giu-hang-7-ngay.md`, Zalo 03/12)? Mỗi lượt 24 giờ hay 26 giờ? | Code đang 7 ngày/26 giờ; sổ chú vẫn 48 giờ | Giữ 7 ngày/26 giờ, nhờ máy chú ghi dòng mới thay QT-CHUNG-016 |
 | CD-2 | Duyệt 3 luật 08/12: NSX theo mốc hoàn tất đóng gói cấp 1; QR cảnh báo đúng lô thu hồi; phiếu KQCT hai vai ký + ba kết luận | §9: chưa "Chú duyệt" thì không vận hành `.99` | Gửi chú ba tệp luật, xin dòng duyệt |
-| CD-3 | QR khách trên **thùng** và **túi combo**: bỏ D-m12-129 ("tem thùng không in mã")? Có GTIN và mẫu tem thùng mới chưa? | M12-QT-026 đòi QR ba cấp; code chỉ cho QR hộp (`PackagingPrintingQrHandlers.cs:50, 250`) | Làm QR thùng khi có mẫu tem; QR túi combo sau bước ký xuất combo |
+| CD-3 | QR khách trên **thùng** và **túi combo**: bỏ luật "chỉ hộp mang QR công khai" (`docs/software-specs/modules/10_PACKAGING_PRINTING.md:239, 244`; sửa 08/12 tối: D-m12-129 không có câu này)? Có GTIN và mẫu tem thùng mới chưa? | M12-QT-026 đòi QR ba cấp; code chỉ cho QR hộp (`PackagingPrintingQrHandlers.cs:50, 250`) | Làm QR thùng khi có mẫu tem; QR túi combo sau bước ký xuất combo |
 | CD-4 | Combo lấy gói từ đâu (gói lẻ không lập tồn theo M12-QT-015)? Túi combo có thành tồn bán theo túi không? | Công thức cân đối gói của mẻ (`BatchPackBalance.cs:10`) không có số gói đi combo; combo đang dừng ở phiếu nháp | Thêm "gói cấp combo" vào cân đối mẻ; túi combo thành đơn vị bán có tồn |
 | CD-5 | Khoá toàn SKU: ai giữ quyền, căn cứ là số quyết định hay tệp đính kèm? | Để làm K4 | Chú + BGĐ giữ quyền; bắt buộc số quyết định + lý do |
 | CD-6 | Dung sai sản lượng: xác nhận **±2%** (HO-SO M12-QT-017 còn ghi ±5%); dung sai, hao hụt, khoảng kg gạo tính **theo máy** hay theo SKU×phiên bản? | Quyết định cấu trúc K10 | Theo SKU×máy×phiên bản Pilot đã duyệt |
@@ -86,6 +86,56 @@
 | CD-27 | Cần phiếu kiểm tra/vệ sinh/bảo dưỡng thiết bị trên app xưởng không (M12-QT-012 chỉ nói web)? | D |
 | CD-28 | Tần suất ảnh/video bằng chứng cấu hình theo công đoạn hay giữ "≥ 1 ảnh + ≥ 1 video" cố định? | D |
 | CD-29 | Xưởng xác nhận tem gói in **sau** mốc hoàn tất đóng gói cấp 1 (phần NSX đang làm chặn in NSX khi chưa có mốc) | C |
+
+### 3b. Toàn trả lời 08/12 21:3x và đề xuất sau khi tra lại hồ sơ chú
+
+Nguồn tra thêm: các bản Word chú sửa có dấu sửa (tác giả "Phu Tuong Nguyen Dung") trên ổ chung `Y:\NGHIÊN CỨU SẢN PHẨM MỚI\9. DEV COST\MÔ TẢ KỸ THUẬT VÂN HÀNH VÀ TÀI LIỆU GINSENGFOOD\`:
+- W03: `1. MODULE 1\BÁO CÁO\Mo-ta-M1-M2-doi-chieu-quy-tac-Toan-sua.docx`, chú sửa 03/12.
+- W04s: `…\Rà soát M1–M2 và các điểm cần làm rõ.docx`, sáng 04/12.
+- W04c: `KẾT QUẢ KIỂM TRA HỆ THỐNG\M1–M2 sau bản bổ sung ngày 04-12.docx`, chiều 04/12.
+- W05: `…\Yêu cầu hoàn thiện và chạy thử M1–M2.docx`, 05/12.
+- W08: `…\MÔ TẢ HỆ THỐNG GINSENGFOOD.docx`, 08/12.
+
+Ngoài ra tra `nhat-ky-chung/cau-hoi/2026-11-14…17.md` và `HO-SO-CHUNG.md`. `P###` là số đoạn trong Word. Bên dưới, "Code" nghĩa là việc phát sinh; mọi luật đổi hoặc luật mới viết vào `docs/quy-tac/` trước, và chỉ vận hành `.99` khi có dòng "Chú duyệt".
+
+**Toàn đã chốt, chỉ cần làm:**
+
+| CD | Toàn | Việc phát sinh |
+|---|---|---|
+| 1 | 48 giờ theo ý chú | Khớp sổ chú QT-CHUNG-016 (16/11): mỗi lượt 24 giờ, tổng 48 giờ từ lần giữ đầu, đổi trên giao diện. Chú không nhắc lại mốc 7 ngày (D-m12-168, do Toàn chuyển lời). Sáng 04/12 chú đòi giải thích mốc này (W04s P063). Chiều 04/12 chú viết "trong tất cả tình huống thời gian tạm giữ đơn hàng không quá 24 giờ" (W04c P045). **Code:** K9 đưa hai số lên Cấu hình vận hành, mặc định 24 giờ / 48 giờ, giữ trần cứng 30 ngày. Thay hẳn `giu-hang-7-ngay.md` bằng luật 48 giờ. **Phúc:** mốc "Chờ lâu 48 giờ / đỏ 6 ngày" ở M3 phải đổi theo. Đơn đã xác nhận mà kho chưa soạn trong 48 giờ thì mất giữ, M3 báo "mất giữ hàng" như luật cũ mục 7. |
+| 2 | ok | Gửi chú ba tệp luật 08/12 xin dòng duyệt. |
+| 5 | ok | K4: quyền riêng khoá toàn SKU, chỉ chú và BGĐ; bắt buộc số quyết định và lý do. |
+| 6 | theo đề xuất | ±2%. K10 theo SKU × máy × phiên bản Pilot đã duyệt. |
+| 7 | ok | K1, K2. |
+| 8 | bật/tắt như hiện tại, mặc định bật | Chú 04/12 "Đồng ý, tuy nhiên chỉ cho xem nội dung người dùng được xem" (W04s P139); QĐ-8 "chạy thử trước khi kích hoạt". **Code:** công tắc "Tự bật QR khi lô đủ điều kiện" trên Cấu hình vận hành, mặc định bật. Vẫn bật/tắt tay từng mã ở Sổ QR. Điều kiện: lô đã phát hành (R-QA-REL ký), không bị khoá hay thu hồi, tem đã in; tự tắt khi khoá hoặc thu hồi (đã có); nhật ký ghi "tự bật" và lô nguồn. Sửa `truy-xuat-cong-khai.md` mục 5. |
+| 9 | không in, chỉ màn quản trị | Code đã đúng (QR nội bộ chỉ ở `QrRegistryPage.dialogs.tsx:40-62`). Không làm thêm. |
+| 10 | UI cấu hình cả gói/hộp và hộp/thùng | **Đã có:** màn Thương phẩm đặt gói/hộp (điền sẵn 4, không khoá) và hộp/thùng theo từng SKU, có lý do và nhật ký, khoá khi đã dùng, đổi qua thương phẩm thay thế (`quy-cach-dong-goi.md`, `TradeItemsPage.dialog-components.tsx:390, 531`). Không code; nhập số khi Pilot duyệt (W05 P055, W08 P020). |
+| 13 | linh hoạt | "Viên" là viên cháo sấy thăng hoa. Số viên/gói là ô của phiếu kết quả chạy thử (19 SKU cháo). Chuẩn lấy từ Pilot đã duyệt, đổi bằng phiên bản Pilot mới. Đại trà ghi "viên đạt/không đạt" ở cấp đông–sấy, chưa chặn theo dung sai. Gộp K10. |
+| 17 | ok | Quản trị toàn quyền được đóng phiếu nhập nguyên liệu (có lý do, nhật ký). Sửa luật M12-QT-008. |
+| 19 | không | Giữ nguyên: app hiện trường chỉ lập phiếu nháp, ký kiểm lô vẫn là QC. |
+| 20 | quản lý kinh doanh xem | Khớp lời chú mới nhất 16/11 13:23 ("kế toán trưởng, kế toán kinh doanh, quản lý kinh doanh, kiểm toán, ban giám đốc", `cau-hoi/2026-11-16.md:792`). K12 cấp `COST_FIGURE_VIEW` thêm vai quản lý kinh doanh. Vai kế hoạch giữ theo M12-QT-005. |
+| 23 | ok | Phiếu kiểm tra trước SX dùng danh mục 31 thiết bị/5 khu. |
+| 24 | ok | Tách "kiểm tra" và "bàn giao", có ô người nhận. |
+| 25 | có | Số vận hành M1–M2 (ngưỡng ẩm, dung sai, bằng chứng, giữ hàng…) có phiên bản, người duyệt khác người sửa, giờ hiệu lực. Hôm nay `op_config` chỉ có dòng ACTIVE + lý do + nhật ký (`IOperationalConfigReader.cs`). |
+| 26 | linh động | Có giới hạn đã duyệt theo SKU/phiên bản thì điền sẵn mục tiêu; sửa phải ghi lý do và gắn cờ lệch. Chưa có giới hạn thì công nhân nhập, phiếu gắn cờ "chờ R&D/QC xác nhận", không tự đặt số mặc định (lời chú 30/11, `cau-hoi/2026-11-30.md:409`). Hôm nay ô tự gõ (`ProcessEventCommandSupport.cs:427-439`). |
+| 27 | cần hết | Phiếu kiểm tra, vệ sinh, bảo dưỡng, báo sự cố, bắt đầu/xong xử lý trên app xưởng. |
+| 28 | ≥ 1 | Giữ cố định ≥ 1 ảnh + ≥ 1 video. Không đổi code. |
+| 29 | ok | Đã nằm trong phần NSX (`4a64cfe4b`). |
+
+**Toàn nhờ phân tích, đề xuất (đọc kèm lời chú):**
+
+| CD | Chú đã nói | Đề xuất |
+|---|---|---|
+| 3 QR thùng, túi combo | 05/12 M12-QT-026: "QR in trên bao bì hộp, thùng, túi combo để khách truy xuất tạo niềm tin" (W05 P031). 04/12: "sau khi đóng túi xong hệ thống sinh QR cho túi" (W04c P048). Khách quét QR khách; QR nội bộ cho mình. | Một trang QR khách dùng chung cho cả ba cấp, cùng bộ lọc trường. **Thùng:** mở trang sản phẩm + lô của các hộp trong thùng. **Túi combo:** mở trang liệt kê từng gói (sản phẩm, lô, NSX, HSD) và cảnh báo thu hồi theo lô thành phần (D-m12-200 đã có phần cảnh báo). Sửa spec `10_PACKAGING_PRINTING.md:239, 244`. Code sinh QR ngay; in khi có GTIN và mẫu tem thùng sau Pilot. |
+| 4 nguồn gói combo | "Phiếu xuất 6 loại sản phẩm này phải là phiếu xuất từ lô sản xuất nào" (W04c P048). Tứ Tuyệt 4, Lục Phúc 6, Cửu Trân 9 (W04c P098). "Bán theo SKU/hộp/combo/thùng" (W04s P064). Gói lẻ không lập tồn (M12-QT-015). | Gói cho combo rút ở bước đóng gói cấp II, chỉ từ mẻ đã phát hành, không dùng gói lẻ lưu mẫu. Tổ đóng gói lập phiếu xuất combo ghi lô từng gói. KCS thành phẩm ký, hai người khác nhau. Cân đối gói của mẻ thêm dòng "gói cấp combo" (`BatchPackBalance.cs`). Túi combo là đơn vị bán có tồn riêng. HSD của túi = HSD sớm nhất trong các gói. Combo/thùng chốt sau Pilot. Bỏ combo 12 và 19 gói của bản 30/09. |
+| 11 trả dư cần kiểm | "Kho cân và ký, QC khi cần" (QĐ-7, HO-SO:63). Không có tiêu chí. | Người ký chọn một trong ba kết luận: "nhập đúng lô / chờ QC / cách ly". Hàng "chờ QC" không cấp phát được. Phiếu có ba ô đánh dấu: bao đã mở, hàng lạnh/đông, giờ ra khỏi kho. Đánh một ô thì bắt buộc "chờ QC". Danh sách tiêu chí sửa trên Cấu hình vận hành. Gộp vào phiếu K6. |
+| 12 đơn ngoài kế hoạch | 04/12: "đơn phân phối, xuất khẩu hay phát sinh đã xác nhận; người lập ghi số lượng, ngày cần, **mục đích**, tồn, vật tư thiếu và trình duyệt" (`van-hanh-04-12-phien-chieu.md:7`, M12-QT-021). | Thêm loại thứ ba "Phát sinh đã xác nhận" và ô **Mục đích** bắt buộc. Danh mục mục đích sửa trên giao diện, mặc định: giao NPP, xuất khẩu, hàng mẫu, hội chợ/sự kiện, khuyến mại, khác + ghi chú. Đơn phát sinh không có mã đơn M3 thì nhập số chứng từ tham chiếu. Giữ lịch sử duyệt. Hôm nay hộp thoại chưa có ô này (`dialogs.tsx:203-243`). |
+| 14 đợt MRP bỏ dở | Chỉ chốt "giữ kho thật ở bước xác nhận cấp phát" (W04s P141, M12-QT-020). | Phần đợt MRP chiếm chỉ là số tính, không khoá kho. Giữ mốc tự hết 30 ngày (`OpenMrpRunStockClaims.cs:18-19`). Đưa số 30 lên Cấu hình vận hành. Thêm nút "Đóng đợt" kèm lý do cho người lập kế hoạch. Màn MRP báo trước 3 ngày khi đợt sắp tự hết. |
+| 15 cao chiết xuất | 14/11: "chỉ sản xuất thực phẩm, cao chiết xuất"; "cao chiết xuất sẽ có nhiều loại"; hạch toán 1555F "Thành phẩm cao chiết xuất" (`cau-hoi/2026-11-14.md:35, 399, 497`). Chưa trả lời P2. Công thức 19 SKU cháo không có cao. | **Bán trước** (thành phẩm 1555F): thêm loại sản phẩm "cao chiết xuất". Bước sản xuất cấu hình được, không dùng bước cố định của cháo. Có kho thành phẩm, truy vết và thu hồi. "Làm nguyên liệu" để khi có công thức dùng cao (lúc đó thêm bán thành phẩm và phả hệ lô cao → cháo). Chặn ở dữ liệu: R&D đưa quy trình chiết, quy cách, giới hạn. Xin chú một dòng xác nhận P2 = "bán trước". |
+| 16 bật dự báo | "Thời gian đầu cho nhập tự nhiên do kế hoạch trình người có thẩm quyền ký … khi đã có tín hiệu thị trường theo tuần, tháng, quý…" (W04s P079). "Ngay khi bắt đầu mở bán phải lưu lịch sử bán hàng" (W04c P049). | Ghi số bán từ ngày bán thật đầu tiên của từng SKU trên M3. "Đủ dữ liệu" là ô "số ngày lịch sử tối thiểu" theo SKU × kho, đã có trong `OpStockAlertPolicy.cs:22-25`, mặc định 28 ngày (4 tuần). Kế hoạch đề nghị bật dự báo cho SKU, chú hoặc BGĐ duyệt trên màn cấu hình. Dự báo chỉ để tham khảo, kế hoạch vẫn trình ký. Chưa chạy được tới khi M3 có bán thật (TO-09). |
+| 18 điện | 14/11 U3: "Kế toán nhập tay trên MISA: điện, nước, lương, khấu hao máy…" (`cau-hoi/2026-11-14.md:509`). Điện vào 1542 (`:500`). M1 chỉ gửi tự động nhập/xuất NL, bao bì, nhập thành phẩm, huỷ (`:508`). | Câu chỉ để xác nhận lại: **M1 không gửi gì về tiền điện; kế toán nhập hoá đơn điện tay trên MISA vào 1542.** Không code. |
+| 21 MISA bao bì | "Nhập nguyên liệu, nhập bao bì khi chốt nhập (chỉ số đã nhận, lô kiểm đạt, kèm giá và số hoá đơn)" (`cau-hoi/2026-11-14.md:508`). Kế toán đóng phiếu nhập NL (M12-QT-008). Kho không thấy giá bao bì (M12-QT-009). | Bao bì đi giống nguyên liệu: kế toán chốt phiếu nhập bao bì khi đủ giá; chứng từ MISA ghi lúc chốt. Hôm nay ghi lúc xác nhận FRM-10 (`OperationalFormConfirmedSideEffectOrchestrator.cs:63-68`). Sửa trong đợt MISA (adapter đang chặn, D-m12-002); ghi luật ngay. |
+| 22 NCC trên app | "Giảm thời gian và chính xác hơn" (`cau-hoi/2026-11-16.md:806`). Câu QĐ-1 ngày 17/11 chưa có trả lời. | **Không bắt buộc** tài khoản cổng khi tạo nhanh trên app. NCC hiện nhãn "chưa có tài khoản cổng", quản trị tạo sau. Hôm nay bắt buộc (`CreateSupplierHandler.cs:31-33`). |
 
 ## 4. Sổ của chú cần sửa (máy chú ghi, phiên này chỉ đọc)
 
@@ -219,13 +269,47 @@ Viết tắt: `S` = `services/operational-api/src/Ginsengfood.Operational.`; `Ap
 | E01 | Nhật ký vùng trồng, tổng hợp, bàn giao | MỘT PHẦN | `OpSourceCultivationJournal.cs:7-8`; `SourceEndpoints.cs:140-143` | K11 |
 | E07, E08, E10, E11 | Đo sơ chế, chế biến, vệ sinh từng mục, đóng gói (túi, hàn, nhiệt/ẩm), hoàn bao bì dư | CHƯA | `PreprocessingLogFormPreprocessGuards.cs:42-80`; phiếu VS chỉ Đạt/Chưa đạt | Giới hạn R&D; danh mục kiểm VS |
 
-## 7. Đề xuất gói triển khai
+## 7. Đề xuất gói triển khai (cập nhật 08/12 21:4x theo trả lời của Toàn)
 
-| WP | Gồm | Mức | Tệp nóng / phụ thuộc |
+Ba gói WP-KQCT-PILOT, NSX và cảnh báo thu hồi của phiên kia đã commit (`4a64cfe4b`…`3c543edeb`), nên K4, K5 và K10 không còn chờ.
+
+| Sóng | WP | Gồm | Mức | Tệp nóng / phụ thuộc |
+|---|---|---|---|---|
+| 1 | **WP-QT-RAO** · rào QC, thu hồi, quyền | K1, K2, K3, K4 (CD-5), K5, CD-17 | Nguy hiểm: verifier độc lập một lần trước `.99` | `OperationalPermissionCatalog.cs`, seed 02 |
+| 1 | **WP-QT-NHAP** · xưởng nhập đúng | K6 + CD-11 (kết luận trả dư), K7, K8, K13, K9 + CD-1 (24 giờ/48 giờ lên màn), CD-12 (loại phát sinh + mục đích), CD-22 (NCC không bắt buộc tài khoản cổng), CD-26 (nhiệt độ cấp đông) | Thường | admin-web, PWA, OperationalConfig keys; có migration nhỏ (mục đích) |
+| 1 | **WP-QT-HOI** · luật | Viết `docs/quy-tac/` cho CD-1, 3, 4, 8, 11, 12, 14, 15, 16, 17, 21, 22, 25, 26; tệp gửi chú + tin Zalo; nhờ máy chú sửa sổ mục 4 | Tài liệu | ops-core `docs/quy-tac/`, chưa vận hành `.99` khi chưa có dòng "Chú duyệt" |
+| 2 | **WP-QT-QR** · QR ba cấp + combo | CD-3, CD-4, CD-8 | Nguy hiểm (tồn combo, cân đối mẻ) | `PackagingPrinting*`, `OpPackagingComboSlip.cs`, `BatchPackBalance.cs`, trang truy xuất |
+| 2 | **WP-QT-THIETBI** · thiết bị trên app xưởng | CD-23, 24, 27 | Thường | PWA, `Equipment*` |
+| 3 | **WP-QT-CAUHINH** · số vận hành có phiên bản | CD-25, CD-14, CD-16 | Nguy hiểm (người duyệt khác người sửa) | `OperationalConfig*`, `OpenMrpRunStockClaims.cs`, `OpStockAlertPolicy.cs`; migration |
+| 3 | **WP-QT-NGUON** · Pilot theo máy + vùng trồng | K10 (CD-6, CD-13), K11 | Thường; migration (một WP chạm migration mỗi sóng) | `Domain/Recipe/*Pilot*`, `Source*` |
+| 3 | **WP-QT-GIAVON** | K12 + CD-20 | Nguy hiểm (số tiền, phân quyền) | Inventory query, admin-web |
+
+Không code: CD-9, 10, 18, 19, 28, 29. Chờ đợt MISA: CD-21 và ba mục MISA ở mục 2. Chờ dữ liệu: CD-15 (R&D đưa quy trình chiết; chú xác nhận "bán trước"), CD-16 chạy thật khi M3 có số bán.
+
+## 8. Tình trạng sau sóng QT (09/12/2026)
+
+Toàn "chốt hết" 08/12 (m12.296 A, D-m12-203); rà lại giữa sóng ([ra-soat 09/12](2026-12-09-ra-lai-song-qt.md), V1–V12, D-m12-207). Mọi mục dưới đã có mã trên ops-core `main` (commit trong ngoặc), **chưa vận hành trên `.99`** cho tới khi chú duyệt tệp luật tương ứng (mục 1 tệp gửi chú). Cột "Cổng": gói Nguy hiểm chờ verifier độc lập (WP-QT-CONG).
+
+| Mục | Đã làm | Commit | Cổng |
 |---|---|---|---|
-| **WP-QT-RAO** · rào QC và thu hồi | K1, K2, K3, K4, K5 | Nguy hiểm (phân quyền, tồn): verifier độc lập một lần trước khi lên `.99` | `OperationalPermissionCatalog.cs`, seed 02 (tệp nóng, một WP/sóng). Né tệp `Recall*` đang khoá của WP-CANH-BAO-THU-HOI; K4/K5 làm sau khi gói đó commit nếu chạm chung tệp |
-| **WP-QT-NHAP** · xưởng nhập đúng | K6, K7, K8, K9, K13 | Thường | admin-web, PWA, OperationalConfig keys; K9 có seed cấu hình |
-| **WP-QT-NGUON** · Pilot theo máy + vùng trồng | K10, K11 | Thường; có migration (một WP chạm migration/sóng) | K10 sau WP-KQCT-PILOT commit |
-| **WP-QT-HOI** · tài liệu | Gói CD-1…29 thành tệp gửi chú (CD-1…7 trước), soạn `docs/quy-tac/` đề xuất cho CD-3/4/5/6, nhờ máy chú sửa sổ mục 4 | Tài liệu | — |
+| K1, K2 · KCS hai người (app, web, nguyên liệu, FRM-20) | App chỉ gửi, người khác hoàn tất; chặn người lập/người sửa kết quả ký; người ký NL ký hoặc trả lại | `16969cfd9`, `63a3f5473`, `0d5ac1a7b` | chờ |
+| K3 · hàng thu hồi vào cách ly | Phiếu nhận trả lô đang/đã thu hồi vào giữ/cách ly; lô thu hồi đã đóng tăng tồn cũng vào giữ | `16969cfd9`, `63a3f5473`, `3a789be6e` | chờ |
+| K4 + CD-5 · khoá/gỡ khoá toàn SKU | Quyền riêng `RECALL_SALE_LOCK_SKU_APPLY` (seed R-BOD), bắt buộc lý do + số quyết định, gỡ đối xứng | `16969cfd9`, `0d5ac1a7b` | chờ |
+| K5 · báo người phụ trách | Việc cần làm theo vai khi khoá bán | `16969cfd9`, `e64e4d4e0` | chờ |
+| CD-17 · đóng phiếu nhập kẹt | Quản trị đóng có lý do | `16969cfd9` | chờ |
+| K6 + CD-11 · trả dư theo mẻ | Chọn mẻ → dòng đã cấp; người ký chọn kết luận; ba cờ bắt buộc; chặn đường điều chỉnh chung | `475f9c25d`, `c8de4f916`, `3a789be6e` | chờ |
+| K7, K8, K13 · ô thiết bị, gợi ý chữ, chú thích | | `475f9c25d`, `38276facf` | — |
+| K9 + CD-1 · giữ hàng 24/48 giờ trên màn | Cấu hình vận hành; tổng 48 giờ tính từ lần giữ đầu | `475f9c25d`, `3a789be6e` | chờ |
+| CD-12, CD-22 · loại phát sinh + mục đích; NCC không bắt buộc tài khoản cổng | | `475f9c25d`, `e64e4d4e0` | — |
+| K10 + CD-6, CD-13 · Pilot theo máy ±2%, viên/gói | Chuẩn theo máy sấy, máy chưa duyệt bị chặn, viên/gói ở KQCT và mẻ đại trà | `c0551bb40`, `fcb8c8d2a` | — |
+| CD-26 · giới hạn cấp đông | Đề nghị/duyệt trên công thức Pilot, app điền sẵn, sửa phải lý do + cờ lệch | `fcb8c8d2a` | — |
+| K11 · vùng trồng | Tổng hợp tuần/tháng/năm; phiếu bàn giao SSAVIMEFA → iCHM hai người, nối phiếu nhập | `fcb8c8d2a` | — |
+| K12 + CD-20 · giá vốn tạm tính | Đường đọc che theo `COST_FIGURE_VIEW`; thêm vai quản lý kinh doanh | `248fe7e7d`, `63a3f5473` | chờ |
+| CD-3, CD-4, CD-8 · QR ba cấp, combo | QR tự bật (công tắc), QR thùng; phiếu combo 4/6/9 từ mẻ đã phát hành, ký người thứ hai, túi vào tồn, QR túi | `e0814031d`, `708d4954e`, `ffe184a7a` | chờ |
+| CD-14 · đợt MRP | Đóng đợt, số ngày giữ trên cấu hình, quyền cho Kế hoạch | `2041f2abd`, `e64e4d4e0` | — |
+| CD-16 · dự báo | Đề nghị/duyệt bật dự báo khi đủ 28 ngày bán thật | `2041f2abd`, `38276facf` | — |
+| CD-23, CD-24, CD-27 · thiết bị | Danh mục chung (dây chuyền, trọng yếu), phiếu thiết bị trên app (kể cả ngoại tuyến), kiểm tra/bàn giao tách bước | `bfaade9dd`, `2f76f9dc1`, `38276facf`, `067287b97` | — |
+| CD-25 · số vận hành có phiên bản | Lý do bắt buộc, giờ hiệu lực, người duyệt khác người trình, quyền seed R-BOD | `ff0175ff3`, `5723d9302` | chờ |
+| Luật + tài liệu | 18 tệp `docs/quy-tac/` (CHỜ DUYỆT), sổ tay người dùng, SOP | `c4a6cbdb4`, `f81ad70a8`, `0744cadf6` | — |
 
-K12 (giá vốn đọc) và các mục MISA làm cùng đợt mở MISA hoặc khi chú cần xem giá vốn tạm tính.
+Không code (giữ như mục 7): CD-9, 10, 18, 19, 28, 29; CD-21 và ba mục MISA chờ đợt MISA; CD-15 chờ R&D.
