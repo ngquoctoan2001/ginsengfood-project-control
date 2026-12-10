@@ -27,7 +27,7 @@ Sẵn sàng: chưa chấm (`SAN_SANG.md` vẫn bản nháp 17/11, lỗi thời).
 
 ## Việc chặn
 
-1. MISA chưa có ClientID (Tài nộp, đưa Phúc) → MISA-08 và thử trên bộ AMIS "testing" đứng. Open API AMIS: D-m9-009 cho Tài đổi bộ nhận từ SSAVIGROUP sang testing (ứng dụng lạ "SSAVIGROUP" sẽ đứt), mã mới đưa Phúc.
+1. MISA chưa có ClientID (Tài nộp, đưa Phúc) → MISA-08 và thử trên bộ AMIS "testing" đứng. Open API AMIS: D-m9-011 gác tới khi chị Giang xong báo cáo công ty (vài bữa), chưa đổi bộ; lúc nhường thì làm luân phiên D-m9-010 (sao lưu SSAVIGROUP trước, mỗi lần đổi ra mã mới đưa Phúc).
 2. M9 chưa kéo chi phí quảng cáo từ M6 (.98): compose thiếu token (G-055, Phúc).
 3. Nhánh chú 08/12 chờ Phúc review, giữ V472. MISA-02 cần migration mới: V392 trong kế hoạch cũ đã lỗi thời, dùng số sau V476 và báo Phúc.
 4. Hợp đồng callback M9 → M12 (`hop-thu/lead-2026-11-17-m9-misa-cham-m12.md`) phiên lead chưa xử lý; chỉ cần khi MISA-03 bắt đầu.
@@ -41,7 +41,7 @@ Sẵn sàng: chưa chấm (`SAN_SANG.md` vẫn bản nháp 17/11, lỗi thời).
 ## Kế tiếp
 
 - `/ra-soat chudung` (m9.14 A) rồi tin Phúc: review/gộp nhánh chú + G-055.
-- Toàn gửi Tài tin hướng 1 (D-m9-009); Tài đổi xong báo nhóm MISA.
+- Toàn gửi nhóm chung tin gác nối MISA (D-m9-011); Tài làm ClientID, PR MISA-01, MISA-02…07 bằng giả lập. Chị Giang nhường thì gửi tin luân phiên D-m9-010.
 - Tin nhắc Tài theo m9.12 (G-019 lý do + ngày mới, PR MISA-01).
 - Khi có PR MISA-01: `/ra-soat tai-misa`.
 - `/ke-hoach m9`: dựng lại `SAN_SANG.md` theo mã `dev` + danh sách C01–C11 của chú.

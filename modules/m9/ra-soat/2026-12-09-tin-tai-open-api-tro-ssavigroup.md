@@ -47,3 +47,31 @@ Hướng 3 nhiều khả năng MISA trả lời giống (một mã cho công ty,
 **Tin Toàn gửi Tài (nếu chọn A):**
 
 Ứng dụng đó bên anh hông có nối, M1–M2 với M9 chưa nối thật lần nào, sổ bên anh cũng hông ghi ai nối hết. Chị Giang ok rồi thì em đi hướng 1 nha: đổi qua testing, thử xong để nguyên. Mã mới em nhờ chị Giang đưa thẳng Phúc cất. Đổi xong em nhắn một câu trong nhóm MISA là Open API đã chuyển qua bộ testing, ai có phần mềm nào bị rớt kết nối thì báo em. Sinh mã mới thì vẫn đừng bấm nghen.
+
+## Lượt 3 (09/12 14:55): MISA dặn làm luân phiên (D-m9-010)
+
+Toàn hỏi kỹ thuật MISA: trên AMIS có 3 bộ DONGNAM_AUTO, SSAVIGROUP, testing (Toàn tạo). Open API chỉ trỏ một trong hai bộ SSAVIGROUP / testing. Muốn nối bộ testing thì sao lưu SSAVIGROUP trước, kế toán tạm không dùng SSAVIGROUP trong lúc nối; nối xong hoặc kế toán cần thì mở lại. Tin "thử xong để nguyên" ở lượt 2 bỏ, thay bằng tin dưới.
+
+Hệ quả cho MISA-08: chỉ thử trên testing trong khung kế toán đã nhường; mỗi vòng đổi bộ là mã mới, Phúc phải thay mã trong kho bí mật mỗi lần.
+
+**Tin Toàn gửi Tài:**
+
+Tài ơi, anh mới hỏi bên kỹ thuật MISA rồi nè. Trên MISA mình đang có 3 bộ dữ liệu: DONGNAM_AUTO, SSAVIGROUP với bộ test anh tạo. Open API chỉ trỏ được 1 trong 2 bộ SSAVIGROUP hoặc test, nên mình làm luân phiên nha:
+1. Trước khi chuyển qua test, em sao lưu SSAVIGROUP trước đã, sao lưu xong mới đổi. Cái này quan trọng nghen, để lỡ có sự cố còn lấy lại được.
+2. Em báo vô nhóm chung cho chị Giang với chị Lan là tụi mình tạm tắt SSAVIGROUP, trong lúc đó hai chị đừng xài, khi nào cần thì nhắn em bật lại.
+3. Nối xong, hoặc kế toán alo cần làm, thì em chuyển Open API về lại SSAVIGROUP rồi báo nhóm là hai chị xài lại được.
+Mỗi lần đổi là ra mã mới, em nhờ chị Giang đưa thẳng Phúc cất như cũ. DONGNAM_AUTO thì hông đụng, nút Sinh mã mới vẫn đừng bấm nha.
+
+**Tin gợi ý Tài báo nhóm chung (Tài điền giờ):**
+
+Dạ em chào chị Giang, chị Lan. Em cần chuyển Open API của MISA qua bộ dữ liệu test để nối phần mềm công ty. Bên kỹ thuật MISA dặn trong lúc đó mình tạm hông xài SSAVIGROUP, nên em đã sao lưu SSAVIGROUP rồi mới chuyển. Từ <giờ> tới khi em báo lại, hai chị tạm đừng nhập trên SSAVIGROUP nha. Khi nào cần làm sổ thì chị nhắn em, em mở lại liền.
+
+## Lượt 4 (09/12 15:40): gác nối MISA (D-m9-011)
+
+Toàn hỏi chị Giang tắt SSAVIGROUP được không: chưa được, chị đang làm báo cáo cho công ty, đợi vài bữa. Tin luân phiên ở lượt 3 để dành, gửi khi chị Giang báo nhường. Trong lúc chờ Tài làm phần không cần nối thật: nộp ClientID, PR MISA-01 vào `dev`, MISA-02…07 thử bằng WireMock/giả lập.
+
+**Tin Toàn gửi nhóm Zalo chung:**
+
+Dạ em báo cả nhóm: chị Giang đang làm báo cáo cho công ty nên mấy bữa nay chưa tắt SSAVIGROUP được, mình gác lại vụ nối MISA nha, hiện giờ chưa nối được, chưa đổi gì hết.
+Tài cứ làm trước mấy phần hông cần nối thật: nộp ClientID, đưa phần cổng MISA em làm rồi lên cho anh rà, mấy phần chứng từ thì chạy thử bằng giả lập trước. Khi nào nối được thì mình làm tiếp, hông ngồi chờ.
+Chị Giang làm báo cáo xong thì nhắn tụi em một tiếng nha chị.

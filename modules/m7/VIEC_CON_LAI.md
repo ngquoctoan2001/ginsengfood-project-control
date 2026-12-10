@@ -1,95 +1,82 @@
 # M7 — Theo dõi việc còn lại
 
-Cập nhật: **03/12/2026 09:3x** (đồng hồ máy) · phiên m7 (máy Lead [649e6e]) · sau sóng 1 (01/12). M7 sẵn sàng 54% (`SAN_SANG.md`, chấm 30/11, trước sóng 1).
-Luật tệp: việc **mở ở trên**, chia nhóm A (m7 làm được ngay) → B (chờ Toàn) → C (chờ người khác, việc ngoài) → D (chặn bởi việc khác), trong nhóm xếp theo ưu tiên;
-việc **xong xuống cuối**, mỗi việc một dòng. Mỗi lượt phiên m7 trả lời đều nhắc tệp này và đề xuất việc kế tiếp. Mã mới lấy số kế tiếp (từ C40). Câu hỏi mới cho Toàn từ m7.319 (m7.316–318 đã trả lời).
-Repo công khai: không ghi số điện thoại, email, mật khẩu vào tệp này.
+Cập nhật: **09/12/2026 14:3x** · phiên m7 máy Lead · sau `/ke-hoach` 09/12 ([SAN_SANG.md](SAN_SANG.md), 55,3%).
+Luật tệp: việc **mở ở trên**, chia nhóm A (m7 làm được ngay) → B (chờ Toàn) → C (chờ người khác, việc ngoài) → D (bị chặn bởi việc khác), trong nhóm xếp theo ưu tiên; việc **xong xuống cuối**, mỗi việc một dòng. Mã mới từ C64. Câu mới cho Toàn từ m7.340 (m7.327–m7.329 và m7.330–m7.339 đã nêu). Mỗi lượt phiên m7 trả lời đều nhắc tệp này và đề xuất việc kế tiếp. Không ghi ước lượng ngày.
+Repo công khai: không ghi số điện thoại, email, mật khẩu vào tệp này. Ranh giới còn hiệu lực: không chạy gì trên .63 khi Toàn chưa cho; không thử Muse (bị khoá, chỉ Google Flow); dữ liệu MẪU.
 
 ## Bước kế tiếp đề xuất
 
-1. **XONG video Flow đầu tiên (C37, 14:01 03/12):** SV-20261203-002 (lượt `01a23aa9`) chạy trọn 10 cảnh Flow → ghép → ASR → AUTO_CHECK, **IN_QA chờ Toàn duyệt**: 122,5 giây 1080x1920, ASR 0,91. Clip 154 tín dụng (26/22/16/0/21/18/16/7/10/18); **cả ngày 194** (40 thử + 154). Đã tắt `studio.review_pause_after_keyframes` (v5). Còn của C37: menu tải 720p hết giờ (đang lấy bản 360p gốc), so kiểu Thành phần, một lượt 720p.
-2. Kế: Toàn xem video; rồi một lượt kiểu Thành phần để so và một lượt 720p (C37); sửa tải 720p (C40).
-3. Sửa nhỏ sau đó (C40): compose dev chưa truyền `M7_VIDEO__ENABLEDADAPTERS` vào container nên chọn Muse trên giao diện chưa có tác dụng; hạn mức tuần .63 ~80% → làm gọn.
+1. **WP53 (m7.327 đã trả lời: có):** mã biên nhận m7.325 đã commit trên Windows `32a47260`, CHƯA đẩy. Còn: đẩy origin (lần push cuối ngày hay khi Toàn bảo), CI xanh, rồi đồng bộ .63 (dọn 10 tệp dở đã sao lưu; lần chạm thứ hai, hỏi Toàn).
+2. **Toàn xem sáu video IN_QA hoặc chọn ca mới (m7.326):** cả sáu có trước D-m7-217, chưa cái nào qua luật mới.
+3. **WP54 thư viện nhóm, địa điểm (C64):** Toàn đã chốt m7.330–m7.339; sóng 1 đang làm (web T248–T250, backend T251, T252, T256), kế hoạch ở `wp/M7-THU-VIEN-NHOM-DIA-DIEM-phan-tich-ke-hoach.md`.
+4. **Phiên m7 làm phần không cần .63:** dòng cổng cho gói 01–05/12, dọn Sheet và sổ cũ, migration quyền đọc sequence cho sao lưu (kèm verifier), bọc `timeout` cho fixture T179.
 
-## A. m7 làm được ngay (không chờ ai)
+## A. m7 làm được ngay (không cần .63)
 
-| # | Mã | Việc | Hạn | Ghi chú |
-|---|---|---|---|---|
-| 0a | C42 | Flow: mỗi lần tạo đoạn đầu mở dự án Flow mới, chọn đúng ảnh vừa tải, không dùng video lỗi làm đầu vào → hết hình mờ chồng đôi (D-m7-208) | 04/12 | **XONG mã, đã cài** `35c94a1` (DL-429): dự án mới mọi lần chạy cảnh, ảnh tên `m7-<khoá8>-c<cảnh>-l<lần>`, chọn đúng tên, đếm ô Bắt đầu = 1 trước bấm; gói worker cài 17:10. chạy thật 17:4x: dự án mới + chọn đúng tên CHẠY, nhưng clip vẫn **2 hình mờ** (nghi do tải bằng luồng xem trước, menu tải trượt → `flow.ui_map` v21); **Flow báo "hoạt động bất thường" ở cảnh 2, hàng dừng tới 04/12 17:47** |
-| 0b | C41 | Bật/tắt phụ đề và chữ trên hình khi tạo video, mặc định TẮT, cả Muse + Flow (D-m7-207) | 04/12 | **XONG mã** `2f6d012` (DL-430): 2 ô trên màn tạo + chi tiết video, khoá `render.show_subtitles`/`render.show_on_screen_text` = false, migration `_L11_ShortVideoTextDisplay`; dựng stack .63 17:09 (sao lưu dev-db-20261203-1709). CHƯA chạy video thật |
-| 0c | C43 | Cỡ tô cháo thật + shot chỉ có sản phẩm thành ảnh Codex dàn cảnh 9:16 (D-m7-209), cả Muse + Flow | 05/12 | **XONG mã, đã lên .63 18:1x** `0151088` (DL-431): khoá `product.serving_vessel` (câu cỡ chén mặc định), vào 8 mẫu prompt + KEYFRAME_CHECK (khoá vessel); cảnh chỉ sản phẩm: Codex vẽ dàn cảnh không hộp, máy chủ ghép ảnh bao bì thật; gói worker `0151088` cài 18:0x; migration `_L11_ServingVessel`. Luật `docs/quy-tac/hinh-san-pham.md` CHỜ chú Dũng duyệt. CHƯA chạy Codex thật |
-| 0d | C45 | Tạo hàng loạt nhân vật bằng Claude (6–12 đặc tả, không trùng) rồi Codex; thư viện bối cảnh tạo một + hàng loạt (D-m7-211) | 05/12 | **XONG mã, đã lên .63 18:1x** `96ae36d` `994aa7f` + sửa lược đồ `2ac8f72` (DL-432): bỏ mảng cứng, Claude soạn 6–12 đặc tả (EP-310/311), máy chủ lọc trùng với thư viện, Codex 12 ảnh/nhân vật như cũ; màn mới Tạo bối cảnh một/hàng loạt (EP-312, bộ 4 ảnh 9:16); migration `_L10_LibrarySpecSuggest`. CHƯA chạy Claude/Codex thật |
-| 0e | C44 | Kịch bản ghi bối cảnh từng cảnh; Codex tạo ảnh bối cảnh mỗi video làm tham chiếu khung hình + clip (D-m7-210), cả Muse + Flow | 06/12 | **XONG mã, đang lên .63** `ce4874b` (DL-433): 6 mẫu kịch bản trả `settings` + `setting_code` mỗi cảnh; IDENTITY_KIT tạo bộ 4 ảnh bối cảnh Codex 9:16 cho video (dùng lại khi đặc tả không đổi), vào KEYFRAME/Muse/Flow Thành phần, KEYFRAME_CHECK khoá setting; không còn lấy bộ bếp/căn tin; migration `_L11_SceneSetting`. Toàn chọn m7.320 A (D-m7-213): ảnh bối cảnh của video dùng thẳng → việc 0g. Còn: mẫu GOLDEN_HOUR_INTRO một người kể (chỉ ở DB) chưa có bối cảnh. Luật `docs/quy-tac/boi-canh-video.md` CHỜ chú Dũng |
-| 0f | C46 | Gộp Bảng luồng vào tab Lượt: một màn danh sách + sơ đồ Mạch theo cảnh dùng chung, sửa tràn/chồng thẻ, đẹp lại (D-m7-212) | 04/12 | **XONG mã, đang lên .63** `bab731e` (DL-434): `/studio` một màn: trái danh sách lượt cuộn riêng (chip lọc, tìm, phím), phải đầu lượt + đúng sơ đồ Mạch theo cảnh + khung chi tiết bước nổi; xoá Bảng luồng/sơ đồ thứ hai/Lưới (−2.939/+1.115 dòng); `/studio/bang-luong?luot=` chuyển `/studio?luot=`; tạm dừng màu tím riêng. Đợt soát `GOP-LUOT2` `3f89544`: sơ đồ tự vừa bề ngang, thanh tiến độ theo màu trạng thái, một dòng tình hình, bỏ nút Hàng việc trùng; ĐÃ LÊN .63 20:4x, chụp màn đạt (sơ đồ vừa khung, chip một hàng, tiến độ theo màu) |
-| 0g | C44b + C43b | Ảnh bối cảnh của video dùng thẳng không chờ duyệt (D-m7-213, ngoại lệ hẹp, không giả người duyệt); đoạn chỉ bao bì trong cảnh có người: Codex vẽ ảnh dàn cảnh 9:16 riêng rồi ghép bao bì thật (D-m7-209) | 04/12 | **XONG mã, ĐÃ LÊN .63 20:4x** `e6f82d6` (DL-435, DL-436): ảnh DRAFT của bộ bối cảnh đúng video gửi thẳng Codex/Claude/Muse/Flow (video khác, thư viện thường, RETIRED vẫn chặn); mỗi đoạn chỉ bao bì có ảnh Codex dàn cảnh riêng ghép bao bì thật, kiểm như khung hình; gói worker `e6f82d6` cài 20:34. CHƯA chạy thật |
-| 0h | C47 | Bộ bối cảnh/nhà máy: 7 góc mặc định (A toàn cảnh, B phải, C trái, D ngược vuông góc nhau + cận chi tiết + trên xuống + trên xuống phía đối diện), ảnh 16:9, thẻ 16:9 (D-m7-214) | 04/12 | **XONG mã, ĐÃ LÊN .63 20:4x** `9bfec23` `93291a5` (DL-437): 7 góc mặc định (A/B/C/D vuông góc + cận + trên xuống + trên xuống đối diện `OVERHEAD_REVERSE`), lời góc tả hình học phòng 4 cạnh, ảnh 16:9, thẻ bối cảnh/nhà máy 16:9; migration `_L11_LocationViews`. Bộ cũ giữ nguyên. CHƯA tạo bộ thật |
-| 0i | C48 | Tạo bối cảnh/nhân vật bấm một lần: khoá nút, popup đã gửi, chống gửi trùng theo nội dung (D-m7-215); 18:39 đã có 6 bộ bị tạo trùng | 04/12 | **XONG, ĐÃ LÊN .63 21:2x** `38591f4` (DL-438): máy chủ vốn tôn trọng Idempotency-Key, lỗi ở web (xong là xoá khoá + mở nút) → nút khoá khi gửi, hộp 'Đã gửi tạo N bối cảnh/nhân vật' có tên + liên kết, biểu mẫu 'đã gửi' tới khi 'Tạo thêm', toast lỗi; áp màn bối cảnh + nhân vật (một, hàng loạt, Claude soạn). Chỉ dựng web |
-| 1 | C06 | Bộ đủ ở một SHA cố định + sửa 2 test web đỏ sẵn + 14 ca Architecture đỏ sẵn (đầu WP47) | 03/12 | Mở sau khi xong chuỗi Flow C33–C35 (bộ đủ chỉ có giá trị khi không ai sửa mã); hạn mức tuần Claude .63 đã 61% |
-| 2 | C07 | `/ke-hoach` chấm lại `SAN_SANG.md` (54% chấm 30/11, trước sóng 1), tính cả việc mất Muse | 03/12 | Sau m7.312 |
+| # | Mã | Việc | Ai | Xong khi | Ghi chú |
+|---|---|---|---|---|---|
+| 1 | C49 | Thêm dòng cổng (v1.71) cho gói 01–05/12: WP43 (T176, T180, T181, T059), WP42 guard, WP46/49, WP50, WP52, Flow adapter, ảnh bối cảnh D-m7-213, TO-11, T178; ghi CI #21 đến #24 | m7 | mỗi gói có dòng và SHA | WP47; hiện grep T176, T180, T181, WP43 trong tệp ra 0 |
+| 2 | C50 | Sửa chữ cũ cho khớp D-m7-221: câu "255 endpoint" ở `api-catalog.md` §1 (nay 300 hàng EP, 298 `.Map*`, chênh 2 chưa dò), `CLAUDE.md` §10 và `PHIEN.md` nếu còn ghi golden-hour chưa có CI (CLAUDE.md do phiên lead sửa) | m7 | sổ khớp | |
+| 3 | C51 | Dọn Sheet: khoảng 93 đến 105 task có mã trong git còn Chưa bắt đầu, M7-009 (T003 CI) còn Bị chặn "CI chưa chạy", M7-260 evidence cũ (video đã ARCHIVED), ghi "chờ Toàn" cho M7-110, M7-111, M7-169 | m7 | mỗi dòng có SHA | WP47 |
+| 4 | C52 | Migration cấp quyền đọc sequence `gh_data_protection_key_id_seq` cho `m7_backup` (hiện chỉ cấp `m7_app`; sao lưu đêm trượt; CI không bắt vì fixture cấp tay). Test cấp quyền không nằm trong fixture | m7 viết, verifier chấm (vùng Nguy hiểm: quyền) | migration + test + verifier đạt | WP44; làm trước được, chỉ cấp chỉ-đọc |
+| 5 | C53 | T178: migration `NOT EXISTS` cho `retention_preview` và `purge_studio_runs` với ba khoá (`gh_master.measurement_evidence_id`, `gh_broadcast_record.evidence_id`, `gh_master.assembly_run_id`), cộng nợ `_L7_ReuseVariant` | m7, verifier | migration + test + verifier | Nguy hiểm: xoá dữ liệu; nhật ký 08/12 dòng 66, 69 |
+| 6 | C54 | Bọc `timeout -s INT 21600` cho `T179BackupFixture` (Postgres và container `sleep infinity`) như T005, health, T161, T175 | m7 | container tự xoá, T179 đạt | `[R]tests/.../T179/T179BackupFixture.cs` |
+| 7 | C55 | Ghi số ca web xu hướng từ trx pipeline #24 vào sổ (artifact hết hạn sau 2 tuần) | m7 | số ca có trong sổ | H6 |
+| 8 | C56 | Nối `deploy/compose/tests` (50 ca python) và `test_package_signature.sh` vào CI; theo dõi Architecture sập testhost #18 (nếu tái phát thêm `--blame-crash`); chưa có lịch đêm | m7 | job có trong `.gitlab-ci.yml` | CI hiện không gọi các bộ này |
+| 9 | C57 | Tệp dở `docs/weekly-tracking/nguyen-quoc-toan.md` (+55 dòng; dòng 2393 có dãy ≥ 10 chữ số làm job `source` đỏ nếu commit) | chủ phiên Codex | commit đã quét hay bỏ | |
+| 10 | C64 | **WP54** thư viện nhóm, địa điểm, tạo là duyệt: sóng 1 web T248–T250, backend T251, T252, T256; sóng 2 T253–T255, T257–T260; sóng 3 T261; verifier cổng cho T251, T252, T256, T261 | m7 (coder) | Toàn chạy đủ 5 ca nghiệm thu | D-m7-224…227; luật mới CHỜ chú Dũng |
 
 ## B. Chờ Toàn (một lời hoặc một buổi của Toàn)
 
-| # | Mã | Việc | Toàn cần làm | Hạn | Ghi chú |
-|---|---|---|---|---|---|
-| 1 | C09 | Duyệt 4 video đang chờ + ký Mốc 1 + UAT đợt 2 (WP41) | xem và bấm duyệt ở Kiểm duyệt | 05/12 | SV-20261130-001, SV-20261201-002, SV-20261201-004, SV-20261128-003 lượt 14 |
-| 2 | C10 | Đưa Codex vào worker chính (bước 2–3 của lệnh sudo một lần, D-m7-194) | chạy lại `~/m7-drive/can-sudo-mot-lan-0112.sh` trên .63 | 03/12 | Bước 2 đã sửa lỗi PATH node; xong thì C23 |
-| 3 | C11 | Clip vẽ sai sản phẩm người cầm (túi kraft trơn, viên tròn thay viên vuông; gặp ở Muse, mô hình mới cũng có thể bị) | trả lời m7.307 | sau C38 | Đề xuất A |
-| 4 | C12 | Duyệt 4 DL đang ĐỀ XUẤT: DL-397 (tín hiệu M6), DL-398 (xem ProductPublicView, claim M1), DL-400 (danh mục claim M1), DL-401 (đo ráp master) | trả lời m7.308 | 05/12 | Đề xuất duyệt cả 4 |
-| 5 | C13 | Sao lưu thật trên .63 (WP44), 4 ý | trả lời m7.309 | 05/12 | Thiếu ý (a) thì sao lưu đêm trượt |
-| 6 | C14 | Tầng phủ production: một danh tính S3 chung cho api + worker hay mỗi dịch vụ một danh tính | trả lời m7.310 | trước WP48 | Đề xuất mỗi dịch vụ một danh tính |
-| 7 | C15 | Cách lấy tự động từng nguồn xu hướng (T108, DL-045) | trả lời m7.311 | khi cần | Nhập tay vẫn chạy |
-| 8 | C16 | Đổi mật khẩu ssv và VNC của .63 | đổi trên .63 | 05/12 | Đã lộ trong chat 28/11; không ghi mật khẩu mới vào sổ |
+| # | Mã | Việc | Toàn cần làm | Ghi chú |
+|---|---|---|---|---|
+| 1 | C58 | m7.327 cho chạm .63: ĐÃ TRẢ LỜI 09/12, có (D-m7-223) | còn lần chạm thứ hai để đồng bộ .63 | Xong phần commit `32a47260`, chưa đẩy |
+| 2 | C59 | **m7.328** khoá SKU M3 ↔ ops-core: (a) sửa DL-065, M7 tự ánh xạ mã sang UUID qua `GET /v1/skus` của ops-core; (b) Phúc thêm `sku_id` vào phiên | trả lời | Đề xuất (a); chuỗi M3 → M2 đang luôn bị chặn |
+| 3 | C60 | **m7.329** kênh M7 → M6 (DL-O21 của M6, Toàn giữ): (a) kéo, M6 đọc EP-235; (b) đẩy, M6 và contracts thêm bên nhận | trả lời | Đề xuất (a) |
+| 4 | C09 | Xem sáu IN_QA hoặc chọn ca mới (m7.326), duyệt, ký Mốc 1, UAT đợt 2 (WP41; T163 0/9 TC-UAT ký) | xem và duyệt ở Kiểm duyệt | Cả sáu có trước D-m7-217 |
+| 5 | C12 | **m7.308** duyệt DL-397, DL-398, DL-400, DL-401 và **thêm DL-399** (số bán M3, cũng ĐỀ XUẤT, thiếu trong câu cũ) | trả lời | Đề xuất duyệt cả 5; quá hạn 05/12 |
+| 6 | C13 | **m7.309** sao lưu thật, 4 ý (migration quyền sequence, khoá công khai và người giữ, nơi chép ngoài máy, lịch và cảnh báo) | trả lời | Đề xuất: (a) có, (b) Toàn giữ khoá, (c) bật, (d) cùng kênh M8; quá hạn 05/12 |
+| 7 | C14 | **m7.310** danh tính S3: một chung hay mỗi dịch vụ một | trả lời | Đề xuất mỗi dịch vụ một danh tính (đúng SAD §13.3) |
+| 8 | C11, C15 | **m7.307** sản phẩm người cầm; **m7.311** nguồn xu hướng tự động | trả lời | Đề xuất A và giữ nhập tay |
+| 9 | C61 | **m7.324** kiểm tài khoản Flow rồi báo trước khi thử một cảnh 360p | kiểm và báo | D-m7-220; không có tin mới |
+| 10 | C10 | Lệnh sudo một lần đưa Codex vào worker chính | chạy trên .63 | Xong thì C23 |
+| 11 | C16 | Đổi mật khẩu ssv và VNC của .63 | đổi trên .63 | Quá hạn 05/12; không ghi mật khẩu mới vào sổ |
+| 12 | C64 | ~~m7.330–m7.339~~ ĐÃ TRẢ LỜI 09/12 (D-m7-224…227) | — | WP54 đang làm, xem nhóm A mục 10 |
 
 ## C. Chờ người khác, việc ngoài
 
-| # | Mã | Việc | Ai | Hạn | Trạng thái |
-|---|---|---|---|---|---|
-| 1 | C17 | Máy chạy thật M7 → WP48 (deploy contract, `video.` trên edge, chứng chỉ, registry/CD, T171–T174) + phần máy của WP50 | Anh Tuấn | chưa có ngày | CHỜ; dùng tạm bản nội bộ .63 (D-m7-181) |
-| 2 | C18 | Chốt tên sự kiện M7 → M6 (DL-O17) | Tài | trước bật tín hiệu | CHỜ; phía M7 đã có bộ gửi, tắt mặc định |
-| 3 | C19 | Tài khoản máy của M7 ở ops-core + danh mục claim M1 | phiên m12 | trước chạy thật | CHỜ; chưa có thì mọi claim sản phẩm thật bị chặn (đúng thiết kế) |
-| 4 | C20 | Xoay token Sheet lộ trong lịch sử git, chung 6 repo (D-m7-196) | phiên lead | 05/12 | CHƯA LÀM |
+| # | Mã | Việc | Ai | Trạng thái |
+|---|---|---|---|---|
+| 1 | C17 | Máy chạy thật M7 → WP48 và phần máy của WP50 | Anh Tuấn | CHỜ, chưa có ngày; dùng tạm bản nội bộ .63 (D-m7-181) |
+| 2 | C18 | Tên sự kiện M7 → M6 và bên nhận (DL-O21 của M6) | Tài, Toàn | Chưa thấy trả lời |
+| 3 | C19 | Tài khoản máy `SVC-M7` ở ops-core và danh mục claim M1 | m12 (Toàn) | Chưa xác nhận; claim sản phẩm thật bị chặn (đúng thiết kế) |
+| 4 | C62 | Phiên Giờ Vàng thử và `sku_id` ops-core trong phiên | Phúc | Chưa có (cần nếu m7.328 chọn (b)) |
+| 5 | C20 | Xoay token Sheet lộ trong lịch sử git, chung 6 repo (D-m7-196) | phiên lead, Toàn | CHƯA LÀM (DL-442 chỉ miễn quét) |
+| 6 | C43, C44 | Chú Dũng duyệt `docs/quy-tac/hinh-san-pham.md` và `boi-canh-video.md`, phân loại 19 SKU cháo sâm (QT-CHUNG-021), MC AI cố định | chú Dũng (qua Toàn) | CHỜ |
+| 7 | C63 | Phụ lục hợp đồng triển khai M7 và hợp đồng M7 trong contracts | phiên lead | Chưa có |
 
 ## D. Chặn bởi việc khác
 
 | Mã | Việc | Chờ | Ghi chú |
 |---|---|---|---|
-| C37 | P6 chạy thật: SV-20261201-007 FRAMES rồi INGREDIENTS ở 360p, SV-20261201-006, một lượt 720p | — | **Khung hình 360p XONG**: SV-20261203-002 (thay SV-007 đã hết lượt job) đủ 10 cảnh, IN_QA 14:01 (lượt `01a23aa9`), 154 tín dụng clip, 194 cả ngày; worker 1f7bd7e, `flow.ui_map` v20; còn Thành phần + 720p |
-| C40 | Migration `_L10_FlowAdapter` seed `flow.ui_map` = `{}` thay vì bản `deploy/worker-ubuntu/flow-ui-map.default.json` (máy mới sẽ hỏng y như lần 3; .63 đã nạp tay qua EP-177); compose dev truyền `M7_VIDEO__ENABLEDADAPTERS` vào api + worker (hiện trống nên chỉ `M7_ADAPTERS__VIDEO=flow-browser` có tác dụng; chọn Muse ở Cấu hình › Nhà cung cấp clip chưa đổi được); bổ sung `accounts.google.com.vn`, `accounts.youtube.com` vào bộ lọc nếu phiên đăng nhập Flow bị rớt | sau C37 | Sửa nhỏ một phiên .63; bộ lọc cần sudo Toàn; bài học: sửa `flow.ui_map` bằng tay thì `:text-matches` phải viết `\\s` (một `\` bị bộ đọc CSS bỏ) — nên sửa bằng tệp mặc định rồi nạp, không gõ tay |
-| C03 | Chạy lại SV-20261201-006 và SV-20261201-007 tới AUTO_CHECK (khung hình cảnh 6 lượt `01a23486` đã ĐẠT 09:14) | C37 | Gộp vào C37; lượt `01a23486` tạm dừng 09:4x |
-| C38 | Để sau (nhắc Toàn): tạo ảnh bằng Nano Banana trong Flow cạnh Codex (khảo sát thấy báo 0 tín dụng); chức năng Nhân vật của Flow; Ultra nếu cần không watermark | khi Flow chạy ổn | D-m7-204 mục 10 |
-| C21 | Đo số lặp hành động trong clip Muse (DL-405/406) | Muse mở cho VN | Gác cùng luồng Muse |
-| C22 | Cổng cuối WP47: verifier vùng Nguy hiểm cho 6 dòng CẦN SỬA + 57 dòng CHỜ của `DANH_SACH_CONG.md` | C06, mã đóng băng | Kiểm độc lập dồn về cổng cuối (D-m7-163) |
-| C23 | Tắt worker tạm `dev-character-images-63` | C10 | Worker chính chưa có năng lực tạo ảnh |
+| WP53 | Đẩy `32a47260`, CI xanh, rồi đồng bộ .63 về main | lần push và lần chạm .63 thứ hai | Sau đó WP42, WP45 |
+| C22 | Cổng cuối WP47: verifier vùng Nguy hiểm cho 6 dòng CẦN SỬA + 58 dòng CHỜ + gói chưa có dòng | C09, WP53, A1 | CI xanh là hồi quy, không thay verifier (D-m7-163) |
+| C37, C03, C40 | Flow: thử một cảnh 360p, rồi một lượt sạch qua AUTO_CHECK 17/17 | C61, WP53 | Đặt `M7_FLOW__SCREENSIZE` trong env worker .63 trước khi kéo bản mới; compose `M7_VIDEO__ENABLEDADAPTERS` và xvfb: CHƯA KIỂM |
 | C24 | Lên chạy thật M7 | C17, C22, C13, C19, C09 | Toàn quyết riêng |
+| C21, C38, C23 | Muse mở cho VN; ảnh Nano Banana trong Flow; tắt worker tạm `dev-character-images-63` | Muse, Flow ổn, C10 | Gác |
 
 ## Hướng dẫn việc mở
 
-**C04 · Đối thoại 2 loại.** Phiên DOI-THOAI (phiếu `~/m7-drive/p-DOI-THOAI-3LOAI-0212.txt`). Xong thì phiên m7 dựng lại stack + chạy migrate dưới `@dung-stack`, mở trang kịch bản một video Giờ Vàng / Tuyển CTV xem ô "Kiểu kể" có mẫu đối thoại.
-
-**C06 · Bộ đủ.** Khi không phiên nào sửa mã: giữ `@bo-kiem-du`, chạy `~/m7-drive/bo-du-tai-cho.sh` ở một SHA cố định; sửa 2 test web + 14 ca Architecture đỏ sẵn; ca đỏ của vùng khác báo chủ vùng.
-
-**C09 · Duyệt video + ký Mốc 1.** https://192.168.1.63:6700 → Kiểm duyệt: xem từng video, bấm duyệt hay ghi lý do trả lại. Ký Mốc 1 theo D-m7-087; UAT đợt 2 theo T163.
-
-**C10 · Codex vào worker chính.** Trên .63 chạy lại đúng lệnh cũ `bash ~/m7-drive/can-sudo-mot-lan-0112.sh` (bước 1 đã đạt 18:12 01/12, bước 2 lỗi PATH node đã sửa). Xong thì worker `may-dung-63` có thêm năng lực tạo ảnh và ráp master; phiên m7 tắt worker tạm (C23).
-
-**C11 · Sản phẩm người cầm (m7.307).** A: shot có người cầm hộp/túi thì ghép ảnh sản phẩm thật đã duyệt vào clip như cách đang làm với shot chỉ có sản phẩm (still_motion). B: chỉ cảnh báo trên trang lượt, người làm lại tay. Đề xuất A: sản phẩm sai là lỗi khó chấp nhận nhất khi phát. Xem lại sau khi có mô hình clip mới (mô hình có ảnh tham chiếu có thể giữ bao bì tốt hơn).
-
-**C12 · 4 DL đề xuất (m7.308).** Đọc 4 dòng DL-397, DL-398, DL-400, DL-401 trong `docs/00-overview/DECISION_LOG.md` (phiên C viết 30/11–01/12, mọi đường thật đều tắt mặc định). Đề xuất duyệt cả 4 để chuyển HIỆU LỰC.
-
-**C13 · Sao lưu thật (m7.309).** (a) Cho migration cấp quyền đọc sequence `gh_data_protection_key_id_seq` cho `m7_backup` (vùng Nguy hiểm: quyền, chỉ đọc); (b) khoá công khai sao lưu + người giữ khoá riêng, nơi lưu ngoài máy trên .99 (D-m7-185); (c) bật lịch sao lưu trên .63; (d) kênh cảnh báo + người trực. Đề xuất: (a) có, (b) Toàn giữ khoá, (c) bật, (d) cùng kênh M8 chọn (V27 của m8).
-
-**C14 · Danh tính S3 (m7.310).** Phiên B soạn tầng phủ production với một danh tính S3 chung cho api và worker; SAD §13.3 muốn mỗi dịch vụ một danh tính. Đề xuất mỗi dịch vụ một danh tính (đúng SAD, sửa nhỏ).
-
-**C15 · Nguồn xu hướng (m7.311).** Chốt cho từng nguồn (Google Trends, TikTok…): lấy tự động hay giữ nhập tay. Đề xuất giữ nhập tay tới khi có máy chạy thật.
-
-**C16 · Mật khẩu .63.** Toàn đổi mật khẩu user ssv và mật khẩu VNC trên .63; không gửi mật khẩu mới vào chat hay sổ.
-
-**C17, C18, C19, C20:** người nêu ở bảng C gỡ; phiên m7 chỉ ghi khi có bằng chứng.
+Chi tiết câu m7.327 đến m7.329, m7.326 và m7.308 ở [SAN_SANG.md](SAN_SANG.md) mục "Các việc Toàn cần chốt". Duyệt video: https://192.168.1.63:6700 → Kiểm duyệt. C10: trên .63 chạy lại `bash ~/m7-drive/can-sudo-mot-lan-0112.sh`. C16: đổi mật khẩu user ssv và VNC trên .63, không gửi mật khẩu vào chat hay sổ.
 
 ## XONG (mỗi việc một dòng, mới nhất ở trên)
 
 | Mã | Việc | Xong | Bằng chứng |
 |---|---|---|---|
+| C41 đến C48 | Góp ý Toàn 03–04/12: bật/tắt phụ đề và chữ trên hình, cỡ tô cháo, bối cảnh từng cảnh, nhân vật và bối cảnh hàng loạt, 7 góc bối cảnh 16:9, gộp Bảng luồng vào tab Lượt, nút tạo chống gửi trùng | 05/12 | `2f6d012` `35c94a1` `0151088` `96ae36d` `994aa7f` `2ac8f72` `ce4874b` `bab731e` `e6f82d6` `9bfec23` `93291a5` `38591f4`, đều là tổ tiên của `bcd38f20`; lên .63 theo D-m7-218 |
+| C06 | Bộ đủ ở một SHA cố định: CI GitLab .66 đầy đủ xanh trọn 11/11 | 08–09/12 | pipeline #21 `76bd74b5`, #23 `15362967`, #24 `bcd38f20`; D-m7-221, DL-440 |
+| CI | Container test tự tắt sau 6 giờ (T005, health, T161, T175); bước `secrets` miễn đúng commit token lịch sử | 08–09/12 | `25c7bf30`, `bcd38f20`, `e992f163` (DL-442) |
+| C07 | `/ke-hoach` chấm lại `SAN_SANG.md` | 07/12 và 09/12 | `SAN_SANG.md` 55,3% |
 | C33 | Máy chủ Flow: adapter `flow-browser`, cài đặt `video.adapter_kind` + 14 cài đặt `flow.*` (migration `_L10_FlowAdapter`), chọn adapter theo cài đặt + danh sách bật, hợp đồng `flow-request-1` (chia đoạn đầu + kéo dài theo mốc lời, guard từng đoạn), ước tín dụng ở EP-119, chặn tỉ lệ không 9:16/16:9 (422) | 02/12 13:1x | `da9b342` `f2e13c7` `cba8d55` `7d96917` `ec8a688`, DL-417…419; test lọc đạt; stack chưa dựng |
 | C36 | Flow lên .63: stack dựng lại `d477224` (migration `_L10_FlowAdapter` + `_L10_FlowSessionInfo`, sao lưu `dev-db-20261202-1422`), gói worker `def3ec3` cài, Toàn chạy `can-sudo-flow-0212.sh` (worker.env + bộ lọc mạng + hồ sơ Chrome Flow) và đăng nhập Flow qua noVNC, adapter `flow-browser` bản 2 ACTIVE (REAL), tài khoản `flow-01` ghim `may-dung-63`, `M7_ADAPTERS__VIDEO=flow-browser` | 02/12 14:5x | worker báo năng lực VISUAL_FLOW_BROWSER; trang-thai-task .63 |
 | C35 | Giao diện Flow + máy chủ còn thiếu: Cấu hình › Nhà cung cấp clip (SCR-75), ước tín dụng ở hộp Chốt, khối clip Flow ở trang lượt, tài khoản Flow ở Phiên nhà cung cấp (CAPTCHA, số dư), tải 720p tăng độ phân giải, gói worker theo tên hằng mới | 02/12 14:21 | `ece92c8` `def3ec3` `d477224`, DL-421/422; migration `_L10_FlowSessionInfo`; vitest 186/186, tích hợp lọc đạt |
