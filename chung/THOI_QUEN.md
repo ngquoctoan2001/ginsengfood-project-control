@@ -14,7 +14,7 @@ Repo công khai: không ghi bí mật, mật khẩu, số điện thoại, dữ 
 - **Đọc code trước khi giao hay chê việc** (05/12): mở tệp trên nhánh mới nhất, chia ba loại: code xong chờ production/môi trường · code còn thiếu · cấu hình người khác đặt. Chỉ "code còn thiếu" vào danh sách việc của người đó. Gửi một tệp, không gửi thư mục.
 - **Brief khớp quyết định**: trước khi soạn brief, grep sổ quyết định của repo đích theo mã task (M7: `DECISION_LOG.md`, `lat/`); quyết định đã duyệt thắng dòng kế hoạch. Bảng quy tắc chú chốt trong `quan-ly-he-thong/modules/<mã>/HO-SO.md` thắng cả hai (D-lead-083).
 - **Không ghi số ngày ước tính** (08/12, cách làm chung với chú): kế hoạch, phiếu, tin giao việc ghi đầu mối, "bắt đầu khi" (ngay / sau việc nào), "xong khi" (đầu ra kiểm được); không ghi "mất 3 ngày". Hạn Toàn đặt trong sổ việc giao vẫn giữ.
-- **Không nhắc lại điều đã chốt:** rủi ro Toàn đã chấp nhận (ghi một lần vào sổ luồng); push lên remote mà không phiên nào chạy (ghi SHA rồi đi tiếp, D-m12-039); Model Gateway (bỏ 31/10, không đề xuất); SePay và QR tĩnh công ty (bỏ, M3 chỉ COD + VNPAY, D-lead-070/072/073). M7: Muse đang bị chặn, chỉ Google Flow làm clip; không nêu chuyện đăng nhập/IdP của Studio khi Toàn chưa hỏi (D-m7-200); `gen-video` chỉ là tham khảo.
+- **Không nhắc lại điều đã chốt:** rủi ro Toàn đã chấp nhận (ghi một lần vào sổ luồng); push lên remote mà không phiên nào chạy (ghi SHA rồi đi tiếp, D-m12-039); Model Gateway (bỏ 31/10, không đề xuất); SePay và QR tĩnh công ty (bỏ, M3 chỉ COD + VNPAY, D-lead-070/072/073). MobiFone đã xác nhận 400 cuộc/10 giây/1 IP (D-m8-106, nhắc lại 10/12 D-lead-101): không đưa vào việc chặn hay câu hỏi nữa. Sao lưu ngoài máy gác tới trước chạy thật (10/12, D-lead-099). M7: chỉ làm video ngắn bằng Google Flow (gói Pro 1 năm) và Muse (qua proxy Mỹ, nhiều tài khoản), không dùng API trả tiền theo giây, không đề xuất phần cứng chạy AI (10/12, D-lead-104); không nêu chuyện đăng nhập/IdP của Studio khi Toàn chưa hỏi (D-m7-200); `gen-video` chỉ là tham khảo.
 
 ## Quyết định, sổ, tên
 
@@ -29,6 +29,7 @@ Repo công khai: không ghi bí mật, mật khẩu, số điện thoại, dữ 
 - Nhiều việc dồn lại: gửi một tin gộp, quyết hết để người nhận tự làm tiếp; không đòi "báo lại em" nếu không thật cần.
 - Tin Zalo khoảng 3 dòng: ghi nhận, việc gấp kèm hạn, "chi tiết anh để trong file". Tệp kèm đặt tên `<yyyy-mm-dd>_phieu-giao-viec_<Ten>.md` hoặc `<yyyy-mm-dd>_<chu-de>_<Ten>.md`, đầu tệp ghi "từ Toàn", không có chữ "lead".
 - Anh Tuấn: chỉ nhắn tin, không gửi tệp kèm, giọng nhờ. Chú (TGĐ): 2 đoạn ngắn, mềm, không gạch đầu dòng đòi việc. Báo cáo gửi Chú theo `chung/VAN_BAO_CAO.md`.
+- Số tiền (10/12): dưới 1 tỷ ghi bằng triệu, dưới 1 triệu ghi bằng nghìn ("700 triệu", không "0,7 tỷ"). Nhãn tiền ghi rõ là tiền gì ("tiền thuê AI tạo video", không "tiền máy").
 
 ## Git
 

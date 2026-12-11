@@ -2,14 +2,16 @@
 
 Cập nhật: **09/12/2026 14:3x** · phiên m7 máy Lead · sau `/ke-hoach` 09/12 ([SAN_SANG.md](SAN_SANG.md), 55,3%).
 Luật tệp: việc **mở ở trên**, chia nhóm A (m7 làm được ngay) → B (chờ Toàn) → C (chờ người khác, việc ngoài) → D (bị chặn bởi việc khác), trong nhóm xếp theo ưu tiên; việc **xong xuống cuối**, mỗi việc một dòng. Mã mới từ C64. Câu mới cho Toàn từ m7.340 (m7.327–m7.329 và m7.330–m7.339 đã nêu). Mỗi lượt phiên m7 trả lời đều nhắc tệp này và đề xuất việc kế tiếp. Không ghi ước lượng ngày.
+**Phạm vi từ 10/12 (D-lead-100/104, D-m7-231/232):** Mốc 2 và chương trình 70 phút (H7, WP49, phần master của WP45) HOÃN: giữ mã, không làm thêm, bỏ khỏi việc chặn; sao lưu ngoài máy GÁC (D-lead-099), sao lưu đêm trên máy vẫn phải sửa (C52). M7 chỉ làm video ngắn dưới 3 phút nhiều tỉ lệ khung bằng Flow Pro và Muse (không API trả tiền theo giây, không phần cứng AI). Chờ chú quyết ĐX-M7-01 (lead.155); trong lúc chờ không code phần ghép chuỗi clip cho phiên Giờ Vàng.
 Repo công khai: không ghi số điện thoại, email, mật khẩu vào tệp này. Ranh giới còn hiệu lực: không chạy gì trên .63 khi Toàn chưa cho; không thử Muse (bị khoá, chỉ Google Flow); dữ liệu MẪU.
 
 ## Bước kế tiếp đề xuất
 
-1. **WP53 (m7.327 đã trả lời: có):** mã biên nhận m7.325 đã commit trên Windows `32a47260`, CHƯA đẩy. Còn: đẩy origin (lần push cuối ngày hay khi Toàn bảo), CI xanh, rồi đồng bộ .63 (dọn 10 tệp dở đã sao lưu; lần chạm thứ hai, hỏi Toàn).
+1. **WP53 (m7.327 đã trả lời: có):** mã biên nhận m7.325 đã commit `32a47260`, đã đẩy 10/12 (`cbcdcbf9`) và .63 đã đồng bộ cùng ngày (cây dở sao lưu ở `~/m7-drive/luu/m7-wp54-pre-pull-20261210.*`). Còn: xem CI .66 của lần push.
 2. **Toàn xem sáu video IN_QA hoặc chọn ca mới (m7.326):** cả sáu có trước D-m7-217, chưa cái nào qua luật mới.
-3. **WP54 thư viện nhóm, địa điểm (C64):** Toàn đã chốt m7.330–m7.339; sóng 1 đang làm (web T248–T250, backend T251, T252, T256), kế hoạch ở `wp/M7-THU-VIEN-NHOM-DIA-DIEM-phan-tich-ke-hoach.md`.
-4. **Phiên m7 làm phần không cần .63:** dòng cổng cho gói 01–05/12, dọn Sheet và sổ cũ, migration quyền đọc sequence cho sao lưu (kèm verifier), bọc `timeout` cho fixture T179.
+3. **WP54 thư viện nhóm, địa điểm (C64) và WP55 tạo theo mô tả:** xong mã, đã qua cổng Nguy hiểm, chạy trên .63 ở `163d0aa3` (10/12); chờ Toàn bấm thử 5 ca nghiệm thu và nút tạo theo mô tả (Sheet M7-262), kế hoạch ở `wp/M7-THU-VIEN-NHOM-DIA-DIEM-phan-tich-ke-hoach.md`.
+4. **Video ngắn nhiều tỉ lệ khung (đề xuất sau D-m7-231/232, chờ Toàn ok, mỗi gói có phiếu khi bắt đầu):** (1) xuất 9:16, 1:1, 16:9, 4:5 từ một bản dựng (Flow chỉ ra 16:9 hoặc 9:16, 1:1 và 4:5 cắt từ bản dựng; hiện mới chạy 9:16; kiểm Muse ra khung nào); (2) mẫu brief cho giới thiệu Giờ Vàng, affiliate, TVC, tuyển CTV, ngày lễ; (3) lịch ngày lễ đổi được trên màn quản trị (D-m12-177); (4) một lượt sạch 17/17 để Toàn ký Mốc 1; worker dùng nhiều tài khoản Muse qua proxy Mỹ (D-m7-230).
+5. **Phiên m7 làm phần không cần .63:** dòng cổng cho gói 01–05/12, dọn Sheet và sổ cũ, migration quyền đọc sequence cho sao lưu (kèm verifier), bọc `timeout` cho fixture T179.
 
 ## A. m7 làm được ngay (không cần .63)
 
@@ -23,6 +25,8 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu vào tệp
 | 6 | C54 | Bọc `timeout -s INT 21600` cho `T179BackupFixture` (Postgres và container `sleep infinity`) như T005, health, T161, T175 | m7 | container tự xoá, T179 đạt | `[R]tests/.../T179/T179BackupFixture.cs` |
 | 7 | C55 | Ghi số ca web xu hướng từ trx pipeline #24 vào sổ (artifact hết hạn sau 2 tuần) | m7 | số ca có trong sổ | H6 |
 | 8 | C56 | Nối `deploy/compose/tests` (50 ca python) và `test_package_signature.sh` vào CI; theo dõi Architecture sập testhost #18 (nếu tái phát thêm `--blame-crash`); chưa có lịch đêm | m7 | job có trong `.gitlab-ci.yml` | CI hiện không gọi các bộ này |
+| 9a | C65 | Sửa chữ "D-m7-231" thành "D-m7-233" ở 5 chỗ docs repo nói về DL-453 (`DECISION_LOG.md` dòng 824, 826, 1121; `L3-thiet-ke.md` 491; `api-catalog.md` 876), vì D-m7-231 là dòng hoãn 70 phút của lead | m7 (lần chạm docs kế tiếp) | 5 chỗ khớp sổ | Chỉ docs, không đổi mã |
+| 9b | C66 | Đã lên .63 bản `8febe392` (11/12 07:20). Việc còn lại: (1) Toàn chạy `deploy/worker-ubuntu/can-sudo-chrome-co-dinh.sh`, đăng nhập Gmail và cài VPN trong Chrome cố định qua noVNC, đặt `M7_MUSE__CDPURL`, `M7_MUSE__TABSPERACCOUNT`, trần song song VISUAL_MUSE_BROWSER (env và EP-092) và `M7_STUDIO__MUSEPARALLELSHOTS=true`; (2) đo thật: Muse nhiều tab một tài khoản, VPN không làm mất phiên, tải clip qua CDP, trần ảnh Muse 10 và Codex 8, độ dài prompt 9 ảnh, và hạn mức Codex khi 3 khung hình chạy cùng lúc (đang đặt 3, nâng tới 8 khi đo xong); CVE-2026-128145 còn nêu runtime .NET ≤ 10.0.15 và `System.Text.Json`, `System.Formats.Cbor`: ảnh nền Docker và runtime của gói worker đang ở bản nào CHƯA KIỂM (dev, không gấp); (3) sửa `worker.env` còn `M7_MUSE__MAXATTACHMENTS=4` nếu có; (4) ca `FlowBrowserToolTests.ImagePickerWaitsUntilTheNewImageHasFinishedUploadingBeforePickingItAsync` ĐỎ sẵn trên `09c270b8` (đo 11/12 trên Windows và trên .63), chưa rõ nguyên nhân | m7 + Toàn | đo xong có số, ca Flow xanh hoặc được ghi lý do | Không do WP56–WP59 gây ra |
 | 9 | C57 | Tệp dở `docs/weekly-tracking/nguyen-quoc-toan.md` (+55 dòng; dòng 2393 có dãy ≥ 10 chữ số làm job `source` đỏ nếu commit) | chủ phiên Codex | commit đã quét hay bỏ | |
 | 10 | C64 | **WP54** thư viện nhóm, địa điểm, tạo là duyệt: sóng 1 web T248–T250, backend T251, T252, T256; sóng 2 T253–T255, T257–T260; sóng 3 T261; verifier cổng cho T251, T252, T256, T261 | m7 (coder) | Toàn chạy đủ 5 ca nghiệm thu | D-m7-224…227; luật mới CHỜ chú Dũng |
 
@@ -30,12 +34,12 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu vào tệp
 
 | # | Mã | Việc | Toàn cần làm | Ghi chú |
 |---|---|---|---|---|
-| 1 | C58 | m7.327 cho chạm .63: ĐÃ TRẢ LỜI 09/12, có (D-m7-223) | còn lần chạm thứ hai để đồng bộ .63 | Xong phần commit `32a47260`, chưa đẩy |
+| 1 | C58 | m7.327 cho chạm .63: ĐÃ TRẢ LỜI 09/12, có (D-m7-223) | lần chạm thứ hai đã làm 10/12 theo lời Toàn "push và dựng lên .63" | Xong: đẩy `cbcdcbf9`, .63 đồng bộ |
 | 2 | C59 | **m7.328** khoá SKU M3 ↔ ops-core: (a) sửa DL-065, M7 tự ánh xạ mã sang UUID qua `GET /v1/skus` của ops-core; (b) Phúc thêm `sku_id` vào phiên | trả lời | Đề xuất (a); chuỗi M3 → M2 đang luôn bị chặn |
 | 3 | C60 | **m7.329** kênh M7 → M6 (DL-O21 của M6, Toàn giữ): (a) kéo, M6 đọc EP-235; (b) đẩy, M6 và contracts thêm bên nhận | trả lời | Đề xuất (a) |
 | 4 | C09 | Xem sáu IN_QA hoặc chọn ca mới (m7.326), duyệt, ký Mốc 1, UAT đợt 2 (WP41; T163 0/9 TC-UAT ký) | xem và duyệt ở Kiểm duyệt | Cả sáu có trước D-m7-217 |
 | 5 | C12 | **m7.308** duyệt DL-397, DL-398, DL-400, DL-401 và **thêm DL-399** (số bán M3, cũng ĐỀ XUẤT, thiếu trong câu cũ) | trả lời | Đề xuất duyệt cả 5; quá hạn 05/12 |
-| 6 | C13 | **m7.309** sao lưu thật, 4 ý (migration quyền sequence, khoá công khai và người giữ, nơi chép ngoài máy, lịch và cảnh báo) | trả lời | Đề xuất: (a) có, (b) Toàn giữ khoá, (c) bật, (d) cùng kênh M8; quá hạn 05/12 |
+| 6 | C13 | **m7.309** sao lưu thật, 4 ý (migration quyền sequence, khoá công khai và người giữ, nơi chép ngoài máy, lịch và cảnh báo); từ 10/12 ý nơi chép ngoài máy GÁC (D-lead-099), ý migration quyền vẫn làm ở C52 | trả lời | Đề xuất: (a) có, (b) Toàn giữ khoá, (c) bật, (d) cùng kênh M8; quá hạn 05/12 |
 | 7 | C14 | **m7.310** danh tính S3: một chung hay mỗi dịch vụ một | trả lời | Đề xuất mỗi dịch vụ một danh tính (đúng SAD §13.3) |
 | 8 | C11, C15 | **m7.307** sản phẩm người cầm; **m7.311** nguồn xu hướng tự động | trả lời | Đề xuất A và giữ nhập tay |
 | 9 | C61 | **m7.324** kiểm tài khoản Flow rồi báo trước khi thử một cảnh 360p | kiểm và báo | D-m7-220; không có tin mới |
@@ -59,7 +63,7 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu vào tệp
 
 | Mã | Việc | Chờ | Ghi chú |
 |---|---|---|---|
-| WP53 | Đẩy `32a47260`, CI xanh, rồi đồng bộ .63 về main | lần push và lần chạm .63 thứ hai | Sau đó WP42, WP45 |
+| WP53 | Đã đẩy và đồng bộ .63 (10/12); còn xem CI .66 | — | Sau đó WP42, WP45 |
 | C22 | Cổng cuối WP47: verifier vùng Nguy hiểm cho 6 dòng CẦN SỬA + 58 dòng CHỜ + gói chưa có dòng | C09, WP53, A1 | CI xanh là hồi quy, không thay verifier (D-m7-163) |
 | C37, C03, C40 | Flow: thử một cảnh 360p, rồi một lượt sạch qua AUTO_CHECK 17/17 | C61, WP53 | Đặt `M7_FLOW__SCREENSIZE` trong env worker .63 trước khi kéo bản mới; compose `M7_VIDEO__ENABLEDADAPTERS` và xvfb: CHƯA KIỂM |
 | C24 | Lên chạy thật M7 | C17, C22, C13, C19, C09 | Toàn quyết riêng |

@@ -1,44 +1,43 @@
 # Trạng thái — lead
 
-Mốc dữ liệu: 09/12/2026 11:05 (+07, fetch 11:0x) · lần so Git trước: 07/12 09:40 · ops-core `main 196453cd0` · BP `origin/dev 3df935bd6`, `dev015 27b2d6e2e`, `PhucApu f394d8832`, `toandeptrai` máy `a04b6266e` · module5 `573ee322` · M7 `bcd38f20` · IVR `39d9eb67` · contracts `8447884` · deploy, M4-PLAN: không fetch được.
-Mọi trang và module vẫn dev/test (D-lead-066): lỗi là lỗi thử, không có việc "gấp vì khách". Mốc 15/11 và 30/11 đã qua, chưa có mốc mới do Toàn đặt; mốc theo sổ M3: nghiệm thu bản tối thiểu 08/12, giữ hàng 10/12 (chưa thấy quyết đổi).
+Mốc dữ liệu: 10/12/2026 13:2x (+07, fetch 13:1x) · lần so Git trước: 09/12 11:06 · ops-core `origin/main 9c6237819` (máy `62e3d1e05`, +1 chưa push) · BP `origin/dev = dev015 = PhucApu 4a1424c0f` (Phúc 10/12 11:49), `toandeptrai` máy `a04b6266e` · module5 `2e36e817` · M7 `163d0aa3` (.63 chạy bản này) · IVR `39d9eb67` (không đổi từ 08/12) · contracts `52a95e1` · hồ sơ chú `ca0611c` (m12 pull 10:0x, lead chưa pull lại) · deploy, M4-PLAN: không fetch được.
+Mọi trang và module vẫn dev/test (D-lead-066): lỗi là lỗi thử, không có việc "gấp vì khách". Chưa có mốc mới do Toàn đặt sau 15/11 và 30/11.
 
 ## Tình hình M1–M9 (% là lần chấm gần nhất, chưa chấm lại)
 
 | Module | Sẵn sàng theo sổ | Bằng chứng mới và việc còn thiếu |
 |---|---|---|
-| M1–M2 | M12 48% (01/12) | .99 chạy `196453cd0` từ 09/12 10:58 (pipeline .66 #77 xanh 95 giây; D-m12-210, seed 02 hai lượt rc 0). `main` có 96 commit mới từ 07/12: giữ hàng 48 giờ (D-m12-202), cấu hình vận hành, túi combo vào tồn. Còn: ký nghiệm thu, quy cách sau Pilot. |
-| M3 | M34 46% (01/12) | `origin/dev 3df935bd6` (Tài gộp `dev015`, +108 commit), Phúc gộp `dev` vào `PhucApu f394d8832` 08/12 22:05. MR !5 (4 tệp luật chú duyệt 09/12) Tài gộp. Chưa thấy bản mới lên .99. |
-| M4 | chưa chấm riêng | 3 cờ M4 khai vào compose be (`27b2d6e2e`), luật YDH + TPCN có dòng "Chú duyệt 09/12" (D-lead-090). Chưa thấy kiểm .99 bản mới. |
-| M5 | chưa chấm lại | `main 573ee322`: M5-190 xin quyền báo giá, G-067 Page Hub, DL-269. Chờ SMK 16 ca .98, App Review, Go/No-go. |
-| M6 | chưa chấm lại | chưa thấy commit mới từ 07/12 (cùng kho `module5`); chờ S4 .98, nguồn doanh thu M3, Go/No-go. |
-| M7 | 54% (30/11) | `main bcd38f20`; CI .66 xanh 11/11 (#21, #23), còn việc riêng migration xoá dữ liệu (Nguy hiểm, T178). Mốc 1, UAT chờ Toàn. |
-| M8 | 73% (02/12) | `main 39d9eb67`: xoay CA ARI, ký lá chứng chỉ, ghim ảnh; CI .66 xanh. Cờ gọi khách thật tắt; U10 chờ M3. |
-| M9 | chưa chấm | D-m9-008: thử trên bộ AMIS "testing" có sẵn chung với M1–M2 (đã sửa D-lead-091). Chưa thấy PR MISA-01 vào `dev`. |
+| M1–M2 | M12 48% (01/12) | `.99` chạy `94ee7bb7d` từ 10/12 09:1x (pipeline .66 #79; QĐ-6 mốc hàng theo SKU xong, migration `20261209150000`, seed 02 hai lượt). Máy: `62e3d1e05` sửa tệp luật theo chú (chỉ đăng ký báo lại khi có lệnh, D-m12-218), chưa push. Còn: ký nghiệm thu, đóng 2 MR `chudung/m12-*`, xem màn mốc bằng trình duyệt. |
+| M3 | M34 46% (01/12) | Phúc đồng bộ `dev` 10/12 11:49 (26 commit: đợt 24/7, Giờ vàng, storefront, nhật ký khuyến mãi). Chưa thấy cổng đọc mốc hàng (G-075). 5 nhánh `chudung/m3|m4|m9-09122026-*` chưa có MR. Chưa thấy bản mới lên .99. |
+| M4 | chưa chấm riêng | 3 cờ M4 trong compose (`27b2d6e2e`); luật YDH + TPCN "Chú duyệt 09/12". G-078 (bật M4 + YDH chat thử, chuyển CSKH) giao 10/12, chưa thấy code mới. |
+| M5 | chưa chấm lại | `main 2e36e817` (10/12 00:55): Tài gộp M6-172 (TA-06 cảnh báo RECALL) và 2 nhánh chú m5/m6. Chờ SMK 16 ca .98, App Review, Go/No-go. |
+| M6 | chưa chấm lại | cùng kho `module5`: DQ PASS, probe vận hành, khôi phục DB, E2E 5 luồng. Hỏi chú 8 câu luật đo giao Phúc (G-077). |
+| M7 | 54% (30/11) | `main 163d0aa3`: nút tạo thành viên/khu vực theo mô tả (WP55, DL-450…453); gia đình chú Tư 5/5 lượt đủ 5 người. Sheet M7-262 chờ Toàn bấm thử. Gộp nhánh chú trần 4 sản phẩm `5d1fe8c1` (D-m7-228). Muse qua proxy Mỹ: Toàn tự mua 1 IP (D-m7-230). Hoãn 70 phút (D-lead-100/104). |
+| M8 | 73% (02/12) | `main 39d9eb67`, không commit mới; .99 chạy `103d1e754` (MOCK). X-01 MobiFone đã đóng (D-lead-101), sao lưu ngoài máy gác (D-lead-099). U10 chờ M3. |
+| M9 | chưa chấm | D-m9-012: Tài làm MISA phần không cần AMIS thật (MR MISA-01, giả lập) trong lúc chờ chị Giang. Chưa thấy PR MISA-01 vào `dev`. Nhánh chú `chudung/m9-09122026-*` Phúc review. |
 
 ## Đang dở và việc chặn
 
-- **Máy chú sáng 09/12 (đọc 13:0x, `quan-ly-he-thong 2c03a66`):** người gõ chỉ 3 câu (08:19 tổng hợp 42 CC; 10:20 gửi "MÔ TẢ HỆ THỐNG GINSENGFOOD.docx" đòi đối chiếu, sửa, đẩy .66 + bảng cần hỗ trợ; 10:58 câu mã API). Máy gọi người gõ là "anh Toàn" cả buổi, ghi QT-CHUNG-032..034 "Toàn chuyển cho Claude". Ra: `work/doi-chieu-mo-ta-2026-12-09/BANG-CAN-HO-TRO.md` CHT-01..24 (Toàn có CHT-01, 02, 08, 09, 11, 14–17, 21–24), 7 nhánh `chudung/*-09122026-*`: 5 đã lên .66 (M1–M2 bảng điều khiển `fc858f0e` Toàn review), 0 MR. **13:07: tệp mã API còn, token chưa dùng** (câu 10:58 rơi vào phiên fork, chưa làm).
-- **QĐ-6 (D-lead-095, D-m12-213):** "hết hàng đăng ký báo lại, có lệnh duyệt báo tiến độ, có mốc hàng duyệt mới đặt trước" (chú Word 04/12, QT-CHUNG-028). Code mới có đăng ký ở chat web (V474); thiếu mốc lệnh/mốc hàng từ M1–M2, báo tiến độ, link đặt trước, gửi tin. Máy chú chấm QT-CHUNG-028 mức 1, bỏ sót. Thư `hop-thu/m12-2026-12-09-qd6-moc-lenh-moc-hang.md`: phiên M1-2 fork đang làm, luật + hợp đồng đã lên .66 (ops-core `24a5a16aa`, contracts `339af49`, D-lead-096), code mốc còn dở. 15:3x Toàn chốt 4 câu theo đề xuất, không gửi chú, bảo triển khai (D-lead-097, D-m12-215); tin cho phiên fork bị giữ (khác chế độ quyền), Toàn tự dán. M3 Phúc G-075, M4 Tài G-076: phiếu `ra-soat/2026-12-09-qd6/` có mặc định đặt trước và nhắc khách (lead.154 Toàn ok, D-lead-098), chờ Toàn gửi Zalo, chưa đặt hạn.
-- **Bàn giao 11:00 (đổi tài khoản), kiểm 11:0x:** (1) tệp mã API `~chudung/.gitlab66_token` còn nguyên, token `may-chu-dung-102_pc` của `dungptn` chưa dùng (D-lead-092/093). (2) xem dòng máy chú ở trên. (3) Trả lời CC-24..CC-40 (phần Toàn trong bản tổng hợp 09/12 của chú): chờ Toàn muốn. (4) Tin Tài (luật + MISA): Toàn tự gửi. (5) Sổ lead đã sửa D-lead-091 theo m9; QUYET_DINH, nhật ký còn chưa commit.
-- **Thư m12 → m12 (D-lead-094 B, D-m12-211):** phiên m12 tự sửa `ginsengfood-contracts` (giữ hàng 48 giờ, mã `TOTAL_HOLD_CAP_REACHED`, túi combo), thư đổi tên `hop-thu/m12-2026-12-09-hop-dong-giu-hang-48-gio.md`. Kiểm 11:1x sau khi Toàn dán câu: tệp mã API trên .66 vẫn còn, token chưa `last_used` → máy chú chưa chạy tới lệnh đó. Đang chạy: .99 M1–M2 `196453cd0`, bán hàng `e93655727` (lên khoảng 09:0x), M8 `103d1e754`; .98 M5 `573ee322`, M6 `6664b202f`.
-- Sổ việc giao 09/12 08:02: Phúc 21 việc, Tài 40 việc, G-064 của Toàn trễ 3 ngày (cổng 8446 .99 cho .98, gộp hợp đồng doanh thu, tên CRM/Diamond, câu hotline, token .98 ↔ .99). Phúc G-003 trễ 4 ngày (lên .99 bản `dev`). Sheet: Phúc 18 quá hạn, Tài 74. Phiên app: m12, m7, m8 vẫn chạy trong ngày (có commit 09/12); m5, m6, m9 không có phiên mới.
-- GitLab .66: CI ops-core, ivr, golden-hour xanh (D-lead-082), .63 dọn xong (D-lead-086, còn 2,8 GB tệp root chờ Toàn gõ sudo; lưu ý `ssv@192.168.1.66` nay NOPASSWD, đã sửa `chung/MAY_CHU.md`). `deploy`, `bao-cao-tuan` chưa chuyển.
-- Checkout dở khi fetch: ops-core 2 sửa + 1 chưa theo dõi (phiên m12 đang làm), BP 2 sửa, M7 1, M8 2; không khoá tệp. Sổ lead: `QUYET_DINH.md`, `nhat-ky/2026-12-09.md`, `chung/MAY_CHU.md` chưa commit. Hộp thư lead: 1 tệp mới chưa làm (m12), 1 đã xử lý (m9, chuyển `xong/`).
+- **10/12 sáng (phiên lead trước, đã ghi D-lead-099…104):** gác sao lưu ngoài máy; hoãn 70 phút, M7 chỉ video ngắn dưới 3 phút đa tỉ lệ (Flow Pro + Muse, không API trả tiền, không phần cứng AI); MobiFone đóng; MISA làm phần không bị chặn; Tài bật M4 + YDH, Phúc lên .99 và hỏi chú 8 câu M6. Báo cáo chức năng M1–M9: `ra-soat/2026-12-10-chuc-nang/`; bản trình chú ĐX-M7-01 (khuyến nghị B) `ra-soat/2026-12-10-trinh-chu/`; phiếu Tài, Phúc `ra-soat/2026-12-10-giao/` chờ Toàn gửi Zalo.
+- **14:3x kiểm toàn tuyến bán 4 TPCN (QT-CHUNG-037):** `ra-soat/2026-12-10-tpcn/2026-12-10_kiem-ban-4-tpcn.md`. Chưa bán thật được: .99 web báo mua được 3/4 món (NeuroSAM tồn 80 < ngưỡng 24/7 100), tồn là lô thử, nội dung/ảnh mẫu SsaviMart, M4 chỉ giới thiệu rồi chuyển CSKH, M5 chưa nạp 4 Page TPCN (chú thêm vào tệp danh sách Facebook trên ổ Y 14:23, chưa chốt vai trò) và chặn câu "không phải là thuốc", hoa hồng chưa chi trả. 7 việc cần chú (nguồn tồn TPCN lệch QT-CHUNG-007/M3-QT-022, báo lại khi có hàng, Giờ Vàng, tỷ lệ + trần hoa hồng, QĐ-11/12, trần mua, vai trò 4 Page). Tệp Facebook trên ổ Y có cột mật khẩu ghi thẳng.
+- **QĐ-6 (D-lead-095…098):** kho xong và lên .99; Toàn đã gửi Phúc (G-075), Tài (G-076) hai tin + hai phiếu `modules/m12/ra-soat/2026-12-10_phieu-giao-viec_*.md` lúc 09:5x, chưa đặt hạn (sổ việc giao đã trỏ phiếu mới, thư m12 chuyển `hop-thu/xong/`). 10:4x Toàn trả lời 6 câu Phúc và đính chính Tài theo luật chú (D-m12-218). Chờ Phúc báo cổng đọc mốc lên `dev`, rồi Toàn đặt một mốc thử trên .99 (hiện 0 mốc).
+- **Máy chú:** chat lại 10/12 09:10 (trả lời QĐ-6..10), ghi QT-CHUNG-037/038, M4-QT-023, M7-QT-004, M12-QT-027; vẫn ghi người gõ là Toàn ("chưa xác minh chú chọn"). Mã API `dungptn` kiểm 08:5x vẫn chưa dùng, chưa kiểm lại từ đó. Nhánh `chudung/*` còn chờ review: m12 ×2 (đóng, trùng main), m3 ×3, m4 ×1, m9 ×1, m7 (đã gộp trên máy Toàn, chưa qua MR). Bản trả lời CC-24..CC-40 `ra-soat/2026-12-09-cc-chu/` chờ Toàn dán.
+- **Thư tới phiên khác chờ xử lý:** `hop-thu/m7-2026-12-10-hoan-70-phut-video-ngan.md`, `hop-thu/m8-2026-12-10-dong-x01-mobifone.md` (phiên m8 đã sửa sổ theo thư, chưa chuyển `xong/`).
+- **Sổ việc giao:** G-064 của Toàn và G-003 Phúc (lên .99 bản `dev`) trễ; xem bản tin sáng `ban-tin/2026-12-10.md` (Phúc nhiều việc TRỄ 3–5 ngày). Không khoá tệp nào đang giữ; checkout dở: ops-core 2 sửa + 1 chưa theo dõi (m12), BP 2, M7 1, M8 2. Dọn máy 13:12: 0 tiến trình phải dừng.
+- GitLab .66: CI ops-core, ivr, golden-hour xanh (D-lead-082); `deploy`, `bao-cao-tuan` chưa chuyển. Rủi ro báo Phúc: M3 compose xin giữ PT26H > 24 giờ của M1–M2 (đã dặn hạ 23 giờ 50, D-m12-218); V472 nhánh chú M9 nhỏ hơn V473–V476, `out-of-order` tắt.
 
 ## Cần Toàn quyết
 
 | Mã | Việc và đề xuất | Hạn / ảnh hưởng |
 |---|---|---|
-| còn mở từ 07/12 (chưa thấy quyết) | lead.125 bản khai M6 (A lưu repo); lead.127 DL-122 (A chấp nhận một lần); lead.128 YouTube M5 (A dời sau pilot Messenger); m34.180 route by-code 80 (A gỡ khi log 7 ngày sạch); m7.307–311; m8.170 (nấc 1, đề xuất có). | các hạn cũ đã qua |
+| lead.155 | ĐX-M7-01 (tạm bỏ 70 phút): A nêu ở họp thứ 6 11/12 kèm bản trình (đề xuất) · B gửi tin Zalo cho chú ngay | 11/12; trễ thì M7 vẫn làm video ngắn theo lời Toàn, chỉ luật QT-CHUNG-017/018 chưa đổi |
+| lead.156 | Hạn cho G-075 (Phúc) và G-076 (Tài), đang trống: A cổng đọc mốc Phúc 12/12, Tài nối ngay sau khi Phúc báo · B để Phúc tự báo ngày | khi chưa có hạn thì bản tin không ép được |
+| lead.157 | Bán 4 TPCN: A soạn phiếu giao Phúc, Tài theo mục 5 tệp kiểm + danh sách 6 câu hỏi chú cho họp 11/12 (đề xuất) · B chờ chú trả QĐ-11/12 rồi mới giao | trễ thì ngày bán TPCN lùi theo |
+| còn mở từ 07/12 | lead.125 bản khai M6 (A lưu repo); lead.127 DL-122 (A chấp nhận một lần); lead.128 YouTube M5 (A dời sau pilot Messenger); m34.180 route by-code 80 (A gỡ khi log 7 ngày sạch); m7.307–311; m8.170 (nấc 1, đề xuất có); m5.66; m6.21, 6.22; m9.12 (hạn MISA, trước 11/12), m9.14; m12.304–306 (m12.306 Toàn đã hoãn). | các hạn cũ đã qua |
 
-Đã đóng: lead.139 (BP chuyển hẳn .66 08/12), lead.140–150 (D-lead-082…093), lead.151–153 (D-lead-094: m12 tự sửa contracts, D-m12-211; Toàn đã dán câu mã API; lead soạn trả lời CC-24..CC-40), thư QĐ-6 cho m12 (D-lead-095). Tồn chưa kiểm lại: lead.103–111, 115, 117–119.
-
-## Rủi ro mới thấy khi soạn CC (báo Phúc qua Toàn)
-
-- M3 compose xin giữ PT26H > 24 giờ mới của M1–M2 → 422 khi bật giữ hàng .99; V472 nhánh chú M9 nhỏ hơn V473–V476, `out-of-order` tắt → be dừng nếu gộp nguyên số; cờ chính sách tháng 12 và `DAILY_BRIEF_*` không có dòng compose.
+Đã đóng: lead.139–154 (D-lead-082…098), D-lead-099…104 (10/12). Tồn chưa kiểm lại: lead.103–111, 115, 117–119.
 
 ## Kế tiếp
 
-- Phiên `lead`: bản trả lời CC-24..CC-40 đã soạn xong (`ra-soat/2026-12-09-cc-chu/2026-12-09_tra-loi-cc24-cc40_chu-Dung.md`), chờ Toàn đọc rồi dán vào máy chú; kiểm lại tệp mã API trên .66 (11:18 vẫn chưa dùng); rà `chudung/*` khi máy chú đẩy, tin Phúc gộp phần M3 giữ hàng. `SAN_SANG.md` của lead ghi 25/11 (35%), lệch hẳn thực tế: nên `/ke-hoach` dựng lại theo mốc mới Toàn đặt.
-- Luồng khác: `/phien m34` (bản + lịch .99 với Phúc), `/phien m5`, `/phien m6` (SHA mới, bằng chứng .98), `/ke-hoach m9` khi có mốc MISA.
+- Phiên `lead`: kiểm lại tệp mã API `dungptn`; pull `quan-ly-he-thong` rồi `/ra-soat chudung` khi máy chú đẩy; `SAN_SANG.md` của lead ghi 25/11 (35%), lệch hẳn thực tế: `/ke-hoach` khi Toàn đặt mốc mới.
+- Luồng khác: 13:2x mở phiên fork m12, m34, m5, m6, m7, m8, m9 chạy `/phien <mã>`. m12, m34, m5, m6, m8, m9 đã ghi sổ và chờ Toàn (m12.304/305/309/310, m5.66/67, m6.22–24, m9.12/14/16). m7 bị dừng giữa lượt (lỗi đăng nhập khi đổi tài khoản), chưa ghi sổ.

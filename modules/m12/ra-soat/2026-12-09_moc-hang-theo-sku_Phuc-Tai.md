@@ -1,3 +1,5 @@
+> Bản cũ, không gửi. Đã thay bằng [phiếu Phúc](2026-12-10_phieu-giao-viec_Phuc.md) và [phiếu Tài](2026-12-10_phieu-giao-viec_Tai.md) ngày 10/12.
+
 # Mốc lệnh và mốc hàng theo SKU: cách M3, M4 đọc từ kho
 
 Từ Toàn, 09/12/2026. Gửi Phúc (M3) và Tài (M4).

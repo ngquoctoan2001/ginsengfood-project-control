@@ -1,7 +1,9 @@
 {
- "_luc": "2026-12-09 10:12",
+ "_luc": "2026-12-10 13:17",
  "ginsengfood-ops-core": {
   "gitlab/main": "2352b16b4be3abba54cfdf6804fd4be1d98f4385",
-  "origin/main": "bfe21aeb870fde6f2ed3ff1e91090920f2df30f9"
+  "origin/chudung/m12-09122026-bang-dieu-khien-theo-ngay-tuan-thang-nam": "fc858f0e7d7eb47c0e05d6849303495774a569a5",
+  "origin/chudung/m12-09122026-vung-trong-danh-muc-duoc-lieu-nuoc-tuoi": "569ea84a58bc10e7cbc48b0e12a2bfa1a4d6b207",
+  "origin/main": "9c623781971c2a223da1fe836f71196acde6dc9c"
  }
 }

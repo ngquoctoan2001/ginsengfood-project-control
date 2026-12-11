@@ -1,11 +1,13 @@
 # M8 — Theo dõi việc còn lại
 
-Cập nhật **09/12/2026** · .99 chạy `103d1e75` (từ 07/12 21:02). M8 sẵn sàng **70,25%** theo [bảng sẵn sàng](SAN_SANG.md) (chấm 07/12, không đổi sau rà quy tắc chú 09/12). Gọi khách thật còn đỏ.
+Cập nhật **10/12/2026 13:3x** · .99 chạy `103d1e75` (từ 07/12 21:02). M8 sẵn sàng **70,25%** theo [bảng sẵn sàng](SAN_SANG.md) (chấm 07/12, không đổi sau rà quy tắc chú 09/12). Gọi khách thật còn đỏ.
 Luật tệp: việc **mở ở trên**, chia nhóm A (m8 làm được ngay) → B (chờ Toàn) → C (chờ người khác, việc ngoài) → D (chặn bởi việc khác), trong nhóm xếp theo ưu tiên;
 việc **xong xuống cuối**, mỗi việc một dòng. Mỗi lượt phiên m8 trả lời đều nhắc tệp này và đề xuất việc kế tiếp. Mã mới lấy số kế tiếp (bỏ V49 cho khỏi lẫn V49 của m34).
 Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà mạng vào tệp này.
 
 ## Bước kế tiếp đề xuất
+
+**10/12, lead chốt hai việc chung** (thư `hop-thu/xong/m8-2026-12-10-dong-x01-mobifone.md`): X-01/V32 MobiFone đóng (D-lead-101, D-m8-190); V36 sao lưu ngoài máy gác tới trước chạy thật (D-lead-099). Hợp đồng M3 ↔ M8 đã một hash: M3 ghim draft.52 (`f47bac93…`, `IvrContractPinTest`, `origin/dev` `4a1424c0f`) = OpenAPI `main` M8 `39d9eb67`. Kế tiếp đề xuất không đổi: V70, V71 làm ngay; V68 sau m8.177; m8.176 mang sang chú buổi thứ 6 (11/12).
 
 **09/12, rà quy tắc chú Dũng** ([báo cáo](ra-soat/2026-12-09-quy-tac-chu/doi-chieu.md)): M8 khớp phần thuộc M8; lệch ở giữ đơn, hằng số V62 và "chỉ gọi lại khách không nghe máy". Kế tiếp đề xuất: V70 và V71 làm ngay (không chờ ai); V68 sau khi Toàn trả lời m8.177; Toàn mang bốn câu sang chú ở buổi thứ 6 (m8.176). Tới khi chú trả lời, giữ V61 làm lịch hiệu lực và V62 chưa ACTIVE.
 
@@ -53,25 +55,24 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 | # | Mã | Việc | Ai | Hạn | Trạng thái |
 |---|---|---|---|---|---|
 | 1 | V60 | Luật nghiệp vụ M8 trong `docs/quy-tac/` của ivr (4 tệp) | chú Dũng duyệt (D-lead-069) | khi chú đọc | Toàn chốt 3 câu 03/12 (D-m8-185, W-0619 `ef2ee1cf`): COD bấm 0 trong hạn thì huỷ, đơn online đã thanh toán theo IVR-17; khung 08–09, 13–14, 20–21; người duyệt thứ hai cho mở khách thật chuyển sang Phúc theo D-m8-186. Hồ sơ luật nghiệp vụ chờ chú Dũng duyệt theo D-lead-069 |
-| 2 | V32 | MobiFone xác nhận kênh đồng thời, công thức cước 6+1, chặn quốc tế | Toàn với MobiFone | quá hạn 24/11 | CHỜ (X-01); đã gọi thật nội mạng 01/12, chưa có xác nhận giấy |
 | 3 | V13 | Chạy lại bộ tình huống nối M3 → M8 (E01–E10, bấm 1/0), Toàn + M3 ký phiếu bậc 90 | Phúc lên bản M3 (m34 V49 ảnh tồn kho + `01fbf078b`), rồi m8 chạy | 05/12 | Hai lỗi đạt kiểm cặp local 4/4. Bản .99 và tồn thử còn chờ. [Phiếu V13](wp/V13-hai-loi-ket-qua.md). |
 | 4 | V34 | Pháp lý giọng đọc VieNeu | chú Dũng ký | trước bật thật | CHỜ (X-03) |
 | 5 | V35 | Xoay token Sheet 6 repo, đổi mật khẩu sudo đã lộ, chỗ giữ khoá CA tổng đài | phiên lead, Toàn | 05/12 | CHƯA LÀM (X-05) |
-| 6 | V36 | Sao lưu ra ngoài máy (.99 hiện chỉ tự sao lưu trên chính nó) | Anh Tuấn, Toàn | 05/12 | CHỜ |
+| 6 | V36 | Sao lưu ra ngoài máy (.99 hiện chỉ tự sao lưu trên chính nó) | Anh Tuấn, Toàn | — | GÁC tới trước chạy thật (D-lead-099, D-m8-190); sao lưu đêm trên .99 và khôi phục thử giữ như cũ |
 | 7 | V31 | Phía M3: khách tự huỷ đơn, phiếu nghiệm thu trên .99, bảng "Điều kiện gửi đơn" | m34, Phúc | 05/12 | CHƯA LÀM (việc của m34) |
 | 8 | V56 | Ghi ngoại lệ nhiều container của M8 vào `MODULE_DEPLOY_CONTRACT.md` | phiên lead | không gấp | CHỜ (`hop-thu/lead-2026-12-01-m8-ngoai-le-nhieu-container.md`) |
 | 9 | V33 | Giấy định danh gọi ngoài mạng MobiFone | đơn vị dịch vụ | chưa có ngày | CHỜ (X-02); chưa có thì chỉ gọi khách MobiFone |
 | 10 | V59 | Nghiệm thu chung giữ hàng (D-m8-184): đơn thử `M8_RULES` khách không nghe máy → hàng chờ nhân viên → giữ hàng còn sau 48 giờ (đồng hồ giả lập hoặc trần ngắn ở lab) → nhân viên chốt → M12 thấy CONFIRMED / RELEASED đúng | m12 (M12-1…7), Phúc (M3), m8 kiểm phía M8 | trước 07/12 | CHẶN bởi M12 + M3 làm xong; phía M8 không sửa mã |
 | 11 | V72 | Chú chốt: CC-04, CHT-22/CC-05, CHT-01 (biếu), "nghe không bấm", gắn định nghĩa "New" vào luật gọi, nút START-OFF (M9-QT-034) có dừng gọi lại IVR không, chốt Xong GY-M8-001/002, 455 phường/xã và lời thoại ba miền | chú Dũng (qua Toàn, m8.176) | buổi thứ 6 | CHỜ; [báo cáo rà 09/12](ra-soat/2026-12-09-quy-tac-chu/doi-chieu.md) |
-| 12 | V73 | Phía M3/M4/M12: cờ QĐ-13 A (tắt), `GIFT_ONLINE` so CHT-01, gửi tin lý do huỷ (M3 có 2 lý do, M4 cờ tắt), hiệu lực 00:00 hôm sau của M3-QT-036, race thu hồi và bấm 1, trần giữ hàng theo lịch chú chốt | m34, Phúc, Tài, m12 | không gấp | CHỜ; ivr không sửa |
+| 12 | V73 | Phía M3/M4/M12: cờ QĐ-13 A (tắt), `GIFT_ONLINE` so CHT-01 (QT-CHUNG-035 ghi 09/12: miễn gọi đơn biếu đã thanh toán VNPAY, máy chú ghi "chưa xác minh chú chọn"), gửi tin lý do huỷ (M3 có 2 lý do, M4 cờ tắt), hiệu lực 00:00 hôm sau của M3-QT-036, race thu hồi và bấm 1, trần giữ hàng theo lịch chú chốt | m34, Phúc, Tài, m12 | không gấp | CHỜ; ivr không sửa |
 
 ## D. Chặn bởi việc khác
 
 | Mã | Việc | Chờ | Ghi chú |
 |---|---|---|---|
 | V57 | Gọi lại số thử MobiFone đầu, bấm 1 (kỳ vọng M3 tự xác nhận; cũng là cuộc đầu đi qua Local `ra-nha-mang`) | m34 V49 (Phúc: tồn kho thật cho 19 sản phẩm trên .99, hạn 03/12) | Toàn 02/12 15:27: "xong hết rồi gọi lại luôn". 04/12 kiểm lại: M3 `.99` là `251c6abe8`, 5 dòng ảnh tồn DEMO, 0 SKU thật. Đơn 611 giữ 1 sản phẩm nhưng thiếu ảnh tồn đúng SKU/kho/thị trường, vẫn chờ nhân viên. M8 `.99` là `d64f1b08`, pilot sẵn sàng; chưa có cuộc mới sau triển khai. Phúc đồng bộ tồn và chỉ đúng SKU/kho thử, m8 đọc lại rồi báo Toàn đặt đơn |
-| V37 | Đo tải qua nhà mạng | V32 | Mô phỏng 5.000 đơn chế độ luật đã đạt 02/12 (W-0609); phần nhà mạng theo `wp/M8-WP08.md` |
-| V38 | Lên chạy thật, gọi khách thật | V54, V51, V42, V32, V34, PIA | Toàn quyết riêng `REAL_CUSTOMER_CALL_ALLOWED` |
+| V37 | Đo tải qua nhà mạng | quy mô Toàn chốt (SAN_SANG, rủi ro 3) | Mô phỏng 5.000 đơn chế độ luật đã đạt 02/12 (W-0609); phần nhà mạng theo `wp/M8-WP08.md` |
+| V38 | Lên chạy thật, gọi khách thật | V54, V51, V42, V34, PIA | Toàn quyết riêng `REAL_CUSTOMER_CALL_ALLOWED` |
 | V69 | Đổi gọi lại cho khách nghe không bấm hoặc bấm sai theo trả lời chú ("chỉ gọi lại khách không nghe máy", QT-CHUNG-015) | V72 (chú trả lời m8.176 câu 3) | Hiện bảng v4/V61 vẫn gọi lại các ca này (`DispositionMapper.cs:97-111,168-173`); chỉ V62 dừng chuỗi |
 
 ## Hướng dẫn việc mở
@@ -104,7 +105,7 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 
 **V13 · Bộ tình huống nối M3.** Sau khi Phúc lên bản có ảnh tồn kho (m34 V49) + `01fbf078b`: chạy lại E01, E02, E03, E04, E05, E06-A/B, E10, không nghe, sai phím, gọi lại thủ công, bấm 1 (kỳ vọng M3 `CONFIRMED` đúng một lần), bấm 0 theo `wp/K99-E99-tren-99.md`; Toàn + M3 ký `wp/huong-dan-bac-90-noi-m3.md` §4.
 
-**V32 · MobiFone.** Toàn gọi đầu mối: xác nhận kênh đồng thời (D-m8-106: 400 cuộc/10 giây/IP), cước 6 giây + 1, chặn quốc tế, loại tổng đài; ghi vào `SAN_SANG.md` (X-01).
+**V32 · MobiFone (XONG 10/12).** MobiFone đã xác nhận 400 cuộc đồng thời/10 giây/1 IP (D-m8-106, nhắc lại D-lead-101); X-01 đóng, không hỏi lại (D-m8-190). Đối soát cước thật vẫn nằm ở V53 (CDR).
 
 **V35, V36, V34, V33, V31, V56:** người nêu ở bảng C gỡ; m8 chỉ ghi khi có bằng chứng.
 
@@ -114,6 +115,7 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 
 | Mã | Việc | Xong | Bằng chứng |
 |---|---|---|---|
+| V32 | MobiFone xác nhận kênh đồng thời (X-01) | 10/12 | MobiFone xác nhận 400 cuộc/10 giây/1 IP, ghi từ D-m8-106 (14/11); Toàn nhắc lại 10/12 (D-lead-101); đóng theo D-m8-190, thư `hop-thu/xong/m8-2026-12-10-dong-x01-mobifone.md`. Cước 6+1 đối soát ở V53, chặn quốc tế đã làm ở V42 |
 | V74 | Rà quy tắc chú Dũng trong `quan-ly-he-thong` liên quan M8 (lệnh Toàn 09/12) | 09/12 | [Báo cáo](ra-soat/2026-12-09-quy-tac-chu/doi-chieu.md): 8 scout chỉ-đọc, kho chú `ffaae5e`, ivr `39d9eb67`; 20 dòng đối chiếu, 5 chỗ lệch hoặc chờ chú. Sinh V68–V73 và m8.176–177 |
 | V67 | Script ký lá ARI vào `deploy/telephony-link/` của ivr, cho lần thay lá trước 08/03/2027 | 08/12 22:3x | W-0623 `ba2014d8` + `95f604fb`, M8-079; unittest 10 đạt / 3 bỏ qua, đột biến 3/3 đỏ. Thêm `39d9eb67` (kho Ubuntu đổi `linux-libc-dev` 6.8.0-151 → 155, quét trước push bắt). Quét trước push đạt (bỏ dựng image), gitleaks 0; đã đẩy .66 + GitHub `53d02e53..39d9eb67` 08/12 22:5x. Ảnh Asterisk dựng lại trên máy (không cache) + trivy đạt; CI .66 xem sáng 09/12. |
 | V55 | Bảo mật phía M8: cặp CA ARI mới + hai lá, đổi hai đầu (D-m8-189); 32 tuyến quyền trên .99 (D-m8-188); trivy ảnh phụ | 08/12 21:32 | `kiem-han-chung-thu-tu-99.sh --cau-day-du` `KET_QUA=DAT` (lá tới 08/03/2027, `/healthz` 200, ARI 401); log `ari` `200 200`; lối vào 345 ĐẠT / 0 KHÔNG ĐẠT; trivy #62 0 HIGH/CRITICAL; khoá CA cũ không còn (tìm sudo .64: 0/34); gói GPG khoá CA mới sha256 `e2e2a339…2541`. [Phiếu](wp/V55-chuan-bi-chung-thu-ari.md) |
