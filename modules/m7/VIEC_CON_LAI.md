@@ -27,6 +27,9 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu vào tệp
 | 8 | C56 | Nối `deploy/compose/tests` (50 ca python) và `test_package_signature.sh` vào CI; theo dõi Architecture sập testhost #18 (nếu tái phát thêm `--blame-crash`); chưa có lịch đêm | m7 | job có trong `.gitlab-ci.yml` | CI hiện không gọi các bộ này |
 | 9a | C65 | Sửa chữ "D-m7-231" thành "D-m7-233" ở 5 chỗ docs repo nói về DL-453 (`DECISION_LOG.md` dòng 824, 826, 1121; `L3-thiet-ke.md` 491; `api-catalog.md` 876), vì D-m7-231 là dòng hoãn 70 phút của lead | m7 (lần chạm docs kế tiếp) | 5 chỗ khớp sổ | Chỉ docs, không đổi mã |
 | 9b | C66 | Đã lên .63 bản `8febe392` (11/12 07:20). Việc còn lại: (1) Toàn chạy `deploy/worker-ubuntu/can-sudo-chrome-co-dinh.sh`, đăng nhập Gmail và cài VPN trong Chrome cố định qua noVNC, đặt `M7_MUSE__CDPURL`, `M7_MUSE__TABSPERACCOUNT`, trần song song VISUAL_MUSE_BROWSER (env và EP-092) và `M7_STUDIO__MUSEPARALLELSHOTS=true`; (2) đo thật: Muse nhiều tab một tài khoản, VPN không làm mất phiên, tải clip qua CDP, trần ảnh Muse 10 và Codex 8, độ dài prompt 9 ảnh, và hạn mức Codex khi 3 khung hình chạy cùng lúc (đang đặt 3, nâng tới 8 khi đo xong); CVE-2026-128145 còn nêu runtime .NET ≤ 10.0.15 và `System.Text.Json`, `System.Formats.Cbor`: ảnh nền Docker và runtime của gói worker đang ở bản nào CHƯA KIỂM (dev, không gấp); (3) sửa `worker.env` còn `M7_MUSE__MAXATTACHMENTS=4` nếu có; (4) ca `FlowBrowserToolTests.ImagePickerWaitsUntilTheNewImageHasFinishedUploadingBeforePickingItAsync` ĐỎ sẵn trên `09c270b8` (đo 11/12 trên Windows và trên .63), chưa rõ nguyên nhân | m7 + Toàn | đo xong có số, ca Flow xanh hoặc được ghi lý do | Không do WP56–WP59 gây ra |
+| 9c | C73 | Phân loại riêng lỗi "Claude hết phiên đăng nhập" (hiện `CLI_EXIT`) để xoay sang tài khoản kế và báo trên màn vận hành; nay một tài khoản hết phiên chặn mọi lượt sinh kịch bản, KEYFRAME_CHECK, v.v. | m7 | lỗi đó xoay tài khoản, có test và dòng cảnh báo | phát hiện 12/12 lúc thử luồng câu lệnh (D-m7-241) |
+| 9d | C74 | Bài đăng của luồng câu lệnh: (a) tiêu đề đang là nguyên câu lệnh, cho AI viết tiêu đề và hashtag trong lượt sinh kịch bản hoặc cho người duyệt sửa trước khi duyệt; (b) thêm vào mô tả tên sản phẩm, tên và địa chỉ tổ chức chịu trách nhiệm (VN-FOOD-01: `FOOD-LABEL-NAME`, `FOOD-ORG-NAME`, `FOOD-ORG-ADDRESS`) nếu không bài nào cũng `NEEDS_REVIEW`; (c) hashtag SKU thô như `#MOCKSELLABLE` | m7 (cần chú duyệt chữ bắt buộc nếu thêm câu) | bài của SKU thật qua guard `PASS` | phát hiện 12/12 (D-m7-242); chữ bắt buộc là luật nghiệp vụ: qua Toàn hỏi chú |
+| 9e | C75 | Yêu cầu câu lệnh không tự chuyển trạng thái khi vòng nền tắt: việc sinh kịch bản `FAILED_FINAL` mà yêu cầu vẫn `SCRIPTING`; bật `M7_SENTENCEVIDEO__LOOPENABLED=true` trong worker .63, hoặc cho `GET` chi tiết gọi xét lại | m7 + Toàn (cờ vận hành) | yêu cầu hỏng hiện `FAILED` trên màn | phát hiện 12/12 (D-m7-242) |
 | 9 | C57 | Tệp dở `docs/weekly-tracking/nguyen-quoc-toan.md` (+55 dòng; dòng 2393 có dãy ≥ 10 chữ số làm job `source` đỏ nếu commit) | chủ phiên Codex | commit đã quét hay bỏ | |
 | 10 | C64 | **WP54** thư viện nhóm, địa điểm, tạo là duyệt: sóng 1 web T248–T250, backend T251, T252, T256; sóng 2 T253–T255, T257–T260; sóng 3 T261; verifier cổng cho T251, T252, T256, T261 | m7 (coder) | Toàn chạy đủ 5 ca nghiệm thu | D-m7-224…227; luật mới CHỜ chú Dũng |
 
@@ -46,6 +49,8 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu vào tệp
 | 10 | C10 | Lệnh sudo một lần đưa Codex vào worker chính | chạy trên .63 | Xong thì C23 |
 | 11 | C16 | Đổi mật khẩu ssv và VNC của .63 | đổi trên .63 | Quá hạn 05/12; không ghi mật khẩu mới vào sổ |
 | 12 | C64 | ~~m7.330–m7.339~~ ĐÃ TRẢ LỜI 09/12 (D-m7-224…227) | — | WP54 đang làm, xem nhóm A mục 10 |
+| 13 | C70 | Sau khi có DL-457 trên .63: loại `PRODUCT_INTRO` v4 đã bật sẵn trên .63 (bản MẪU); hai trần `sentence_video.ad_max_*` đã đặt 500.000 và 2.000.000 cho ca thử 12/12 (đổi ở màn Cấu hình); cân nhắc ngưỡng thời lượng 91–240 giây (câu có "30 giây" bị đổi về 150 giây) và ra bản `GUARD_RULES` có "ưu đãi", "độc quyền", "ngăn ngừa ung thư" | làm ở màn Cấu hình | DL-457 mục (5); máy mới cài sạch vẫn phải bật loại |
+| 14 | C72 | Đăng nhập lại tài khoản Claude `m7-claude-02` (tech@…) trên .63: lệnh `ssh -t ssv@192.168.1.63 "docker exec -it -e CLAUDE_CONFIG_DIR=/var/lib/m7/ai-profiles/m7-claude-02 m7-m7-worker-1 /usr/local/bin/claude auth login --claudeai"`, rồi chạy lại `tools/dev/dev-ai.ps1 -Enable` (export `M7_IMAGE_TAG=dev-5521b0c2 M7_GIT_COMMIT=5521b0c2 M7_VERSION=0.0.0-dev.5521b0c2`) để 02 vào vòng xoay | Toàn tự đăng nhập (không đưa mật khẩu vào chat hay sổ) | từ 12/12 .63 chạy chỉ với `m7-claude-03` (D-m7-242); `m7-claude-01` cũng hết phiên từ 28/11 nhưng không gắn vào worker |
 
 ## C. Chờ người khác, việc ngoài
 
@@ -58,6 +63,8 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu vào tệp
 | 5 | C20 | Xoay token Sheet lộ trong lịch sử git, chung 6 repo (D-m7-196) | phiên lead, Toàn | CHƯA LÀM (DL-442 chỉ miễn quét) |
 | 6 | C43, C44 | Chú Dũng duyệt `docs/quy-tac/hinh-san-pham.md` và `boi-canh-video.md`, phân loại 19 SKU cháo sâm (QT-CHUNG-021), MC AI cố định | chú Dũng (qua Toàn) | CHỜ |
 | 7 | C63 | Phụ lục hợp đồng triển khai M7 và hợp đồng M7 trong contracts | phiên lead | Chưa có |
+| 8 | C67 | Hợp đồng M7 ↔ M5 cho luồng câu lệnh, sáu điểm lệch (HT-63): câu miễn trừ «Sản phẩm này…» khác «Thực phẩm này…» của M5 (M5 trả 422 `CONTENT_BLOCKED`), M5 đòi duyệt thêm (bài chờ `MARKETING_POST_APPROVE`, quảng cáo chờ bật), M7 thiếu token gọi M5 (vai máy `M7_SERVICE`), M5 không tải được video (`/content` chỉ người dùng M7), link sản phẩm, trạng thái quảng cáo sau `RUNNING` không báo ngược; rồi bật `M7_M5__ADAPTER=http` | Tài, Toàn | CHỜ: nhánh M5 `chudung/m5-11122026-dang-bai-hen-gio-quang-cao-tu-cam` chưa gộp |
+| 9 | C68 | Chú Dũng trả lời qua Toàn: QA video bắt buộc có tính là "một lần duyệt" của QĐ-31 A không (mã có ba chạm: bấm dựng, QA, duyệt bài); duyệt chữ câu miễn trừ dùng chung với M5 | chú Dũng | CHỜ |
 
 ## D. Chặn bởi việc khác
 
@@ -67,6 +74,7 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu vào tệp
 | C22 | Cổng cuối WP47: verifier vùng Nguy hiểm cho 6 dòng CẦN SỬA + 58 dòng CHỜ + gói chưa có dòng | C09, WP53, A1 | CI xanh là hồi quy, không thay verifier (D-m7-163) |
 | C37, C03, C40 | Flow: thử một cảnh 360p, rồi một lượt sạch qua AUTO_CHECK 17/17 | C61, WP53 | Đặt `M7_FLOW__SCREENSIZE` trong env worker .63 trước khi kéo bản mới; compose `M7_VIDEO__ENABLEDADAPTERS` và xvfb: CHƯA KIỂM |
 | C24 | Lên chạy thật M7 | C17, C22, C13, C19, C09 | Toàn quyết riêng |
+| C69 | Màn câu lệnh chọn kênh đích từ danh sách lấy ở M5 (`GET /api/v1/m5/m7/channels`, EP-76 bên M5) thay mã nhập tay; mock trả danh sách mẫu | C67 (M5 gộp nhánh) | DL-457 mục (5); luật "cấu hình trên giao diện" |
 | C21, C38, C23 | Muse mở cho VN; ảnh Nano Banana trong Flow; tắt worker tạm `dev-character-images-63` | Muse, Flow ổn, C10 | Gác |
 
 ## Hướng dẫn việc mở
@@ -77,6 +85,7 @@ Chi tiết câu m7.327 đến m7.329, m7.326 và m7.308 ở [SAN_SANG.md](SAN_SA
 
 | Mã | Việc | Xong | Bằng chứng |
 |---|---|---|---|
+| C71 | Gộp nhánh chú Dũng tạo video từ một câu lệnh vào `main`, bỏ khoá `require_approval`, kiểm lại trần lúc duyệt, sửa 2 bài T078, tài liệu DL-457 và SCR-79 | 12/12 (đã đẩy `5521b0c2` lên .66 và GitHub) | D-m7-238; merge `2a255763`, sửa `048491c6`, `83effea8`, `5521b0c2` |
 | C41 đến C48 | Góp ý Toàn 03–04/12: bật/tắt phụ đề và chữ trên hình, cỡ tô cháo, bối cảnh từng cảnh, nhân vật và bối cảnh hàng loạt, 7 góc bối cảnh 16:9, gộp Bảng luồng vào tab Lượt, nút tạo chống gửi trùng | 05/12 | `2f6d012` `35c94a1` `0151088` `96ae36d` `994aa7f` `2ac8f72` `ce4874b` `bab731e` `e6f82d6` `9bfec23` `93291a5` `38591f4`, đều là tổ tiên của `bcd38f20`; lên .63 theo D-m7-218 |
 | C06 | Bộ đủ ở một SHA cố định: CI GitLab .66 đầy đủ xanh trọn 11/11 | 08–09/12 | pipeline #21 `76bd74b5`, #23 `15362967`, #24 `bcd38f20`; D-m7-221, DL-440 |
 | CI | Container test tự tắt sau 6 giờ (T005, health, T161, T175); bước `secrets` miễn đúng commit token lịch sử | 08–09/12 | `25c7bf30`, `bcd38f20`, `e992f163` (DL-442) |

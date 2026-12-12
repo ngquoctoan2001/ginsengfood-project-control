@@ -33,7 +33,7 @@ Repo công khai: không ghi bí mật, mật khẩu, số điện thoại, dữ 
 
 ## Git
 
-- Commit và push không bao giờ chung một lệnh; muốn xem trước thì dùng `git log origin/<nhánh>..HEAD` hoặc `git push --dry-run`. Push cuối ngày nhánh chính của m7, m12, m8 là quyền thường trực (quét bí mật trước); push khác cần lời Toàn cho đúng lần đó.
+- Commit và push không bao giờ chung một lệnh; muốn xem trước thì dùng `git log origin/<nhánh>..HEAD` hoặc `git push --dry-run`. Push và deploy một lần cuối ngày nhánh chính của m7, m12, m8 (phần Toàn đã chốt gộp trong ngày) là quyền thường trực (quét bí mật trước, sao lưu DB trước deploy, cờ giữ nguyên; D-lead-105); push, deploy khác cần lời Toàn cho đúng lần đó.
 - Git công ty (GitLab .66), nơi đẩy, MR, CI: `CLAUDE.md` §10.
 
 ## Máy, trình duyệt, kỹ thuật

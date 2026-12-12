@@ -81,7 +81,7 @@ so với mốc SHA đã lưu). Mẫu sẵn sàng, phiếu gói việc, rà soát
   Không còn luật "ask" (Lead bỏ 14/11, các phiên chạy bypass): máy không hiện hộp hỏi duyệt lệnh nữa; không thêm lại luật "ask".
 - Không force-push, `reset --hard`, `clean -fdx`, xoá nhánh, rebase nhánh chung, sửa lịch sử.
 - Máy chủ hiện hành: **.99** nhà máy + bán hàng (M1–M2, M3, M4, M9, app M8), **.98** marketing (M5 + M6), **.64** Asterisk. Xem [bảng máy](chung/MAY_CHU.md).
-  M3 ↔ M8 kiểm trên **.99** trong lúc chờ máy thử do Anh Tuấn bàn giao (D-lead-065).
+  M3 ↔ M8 kiểm trên **.99** (D-lead-065). .99 giữ nguyên dev/test; bản chính thức sẽ lên máy mới Anh Tuấn dựng, cài sạch (D-lead-105).
 - **Mọi trang và module hiện chỉ đang dev/test** (ginsengfood.vn, ops.ginsengfood.vn, mọi tên miền và máy của M1–M9): chưa công khai,
   chưa marketing, chưa có khách thật (Lead chốt lần cuối 28/11, D-lead-066). Lỗi trên đó là lỗi thử, không phải sự cố khách: không đòi
   tắt nối, rollback hay sửa "gấp", không đẩy thành câu hỏi khẩn cho Lead; sửa theo nhịp thường, việc chỉ cần khi có khách thật thì tự chọn
@@ -169,7 +169,7 @@ Mục tiêu: Toàn luôn biết từng người đang làm gì, tới đâu, tr�
   **Chưa chốt thì không vận hành trên giao diện thật** (.99). Câu hỏi về luật nghiệp vụ (ai ký, trần, quy cách…) chuyển chú qua Toàn hoặc phiếu trên .66, không để phiên tự chốt.
   Góp ý `GY-*` trong `SO-GOP-Y.md` là việc chú giao, và chỉ chú chốt Xong.
 - **Ba mức quyết định:** luật nghiệp vụ → chú Dũng; phạm vi, mốc, người làm → Toàn; kỹ thuật → phiên tự chọn mặc định rồi ghi, không hỏi.
-- **Chú thấy đúng thực tế:** module Toàn code push lên nhánh chính cuối mỗi ngày làm việc (commit trên máy chú không thấy); push vẫn theo
+- **Chú thấy đúng thực tế:** module Toàn code push lên nhánh chính và deploy một lần cuối mỗi ngày làm việc (commit trên máy chú không thấy, D-lead-105); push vẫn theo
   quét bí mật và luật repo đích.
 - **Nhịp:** sáng đọc bản tin + gửi tin nhắc (~10 phút); thứ 6 họp 30 phút với chú (bảng việc, luật chờ duyệt, việc trễ); báo cáo tuần lấy số từ sổ việc giao + bản tin.
 
@@ -191,12 +191,12 @@ Từ 07/12 nơi chính của code là GitLab công ty `http://192.168.1.66` (ch�
 - **Đẩy:** `origin` = `git@192.168.1.66:ssavigroup/<kho>.git`, chỉ qua SSH bằng khoá. M1–M2, M7, M8: `origin` đẩy cùng lúc lên .66 và GitHub `ngquoctoan2001` (giữ GitHub như cũ, D-lead-081), `.66` là nơi lấy về. module5: GitHub `sasamviet-ai/module5` đã Archive, chỉ đẩy .66. gitlab.com cá nhân (cầu nối CI) bỏ sau khi chuyển CI. Bản dự phòng sang gitlab.com nhóm `ssavigroup-group1` là gương tự chạy: không đẩy tay vào đó.
 - **Gộp:** MR trên .66 thay PR GitHub; số PR GitHub cũ chỉ còn để tra. Nhánh chính mọi kho đã khoá, chỉ Maintainer đẩy và gộp:
   ops-core, golden-hour, ivr, contracts là Toàn; business-platform là Toàn, Phúc, Tài; marketing là Toàn, Tài.
-- **Nhánh của chú:** máy chú đẩy nhánh `chudung/<mã>-<ngày>-<mô tả>` lên .66. Người review theo phần sửa, rồi mới gộp (QĐ-2 chú 08/12, Toàn chỉnh D-lead-085, thay D-lead-054):
-  - Toàn: M1–M2, M7, M8.
+- **Nhánh của chú:** máy chú đẩy nhánh `chudung/<mã>-<ngày>-<mô tả>` lên .66, không tự đưa bản lên máy chủ. Người review theo phần sửa, rồi mới gộp (QĐ-2 chú 08/12, Toàn chỉnh D-lead-085, D-lead-105):
+  - Toàn: M1–M2, M7, M8. Phiên của module rà nhánh, xử lý conflict trên máy, báo Toàn đổi gì, trước và sau so với nhánh chính; Toàn chốt mới gộp vào nhánh chính; cuối ngày deploy một lần phần đã gộp trong ngày.
   - Phúc: M3, kể cả phần M3 nối M8 và M1–M2 (thu hồi, tồn, gọi xác nhận), và M9.
   - Tài: M3 thanh toán và vận chuyển, M4, M5, M6.
 
-  Cột "Người review" trong `quan-ly-he-thong/nhat-ky-chung/NHAT-KY-SUA-CODE.md` ghi người review của từng nhánh. Phiên rà và báo; gộp khi người review quyết.
+  Cột "Người review" trong `quan-ly-he-thong/nhat-ky-chung/NHAT-KY-SUA-CODE.md` ghi người review của từng nhánh. Nhánh phần Phúc, Tài: phiên rà rồi báo Toàn, Toàn báo người review; gộp khi người review quyết.
   "Chưa gộp" theo git chưa chắc nội dung chưa vào, vì nhóm hay cherry-pick: so nội dung với nhánh chính trước (bản tin in "còn khác k/n tệp").
   Gộp hay trả lại đều ghi lý do trong MR: tệp nào, quy tắc nào, cần sửa gì.
 - **CI/CD:** Auto DevOps tắt. Kho image `192.168.1.66:5050` chạy HTTP: máy dùng phải khai `insecure-registries`, service dind thêm `--insecure-registry`; dùng `docker` hoặc `skopeo`, không dùng `crane`. Repo chưa có `.gitlab-ci.yml` (marketing, golden-hour) thì điều kiện gộp vẫn là kiểm cục bộ.

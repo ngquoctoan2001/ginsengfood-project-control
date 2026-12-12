@@ -28,6 +28,7 @@
 - Không bao giờ gọi hệ thống là "production-ready". Không chạy gì trên .61/.63 khi Lead chưa cho.
 - Commit (D-m7-053): task/WP R1, R2 verifier ĐẠT thì phiên chính commit ngay theo đường dẫn; R3 chờ "ok gộp"; commit ngoài WP và push chờ lệnh Lead;
   không commit `_archive/`.
+- Nhánh chú `chudung/*` (D-lead-105, 12/12): phiên rà và xử lý conflict trên máy, KHÔNG gộp vào `main`; báo Toàn đổi gì, bảng trước và sau so với `main`; Toàn chốt mới gộp. Cuối ngày push và deploy MỘT lần phần đã gộp trong ngày lên .63 là quyền thường trực (quét bí mật trước, sao lưu DB trước deploy, cờ giữ nguyên); push, deploy khác chờ lời Toàn.
 - Sổ (D-m7-053): mỗi bước chỉ ghi phiếu (Diễn biến) + Sheet; `SAN_SANG.md`, `TRANG_THAI.md`, nhật ký ghi một lần khi xong sóng hoặc khi Lead hỏi.
 - Tracker: phiên chính chạy `node tools/task-tracker/sheet-sync.mjs log …` sau mỗi lệnh có chạm repo (subagent không chạy).
 - ID Sheet: M7-T001…M7-T175 = M7-(006+n) (T007 = M7-013); M7-T176…M7-T181 = M7-186…M7-191 (tạo 03/11/2026); gói WP06 M7-182, WP14 M7-183,
