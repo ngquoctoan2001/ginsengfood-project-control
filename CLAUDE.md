@@ -10,10 +10,12 @@ Ngày giờ hiện tại: chạy `date`, không đoán.
 
 ## 1. Mở phiên
 
+**Phân công từ 14/12/2026 (D-lead-116).** Claude và Codex trên máy Toàn dừng viết, sửa mã ứng dụng và các bước CI. Khi nhận phiếu YC hoặc KT của chú Dũng, đọc mẫu mới nhất, kiểm bằng chứng, mô tả cách làm cho AI trên máy chú và trình ký theo [hướng dẫn chung](chung/THOI_QUEN.md). Chỉ thực hiện phần đã giao cần chính Toàn, máy hoặc quyền của Toàn rồi ghi lại kết quả. AI máy chú thực hiện phần phát triển và kiểm thử. Phân công này thay việc giao code cho phiên máy Toàn trong bảng luồng và các quy trình cũ.
+
 - Lead gõ `/phien <mã>`. Chưa có mã thì hỏi đúng một câu "Phiên này là luồng nào?", không tự đoán.
 - Phiên chỉ nạp: `chung/CACH_LAM.md`, @chung/THOI_QUEN.md (lời dặn của Toàn; Claude tự nạp, Codex đọc theo `AGENTS.md`), `modules/<mã>/PHIEN.md`, `modules/<mã>/SAN_SANG.md`, `modules/<mã>/TRANG_THAI.md`.
   Tài liệu khác chỉ đọc khi việc cần, và đọc đoạn cần (grep), không đọc trọn tệp lớn.
-- Phiên có code hoặc rà code nạp thêm phần quy tắc của chú, đọc trước khi code (D-lead-083). Nguồn: bảng "Quy tắc nghiệp vụ chú Dũng đã chốt" trong
+- Khi rà mã, đọc thêm quy tắc của chú (D-lead-083). Nguồn: bảng "Quy tắc nghiệp vụ chú Dũng đã chốt" trong
   `C:\Projects\quan-ly-he-thong\modules\<mã chú>\HO-SO.md` và góp ý còn mở trong `SO-GOP-Y.md` cùng thư mục. Mã chú là `m12`…`m9`; luồng `m34` = `m3` + `m4`.
   Đầu phiên chạy `git -C C:\Projects\quan-ly-he-thong pull --ff-only`. Kho đó chỉ đọc.
 - Lead chốt điều gì giữa chừng → ghi bằng `/quyet` (một dòng `QUYET_DINH.md` + sửa thẳng luật/kế hoạch bị ảnh hưởng).
@@ -169,7 +171,7 @@ Mục tiêu: Toàn luôn biết từng người đang làm gì, tới đâu, tr�
   **Chưa chốt thì không vận hành trên giao diện thật** (.99). Câu hỏi về luật nghiệp vụ (ai ký, trần, quy cách…) chuyển chú qua Toàn hoặc phiếu trên .66, không để phiên tự chốt.
   Góp ý `GY-*` trong `SO-GOP-Y.md` là việc chú giao, và chỉ chú chốt Xong.
 - **Ba mức quyết định:** luật nghiệp vụ → chú Dũng; phạm vi, mốc, người làm → Toàn; kỹ thuật → phiên tự chọn mặc định rồi ghi, không hỏi.
-- **Đưa bản lên máy thử** (D-lead-107) theo `quan-ly-he-thong/nhat-ky-chung/QUY-TAC-LAM-VIEC.md` v1.1. Kiểm ba vòng cùng SHA và duyệt trước với thay đổi rủi ro cao. Sau khi gộp, triển khai ngay khi đủ điều kiện. **Giữ hai lượt tự động 18:00 và 03:00** cho M1–M2, M7, M8. Tránh chạy trùng hoặc lùi đè bản đang thử. Giữ nguyên quy trình quét, sao lưu, kiểm sức khoẻ và cờ. Trong giai đoạn chuyển tiếp theo B3, người phụ trách máy vẫn đưa bản lên theo phân công.
+- **Đưa bản lên máy thử** (D-lead-107) theo `quan-ly-he-thong/nhat-ky-chung/QUY-TAC-LAM-VIEC.md` v2.1. Kiểm ba vòng cùng SHA và duyệt trước với thay đổi rủi ro cao. Sau khi gộp, triển khai ngay khi đủ điều kiện. **Giữ hai lượt tự động 18:00 và 03:00** cho M1–M2, M7, M8. Tránh chạy trùng hoặc lùi đè bản đang thử. Giữ nguyên quy trình quét, sao lưu, kiểm sức khoẻ và cờ. Trong giai đoạn chuyển tiếp theo B3, người phụ trách máy vẫn đưa bản lên theo phân công.
 - **Nhịp:** sáng đọc bản tin + gửi tin nhắc (~10 phút); thứ 6 họp 30 phút với chú (bảng việc, luật chờ duyệt, việc trễ); báo cáo tuần lấy số từ sổ việc giao + bản tin.
 
 ## 10. Git công ty: GitLab .66 (D-lead-076…079, 083)
@@ -190,12 +192,12 @@ Từ 07/12 nơi chính của code là GitLab công ty `http://192.168.1.66` (ch�
 - **Đẩy** · Kho đã chuyển dùng SSH tới `git@192.168.1.66:ssavigroup/<kho>.git`. Kiểm `git remote get-url --push --all origin` trước khi đẩy. Nếu còn địa chỉ cũ, chỉ dùng đúng URL SSH .66 đã đối chiếu và đúng ref được giao. Không đẩy kèm GitHub hay gitlab.com. Giữ quy định riêng của kho bán hàng ở `modules/m34/PHIEN.md`.
 - **Gộp:** MR trên .66 thay PR GitHub; số PR GitHub cũ chỉ còn để tra. Nhánh chính mọi kho đã khoá, chỉ Maintainer đẩy và gộp:
   ops-core, golden-hour, ivr, contracts là Toàn; business-platform là Toàn, Phúc, Tài; marketing là Toàn, Tài.
-- **Nhánh của chú:** máy chú đẩy nhánh `chudung/<mã>-<ngày>-<mô tả>` lên .66, không tự đưa bản lên máy chủ. Người review theo phần sửa, rồi mới gộp (QĐ-2 chú 08/12, Toàn chỉnh D-lead-085, D-lead-105):
-  - Toàn phụ trách M1–M2, M7, M8. Phiên module báo rõ thay đổi trước và sau, kiểm ba vòng đúng SHA, báo nếu còn xung đột hoặc trùng migration. Áp dụng v1.1 mục A3–A5 và B3. Thay đổi rủi ro cao chờ người phụ trách duyệt. Giữ hai lượt `deploy-tu-dong` 18:00 và 03:00 bên cạnh lượt sau khi gộp (D-lead-107).
+- **Nhánh của chú.** AI máy chú tạo yêu cầu gộp trên .66, kiểm ba vòng và lập phiếu theo v2.1 mục A3–A5, A8, B3. Người phụ trách module kiểm an toàn kỹ thuật theo phần sửa. Chú Dũng thử và duyệt gộp thay đổi rủi ro cao.
+  - Toàn phụ trách M1–M2, M7, M8. Phiên module rà thay đổi trước và sau, đối chiếu ba vòng đúng SHA, ghi xung đột và số migration nếu có. Dùng `may-thu` trên GitLab để ghép thử theo YC-TOAN-005 (D-lead-117). Giữ lịch 18:00 và 03:00 theo D-lead-107.
   - Phúc: M3, kể cả phần M3 nối M8 và M1–M2 (thu hồi, tồn, gọi xác nhận), và M9.
   - Tài: M3 thanh toán và vận chuyển, M4, M5, M6.
 
-  Cột "Người review" trong `quan-ly-he-thong/nhat-ky-chung/NHAT-KY-SUA-CODE.md` ghi người review của từng nhánh. Nhánh phần Phúc, Tài: phiên rà rồi báo Toàn, Toàn báo người review; gộp khi người review quyết.
+  Với phần của Phúc, Tài, phiên báo Toàn để người phụ trách kiểm. Gộp theo điều kiện ở A3. Trong thời gian chuyển tiếp B3, người phụ trách chỉ bấm gộp khi có phiếu yêu cầu đủ điều kiện.
   "Chưa gộp" theo git chưa chắc nội dung chưa vào, vì nhóm hay cherry-pick: so nội dung với nhánh chính trước (bản tin in "còn khác k/n tệp").
   Gộp hay trả lại đều ghi lý do trong MR: tệp nào, quy tắc nào, cần sửa gì.
 - **CI/CD:** Auto DevOps tắt. Kho image `192.168.1.66:5050` chạy HTTP: máy dùng phải khai `insecure-registries`, service dind thêm `--insecure-registry`; dùng `docker` hoặc `skopeo`, không dùng `crane`. Repo chưa có `.gitlab-ci.yml` (marketing, golden-hour) thì điều kiện gộp vẫn là kiểm cục bộ.

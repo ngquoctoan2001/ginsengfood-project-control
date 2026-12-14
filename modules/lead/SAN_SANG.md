@@ -2,7 +2,7 @@
 
 ## Cập nhật 14/12/2026 · G5
 
-[YC-TOAN-005](wp/YC-TOAN-005.md) đã thử riêng M12 trên .99 và đọc phiên bản qua ổ chung. [Ghim bản thử](wp/YC-TOAN-005-nguon.md) đạt. [Triển khai M7](wp/YC-TOAN-005-m7.md) đã cài lệnh và kiểm khoá riêng, còn chờ CI đạt và duyệt bật. [Biên nhận](ra-soat/2026-12-14-yc-toan-005.md). Giữ một nhánh main. Điểm và các mốc tháng 11 dưới đây là lịch sử.
+[YC-TOAN-005](wp/YC-TOAN-005.md) đã trình phần hạ tầng theo mẫu v2.1. Bốn nhánh `may-thu` được bảo vệ và có tám biến đúng môi trường. Chờ AI máy chú triển khai thử đúng mã bản và cung cấp nơi xem phiên bản. [Biên nhận](ra-soat/2026-12-14-yc-toan-005.md) gồm cả [lượt ghim bản thử](wp/YC-TOAN-005-nguon.md) và [cấu hình M7](wp/YC-TOAN-005-m7.md) trước khi đổi mẫu. Điểm và các mốc tháng 11 dưới đây là lịch sử.
 
 Mốc: 25/11 08:4x · % sẵn sàng: **35** (trung bình trọng số) · Kịp 30/11: **ĐỎ** cho đủ phạm vi; bản tối thiểu (cuối tệp) kịp nếu đường găng giữ được.
 Nguồn: `/ke-hoach` 25/11, 3 scout chỉ đọc (git fetch 25/11; không ssh, không chạy test). Ghim: BP `origin/dev` = `toandeptrai` `d109369c2` · ops-core `738d91808`

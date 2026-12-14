@@ -6,6 +6,11 @@ Repo công khai: không ghi bí mật, mật khẩu, số điện thoại, dữ 
 
 ## Cách làm
 
+- **Phiếu của chú Dũng** (14/12, D-lead-116) · Claude và Codex trên máy Toàn rà soát và trình ký. Chuyển việc viết, sửa mã, bước chạy CI và kiểm thử ứng dụng cho AI máy chú. Đọc quy tắc hiện hành của chú, nhất là A6, A8 và B3, rồi đối chiếu bản Word mới nhất với sổ và phiên liên quan. Mô tả cách làm, điều kiện đạt và phần còn vướng. Chỉ làm việc đã giao cần chính Toàn, máy hoặc quyền của Toàn. Ghi rõ đã làm gì, đã kiểm đến đâu, giữ kín giá trị bí mật.
+- **Trình phiếu Word** (14/12, D-lead-116, D-lead-118) · Chỉ ghi ô người hỗ trợ hoặc người kiểm của lần mới nhất. Với phiếu KT ghi nhận xét an toàn theo từng thay đổi và bằng chứng. Bật Track Changes, hiện đánh dấu và dùng chữ đỏ cho phần của Nguyễn Quốc Toàn. Trong mỗi ô dùng đoạn văn riêng khi cần xuống dòng. Dấu ngắt dòng bằng Shift+Enter có thể làm vỡ bảng khi máy nhập. Giữ nguyên yêu cầu, phần AI rà, các lần trước và các ô quyết định của chú.
+- **Giữ bản gốc** (14/12, D-lead-119) · Trước khi điền, giữ nguyên bản Word đầu vào. Nếu công cụ chuyển phiếu khỏi thư mục của Toàn thì khôi phục đúng bản chưa điền ở tên và đường dẫn ban đầu. Đối chiếu mã băm, giữ nguyên bản mới nếu chú đã trả phiếu về. Không trình lại từ bản lưu.
+- **Thư mục trình ký** · Khi được giao trình, đánh dấu «Trình Nguyên Dũng», lưu và đóng phiếu. Kiểm lại nội dung, trạng thái và Track Changes sau đồng bộ tại «2. Trình ký/Nguyễn Quốc Toàn/<ngày>». Nếu bản tự sinh mất màu, giữ một bản có Track Changes ngay trong thư mục ngày, ghi rõ bản xem thay đổi và liên kết sang phiếu chính để chú duyệt. Không để bản đối chiếu ở thư mục cha. Phân biệt đã trình với đã duyệt.
+
 - **Phối hợp giữa các phiên** (14/12, D-lead-114) · Khi cùng chạm một module, máy thử hay đầu việc, trao đổi trực tiếp với phiên liên quan về phần đang làm, khoá và kết quả đã có để tránh sửa chồng hoặc chạy lặp.
 
 - **Tự làm, không hỏi** (09/11, 13/11): gói việc đã duyệt thì tự chọn phương án đề xuất, ghi "Toàn giao tự quyết" vào `QUYET_DINH.md` rồi làm tiếp. Toàn đã liệt kê các bước thì chạy liền, chỉ dừng khi lỗi thật, gặp bước ngoài danh sách hoặc chạm luật an toàn.
@@ -35,7 +40,7 @@ Repo công khai: không ghi bí mật, mật khẩu, số điện thoại, dữ 
 
 ## Git
 
-- Commit và push luôn tách lệnh. Có thể xem trước bằng `git log origin/<nhánh>..HEAD`. Từ 14/12 (D-lead-107) theo quy tắc v1.1 của chú, kiểm ba vòng cùng SHA và đưa bản lên máy thử ngay sau khi gộp khi đủ điều kiện. Toàn giữ cả hai lượt tự động 18:00 và 03:00 của M1–M2, M7, M8. Chỉ triển khai khi có thay đổi cần đưa lên, tránh đè bản đang thử hay chạy trùng. Quét trước khi đẩy, sao lưu trước khi triển khai, giữ nguyên cờ. Trong giai đoạn chuyển tiếp theo B3 giữ người phụ trách cũ. Các lần push, deploy khác vẫn theo phạm vi Toàn giao.
+- Commit và push luôn tách lệnh. Có thể xem trước bằng `git log origin/<nhánh>..HEAD`. Theo quy tắc v2.1 của chú và D-lead-107, kiểm ba vòng cùng SHA và đưa bản lên máy thử ngay sau khi gộp khi đủ điều kiện. Toàn giữ cả hai lượt tự động 18:00 và 03:00 của M1–M2, M7, M8. Chỉ triển khai khi có thay đổi cần đưa lên, tránh đè bản đang thử hay chạy trùng. Quét trước khi đẩy, sao lưu trước khi triển khai, giữ nguyên cờ. Trong giai đoạn chuyển tiếp theo B3 giữ người phụ trách cũ. Các lần push, deploy khác vẫn theo phạm vi Toàn giao.
 - Git công ty (GitLab .66), nơi đẩy, MR, CI: `CLAUDE.md` §10.
 
 ## Máy, trình duyệt, kỹ thuật

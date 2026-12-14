@@ -9,8 +9,8 @@ quá hạn hoặc còn ≤ 2 ngày → đưa lên bảng đầu phiên. Chỉ so
 
 | Cần trước | Việc và bằng chứng còn thiếu | Đầu mối |
 |---|---|---|
-| 11:11:58 ngày 15/12 (+07) | YC-TOAN-001 đã cấp riêng cho 5 kho. Chưa xác nhận máy quản lý đã nhận trong thời hạn bàn giao. Kiểm hai lớp chặn đẩy trực tiếp trước khi dùng. Chỉ thử gộp khi có yêu cầu đủ điều kiện và được duyệt. | Nguyễn Quốc Toàn và máy quản lý của chú Dũng |
-| Khi trả lời phiếu 14/12 | YC-TOAN-002 do chú Dũng quyết cách Phúc và Tài phản hồi. Toàn nghĩ có thể làm giống mình. Giữ nguyên quyền kho hồ sơ theo D-lead-111. | Chú Dũng |
+| 11:11:58 ngày 15/12 (+07) | YC-TOAN-001 đã cấp riêng cho 5 kho. 15:45 tra GitLab, cả 5 chỉ có mốc sử dụng trùng phút cấp 11:08 ngày 14/12. Chưa xác nhận máy quản lý đã nhận. Phiếu cũng cho phép dùng quyền Maintainer sẵn có của chú. Kiểm hai lớp chặn đẩy trực tiếp trước khi dùng. Chỉ thử gộp khi có yêu cầu đủ điều kiện và được duyệt. | Nguyễn Quốc Toàn và máy quản lý của chú Dũng |
+| Khi trả lời phiếu 14/12 | YC-TOAN-002 bản mới yêu cầu xác nhận quyền sửa, lưu Word và tên Word từng người trong thư mục trao đổi. Giữ nguyên quyền kho hồ sơ theo D-lead-111. | Toàn và từng người dùng Word |
 | Trước khi gộp các nhánh liên quan | KT-TOAN-001 kiểm chung M7 !2–!4. KT-PHUC-001 kiểm M3 !41, !42, !45. KT-TAI-001 kiểm M4 !44 và KT-TAI-002 kiểm M5 !16, !17. Cần đủ ba vòng trên cùng SHA, phiếu kỹ thuật và phê duyệt của chú theo loại thay đổi. | Toàn, Phúc, Tài và chú Dũng |
 | Trước nghiệm thu M3 ↔ M8 | Phúc cập nhật web và máy chủ .99 từ `dev 2ad6fa7ab`. M8-080 còn 4 cảnh báo hợp đồng. Sau khi đối chiếu đúng hai bản, thử đọc mẫu và lưu nháp bằng dữ liệu thử. Giữ tắt gọi thật và báo quà. | Phúc, Toàn |
 | Ngay sau khi Phúc cập nhật M3 trên .99 | lead.156 A, D-lead-112. Đã kiểm mốc B1 và trạng thái sau huỷ. Phúc kiểm đặt trước G-075, Tài đối chiếu bốn trạng thái chat qua M3 trên cùng mã hàng G-076. G-078 còn chờ bằng chứng M4 và YDH. [Phiếu Tài](../m12/ra-soat/2026-12-12_phieu-giao-viec_Tai.md). | Phúc, Tài |
@@ -20,7 +20,7 @@ quá hạn hoặc còn ≤ 2 ngày → đưa lên bảng đầu phiên. Chỉ so
 | Trước tích hợp ngoài | Chờ bằng chứng Meta duyệt, cấu hình VNPAY, GHN và SPX. M3-314 còn phụ thuộc thử hãng và số migration. M9 chờ chị Giang báo xong mới thử AMIS, phần giả lập tiếp tục theo D-lead-102. | Tài, Phúc, chị Lan, chị Giang |
 | Trước khi phát video hoặc gọi khách | M7 còn duyệt nội dung, tài khoản Drive và nguồn nhạc. M8 còn định danh, số hiển thị, cước, quyền giọng đọc, hồ sơ bảo vệ dữ liệu, người nhận cảnh báo và [bốn luật gọi, tiêu chí miễn gọi, câu báo huỷ](ra-soat/2026-12-14_luat-xuong-va-goi-xac-nhan_chu-Dung.md) chờ chú duyệt theo D-m8-197. [M8](../m8/TRANG_THAI.md) và [M7](../m7/TRANG_THAI.md). | Toàn và chú Dũng |
 | Trước khi đổi vai máy hoặc vận hành | YC-TOAN-006/007. Đã thử khôi phục DB M1–M2 ngày 13/12. Còn tệp, khoá, bản sao máy ảo .99, RAM .98, cổng 80 và máy chính thức cài mới. Giữ dữ liệu thử và kết nối hiện tại. Bản sao ngoài máy gác tới trước vận hành theo D-lead-099. | Anh Tuấn và Toàn |
-| Trước lượt tự động sau gộp | YC-TOAN-003 cần biên nhận lượt thật. [YC-TOAN-005](ra-soat/2026-12-14-yc-toan-005.md) đã thử M12 riêng trên .99, chờ cách cho người duyệt xem và lượt M8. M7 đã cài lệnh, có runner và khoá riêng. Chờ CI đạt và duyệt bật job. Giữ hai lịch 18:00, 03:00. | Toàn và người phụ trách từng máy |
+| Trước lượt tự động sau gộp | YC-TOAN-003 cần biên nhận lượt thật. Giữ 18:00 và 03:00 theo D-lead-107. [YC-TOAN-005](ra-soat/2026-12-14-yc-toan-005.md) đã trình phần hạ tầng. Chờ chú xem và AI máy chú làm bước chạy cho bốn kho qua yêu cầu gộp, thử bản và đối chiếu phiên bản. | Chú Dũng, AI máy chú và người phụ trách máy |
 
 ## Mốc 07–08/12 (lịch sử)
 

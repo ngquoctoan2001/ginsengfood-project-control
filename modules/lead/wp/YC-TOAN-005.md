@@ -1,8 +1,12 @@
 # YC-TOAN-005 · Thử bản chưa gộp và đọc được phiên bản máy thử
 
-Trạng thái: ĐÃ THỬ RIÊNG · CHỜ NGƯỜI DUYỆT VÀ M7 · Mức: Nguy hiểm (cấu hình triển khai) · G5. Phiếu tổng chưa nghiệm thu. Theo dõi tại phiếu YC-TOAN-005 của chú, không tạo trùng task nghiệp vụ module.
+**Đã trình lúc 15:41, máy nhận lần 1 lúc 15:45, chờ chú xem.** Mức Nguy hiểm (cấu hình triển khai) · G5. Theo dõi bằng YC-TOAN-005, không tạo trùng task nghiệp vụ.
 
-## Brief
+## Phạm vi hiện hành · D-lead-116 và D-lead-117
+
+Toàn đã hoàn tất phần hạ tầng của lần hỗ trợ theo quy tắc v2.1. [Biên nhận](../ra-soat/2026-12-14-yc-toan-005.md) ghi 4 nhánh thử được bảo vệ, 8 biến, quyền trên GitLab và phiếu Word. AI máy chú viết bước chạy qua yêu cầu gộp, gửi người phụ trách kiểm, thử bằng tài khoản chú, đối chiếu bản trên máy và ghi kết quả. Chưa nghiệm thu lượt triển khai từ `may-thu`.
+
+## Phạm vi cũ trước khi thay mẫu ngày 14/12
 1. C:\Projects\Project Control, checkout chính main, mốc 71ab7f8. Khoá theo tools/khoa_tep.py.
 2. Dùng bản tích hợp cố định theo mã Git, cách ly với ứng dụng và dữ liệu chung. Kiểm trước khi thử, đối chiếu bản thực tế không cần SSH ở máy quản lý, ghi biên nhận. Giữ lịch cũ, không tạo nhánh.
 3. Chỉ ghi tools/trien_khai/ban_thu.py, test_ban_thu.py, phien_ban.py, test_phien_ban.py và README.md trong cùng thư mục và sổ phiếu do phiên điều phối giữ. Không ghi vào mã module.
@@ -23,7 +27,7 @@ Trạng thái: ĐÃ THỬ RIÊNG · CHỜ NGƯỜI DUYỆT VÀ M7 · Mức: Nguy
 - 13:44 · CI M7 #102 có 8 bước đạt, 1 chạy, 2 chờ. Chưa có runner riêng và lệnh đã cài. Chưa bật cờ.
 - 13:45 · 33/33 ca công cụ chung và 9/9 ca bộ cài M7 đạt. Chưa có lượt thử .99 hoặc xác nhận của người xem.
 
-## Bước kế tiếp
+## Bước dự kiến theo mẫu cũ
 Chốt cách để người duyệt xem trong môi trường cách ly. Chưa cho phép mở cổng hoặc chạy thêm bản khác.
 
 ## Kết quả 14/12
