@@ -145,6 +145,38 @@ def server_docker(*cmd):
     return run(remote(*cmd)).decode().strip()
 
 
+def stop_own(docker, cid, label, image):
+    """Nhận dạng lại sau lỗi kết nối, kể cả khi lệnh run chưa trả được ID."""
+    try:
+        candidates = docker("ps", "-aq", "--no-trunc", "--filter", "label=" + label,
+                            "--filter", "ancestor=" + image).splitlines()
+        if not candidates:
+            return
+        require(len(candidates) == 1 and re.fullmatch("[0-9a-f]{64}", candidates[0])
+                and (not cid or candidates[0] == cid), "Không xác nhận được chủ container.")
+        owned = candidates[0]
+        fmt = '{{.Image}} {{index .Config.Labels "vn.ginsengfood.yc005"}}'
+        require(docker("inspect", "--format", fmt, owned) == image + " " + label.split("=")[1],
+                "Nhãn lượt hoặc ảnh không khớp.")
+        docker("stop", "--time", "5", owned)
+    except (ValueError, OSError, subprocess.TimeoutExpired):
+        raise ValueError(f"Kiểm lại container theo {label}, ảnh {image}. Có giới hạn 120 giây.") from None
+
+
+def remove_own_image(source, image):
+    """Giữ lại khi đã có người gắn thẻ, tham chiếu, sử dụng hoặc không xác định được."""
+    if image not in server_docker("image", "ls", "--no-trunc", "-aq").splitlines():
+        return
+    check_image(source, image, server_docker)
+    fmt = "{{json .RepoTags}} {{json .RepoDigests}}"
+    refs = server_docker("image", "inspect", "--format", fmt, image)
+    if (refs in ("[] []", "[] null", "null []", "null null")
+            and not server_docker("ps", "-aq", "--no-trunc", "--filter", "ancestor=" + image)):
+        server_docker("image", "rm", "--no-prune", image)
+    else:
+        print(f"Giữ ảnh {image} đang có tham chiếu. Kiểm lại với phiên dùng chung.", file=sys.stderr)
+
+
 def probe(source, image, docker):
     """Kiểm một thành phần, không dùng dịch vụ phụ thuộc hoặc dữ liệu có sẵn."""
     m = source["module"]
@@ -165,9 +197,16 @@ def probe(source, image, docker):
         args += ["-e", "IVR_EXECUTION_MODE=MOCK", "-e", "REAL_CUSTOMER_CALL_ALLOWED=NO",
                  "-e", "ORDER_CORE_SERVICE_TOKEN=" + secrets.token_hex(32),
                  "-e", "IVR_INTERNAL_SERVICE_TOKEN=" + secrets.token_hex(32)]
-    cid = docker(*args, image)
-    require(re.fullmatch("[0-9a-f]{64}", cid), "Không xác định được container vừa tạo.")
+    # Nếu máy điều phối mất kết nối, BusyBox vẫn kết thúc tiến trình trong container.
+    label = "vn.ginsengfood.yc005=" + secrets.token_hex(16)
+    busybox = "/bin/busybox" if m == "m12" else "/probe/busybox"
+    command = ["node", "apps/admin-web/server.js"] if m == "m12" else ["dotnet", "Ivr.Api.dll"]
+    cid = None
     try:
+        candidate = docker(*args, "--label", label, "--entrypoint", busybox, image,
+                           "timeout", "-s", "KILL", "120", *command)
+        require(re.fullmatch("[0-9a-f]{64}", candidate), "Không xác định được container vừa tạo.")
+        cid = candidate
         deadline = time.monotonic() + 45
         while time.monotonic() < deadline:
             status = docker("inspect", "--format", "{{.Image}} {{.State.Running}} {{.HostConfig.NetworkMode}}", cid)
@@ -183,9 +222,7 @@ def probe(source, image, docker):
             time.sleep(2)
         raise ValueError("Bản thử chưa đáp ứng trong thời hạn.")
     finally:
-        # Không dọn theo tên vì tên có thể đã được phiên khác sử dụng lại.
-        if cid in docker("ps", "-aq", "--no-trunc", "--filter", "id=" + cid).splitlines():
-            docker("stop", "--time", "5", cid)
+        stop_own(docker, cid, label, image)
 
 
 def preview(source, image):
@@ -194,14 +231,20 @@ def preview(source, image):
     require(source == pin(m, base, sha), "Nguồn đã đổi sau khi kiểm.")
     before = server_docker("image", "ls", "--no-trunc", "-aq").splitlines()
     created = image not in before
-    if created:
-        transfer(image)
     try:
+        if created:
+            transfer(image)
         require(source == pin(m, base, sha), "Nguồn đã đổi trong lúc chuyển.")
         return probe(source, image, server_docker)
     finally:
+        failed = sys.exc_info()[0] is not None
         if created:
-            server_docker("image", "rm", "--no-prune", image)
+            try:
+                remove_own_image(source, image)
+            except (ValueError, OSError, subprocess.TimeoutExpired):
+                print(f"Chưa xác nhận dọn ảnh {image} trên .99.", file=sys.stderr)
+                if not failed:
+                    raise
 
 
 def main():

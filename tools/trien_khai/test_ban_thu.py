@@ -58,18 +58,54 @@ class Context(unittest.TestCase):
 
 
 class Preview(unittest.TestCase):
-    def test_dung_rieng_va_don_dung_id(self):
+    @patch("ban_thu.secrets.token_hex", return_value="nonce")
+    def test_mat_ket_noi_truoc_khi_nhan_id(self, nonce):
+        docker = Mock(side_effect=[f"{IMAGE} {SRC['sha']} m12 {SRC['tree']} null",
+                                   bt.subprocess.TimeoutExpired("run", 1), CID, IMAGE+" nonce", CID])
+        with self.assertRaises(bt.subprocess.TimeoutExpired):
+            bt.probe(SRC, IMAGE, docker)
+        self.assertIn("label=vn.ginsengfood.yc005=nonce", docker.call_args_list[2].args)
+        self.assertEqual(docker.call_args.args, ("stop", "--time", "5", CID))
+
+    def test_khong_dung_container_sai_nhan(self):
+        docker = Mock(side_effect=[CID, IMAGE+" other"])
+        with self.assertRaisesRegex(ValueError, "vn.ginsengfood.yc005=nonce"):
+            bt.stop_own(docker, None, "vn.ginsengfood.yc005=nonce", IMAGE)
+        self.assertEqual(docker.call_count, 2)
+
+    @patch("ban_thu.server_docker")
+    @patch("sys.stderr")
+    def test_giu_anh_vua_duoc_dung(self, stderr, docker):
+        for refs, users in [('["tag"] []', ''), ('[] ["digest"]', ''), ('[] []', CID)]:
+            docker.reset_mock()
+            docker.side_effect = [IMAGE, f"{IMAGE} {SRC['sha']} m12 {SRC['tree']} null", refs, users]
+            bt.remove_own_image(SRC, IMAGE)
+            self.assertFalse(any(c.args[:2] == ("image","rm") for c in docker.call_args_list))
+
+    @patch("ban_thu.transfer", side_effect=bt.subprocess.TimeoutExpired("load", 1))
+    @patch("ban_thu.server_docker")
+    @patch("ban_thu.pin", return_value=SRC)
+    def test_chuyen_qua_han_nhung_anh_da_den(self, pin, docker, transfer):
+        docker.side_effect = ["", IMAGE, f"{IMAGE} {SRC['sha']} m12 {SRC['tree']} null", "[] []", "", IMAGE]
+        with self.assertRaises(bt.subprocess.TimeoutExpired):
+            bt.preview(SRC, IMAGE)
+        self.assertEqual(docker.call_args.args, ("image", "rm", "--no-prune", IMAGE))
+
+    @patch("ban_thu.secrets.token_hex", return_value="nonce")
+    def test_dung_rieng_va_don_dung_id(self, nonce):
         for src in (SRC, M8):
             m = src["module"]
             docker = Mock(side_effect=[
                 f"{IMAGE} {src['sha']} {m} {src['tree']} null", CID, IMAGE+" true none",
-                "200" if m == "m12" else "", CID, CID])
+                "200" if m == "m12" else "", CID, IMAGE+" nonce", CID])
             self.assertIn("GET /", bt.probe(src, IMAGE, docker))
             args = docker.call_args_list[1].args
             self.assertEqual(args[args.index("--network")+1], "none")
             self.assertEqual(args[args.index("--cap-drop")+1], "ALL")
             self.assertIn("--read-only", args)
             self.assertIn("--rm", args)
+            self.assertIn("vn.ginsengfood.yc005=nonce", args)
+            self.assertIn("120", args)
             self.assertFalse(set(args).intersection(["--privileged", "-p", "-v", "--mount", "--env-file"]))
             if m == "m8":
                 self.assertIn("IVR_EXECUTION_MODE=MOCK", args)
@@ -82,10 +118,10 @@ class Preview(unittest.TestCase):
             with self.assertRaises(ValueError):
                 bt.probe(SRC, IMAGE, docker)
             self.assertEqual(docker.call_count, 1)
-        docker = Mock(side_effect=[f"{IMAGE} {SRC['sha']} m12 {SRC['tree']} null", ValueError()])
+        docker = Mock(side_effect=[f"{IMAGE} {SRC['sha']} m12 {SRC['tree']} null", ValueError(), ""])
         with self.assertRaises(ValueError):
             bt.probe(SRC, IMAGE, docker)
-        self.assertEqual(docker.call_count, 2)
+        self.assertEqual(docker.call_count, 3)
 
     @patch("ban_thu.transfer")
     @patch("ban_thu.server_docker")
@@ -97,7 +133,7 @@ class Preview(unittest.TestCase):
         docker.assert_not_called()
         transfer.assert_not_called()
         pin.side_effect = [SRC, M8]
-        docker.return_value = ""
+        docker.side_effect = ["", IMAGE, f"{IMAGE} {SRC['sha']} m12 {SRC['tree']} null", "[] []", "", IMAGE]
         with self.assertRaises(ValueError):
             bt.preview(SRC, IMAGE)
         transfer.assert_called_once_with(IMAGE)
