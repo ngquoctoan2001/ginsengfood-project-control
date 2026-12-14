@@ -27,18 +27,18 @@ Repo công khai: không ghi bí mật, mật khẩu, số điện thoại, dữ 
 - Toàn là chủ việc: viết "anh đã làm / anh đang làm", không "anh nhờ M12". Tệp gửi Phúc, Tài không nêu tên phiên hay mã sổ (`m12`, `D-…`).
 - Chuyển việc của người khác: ghi đúng người làm ("con nhắn giùm Tài", "Tài soạn"), không viết "con/tụi con".
 - Nhiều việc dồn lại: gửi một tin gộp, quyết hết để người nhận tự làm tiếp; không đòi "báo lại em" nếu không thật cần.
-- Tin Zalo khoảng 3 dòng: ghi nhận, việc gấp kèm hạn, "chi tiết anh để trong file". Tệp kèm đặt tên `<yyyy-mm-dd>_phieu-giao-viec_<Ten>.md` hoặc `<yyyy-mm-dd>_<chu-de>_<Ten>.md`, đầu tệp ghi "từ Toàn", không có chữ "lead".
+- Tin Zalo khoảng 3 dòng: ghi nhận, việc gấp kèm hạn, "chi tiết anh để trong file". Tệp kèm đặt tên `<yyyy-mm-dd>_task_<Ten>.md` hoặc `<yyyy-mm-dd>_<chu-de>_<Ten>.md`, đầu tệp ghi "Task của <Tên> · từ Toàn", không có chữ "lead". Tệp và tin gửi Tài, Phúc tránh chữ "giao việc", "phiếu giao việc", "việc cần làm": ghi "task của Tài", "task của Phúc" (12/12).
 - Anh Tuấn: chỉ nhắn tin, không gửi tệp kèm, giọng nhờ. Chú (TGĐ): 2 đoạn ngắn, mềm, không gạch đầu dòng đòi việc. Báo cáo gửi Chú theo `chung/VAN_BAO_CAO.md`.
 - Số tiền (10/12): dưới 1 tỷ ghi bằng triệu, dưới 1 triệu ghi bằng nghìn ("700 triệu", không "0,7 tỷ"). Nhãn tiền ghi rõ là tiền gì ("tiền thuê AI tạo video", không "tiền máy").
 
 ## Git
 
-- Commit và push không bao giờ chung một lệnh; muốn xem trước thì dùng `git log origin/<nhánh>..HEAD` hoặc `git push --dry-run`. Push và deploy một lần cuối ngày nhánh chính của m7, m12, m8 (phần Toàn đã chốt gộp trong ngày) là quyền thường trực (quét bí mật trước, sao lưu DB trước deploy, cờ giữ nguyên; D-lead-105); push, deploy khác cần lời Toàn cho đúng lần đó.
+- Commit và push luôn tách lệnh. Có thể xem trước bằng `git log origin/<nhánh>..HEAD`. Từ 14/12 (D-lead-107) theo quy tắc v1.1 của chú, kiểm ba vòng cùng SHA và đưa bản lên máy thử ngay sau khi gộp khi đủ điều kiện. Toàn giữ cả hai lượt tự động 18:00 và 03:00 của M1–M2, M7, M8. Chỉ triển khai khi có thay đổi cần đưa lên, tránh đè bản đang thử hay chạy trùng. Quét trước khi đẩy, sao lưu trước khi triển khai, giữ nguyên cờ. Trong giai đoạn chuyển tiếp theo B3 giữ người phụ trách cũ. Các lần push, deploy khác vẫn theo phạm vi Toàn giao.
 - Git công ty (GitLab .66), nơi đẩy, MR, CI: `CLAUDE.md` §10.
 
 ## Máy, trình duyệt, kỹ thuật
 
-- Không đăng nhập bằng mật khẩu, kể cả khi Toàn đưa mật khẩu. Dùng hồ sơ Chrome đã đăng nhập sẵn cho từng tài khoản ops, đổi hồ sơ để đổi người. SSH vào máy chủ chỉ bằng khoá; `sudo` cần Toàn tự gõ.
+- Không đăng nhập bằng mật khẩu, kể cả khi Toàn đưa mật khẩu. Dùng hồ sơ Chrome đã đăng nhập sẵn cho từng tài khoản ops, đổi hồ sơ để đổi người. SSH vào máy chủ chỉ bằng khoá. Toàn tự gõ `sudo`. Riêng việc quản trị .66 Toàn giao ngày 14/12, Codex được dùng `sudo -n` (D-lead-109). Nếu máy yêu cầu mật khẩu thì dừng thao tác đó.
 - Thư mục ứng dụng trên máy chủ: `/data/<tên repo>`, sao lưu ở `/data/sao-luu/<repo>`; không dùng `~/m12`.
 - Brief cho agent có script gọi `ssh`, `scp`, `curl`: máy chủ giả `fake@fake.invalid`, shim đặt trên PATH đúng dạng shell đang dùng, in `type ssh` trước mỗi lần chạy.
 - Dọn Docker bằng tay: liệt kê trước, bỏ ra danh sách bảo vệ (`ginsengfood-postgres-local` và danh sách của `tools/don_may.ps1`), không dùng `-v`. `don_may.ps1` chạy không `-Dung` trước; dính `_wt/<luồng khác>/uat-*` thì nhắn luồng đó.

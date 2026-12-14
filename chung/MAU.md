@@ -80,20 +80,20 @@ Lead tự gửi. Mỗi tin gồm hai phần (Lead dặn 14/11, luật ở `CLAUD
 **(a) Tin Zalo** — 3–6 dòng, giọng miền Tây gần gũi, không đường dẫn, mã commit, tên biến, dòng code:
 
 ```text
-<Tài|Phúc> ơi, anh giao em việc <một câu đời thường> nha. Hạn <ngày>.
+<Tài|Phúc> ơi, có task mới cho em nè: <một câu đời thường> nha. Hạn <ngày>.
 <một hai câu: cần gì, xong là sao>. Chi tiết anh để trong file kèm theo, em coi rồi làm luôn nghen.
 ```
 
 (Anh Tuấn: "Dạ anh Tuấn, em nhờ anh … được hông anh. Em cảm ơn anh nhiều nha." · chú Dũng: "Dạ chú, con …")
 
 **(b) Tệp `.md` kèm** — phần kỹ thuật. Với Tài: cùng khung với hộp thư của Tài
-(`M4-PLAN/Nhiệm Vụ Phát Sinh/<yyyy-mm-dd>_<chu-de>_<Ten>.md`, ví dụ `2026-12-05_phieu-giao-viec_Tai.md`; tên tệp gửi người không có chữ "lead", Toàn dặn 05/12) để Toàn thả thẳng vào đó.
+(`M4-PLAN/Nhiệm Vụ Phát Sinh/<yyyy-mm-dd>_<chu-de>_<Ten>.md`, ví dụ `2026-12-12_task_Tai.md`; tên tệp gửi người không có chữ "lead" (Toàn dặn 05/12), không dùng "giao việc", "việc cần làm" (12/12)) để Toàn thả thẳng vào đó.
 
 ```markdown
-Gửi <Phúc|Tài> · <ngày> · từ Lead
-Việc: <một câu>
+Task của <Phúc|Tài> · <ngày> · từ Toàn
+Task: <một câu>
 Vì sao: <một câu, có bằng chứng: commit/tệp>
-Cần làm: 1… 2… 3…
+Các bước: 1… 2… 3…
 Xong khi: <tiêu chí kiểm được>
 Hạn: <ngày giờ> · báo lại bằng: <PR/commit/Sheet>
 ```

@@ -7,6 +7,8 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 
 ## Bước kế tiếp đề xuất
 
+**12/12, báo quà cho người nhận** (M8-QT-001, GY-M8-003, M3-QT-056; D-m8-192): code xong và commit (ivr `e9a2c3ef`…`8f1d687e`, W-0624…W-0626, cờ tắt, chưa push; contracts `50e07b2`). Câu đọc đã đổi theo chú (bản A, D-m8-193, `2d3d2df2`, chỉ nhận đơn trả trước); còn V76–V78 ở nhóm A và V81 ở nhóm B (V68 đã xong 12/12). Hai mặc định chờ chú: 2 lượt cách 30 phút trong 24 giờ, đọc họ tên hay chỉ tên.
+
 **10/12, lead chốt hai việc chung** (thư `hop-thu/xong/m8-2026-12-10-dong-x01-mobifone.md`): X-01/V32 MobiFone đóng (D-lead-101, D-m8-190); V36 sao lưu ngoài máy gác tới trước chạy thật (D-lead-099). Hợp đồng M3 ↔ M8 đã một hash: M3 ghim draft.52 (`f47bac93…`, `IvrContractPinTest`, `origin/dev` `4a1424c0f`) = OpenAPI `main` M8 `39d9eb67`. Kế tiếp đề xuất không đổi: V70, V71 làm ngay; V68 sau m8.177; m8.176 mang sang chú buổi thứ 6 (11/12).
 
 **09/12, rà quy tắc chú Dũng** ([báo cáo](ra-soat/2026-12-09-quy-tac-chu/doi-chieu.md)): M8 khớp phần thuộc M8; lệch ở giữ đơn, hằng số V62 và "chỉ gọi lại khách không nghe máy". Kế tiếp đề xuất: V70 và V71 làm ngay (không chờ ai); V68 sau khi Toàn trả lời m8.177; Toàn mang bốn câu sang chú ở buổi thứ 6 (m8.176). Tới khi chú trả lời, giữ V61 làm lịch hiệu lực và V62 chưa ACTIVE.
@@ -28,9 +30,9 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 | # | Mã | Việc | Hạn | Ghi chú |
 |---|---|---|---|---|
 | 1 | V62 | Bản thảo nội bộ đã ghi giờ cấm 22:30–08:00 và luật Giờ Vàng: mốc cuộc đầu, khung 09:00–09:15 và khi hết hạn. Đề xuất khung sáng dành riêng cho lượt gọi lại. | bản thảo xong 07/12; áp sau khi kiểm | Giờ Vàng bản 1 chưa bật luật mới. Cấu hình hiện dùng chung khung cuộc đầu và gọi lại, cần tách và mô phỏng cả hai. [Phiếu V62](wp/V62-luat-goi-gio-vang.md). |
-| 2 | V68 | Đưa hằng V62 (cuộc đầu ≤ 60 phút từ lúc chốt, ≤ 3 lần gọi lại, khung 09:00–09:15, trần đóng phiên +12 giờ) vào hàng luật `golden_hour_next_morning` đổi được trên màn Luật gọi; giữ trần cứng (giờ cấm 22:30–08:00, tối đa 4 cuộc); mô phỏng bốn bộ số | sau m8.177 | Chú dặn số vận hành đổi trên giao diện (QT-CHUNG-013 (5)); các số V62 không phải lời chú. Màn M3 do m34; ivr thêm trường và hợp đồng ở bản nháp kế tiếp |
-| 3 | V70 | Bảng mã kết quả/lý do M8 → câu báo khách (thành công, huỷ do khách, hết hạn không nghe, lỗi kỹ thuật, hết hàng…) làm dự thảo để chú duyệt mẫu câu (CHT-22 ý 3) | ngay | Dòng 1538 mô tả 09/12 của chú; M3 hiện chỉ có 2 lý do, M4 gửi tin cờ tắt |
-| 4 | V71 | Sửa dòng 11 `docs/chudung/2026-11-16-khung-goi-lai-moi.md`: bấm sai không mang `customer_input_at` (mã đúng, tài liệu ghi ngược) | ngay | `CallbackOutboxSnapshotFactory.cs:57-61` |
+| 2 | V78 | Báo quà cho người nhận: dựng lại 3 đoạn âm thanh cố định mỗi giọng (`GiftNoticeSpeech.FixedClips`; đoạn cuối đổi chữ theo D-m8-193), bản kê mới, nghe duyệt, `BankDeployment` | ngay khi có dịch vụ đọc giọng | Lệnh: ClipPlan `--gift-notice include`, `--verify-plan`, `render-speech-clips.mjs`, `approve-speech-clips.mjs`; README `tools/dev/ClipPlan` |
+| 3 | V76 | Báo quà: chạy thử ở Mock và lab, nhất là cách ARI thật báo khi người nhận cúp giữa câu (CHƯA XÁC MINH); tạo và duyệt kịch bản `SCRIPT-GIFT-NOTICE` (hai người) | sau V78 | gọi khách thật vẫn cấm |
+| 4 | V77 | Báo quà: verifier độc lập một lần (cổng Nguy hiểm: gọi người thật) trước khi bật cờ `Ivr:GiftNotice:Enabled` ở .99 và trước khi áp bản luật V62 (V81) | trước khi bật cờ | chấm đúng một commit |
 
 ## B. Chờ Toàn (một lời hoặc một buổi của Toàn)
 
@@ -49,6 +51,7 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 | 11 | V44 | Bộ giọng 9 cặp để đổi giọng giữa vùng | trả lời m8.166 | khi cần | Đề xuất B: hoãn |
 | 12 | m8.176 | Mang bốn câu sang chú ở buổi thứ 6 (11/12): (1) lịch Giờ Vàng và hết hạn tự huỷ hay chờ nhân viên (CC-04); (2) duyệt 4 tệp `docs/quy-tac/` và mẫu câu báo huỷ (CHT-22/CC-05); (3) khách nghe không bấm hoặc bấm sai có gọi lại không; (4) ghi bảng M8 vào HO-SO (8 dòng đã chốt ở §7 báo cáo rà) | "ok m8.176" | buổi thứ 6 | Tới khi chú trả lời: giữ D-m8-182/184 và V61, V62 chưa ACTIVE |
 | 13 | m8.177 | V62: A) đưa hằng sang hàng luật (V68), B) bỏ V62 và theo QT-CHUNG-015 nguyên văn | "ok m8.177 A" | — | Đề xuất A: số nào chú chốt cũng chỉnh được, không sửa mã lần nữa |
+| 14 | V81 | Giờ Vàng V62 trên .99: tạo bản nháp từ mẫu «Tạo từ mẫu» trên màn Luật gọi (sau khi m34 xong nút), Phúc duyệt, Toàn áp dụng | Toàn và Phúc | sau verifier V77 | verifier độc lập chấm một lần trước khi áp (Nguy hiểm); bản ACTIVE hiện tại (24/7 bản 2, Giờ Vàng bản 1) giữ tới khi áp |
 
 ## C. Chờ người khác, việc ngoài
 
@@ -115,6 +118,12 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 
 | Mã | Việc | Xong | Bằng chứng |
 |---|---|---|---|
+| V79 | Bộ sinh hồ sơ `gate-status.mjs` tự tính nấc từ sổ và ghi được nấc 1 khi đủ điều kiện, không tự ACCEPTED (m8.170, D-m8-195) | 12/12 | ivr `ab03ef78` (W-0632); selftest 13/13, đột biến 13/13; với sổ hiện tại tính ra nấc 0: 46/54 prompt đã lên kế hoạch xong (41 ACCEPTED có gói bằng chứng, 5 CANCELLED), 8 chưa: P4-5, P4-6 (DEFERRED_TARGET), P5-3 (TESTS_PASS), P8-1, P8-2, P9-1, P9-2, P10-5 (BLOCKED_EXTERNAL) |
+| V80 | Lệnh deploy tự động ivr cho tác vụ 18:00 và 03:00 (D-lead-106, D-m8-196) | 12/12 | ivr `e6434b7e` (W-0631): 56 test đạt, `--chi-kiem` chạy thật; CHƯA CHẠY thật quét, push, Ruby trên .66, bấm deploy (lượt 18:00 chạy lần đầu) |
+| V68 | Luật Giờ Vàng gọi lại sáng hôm sau đọc từ bản luật, cấu hình được trên màn Luật gọi, mẫu mặc định theo chú, API `call-rule-templates` | 12/12 | ivr `b1d4faf4` (W-0630), D-m8-194; unit 761, hợp đồng 59, tích hợp 365 + 88 + 269, đột biến 6 nhóm; CHƯA CHẠY verifier độc lập, ma trận API đủ; màn M3 do m34 |
+| V75 | Báo quà: đổi câu đọc theo yêu cầu của chú, chốt chỉ nhận đơn trả trước (`GIFT_NOTICE_REQUIRES_PREPAID`), sửa luật, test, hợp đồng draft.53 tại chỗ | 12/12 | D-m8-193; ivr `2d3d2df2` (W-0627); test: unit 2.435 và 1.144, hợp đồng 38, tích hợp 294 đạt, `CONTRACT_FREEZE=PASS`; m34 đã được báo đổi ghim hash |
+| V71 | Sửa dòng 11 `docs/chudung/2026-11-16-khung-goi-lai-moi.md`: bấm sai không mang `customer_input_at` | 12/12 | ivr `0c7d7311`; đối chiếu `CallbackOutboxSnapshotFactory.cs` |
+| V70 | Dự thảo bảng mã kết quả/lý do M8 → câu báo khách để chú duyệt mẫu câu | 12/12 | ivr `0c7d7311`, [bảng](../../../ginsengfood-ivr/docs/chudung/2026-12-12-bang-ma-ket-qua-cau-bao-khach.md): 14 dòng, 3 câu hỏi cho chú; chưa chạy thử trên màn thật |
 | V32 | MobiFone xác nhận kênh đồng thời (X-01) | 10/12 | MobiFone xác nhận 400 cuộc/10 giây/1 IP, ghi từ D-m8-106 (14/11); Toàn nhắc lại 10/12 (D-lead-101); đóng theo D-m8-190, thư `hop-thu/xong/m8-2026-12-10-dong-x01-mobifone.md`. Cước 6+1 đối soát ở V53, chặn quốc tế đã làm ở V42 |
 | V74 | Rà quy tắc chú Dũng trong `quan-ly-he-thong` liên quan M8 (lệnh Toàn 09/12) | 09/12 | [Báo cáo](ra-soat/2026-12-09-quy-tac-chu/doi-chieu.md): 8 scout chỉ-đọc, kho chú `ffaae5e`, ivr `39d9eb67`; 20 dòng đối chiếu, 5 chỗ lệch hoặc chờ chú. Sinh V68–V73 và m8.176–177 |
 | V67 | Script ký lá ARI vào `deploy/telephony-link/` của ivr, cho lần thay lá trước 08/03/2027 | 08/12 22:3x | W-0623 `ba2014d8` + `95f604fb`, M8-079; unittest 10 đạt / 3 bỏ qua, đột biến 3/3 đỏ. Thêm `39d9eb67` (kho Ubuntu đổi `linux-libc-dev` 6.8.0-151 → 155, quét trước push bắt). Quét trước push đạt (bỏ dựng image), gitleaks 0; đã đẩy .66 + GitHub `53d02e53..39d9eb67` 08/12 22:5x. Ảnh Asterisk dựng lại trên máy (không cache) + trivy đạt; CI .66 xem sáng 09/12. |

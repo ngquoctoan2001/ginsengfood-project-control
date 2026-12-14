@@ -1,5 +1,5 @@
 {
- "_luc": "2026-12-11 07:56",
+ "_luc": "2026-12-12 17:05",
  "ginsengfood-business-platform": {
   "gitlab/PhucApu": "de1f7ae1d631c1a2aced16654f0e5bb8fbe7aabf",
   "gitlab/chudung/m3-14112026-chon-hop-phi-ship-giam-2-phan-tram": "5e9c2e002fbca232914071f39c6b4a4744067440",
@@ -43,7 +43,7 @@
   "gitlab/fix/m9-ra-soat-2": "01d255cf1ece59a44306ba9c29cb4bd5c83b02ae",
   "gitlab/master": "0621b0b2692fa0bff23ecee1ce13d89d3d20fda8",
   "gitlab/toandeptrai": "72fe06840ca7dc426e6cb16dcbc1f86a1246c7cd",
-  "origin/PhucApu": "71af7a0aa70a95e279e1ef31cfc880f207b4b9f9",
+  "origin/PhucApu": "fc0aaa22971ac68160c8b95c814db1ec55d132fc",
   "origin/chudung/m3-05122026-bo-sung-ten-tieng-viet-cho-quyen-quan-tr": "31555b4fb4609c9be19819cde7f00d26d8f8580c",
   "origin/chudung/m3-05122026-giu-ban-lo-sach-khi-thu-hoi-lo-khac": "30825b4396fefe4a987011f8ca6a75b6b300a8ba",
   "origin/chudung/m3-05122026-rang-buoc-khoa-tao-van-don-voi-dung-don": "c59c5d73c8152d18e69f23d32c2494c8ffe4cd2d",
@@ -53,6 +53,13 @@
   "origin/chudung/m3-09122026-don-bieu-da-thanh-toan-mien-goi-ivr": "e16144886766f47eeb610bc86c9ec05da9b4c0f6",
   "origin/chudung/m3-09122026-gio-vang-tran-mua-som-phien-tao-tay-25-p": "773931c578833e7fdd24c4c0e34dc330a699cd71",
   "origin/chudung/m3-09122026-ngay-ky-niem-thanh-lap-ssavigroup": "274f19dcafec63bae2270166974b02b84cf96871",
+  "origin/chudung/m3-11122026-bo-otp-dang-ky-va-mua-xac-minh-qua-ivr": "190630dab6d5f57f778679c0fa99ca67e33d0a63",
+  "origin/chudung/m3-11122026-che-va-ma-hoa-so-tai-khoan-ngan-hang": "af9685e942e77eed837af06b924fdc06a369ce47",
+  "origin/chudung/m3-11122026-dang-ky-theo-nguon-va-mua-som-gio-vang": "98adca894f92f60f3917ee5ba9b9cddfb6974a1b",
+  "origin/chudung/m3-11122026-giu-dia-chi-cu-gui-hang-van-chuyen": "f53b8150187142d893276dbefead7a167b895407",
+  "origin/chudung/m3-11122026-thang-hang-hai-chieu-mot-bac": "bdb6c9f33b6bf2abe95abc1a2099c4cb17cb1906",
+  "origin/chudung/m3-12122026-dia-chi-ngan-trang-san-pham-thuc-pham-ch": "24a5af7a8c0c2be062ddf25f60d39107a3c05e0f",
+  "origin/chudung/m3-12122026-nap-bang-chuyen-doi-xa-cu-sang-xa-moi": "c7511a2d970caaaddd5d3a2cee46b3576ca668a8",
   "origin/chudung/m3-14112026-chon-hop-phi-ship-giam-2-phan-tram": "5e9c2e002fbca232914071f39c6b4a4744067440",
   "origin/chudung/m3-14112026-don-hang-thu-tien-xac-nhan-m8": "a4c90821058e60bd4f919f93c632de7c17b7e423",
   "origin/chudung/m3-14112026-gan-nguoi-gioi-thieu-lau-dai": "caa277e45baba7c660daf6e58e7cb1f2e8010b3f",
@@ -93,8 +100,8 @@
   "origin/chudung/m9-15112026-voucher-co-3388-an-so-tai-chinh-theo-vai": "9f67acda1196dad17295c64ecc33fd5434103fa6",
   "origin/chudung/m9-16112026-trang-thai-don-cho-cham-soc-khach-doi-so": "10e6461ee438748f03f0a5989fbdf8feb00e0d86",
   "origin/chudung/m9-17112026-brief-ket-noi-misa-cho-tai": "a3458abd55dc245ba3e65bcb7a3dd950d9a15c84",
-  "origin/dev": "8e4efc7b7c7953b71859969d8fb3c00db676f0ca",
-  "origin/dev015": "8e4efc7b7c7953b71859969d8fb3c00db676f0ca",
+  "origin/dev": "526868bf62895783a7d1d35542fc336cadffbb64",
+  "origin/dev015": "b844db291c98c0c4e11952e9e15718c7a3583768",
   "origin/docs/quy-tac-cho-chu-duyet-0812": "4d0e45e7ba217bf76f10cfe62a2c49bb93984598",
   "origin/feat/m9-finance": "cb2226c0b87a05b89152d347c31e58d4ebef5e8f",
   "origin/feat/m9-loi-0611": "fa5f214559d4852603e5974ad79d16404d7789e5",
@@ -104,7 +111,7 @@
   "origin/fix/m9-ra-soat-2": "01d255cf1ece59a44306ba9c29cb4bd5c83b02ae",
   "origin/m9/MISA-01-cong-api-amis": "f0c3945218f244c08ef66d2b1df87880ecdec954",
   "origin/master": "0621b0b2692fa0bff23ecee1ce13d89d3d20fda8",
-  "origin/toandeptrai": "8e4efc7b7c7953b71859969d8fb3c00db676f0ca"
+  "origin/toandeptrai": "526868bf62895783a7d1d35542fc336cadffbb64"
  },
  "M4-PLAN": {
   "origin/main": "ebe9da565477d89ceb9d96e0e86a9c6c3dae4054"

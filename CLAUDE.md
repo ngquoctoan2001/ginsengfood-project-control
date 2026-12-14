@@ -169,8 +169,7 @@ Mục tiêu: Toàn luôn biết từng người đang làm gì, tới đâu, tr�
   **Chưa chốt thì không vận hành trên giao diện thật** (.99). Câu hỏi về luật nghiệp vụ (ai ký, trần, quy cách…) chuyển chú qua Toàn hoặc phiếu trên .66, không để phiên tự chốt.
   Góp ý `GY-*` trong `SO-GOP-Y.md` là việc chú giao, và chỉ chú chốt Xong.
 - **Ba mức quyết định:** luật nghiệp vụ → chú Dũng; phạm vi, mốc, người làm → Toàn; kỹ thuật → phiên tự chọn mặc định rồi ghi, không hỏi.
-- **Chú thấy đúng thực tế:** module Toàn code push lên nhánh chính và deploy một lần cuối mỗi ngày làm việc (commit trên máy chú không thấy, D-lead-105); push vẫn theo
-  quét bí mật và luật repo đích.
+- **Đưa bản lên máy thử** (D-lead-107) theo `quan-ly-he-thong/nhat-ky-chung/QUY-TAC-LAM-VIEC.md` v1.1. Kiểm ba vòng cùng SHA và duyệt trước với thay đổi rủi ro cao. Sau khi gộp, triển khai ngay khi đủ điều kiện. **Giữ hai lượt tự động 18:00 và 03:00** cho M1–M2, M7, M8. Tránh chạy trùng hoặc lùi đè bản đang thử. Giữ nguyên quy trình quét, sao lưu, kiểm sức khoẻ và cờ. Trong giai đoạn chuyển tiếp theo B3, người phụ trách máy vẫn đưa bản lên theo phân công.
 - **Nhịp:** sáng đọc bản tin + gửi tin nhắc (~10 phút); thứ 6 họp 30 phút với chú (bảng việc, luật chờ duyệt, việc trễ); báo cáo tuần lấy số từ sổ việc giao + bản tin.
 
 ## 10. Git công ty: GitLab .66 (D-lead-076…079, 083)
@@ -180,19 +179,19 @@ Từ 07/12 nơi chính của code là GitLab công ty `http://192.168.1.66` (ch�
 | Repo trên máy | Kho .66 | Tình trạng (08/12) |
 |---|---|---|
 | `module5` (M5, M6) | `ginsengfood-marketing` | chuyển hẳn; .98 kéo từ .66 |
-| `ginsengfood-golden-hour-video` (M7) | `ginsengfood-golden-hour` | chuyển hẳn; .63 kéo từ .66; đẩy kèm GitHub |
-| `ginsengfood-ivr` (M8) | `ginsengfood-ivr` | chuyển hẳn; CI/CD và deploy .99 chạy từ .66; đẩy kèm GitHub |
-| `ginsengfood-ops-core` (M1–M2) | `ginsengfood-ops-core` | code ở .66, đẩy kèm GitHub; push còn kèm gitlab.com tới khi deploy .99 từ .66 đạt (WP-CI66) |
+| `ginsengfood-golden-hour-video` (M7) | `ginsengfood-golden-hour` | .63 kéo từ .66 |
+| `ginsengfood-ivr` (M8) | `ginsengfood-ivr` | CI/CD và triển khai .99 qua .66 |
+| `ginsengfood-ops-core` (M1–M2) | `ginsengfood-ops-core` | chỉ đẩy .66 |
 | `ginsengfood-business-platform` (M3, M4, M9) | `ginsengfood-business-platform` | chuyển hẳn 08/12 (`dev` .66 đi trước gitlab.com). `origin` lấy và đẩy .66. Remote `gitlab` (gitlab.com PhucApu) giữ cho CI/CD cũ của Phúc tới khi Phúc bỏ |
-| `ginsengfood-contracts` | `ginsengfood-contracts` | `origin` lấy .66, đẩy cùng lúc .66 và GitHub `sasamviet-ai` (`.gitmodules` các repo còn trỏ GitHub). Submodule của BP trên máy Toàn đã lấy từ .66. Đổi `.gitmodules` sang .66 qua MR là việc Toàn |
+| `ginsengfood-contracts` | `ginsengfood-contracts` | lấy và đẩy .66. Submodule của kho bán hàng trên máy Toàn đã lấy từ .66. |
 | (không có checkout code) | `quan-ly-he-thong` | hồ sơ chú, máy chú tự đẩy; Toàn là Owner nhưng không đẩy tay, vì đẩy tay làm lần tự lưu của máy chú bị từ chối |
 | `deploy`, `bao-cao-tuan`, Project Control | (chưa có) | chưa chuyển |
 
-- **Đẩy:** `origin` = `git@192.168.1.66:ssavigroup/<kho>.git`, chỉ qua SSH bằng khoá. M1–M2, M7, M8: `origin` đẩy cùng lúc lên .66 và GitHub `ngquoctoan2001` (giữ GitHub như cũ, D-lead-081), `.66` là nơi lấy về. module5: GitHub `sasamviet-ai/module5` đã Archive, chỉ đẩy .66. gitlab.com cá nhân (cầu nối CI) bỏ sau khi chuyển CI. Bản dự phòng sang gitlab.com nhóm `ssavigroup-group1` là gương tự chạy: không đẩy tay vào đó.
+- **Đẩy** · Kho đã chuyển dùng SSH tới `git@192.168.1.66:ssavigroup/<kho>.git`. Kiểm `git remote get-url --push --all origin` trước khi đẩy. Nếu còn địa chỉ cũ, chỉ dùng đúng URL SSH .66 đã đối chiếu và đúng ref được giao. Không đẩy kèm GitHub hay gitlab.com. Giữ quy định riêng của kho bán hàng ở `modules/m34/PHIEN.md`.
 - **Gộp:** MR trên .66 thay PR GitHub; số PR GitHub cũ chỉ còn để tra. Nhánh chính mọi kho đã khoá, chỉ Maintainer đẩy và gộp:
   ops-core, golden-hour, ivr, contracts là Toàn; business-platform là Toàn, Phúc, Tài; marketing là Toàn, Tài.
 - **Nhánh của chú:** máy chú đẩy nhánh `chudung/<mã>-<ngày>-<mô tả>` lên .66, không tự đưa bản lên máy chủ. Người review theo phần sửa, rồi mới gộp (QĐ-2 chú 08/12, Toàn chỉnh D-lead-085, D-lead-105):
-  - Toàn: M1–M2, M7, M8. Phiên của module rà nhánh, xử lý conflict trên máy, báo Toàn đổi gì, trước và sau so với nhánh chính; Toàn chốt mới gộp vào nhánh chính; cuối ngày deploy một lần phần đã gộp trong ngày.
+  - Toàn phụ trách M1–M2, M7, M8. Phiên module báo rõ thay đổi trước và sau, kiểm ba vòng đúng SHA, báo nếu còn xung đột hoặc trùng migration. Áp dụng v1.1 mục A3–A5 và B3. Thay đổi rủi ro cao chờ người phụ trách duyệt. Giữ hai lượt `deploy-tu-dong` 18:00 và 03:00 bên cạnh lượt sau khi gộp (D-lead-107).
   - Phúc: M3, kể cả phần M3 nối M8 và M1–M2 (thu hồi, tồn, gọi xác nhận), và M9.
   - Tài: M3 thanh toán và vận chuyển, M4, M5, M6.
 

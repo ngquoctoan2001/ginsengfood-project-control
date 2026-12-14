@@ -50,4 +50,4 @@ Go/No-go M4/M5/M6 tính theo HTTPS `mkt.` trên .98, chậm nhất 20/11; HTTPS 
   khởi động lại container), qua image CI (runner trên .63 do Phúc dựng) + `trien-khai.sh`, báo trước, giữ lớp `compose.cong-khai.yml`, gửi lại mã commit + kết quả;
   Toàn, phiên `m34`/`m9`, Tài, chú Dũng chỉ đọc .99 và nhắn Phúc khi cần. M1–M2 (.99): phiên `m12` · M8 (.99, .64): phiên `m8` · M5 + M6 (.98): Tài ·
   proxy `edge` (.98): phiên `lead` — mọi lượt vẫn theo lời Toàn.
-- Mật khẩu máy (Anh Tuấn gửi qua Zalo) không ghi, không in, không dùng; phiên vào bằng khoá. `ssh`/`scp` không còn hộp hỏi duyệt (14/11); deploy một lần cuối ngày M1–M2, M7, M8 là quyền thường trực (D-lead-105); deploy khác, cắt máy, migration vẫn theo lời Toàn trong phiên.
+- Mật khẩu máy (Anh Tuấn gửi qua Zalo) không ghi, không in, không dùng; phiên vào bằng khoá. `ssh`/`scp` không còn hộp hỏi duyệt (14/11); deploy M1–M2, M8 (.99) và M7 (.63) chạy tự động 18:00 và 03:00 bằng tác vụ `deploy-tu-dong` (D-lead-106); deploy khác, cắt máy, migration vẫn theo lời Toàn trong phiên.
