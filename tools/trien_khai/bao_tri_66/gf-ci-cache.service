@@ -1,0 +1,26 @@
+[Unit]
+Description=Clean old unused GitLab Runner cache on the company CI host
+After=docker.service
+ConditionPathIsSocket=/var/run/docker.sock
+ConditionPathIsDirectory=/data/docker
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -IB /usr/local/sbin/gf-ci-cache --apply
+User=root
+Group=root
+UMask=0077
+TimeoutStartSec=30min
+Nice=10
+IOSchedulingClass=idle
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+PrivateTmp=true
+PrivateDevices=true
+RestrictAddressFamilies=AF_UNIX
+CapabilityBoundingSet=CAP_DAC_READ_SEARCH
+ReadOnlyPaths=/data/docker

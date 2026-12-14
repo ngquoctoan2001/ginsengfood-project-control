@@ -1,0 +1,10 @@
+[Unit]
+Description=Check GitLab Runner cache daily at 05:30 Vietnam time
+
+[Timer]
+OnCalendar=*-*-* 05:30:00 Asia/Ho_Chi_Minh
+Persistent=false
+Unit=gf-ci-cache.service
+
+[Install]
+WantedBy=timers.target
