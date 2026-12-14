@@ -28,4 +28,4 @@ Chốt cách để người duyệt xem trong môi trường cách ly. Chưa cho
 
 ## Kết quả 14/12
 
-Lượt kiểm độc lập trên 515854f có hai lỗi trung bình về dọn container và ảnh khi mất kết nối hoặc có người khác cùng dùng. Đã sửa ở d84f3da, 37/37 ca kiểm đạt, thêm 9/9 ca bộ cài M7. M12 và M8 thử lại cục bộ đạt. Toàn đã duyệt riêng 5d86abb9e. Lúc 13:54 /login trả 200 tại .99, đã dọn riêng và đối chiếu 13:55. Chờ nơi xem tương tác, lượt riêng M8 và cấu hình M7. Chưa đánh dấu hoàn thành. [Biên nhận](../ra-soat/2026-12-14-yc-toan-005.md).
+Lượt kiểm độc lập trên 515854f có hai lỗi trung bình về dọn container và ảnh khi mất kết nối hoặc có người khác cùng dùng. Đã sửa ở d84f3da, 37/37 ca kiểm đạt, thêm 9/9 ca bộ cài M7. M12 và M8 thử lại cục bộ đạt. Toàn đã duyệt riêng 5d86abb9e. Lúc 13:54 /login trả 200 tại .99, đã dọn riêng và đối chiếu 13:55. 14:28 đã cấu hình M7 và thử hai ca từ chối qua khoá riêng. Chờ nơi xem tương tác, lượt riêng M8 và CI M7 đạt trước khi duyệt bật job. Chưa đánh dấu hoàn thành. [Biên nhận](../ra-soat/2026-12-14-yc-toan-005.md).
