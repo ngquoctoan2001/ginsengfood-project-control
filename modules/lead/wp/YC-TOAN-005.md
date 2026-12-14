@@ -1,6 +1,6 @@
 # YC-TOAN-005 · Thử bản chưa gộp và đọc được phiên bản máy thử
 
-Trạng thái: CHỜ KIỂM ĐỘC LẬP · Mức: Nguy hiểm (cấu hình triển khai) · G5. Chưa nghiệm thu. Theo dõi tại phiếu YC-TOAN-005 của chú, không tạo trùng task nghiệp vụ module.
+Trạng thái: ĐÃ THỬ RIÊNG · CHỜ NGƯỜI DUYỆT VÀ M7 · Mức: Nguy hiểm (cấu hình triển khai) · G5. Phiếu tổng chưa nghiệm thu. Theo dõi tại phiếu YC-TOAN-005 của chú, không tạo trùng task nghiệp vụ module.
 
 ## Brief
 1. C:\Projects\Project Control, checkout chính main, mốc 71ab7f8. Khoá theo tools/khoa_tep.py.
@@ -24,4 +24,8 @@ Trạng thái: CHỜ KIỂM ĐỘC LẬP · Mức: Nguy hiểm (cấu hình tri�
 - 13:45 · 33/33 ca công cụ chung và 9/9 ca bộ cài M7 đạt. Chưa có lượt thử .99 hoặc xác nhận của người xem.
 
 ## Bước kế tiếp
-Kiểm độc lập và lấy quyết định của Nguyễn Quốc Toàn cho lượt riêng trên .99. Ghi nhận phạm vi còn thiếu để chú xem bản trước khi gộp.
+Chốt cách để người duyệt xem trong môi trường cách ly. Chưa cho phép mở cổng hoặc chạy thêm bản khác.
+
+## Kết quả 14/12
+
+Lượt kiểm độc lập trên 515854f có hai lỗi trung bình về dọn container và ảnh khi mất kết nối hoặc có người khác cùng dùng. Đã sửa ở d84f3da, 37/37 ca kiểm đạt, thêm 9/9 ca bộ cài M7. M12 và M8 thử lại cục bộ đạt. Toàn đã duyệt riêng 5d86abb9e. Lúc 13:54 /login trả 200 tại .99, đã dọn riêng và đối chiếu 13:55. Chờ nơi xem tương tác, lượt riêng M8 và cấu hình M7. Chưa đánh dấu hoàn thành. [Biên nhận](../ra-soat/2026-12-14-yc-toan-005.md).

@@ -1,6 +1,6 @@
 # YC-TOAN-005-m7 · Chuẩn bị lệnh triển khai M7 giới hạn trên .63
 
-Trạng thái: CHỜ KIỂM ĐỘC LẬP · Mức: Nguy hiểm (cấu hình triển khai) · G5. Chưa nghiệm thu. Theo dõi tại phiếu YC-TOAN-005 của chú, không tạo trùng task nghiệp vụ module.
+Trạng thái: CHỜ CÀI VÀ KIỂM CI · Mức: Nguy hiểm (cấu hình triển khai) · G5. Phiếu tổng chưa nghiệm thu. Theo dõi tại phiếu YC-TOAN-005 của chú, không tạo trùng task nghiệp vụ module.
 
 ## Brief
 1. C:\Projects\Project Control, checkout chính main, mốc 71ab7f8. Khoá theo tools/khoa_tep.py.
@@ -16,8 +16,12 @@ Trạng thái: CHỜ KIỂM ĐỘC LẬP · Mức: Nguy hiểm (cấu hình tri�
 - 14/12 13:24 · Đã hỏi phiên LEAD, M12, M7 và M8. Không thay bản đang chạy của phiên khác.
 
 ## Bước kế tiếp
-Kiểm mã và kết quả cục bộ trước khi dùng trên máy thử.
+Nguyễn Quốc Toàn tự nhập sudo trên .63 theo biên nhận bên dưới. Sau đó kiểm lệnh giới hạn và khoá riêng trước khi bật job.
 
 ## Kiểm của phiên chính ngày 14/12
 - 13:33 · Coder và phiên chính đều chạy 9/9 ca đạt. Mã SHA-256 của deploy_63.sh trùng bộ cài. main và origin/main của M7 cùng cb8ec0da6600a32e80b4ce7f8cf863508c32e83a. Lúc 13:32 lượt #102 trên .66 còn kiểm tích hợp.
 - Chờ qua cổng kiểm độc lập cùng YC-TOAN-005. Cần Nguyễn Quốc Toàn nhập sudo ở .63 cho lệnh giới hạn. Còn khoá, runner và biến được bảo vệ. Chưa đổi máy thật và chưa bật cờ.
+
+## Kết quả 14/12
+
+Bộ cài e6e8269 đạt kiểm độc lập. 13:46 kiểm trước cài trên .63 đạt. Tệp ở /home/ssv/yc005-cb8ec0da. 13:53 kiểm runner #10 đang trực tuyến, chỉ dự án 5 trên ref được bảo vệ, bắt buộc thẻ m7-deploy-63. Chờ Toàn tự nhập sudo rồi kiểm lệnh, cấu hình khoá riêng và hai biến được bảo vệ. CI #102 vẫn chạy lúc 14:02. [Biên nhận](../ra-soat/2026-12-14-yc-toan-005.md).
