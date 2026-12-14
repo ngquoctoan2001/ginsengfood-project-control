@@ -9,7 +9,7 @@ quá hạn hoặc còn ≤ 2 ngày → đưa lên bảng đầu phiên. Chỉ so
 
 | Cần trước | Việc và bằng chứng còn thiếu | Đầu mối |
 |---|---|---|
-| 11:11:58 ngày 15/12 (+07) | YC-TOAN-001 đã cấp riêng cho 5 kho. 15:45 tra GitLab, cả 5 chỉ có mốc sử dụng trùng phút cấp 11:08 ngày 14/12. Chưa xác nhận máy quản lý đã nhận. Phiếu cũng cho phép dùng quyền Maintainer sẵn có của chú. Kiểm hai lớp chặn đẩy trực tiếp trước khi dùng. Chỉ thử gộp khi có yêu cầu đủ điều kiện và được duyệt. | Nguyễn Quốc Toàn và máy quản lý của chú Dũng |
+| 11:11:58 ngày 15/12 (+07) | [YC-TOAN-001](ra-soat/2026-12-14-yc-toan-001.md) · Gói quyền riêng 5 kho đang chờ máy chú nhận. Hết hạn nhận thì tự thu hồi. Máy chú kiểm hai lớp chặn đẩy trực tiếp và chỉ thử với yêu cầu đủ điều kiện. Phúc giữ phần triển khai kho bán hàng. | Máy quản lý của chú Dũng, Nguyễn Quốc Toàn kiểm biên nhận |
 | Khi trả lời phiếu 14/12 | YC-TOAN-002 bản mới yêu cầu xác nhận quyền sửa, lưu Word và tên Word từng người trong thư mục trao đổi. Giữ nguyên quyền kho hồ sơ theo D-lead-111. | Toàn và từng người dùng Word |
 | Trước khi gộp các nhánh liên quan | KT-TOAN-001 kiểm chung M7 !2–!4. KT-PHUC-001 kiểm M3 !41, !42, !45. KT-TAI-001 kiểm M4 !44 và KT-TAI-002 kiểm M5 !16, !17. Cần đủ ba vòng trên cùng SHA, phiếu kỹ thuật và phê duyệt của chú theo loại thay đổi. | Toàn, Phúc, Tài và chú Dũng |
 | Trước nghiệm thu M3 ↔ M8 | Phúc cập nhật web và máy chủ .99 từ `dev 2ad6fa7ab`. M8-080 còn 4 cảnh báo hợp đồng. Sau khi đối chiếu đúng hai bản, thử đọc mẫu và lưu nháp bằng dữ liệu thử. Giữ tắt gọi thật và báo quà. | Phúc, Toàn |

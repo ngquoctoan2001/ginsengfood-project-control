@@ -1,6 +1,6 @@
 # Điều phối M1–M9 · 14/12/2026
 
-**15:54 (+07) · Môi trường thử.** [YC-TOAN-005 đã trình lần 1](ra-soat/2026-12-14-yc-toan-005.md). YC-TOAN-001 cần xác nhận máy quản lý đã nhận quyền riêng trước **11:11:58 ngày 15/12**. [Nhật ký](nhat-ky/2026-12-14.md) · [Việc ngoài code](VIEC_NGOAI.md) · [Biên bản theo lịch gần nhất](deploy-tu-dong/2026-12-13.md).
+**16:20 (+07) · Môi trường thử.** [YC-TOAN-005 đã trình lần 1](ra-soat/2026-12-14-yc-toan-005.md). YC-TOAN-001 cần xác nhận máy quản lý đã nhận quyền riêng trước **11:11:58 ngày 15/12**. [Nhật ký](nhat-ky/2026-12-14.md) · [Việc ngoài code](VIEC_NGOAI.md) · [Biên bản theo lịch gần nhất](deploy-tu-dong/2026-12-13.md).
 **GitLab .66 đã có cả ba bản sửa M1–M2, M7, M8.** M3 `dev` và `toandeptrai` cùng ở `2ad6fa7ab`. [Đã kiểm bản gộp](../m34/nhat-ky/2026-12-14.md). Phúc phụ trách đưa M3 lên .99. Giữ lịch 18:00 và 03:00.
 
 ## Bản đang chạy và công việc còn dở
@@ -33,7 +33,7 @@
 |---|---|---|
 | YC-TOAN-006 | Dữ liệu và bản sao .99 | Xưởng chưa dùng thật. Giữ toàn bộ dữ liệu thử. Khôi phục được bản sao cơ sở dữ liệu M1–M2 ngày 13/12 vào máy tạm, 230 bảng và 187 migration. Chưa kiểm phần tệp, khoá và toàn máy. |
 | YC-TOAN-007 | Hạ tầng cần Anh Tuấn phối hợp | Chờ bản sao máy ảo .99, RAM .98, cổng 80 và máy chính thức. Giữ truy cập hiện tại. Bản ngoài máy gác tới trước vận hành. |
-| YC-TOAN-001 | Quyền gộp và chạy tác vụ | Đã xác nhận tài khoản của chú là Maintainer tại 9/9 kho. Phiếu cho phép dùng quyền này. Đã cấp riêng quyền cho 5 kho theo D-lead-109. Đối chiếu việc tiếp nhận và hai lớp ngăn đẩy thẳng trước khi thử một yêu cầu đủ điều kiện. Tránh cấp trùng. |
+| YC-TOAN-001 | Quyền gộp và chạy tác vụ | [Đã kiểm 5 quyền riêng và cấu hình 3 kho](ra-soat/2026-12-14-yc-toan-001.md). Đã đánh dấu trình. Chưa xác nhận máy chú nhận quyền, kiểm hai lớp chặn và gộp thử. |
 | YC-TOAN-002 | Quyền lưu Word | Mẫu mới yêu cầu quyền sửa và lưu trong thư mục 10 cùng tên Word từng người. Đã lưu, đọc lại phiếu 005 của Toàn. Chưa xác nhận cấu hình từng máy. Giữ quyền kho hồ sơ. |
 | YC-TOAN-003 | Đưa bản lên sau khi gộp | [Công cụ và cách kiểm](../../tools/trien_khai/README.md) đã có. Đã kiểm bằng mô phỏng GitLab và kiểm cục bộ. Chưa chạy lượt thật bằng tài khoản mới. Hai lịch cũ sẽ ghi thêm biên nhận vào ổ chung. |
 | YC-TOAN-005 | Thử trước khi gộp | [Máy chú nhận trình lần 1 lúc 15:45](ra-soat/2026-12-14-yc-toan-005.md). Bốn nhánh `may-thu` được bảo vệ và tám biến đúng phạm vi. AI máy chú viết bước chạy, thử và ghi mã bản. Chưa nghiệm thu triển khai. |
