@@ -55,6 +55,22 @@ pnpm --filter @ginsengfood/admin-web run test wp31-r3-session-expired-redirect.t
 
 </details>
 
+## Kiểm trên GitLab và máy thử lúc 18h44
+
+| Bước | Kết quả |
+| --- | --- |
+| Bản ghép | `main` và `may-thu` trên GitLab .66 cùng ở `c70c1a702`. Hai migration không đổi so với `098aa8077`. Đã dừng lượt 107 của bản cũ trước khi có bước nào chạy. |
+| [CI 116](http://192.168.1.66/ssavigroup/ginsengfood-ops-core/-/pipelines/116) | Bản thử trên `main`, dùng quy trình `M12_FAST_DEPLOY`. [Kiểm mã nguồn](http://192.168.1.66/ssavigroup/ginsengfood-ops-core/-/jobs/833) đạt lúc 18h08. [Nâng dữ liệu và kiểm dữ liệu khởi tạo](http://192.168.1.66/ssavigroup/ginsengfood-ops-core/-/jobs/834) đạt lúc 18h19. [Dựng ảnh ứng dụng](http://192.168.1.66/ssavigroup/ginsengfood-ops-core/-/jobs/835) đạt lúc 18h43. Đây là quy trình cho máy thử. |
+| Kiểm trên bản sao tại .99 | Đã khôi phục bản sao lần nữa, chạy hai đoạn SQL nâng cấp trong PostgreSQL tách mạng. Thử ghi kết quả Chưa đạt trên mẻ 18, lọc mẻ 17 không lẫn, phiếu cũ không có mẻ vẫn đọc được. Cả bốn công đoạn hợp lệ và hai trường tùy chọn đều qua. Từ chối bước đóng gói, mẻ không tồn tại và gắn mẻ vào phiếu sửa chữa. Dấu đối chiếu dữ liệu mẻ, lệnh sản xuất và lệnh công việc giữ nguyên. Đã hoàn tác, không còn container tạm. Kiểm lại cơ sở dữ liệu đang chạy vẫn có đúng ba phiếu thiết bị cũ. |
+| [Đưa lên máy thử](http://192.168.1.66/ssavigroup/ginsengfood-ops-core/-/jobs/836) | Nút đang ở trạng thái thủ công. Bản được giao ban đầu là `098aa8077`, cần Toàn xác nhận sử dụng bản thay thế `c70c1a702` do sửa quyền chọn người nhận tin. Máy .99 vẫn dùng `94ee7bb7d` và chưa có ba cột mới. |
+| Kiểm qua Chrome | Hồ sơ Nguyễn Quốc Toàn báo hết phiên đăng nhập quản trị. Chưa ghi phiếu nào vào hệ thống đang chạy. Có hồ sơ `ORG-20112026-000001` đã xác minh để kiểm. Hai phiếu thiết bị cũ đã bàn giao hoặc bị từ chối nên không dùng để kết luận về danh sách người nhận khi bàn giao. |
+
+### Thao tác sau khi có xác nhận
+
+1. Đối chiếu lại mã bản, ba bước CI, không có lượt triển khai trùng và sao lưu trước khi nâng dữ liệu. Kiểm lại bốn ứng dụng, tình trạng API và lịch sử migration.
+2. Trên [màn vệ sinh thiết bị](https://ops.ginsengfood.vn/admin/production/equipment/cleaning), dùng một phiếu thử ghi rõ mô phỏng cho mẻ 18, công đoạn Sơ chế. Mở lại, lọc lần lượt mẻ 18 và 17. Kiểm phiếu cũ, sự kiện ghi phiếu và đối chiếu lệnh trước, sau thao tác.
+3. Trên tài khoản nội bộ, xem ô bắt buộc, ô Zalo và chuông. Mở hồ sơ đã xác minh để kiểm khóa thêm bằng chứng. Khi có phiếu đúng bước bàn giao, kiểm danh sách loại nhà cung cấp. Không dùng kết quả kiểm trên bản sao thay cho thao tác qua giao diện.
+
 ## Điều kiện để kiểm nhận Zalo
 
 Tại lần đối chiếu lúc 15h11, M3 trên .99 dùng `7a4125c1e`, nhánh dev ở `2ad6fa7ab`, trạm SK-06 nằm ở [đề nghị M3 số 41](http://192.168.1.66/ssavigroup/ginsengfood-business-platform/-/merge_requests/41) tại `d4d3b5985`. Phúc phụ trách đưa M3 lên máy thử. Sau khi có trạm cần đối chiếu từng quyền với một người đang hoạt động và đúng số nhận, rồi thử trên tài khoản nội bộ. Kiểm nút mở đúng phiếu khi đang đăng nhập và sau khi đăng nhập lại, rút quyền, xử lý xong và liên lạc bị gián đoạn. Không ghi số liên hệ hoặc mã kết nối vào sổ.
