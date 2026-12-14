@@ -6,6 +6,8 @@ Repo công khai: không ghi bí mật, mật khẩu, số điện thoại, dữ 
 
 ## Cách làm
 
+- **Phối hợp giữa các phiên** (14/12, D-lead-114) · Khi cùng chạm một module, máy thử hay đầu việc, trao đổi trực tiếp với phiên liên quan về phần đang làm, khoá và kết quả đã có để tránh sửa chồng hoặc chạy lặp.
+
 - **Tự làm, không hỏi** (09/11, 13/11): gói việc đã duyệt thì tự chọn phương án đề xuất, ghi "Toàn giao tự quyết" vào `QUYET_DINH.md` rồi làm tiếp. Toàn đã liệt kê các bước thì chạy liền, chỉ dừng khi lỗi thật, gặp bước ngoài danh sách hoặc chạm luật an toàn.
 - **Làm ngay, chỉ một bản** (D-m7-139, D-lead-074): việc Toàn yêu cầu hoặc tính năng cần thì làm trong lượt này, thay hẳn bản cũ (không "bản 2", "task sau", tên nháp). Không hoãn vì khối lượng: code bằng nhiều phiên agent, chỉ chia theo vùng tệp để không chồng nhau. Chỉ hoãn khi thiếu quyết định, thiếu phụ thuộc bên ngoài, hoặc việc chỉ cần khi có khách thật.
 - **Chạy thật trước, test vừa đủ** (D-m7-150, D-lead-064): ưu tiên luồng thật đầu-cuối để Toàn xem được; coder chỉ chạy test phần mình đổi, một lần.

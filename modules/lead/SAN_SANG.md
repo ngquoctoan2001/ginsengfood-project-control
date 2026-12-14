@@ -1,5 +1,9 @@
 # Sẵn sàng — liên module và hệ thống chung (tới chạy thật 30/11)
 
+## Cập nhật 14/12/2026 · G5
+
+[YC-TOAN-005](wp/YC-TOAN-005.md) đang làm theo D-lead-113, gồm [ghim bản thử](wp/YC-TOAN-005-nguon.md) và [triển khai M7](wp/YC-TOAN-005-m7.md). Giữ một nhánh main. Điểm và các mốc tháng 11 dưới đây là lịch sử.
+
 Mốc: 25/11 08:4x · % sẵn sàng: **35** (trung bình trọng số) · Kịp 30/11: **ĐỎ** cho đủ phạm vi; bản tối thiểu (cuối tệp) kịp nếu đường găng giữ được.
 Nguồn: `/ke-hoach` 25/11, 3 scout chỉ đọc (git fetch 25/11; không ssh, không chạy test). Ghim: BP `origin/dev` = `toandeptrai` `d109369c2` · ops-core `738d91808`
 · ivr `6ed2d535` · module5 `62dab674` · M7 `880f26e` · contracts `main` `a7832a4` (nhánh `m12-noi-m3` `a57a11f`, `lead/order-channel-state-v1` `2d6807d`).

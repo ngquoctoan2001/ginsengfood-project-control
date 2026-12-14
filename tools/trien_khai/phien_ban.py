@@ -87,6 +87,69 @@ def collect(reader=ssh_read):
             "apps": {m: inspect_app(m, raw[h]) for m, (h, _) in APPS.items()}}
 
 
+def resolve_m7(data):
+    """Giữ nguyên thẻ từ .63. Chỉ bổ sung SHA khi Git xác nhận đúng một commit."""
+    app = data["apps"]["m7"]
+    tag = app["revision"]
+    if not tag or len(tag) == 40:
+        return
+    repo = Path(__file__).resolve().parents[3] / "ginsengfood-golden-hour-video"
+    try:
+        result = subprocess.run(
+            ["git", "--no-lazy-fetch", "--no-replace-objects", "-C", str(repo),
+             "rev-parse", "--disambiguate=" + tag], stdin=subprocess.DEVNULL,
+            capture_output=True, timeout=10, text=True, check=True)
+        sha = result.stdout.strip()
+        if re.fullmatch("[0-9a-f]{40}", sha) and sha.startswith(tag):
+            kind = subprocess.run(
+                ["git", "--no-lazy-fetch", "--no-replace-objects", "-C", str(repo), "cat-file", "-t", sha],
+                stdin=subprocess.DEVNULL, capture_output=True, timeout=10, text=True, check=True)
+            if kind.stdout.strip() == "commit":
+                app["commit"] = sha
+    except (OSError, subprocess.SubprocessError):
+        pass  # Giữ thẻ ngắn khi không có checkout hoặc chưa xác minh được.
+
+
+def read_snapshot(path, max_minutes=15):
+    """Chỉ đọc JSON. Không thực hiện Git, SSH hay tự gọi lại bộ thu thập."""
+    with path.open("rb") as f:
+        raw = f.read(65537)
+    if len(raw) > 65536:
+        raise ValueError("Bản ghi quá lớn.")
+    data = json.loads(raw)
+    stamp = dt.datetime.fromisoformat(data["observed_at"])
+    if data["schema"] != 1 or stamp.utcoffset() is None or max_minutes <= 0:
+        raise ValueError("Sai định dạng hoặc thời hạn.")
+    age = (dt.datetime.now(TZ) - stamp).total_seconds()
+    if age < 0 or age > max_minutes * 60:
+        raise ValueError("Mốc đo ngoài thời hạn. Kiểm tra observed_at và yêu cầu đo lại.")
+    report = {}
+    for module, (host, names) in APPS.items():
+        app = data["apps"][module]
+        status, tag = app["status"], app["revision"]
+        if app["host"] != host or status not in ("consistent", "missing", "mixed", "not-ready",
+                                                  "unrecognized", "unreachable"):
+            raise ValueError("Sai máy hoặc trạng thái.")
+        if status != "consistent":
+            if tag is not None or "commit" in app:
+                raise ValueError("Không công bố một SHA cho nhóm đang lỗi.")
+            report[module] = {"host": host, "status": status, "revision": None}
+            continue
+        members = app["containers"]
+        if (not re.fullmatch("(?:[0-9a-f]{8}|[0-9a-f]{12}|[0-9a-f]{40})", tag)
+                or members.keys() != names.keys()
+                or any(c["revision"] != tag or c["state"] not in ("running", "healthy")
+                       for c in members.values())):
+            raise ValueError("Thành phần không khớp với bản được công bố.")
+        report[module] = {"host": host, "status": status, "revision": tag}
+        if "commit" in app:
+            sha = app["commit"]
+            if not re.fullmatch("[0-9a-f]{40}", sha) or not sha.startswith(tag):
+                raise ValueError("SHA không khớp với thẻ đang chạy.")
+            report[module]["commit"] = sha
+    return {"observed_at": stamp.isoformat(), "apps": report}
+
+
 def results(lines):
     """Nhận các dòng kết quả của lịch. Không sao chép phần văn bản tự do trong log."""
     parsed = {}
@@ -127,15 +190,30 @@ def publish(folder, data, filename=SNAPSHOT):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--doc-tu", nargs="?", type=Path, const=SHARE / SNAPSHOT,
+                        help="Chỉ đọc phien-ban.json trên ổ chung hoặc đường dẫn đã cho, không SSH.")
+    parser.add_argument("--toi-da-phut", type=int, help="Tuổi tối đa của kết quả đọc, mặc định 15 phút.")
     parser.add_argument("--ghi-vao", type=Path, help="Thư mục nhận phien-ban.json, mặc định chỉ in.")
     parser.add_argument("--o-chung", action="store_true", help="Ghi vào thư mục BẢN ĐANG CHẠY trên Y.")
     parser.add_argument("--luot", choices=["03", "18"])
     parser.add_argument("--ket-qua", action="append", default=[])
     args = parser.parse_args()
+    if args.doc_tu is not None:
+        if args.o_chung or args.ghi_vao or args.luot or args.ket_qua:
+            parser.error("Không kết hợp chế độ đọc với lệnh ghi.")
+        try:
+            data = read_snapshot(args.doc_tu, 15 if args.toi_da_phut is None else args.toi_da_phut)
+        except (OSError, ValueError, KeyError, TypeError, AttributeError, RecursionError, OverflowError):
+            sys.exit("Không đọc được bản ghi hợp lệ trong thời hạn. Kiểm tra observed_at trên ổ chung.")
+        print(json.dumps(data, ensure_ascii=False))
+        return 0 if all(app["status"] == "consistent" for app in data["apps"].values()) else 1
+    if args.toi_da_phut is not None:
+        parser.error("Cần --doc-tu khi chỉ định thời hạn.")
     if args.o_chung and args.ghi_vao or args.ket_qua and not args.luot:
         parser.error("Chọn một nơi ghi và cung cấp --luot khi có kết quả.")
     dest = SHARE if args.o_chung else args.ghi_vao
     data = collect()
+    resolve_m7(data)
     if args.luot:
         data["slot"] = args.luot
         data["results"] = results(args.ket_qua)
