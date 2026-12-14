@@ -45,6 +45,17 @@ Sheet 09/12 (`updatedAt` mới nhất 07/12 11:52): 261 hàng · Hoàn thành 10
 
 ## Gói việc
 
+### 14/12 · Sau khi gộp M7 trên GitLab .66
+
+M3 lập đề xuất Tết Dương lịch lúc 06h10 ngày 25/12/2026 theo cấu hình mặc định nếu đã chạy !42, lịch đang bật, có ngày lễ hoạt động, đủ dữ liệu và chưa có chương trình. M7 chỉ soạn sau khi M3 phát hành. [Kết quả ngày 14/12 và giới hạn](ra-soat/2026-12-14-mr234.md). Các kiểm lọc chưa thay cho nghiệm thu. Giữ điểm lịch sử tới lần chấm cổng.
+
+| Gói | Phụ thuộc | Trạng thái |
+|---|---|---|
+| [WP60](wp/M7-WP60.md) Chân bài đúng SKU và gửi một lịch 5 kênh qua M5 | M5 !16, hotline, trang sản phẩm | CHỜ KIỂM · `9aa2757e` · Cục bộ 5/5 kênh, chờ M5 |
+| [WP61](wp/M7-WP61.md) Ảnh, banner có chữ và dựng video khớp lời MC, nhạc nền | Nguồn ảnh, clip chuyển động, tiếng và nhạc có quyền | CHỜ KIỂM · `be71dc79` · 19 ca ngoại tuyến, chờ kiểm tư liệu thật |
+| [WP62](wp/M7-WP62.md) Chuông đỏ và yêu cầu M3 báo Zalo khi chờ duyệt đăng bài | M3 nhận yêu cầu và gửi Zalo | CHỜ KIỂM · `8fa8e3f2`, `2e1aca9a` · Đã thử bằng mô phỏng, chờ M3 |
+| [WP63](wp/M7-WP63.md) Chuẩn bị trước 7 ngày từ chương trình M3, lời và MC từng SKU | M3 !42 và lịch đã bật | CHỜ KIỂM · `a787565f`, `71db1947`, `cc56e7ed` · Đã thử mẫu Tết, chờ M3 phát hành |
+
 Không ghi ước lượng ngày. Làm mã M7 trên checkout chính của .63 khi Toàn cho phép, hoặc trên Windows rồi đẩy `origin`; khai khoá theo gói, một làn sửa mã tại một thời điểm, theo luật máy.
 
 | WP | Mục tiêu và tiêu chí đạt | Phạm vi ghi, tệp nóng | Phụ thuộc, rủi ro | Bắt đầu khi · xong khi · trạng thái |

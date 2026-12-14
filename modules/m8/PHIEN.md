@@ -7,8 +7,9 @@
 - Dịch vụ .NET 10 độc lập (SDK 10.0.201): `src/Ivr.{Api,Worker,Infrastructure,Domain,Contracts,MediaReceiver}`; test
   `tests/{Unit,Integration,Contract,MediaReceiver}` + `tests/chaos`. Không có màn hình vận hành — M3 làm màn hình.
 - Tổng đài: Asterisk trên máy `.64` (`deploy/telephony-s5`, `telephony-vm`) nối trunk SIP MobiFone; ứng dụng M8 chạy trên `192.168.1.99` (D-lead-035–038, [bảng máy](../../chung/MAY_CHU.md)). Khi chưa có máy thử, kiểm M3 ↔ M8 trên .99 (D-lead-065).
-- Hợp đồng M8 hiện hành là OpenAPI draft.52, trạng thái `TARGET_CONTRACT_V1=DRAFT`, M3 chưa ký. Đọc `docs/api-changelog.md`, OpenAPI và `order-core-ivr-callback.target-v1.yaml` trong repo IVR. SHA M8 được ghi nhận trên .99 `9138ebf6` chứa draft.52. Ghim và trạng thái sử dụng của M3 kiểm riêng ở m34; các baseline lịch sử tra theo hash của chúng.
-- Nhánh chú Dũng (`github/chudung/m8-*`, D-lead-051): rà, sửa cho xanh, gộp `main` (tua nhanh + một commit W của Toàn ở đầu để cổng `tts-provenance` thấy tác giả HEAD có trong `m8-builders.json`), giữ luật chú.
+- Hợp đồng trên nhánh chính là OpenAPI draft.53 và callback 1.2.0-draft, trạng thái `TARGET_CONTRACT_V1=DRAFT`. M3 `2ad6fa7ab` đã ghim OpenAPI `edda337f…582d`. Mốc M8 trên .99 ghi gần nhất `103d1e75`, thuộc draft.52. M8-080 còn 4 cảnh báo khi so draft.50/.52 với .53. Đọc `docs/api-changelog.md` và đặc tả trong repo IVR.
+- Nhánh chú Dũng `chudung/m8-*` trên .66 theo D-lead-105 và D-m8-191. Phiên m8 rà và xử lý xung đột trên máy khi được giao, báo thay đổi trước và sau. Toàn chốt lần gộp.
+- Lịch tự động 18:00 và 03:00 theo D-lead-106/D-m8-196. Phiên m8 commit phần đã xong, theo dõi CI và SHA đang chạy theo kết quả lịch.
 - Lead đang tự xử lý M3 → M8 ở phiên m34; phiên m8 chỉ đọc để biết, không chủ động soạn/gửi gói hợp đồng hoặc theo việc phía M3 (D-m8-008).
 - D-m8-012: lấy JSON tỉnh/thành phố và phường/xã từ repo M3 chỉ đọc, ghim nguồn mới tại M8 và giữ namespace mã nội bộ M3 (không ghép mã hành chính trùng số); không sửa tích hợp M3 hoặc dùng nguồn mới để tự xác nhận audio L26 cũ.
 - D-m8-010: dùng máy chạy app M8 (`.99`) tạm cho khóa/bí mật LAB; không dùng custody production làm việc chặn code/lab. Kho khóa/người giữ/khôi phục production chốt trước bước cấp production và release; không tự đổi register/cờ gọi thật.

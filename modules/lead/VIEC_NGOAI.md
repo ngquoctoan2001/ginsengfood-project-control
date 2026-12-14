@@ -2,7 +2,27 @@
 
 Việc chờ bên ngoài chặn chạy thật dù mã xong. Phiên `lead` gom từ mục việc ngoài code trong `modules/*/SAN_SANG.md` mỗi sáng;
 quá hạn hoặc còn ≤ 2 ngày → đưa lên bảng đầu phiên. Chỉ soạn tin khi bạn yêu cầu (D-lead-005).
-## Việc đang ảnh hưởng mốc 07–08/12
+
+## Việc đang mở ngày 14/12/2026
+
+Đối chiếu lúc 12:51 (+07) theo [bàn giao](TRANG_THAI.md), [sổ việc giao](viec-giao.md), [nhật ký](nhat-ky/2026-12-14.md), hồ sơ chú Dũng `26df076`, GitLab .66, Sheet và thẻ ứng dụng. Các mốc cũ bên dưới giữ để tra. Mọi ứng dụng vẫn ở môi trường thử.
+
+| Cần trước | Việc và bằng chứng còn thiếu | Đầu mối |
+|---|---|---|
+| 11:11:58 ngày 15/12 (+07) | YC-TOAN-001 đã cấp riêng cho 5 kho. Chưa xác nhận máy quản lý đã nhận trong thời hạn bàn giao. Kiểm hai lớp chặn đẩy trực tiếp trước khi dùng. Chỉ thử gộp khi có yêu cầu đủ điều kiện và được duyệt. | Nguyễn Quốc Toàn và máy quản lý của chú Dũng |
+| Khi trả lời phiếu 14/12 | YC-TOAN-002 do chú Dũng quyết cách Phúc và Tài phản hồi. Toàn nghĩ có thể làm giống mình. Giữ nguyên quyền kho hồ sơ theo D-lead-111. | Chú Dũng |
+| Trước khi gộp các nhánh liên quan | KT-TOAN-001 kiểm chung M7 !2–!4. KT-PHUC-001 kiểm M3 !41, !42, !45. KT-TAI-001 kiểm M4 !44 và KT-TAI-002 kiểm M5 !16, !17. Cần đủ ba vòng trên cùng SHA, phiếu kỹ thuật và phê duyệt của chú theo loại thay đổi. | Toàn, Phúc, Tài và chú Dũng |
+| Trước nghiệm thu M3 ↔ M8 | Phúc cập nhật web và máy chủ .99 từ `dev 2ad6fa7ab`. M8-080 còn 4 cảnh báo hợp đồng. Sau khi đối chiếu đúng hai bản, thử đọc mẫu và lưu nháp bằng dữ liệu thử. Giữ tắt gọi thật và báo quà. | Phúc, Toàn |
+| Ngay sau khi Phúc cập nhật M3 trên .99 | lead.156 A, D-lead-112. Đã kiểm mốc B1 và trạng thái sau huỷ. Phúc kiểm đặt trước G-075, Tài đối chiếu bốn trạng thái chat qua M3 trên cùng mã hàng G-076. G-078 còn chờ bằng chứng M4 và YDH. [Phiếu Tài](../m12/ra-soat/2026-12-12_phieu-giao-viec_Tai.md). | Phúc, Tài |
+| Trước lượt thử M1–M2 kế tiếp | D-m12-223 duyệt sửa và kiểm lại [L1-01 và L1-04](../m12/ra-soat/uat-chrome-1212/so-ket-qua.md). D-m12-224 dùng nhà cung cấp thử UAT-1212 do Toàn tạo kèm tài khoản cổng riêng cho ca 2.6–2.7 và L13. | Toàn, M1–M2 |
+| Trước buổi thử tại xưởng | [Chờ chú Dũng chốt](ra-soat/2026-12-14_luat-xuong-va-goi-xac-nhan_chu-Dung.md) việc tách người lập và duyệt theo D-m12-222. Còn quy cách theo máy, GTIN, tem và người ký. | Chú Dũng, xưởng và R&D |
+| Trước nghiệm thu M5, M6 | G-064 hạn 06/12 còn mở. Đối chiếu đường .98 ↔ .99, hợp đồng doanh thu, 16 ca M5 và bài S4 M6. M5-196 chờ quyền giới hạn cho bộ chạy tới .98. G-077 chờ kết quả 8 câu luật đo quảng cáo. | Toàn, Tài, Phúc và chú Dũng |
+| Trước tích hợp ngoài | Chờ bằng chứng Meta duyệt, cấu hình VNPAY, GHN và SPX. M3-314 còn phụ thuộc thử hãng và số migration. M9 chờ chị Giang báo xong mới thử AMIS, phần giả lập tiếp tục theo D-lead-102. | Tài, Phúc, chị Lan, chị Giang |
+| Trước khi phát video hoặc gọi khách | M7 còn duyệt nội dung, tài khoản Drive và nguồn nhạc. M8 còn định danh, số hiển thị, cước, quyền giọng đọc, hồ sơ bảo vệ dữ liệu, người nhận cảnh báo và [bốn luật gọi, tiêu chí miễn gọi, câu báo huỷ](ra-soat/2026-12-14_luat-xuong-va-goi-xac-nhan_chu-Dung.md) chờ chú duyệt theo D-m8-197. [M8](../m8/TRANG_THAI.md) và [M7](../m7/TRANG_THAI.md). | Toàn và chú Dũng |
+| Trước khi đổi vai máy hoặc vận hành | YC-TOAN-006/007. Đã thử khôi phục DB M1–M2 ngày 13/12. Còn tệp, khoá, bản sao máy ảo .99, RAM .98, cổng 80 và máy chính thức cài mới. Giữ dữ liệu thử và kết nối hiện tại. Bản sao ngoài máy gác tới trước vận hành theo D-lead-099. | Anh Tuấn và Toàn |
+| Trước lượt tự động sau gộp | YC-TOAN-003 cần biên nhận lượt thật. [YC-TOAN-005](ra-soat/2026-12-14-yc-toan-005.md) đã thử M12 riêng trên .99, chờ cách cho người duyệt xem và lượt M8. M7 đã cài lệnh, có runner và khoá riêng. Chờ CI đạt và duyệt bật job. Giữ hai lịch 18:00, 03:00. | Toàn và người phụ trách từng máy |
+
+## Mốc 07–08/12 (lịch sử)
 
 Mốc đối chiếu 07/12/2026 09:21 (+07): sổ SAN_SANG/TRANG_THAI các luồng, bằng chứng .99 trong ops-core `980984e66`, Sheet 12 hàng mang nhãn Bị chặn. Các mốc chưa có xác nhận giữ theo sổ.
 

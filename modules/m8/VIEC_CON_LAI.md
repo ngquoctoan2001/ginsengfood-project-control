@@ -1,13 +1,17 @@
 # M8 — Theo dõi việc còn lại
 
-Cập nhật **10/12/2026 13:3x** · .99 chạy `103d1e75` (từ 07/12 21:02). M8 sẵn sàng **70,25%** theo [bảng sẵn sàng](SAN_SANG.md) (chấm 07/12, không đổi sau rà quy tắc chú 09/12). Gọi khách thật còn đỏ.
+Cập nhật **14/12/2026 13:35** · M8 `.99` ghi nhận `103d1e75`, `main` trên .66 ở `ff0b2a4f`. M8 sẵn sàng **70,25%** theo [bảng sẵn sàng](SAN_SANG.md), giữ mốc chấm 07/12. Gọi khách thật còn đỏ.
 Luật tệp: việc **mở ở trên**, chia nhóm A (m8 làm được ngay) → B (chờ Toàn) → C (chờ người khác, việc ngoài) → D (chặn bởi việc khác), trong nhóm xếp theo ưu tiên;
 việc **xong xuống cuối**, mỗi việc một dòng. Mỗi lượt phiên m8 trả lời đều nhắc tệp này và đề xuất việc kế tiếp. Mã mới lấy số kế tiếp (bỏ V49 cho khỏi lẫn V49 của m34).
 Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà mạng vào tệp này.
 
 ## Bước kế tiếp đề xuất
 
-**12/12, báo quà cho người nhận** (M8-QT-001, GY-M8-003, M3-QT-056; D-m8-192): code xong và commit (ivr `e9a2c3ef`…`8f1d687e`, W-0624…W-0626, cờ tắt, chưa push; contracts `50e07b2`). Câu đọc đã đổi theo chú (bản A, D-m8-193, `2d3d2df2`, chỉ nhận đơn trả trước); còn V76–V78 ở nhóm A và V81 ở nhóm B (V68 đã xong 12/12). Hai mặc định chờ chú: 2 lượt cách 30 phút trong 24 giờ, đọc họ tên hay chỉ tên.
+- **V62, V59 và V73 · Ưu tiên trước khi áp luật.** Chốt giờ gọi lại cho hai phiên chuẩn và cách xử lý khi chưa gọi đủ mà hết hạn. Kiểm chuỗi có người nghe rồi lần cuối không nghe, điều kiện tự hủy, nhả giữ và thông báo khách. M3 cần thống nhất cách nhận dạng số tự khai trước khi xét miễn gọi. [Biên bản và câu bổ sung trình chú](ra-soat/2026-12-14-quy-tac-tu-12-12.md).
+- **Báo quà và M8-080.** M3 `2ad6fa7ab` và M8 `ff0b2a4f` khớp draft.53. Đã rà 4/4 cảnh báo `IVR_NOTICE_DELIVERED` với bên đọc M3. Cổng hợp đồng vẫn đỏ với cả hai mốc draft.50 và draft.52 ở ngưỡng WARN theo D-m8-198. Ba cảnh báo đến từ phản hồi có thể trả giá trị mới. Cảnh báo mô phỏng đến từ enum dùng chung trong đặc tả. Báo quà giữ cờ tắt. V78 dựng lại đoạn cố định, V76 kiểm lab, V77 kiểm độc lập. [Biên bản M8-080](ra-soat/2026-12-14-m8-080-canh-bao-hop-dong.md).
+- **V81 · Kiểm Luật gọi trên `.99`.** Sau khi Phúc cập nhật M3, ghi SHA web, máy chủ M3 và M8 đang chạy, rồi xác nhận đúng cặp hỗ trợ mẫu draft.53. Trong Quản trị IVR → Luật gọi, chọn **Tạo từ mẫu** `GOLDEN_HOUR_NEXT_MORNING_V1`, kiểm giá trị mặc định, sửa một tham số, lưu và mở lại bản nháp. Mô phỏng với dữ liệu thử ở mốc +60 phút và +60 phút 1 giây, 09:00 và đúng 09:15 sáng hôm sau, giới hạn ba lần gọi lại và hạn giữ +12 giờ sau phiên. Ghi kết quả trước và sau khi sửa tham số. Kết thúc ở bản nháp, giữ luật đang áp dụng và cờ gọi thật.
+- **V53 · SIM, số hiển thị và cước.** Đối soát hai cuộc thử ngày 01/12 trước. Trong lượt thử SIM, chỉ dùng số nội bộ được phép và ghi tuyến, giờ, kết quả, số hoặc tên hiện trên máy nhận, độ rõ và phím nhận được. Ghi riêng nội mạng và khác mạng nếu tuyến thử đã được cấp. Ghép mã lượt M8 với CDR Asterisk và dòng bảng kê nhà mạng để xác nhận giây nghe, đơn vị tính cước và số tiền. Giữ ảnh và bảng kê có số đầy đủ ở hồ sơ nội bộ. Phiếu mua eSIM cần thêm báo giá cấp eSIM, thuê bao và cước gọi để chú quyết.
+- **Quy tắc trình chú Dũng.** Bản trình đã có ba câu cần xác nhận theo D-m8-197, gồm điều kiện miễn gọi, gọi lại đơn Giờ Vàng khi nghe mà không bấm hoặc bấm sai, và lời báo huỷ sau khi đơn đã huỷ. Chờ gửi và ghi quyết định của chú trước khi áp dụng. [Bản trình chú Dũng](../lead/ra-soat/2026-12-14_luat-xuong-va-goi-xac-nhan_chu-Dung.md).
 
 **10/12, lead chốt hai việc chung** (thư `hop-thu/xong/m8-2026-12-10-dong-x01-mobifone.md`): X-01/V32 MobiFone đóng (D-lead-101, D-m8-190); V36 sao lưu ngoài máy gác tới trước chạy thật (D-lead-099). Hợp đồng M3 ↔ M8 đã một hash: M3 ghim draft.52 (`f47bac93…`, `IvrContractPinTest`, `origin/dev` `4a1424c0f`) = OpenAPI `main` M8 `39d9eb67`. Kế tiếp đề xuất không đổi: V70, V71 làm ngay; V68 sau m8.177; m8.176 mang sang chú buổi thứ 6 (11/12).
 
@@ -29,7 +33,7 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 
 | # | Mã | Việc | Hạn | Ghi chú |
 |---|---|---|---|---|
-| 1 | V62 | Bản thảo nội bộ đã ghi giờ cấm 22:30–08:00 và luật Giờ Vàng: mốc cuộc đầu, khung 09:00–09:15 và khi hết hạn. Đề xuất khung sáng dành riêng cho lượt gọi lại. | bản thảo xong 07/12; áp sau khi kiểm | Giờ Vàng bản 1 chưa bật luật mới. Cấu hình hiện dùng chung khung cuộc đầu và gọi lại, cần tách và mô phỏng cả hai. [Phiếu V62](wp/V62-luat-goi-gio-vang.md). |
+| 1 | V62 | Đã tách khung gọi lại khỏi cuộc đầu trong mẫu. Mô phỏng hai phiên chuẩn chỉ xếp được cuộc đầu. Đối chiếu lại giờ đóng của phiên thực tế với trần +12 giờ. | trước khi áp dụng | Phiên 13:00 hết hạn 01:00, phiên 21:00 hết hạn 09:00. Xem [phiếu V62](wp/V62-luat-goi-gio-vang.md) và V72. |
 | 2 | V78 | Báo quà cho người nhận: dựng lại 3 đoạn âm thanh cố định mỗi giọng (`GiftNoticeSpeech.FixedClips`; đoạn cuối đổi chữ theo D-m8-193), bản kê mới, nghe duyệt, `BankDeployment` | ngay khi có dịch vụ đọc giọng | Lệnh: ClipPlan `--gift-notice include`, `--verify-plan`, `render-speech-clips.mjs`, `approve-speech-clips.mjs`; README `tools/dev/ClipPlan` |
 | 3 | V76 | Báo quà: chạy thử ở Mock và lab, nhất là cách ARI thật báo khi người nhận cúp giữa câu (CHƯA XÁC MINH); tạo và duyệt kịch bản `SCRIPT-GIFT-NOTICE` (hai người) | sau V78 | gọi khách thật vẫn cấm |
 | 4 | V77 | Báo quà: verifier độc lập một lần (cổng Nguy hiểm: gọi người thật) trước khi bật cờ `Ivr:GiftNotice:Enabled` ở .99 và trước khi áp bản luật V62 (V81) | trước khi bật cờ | chấm đúng một commit |
@@ -49,9 +53,10 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 | 9 | V11 | Phần còn lại của lượt 2 đơn thử: đơn khách chỉ có email (không sang M8, vào thẳng hàng chờ nhân viên) | đặt 1 đơn chỉ email | 05/12 | Đơn số thử đã xong 01/12 |
 | 10 | V58 | Kết thúc đợt thử nội bộ: Phúc gỡ OTP 50/ngày + dòng số thử; m8 bật lại ngắt quay số nếu dừng thường trực | báo "xong đợt thử" | khi xong đợt | Hiện thường trực theo D-m8-183 |
 | 11 | V44 | Bộ giọng 9 cặp để đổi giọng giữa vùng | trả lời m8.166 | khi cần | Đề xuất B: hoãn |
-| 12 | m8.176 | Mang bốn câu sang chú ở buổi thứ 6 (11/12): (1) lịch Giờ Vàng và hết hạn tự huỷ hay chờ nhân viên (CC-04); (2) duyệt 4 tệp `docs/quy-tac/` và mẫu câu báo huỷ (CHT-22/CC-05); (3) khách nghe không bấm hoặc bấm sai có gọi lại không; (4) ghi bảng M8 vào HO-SO (8 dòng đã chốt ở §7 báo cáo rà) | "ok m8.176" | buổi thứ 6 | Tới khi chú trả lời: giữ D-m8-182/184 và V61, V62 chưa ACTIVE |
-| 13 | m8.177 | V62: A) đưa hằng sang hàng luật (V68), B) bỏ V62 và theo QT-CHUNG-015 nguyên văn | "ok m8.177 A" | — | Đề xuất A: số nào chú chốt cũng chỉnh được, không sửa mã lần nữa |
-| 14 | V81 | Giờ Vàng V62 trên .99: tạo bản nháp từ mẫu «Tạo từ mẫu» trên màn Luật gọi (sau khi m34 xong nút), Phúc duyệt, Toàn áp dụng | Toàn và Phúc | sau verifier V77 | verifier độc lập chấm một lần trước khi áp (Nguy hiểm); bản ACTIVE hiện tại (24/7 bản 2, Giờ Vàng bản 1) giữ tới khi áp |
+| 12 | m8.176 | Trình chú bốn tệp luật, tiêu chí miễn gọi và mẫu báo huỷ theo lý do. Các ý lịch Giờ Vàng, gọi lại và báo quà theo D-m8-194. | Toàn đã đồng ý trình theo D-m8-197 | trước áp dụng luật | Chờ chú duyệt, giữ luật và cờ đang áp dụng. |
+| 13 | m8.177 | Tham số V62 đổi được từ màn Luật gọi (V68). | Toàn đã chốt A theo D-m8-194 | — | Phần M8 đã có từ `b1d4faf4`. |
+| 14 | V81 | Kiểm đọc mẫu và lưu nháp trên đúng cặp M3–M8 tại .99. Verifier V77 kiểm, sau đó Phúc duyệt và Toàn áp dụng theo phạm vi được giao. | Toàn và Phúc | sau khi cặp bản có trên .99 | M3 đã gộp nút «Tạo từ mẫu» trong `2ad6fa7ab`. Chưa thử UI trọn luồng trên bản gộp. |
+| 15 | M8-080 | Cổng hợp đồng và lượt kiểm báo quà trên cặp M3–M8 tại .99 | M8 / Phúc | khi có cặp bản | m8.179 đã chốt giữ draft.50/.52. Phần rà tương thích M3 đã đạt. Cổng WARN và bằng chứng cặp máy thử còn mở. |
 
 ## C. Chờ người khác, việc ngoài
 
@@ -67,7 +72,7 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 | 9 | V33 | Giấy định danh gọi ngoài mạng MobiFone | đơn vị dịch vụ | chưa có ngày | CHỜ (X-02); chưa có thì chỉ gọi khách MobiFone |
 | 10 | V59 | Nghiệm thu chung giữ hàng (D-m8-184): đơn thử `M8_RULES` khách không nghe máy → hàng chờ nhân viên → giữ hàng còn sau 48 giờ (đồng hồ giả lập hoặc trần ngắn ở lab) → nhân viên chốt → M12 thấy CONFIRMED / RELEASED đúng | m12 (M12-1…7), Phúc (M3), m8 kiểm phía M8 | trước 07/12 | CHẶN bởi M12 + M3 làm xong; phía M8 không sửa mã |
 | 11 | V72 | Chú chốt: CC-04, CHT-22/CC-05, CHT-01 (biếu), "nghe không bấm", gắn định nghĩa "New" vào luật gọi, nút START-OFF (M9-QT-034) có dừng gọi lại IVR không, chốt Xong GY-M8-001/002, 455 phường/xã và lời thoại ba miền | chú Dũng (qua Toàn, m8.176) | buổi thứ 6 | CHỜ; [báo cáo rà 09/12](ra-soat/2026-12-09-quy-tac-chu/doi-chieu.md) |
-| 12 | V73 | Phía M3/M4/M12: cờ QĐ-13 A (tắt), `GIFT_ONLINE` so CHT-01 (QT-CHUNG-035 ghi 09/12: miễn gọi đơn biếu đã thanh toán VNPAY, máy chú ghi "chưa xác minh chú chọn"), gửi tin lý do huỷ (M3 có 2 lý do, M4 cờ tắt), hiệu lực 00:00 hôm sau của M3-QT-036, race thu hồi và bấm 1, trần giữ hàng theo lịch chú chốt | m34, Phúc, Tài, m12 | không gấp | CHỜ; ivr không sửa |
+| 12 | V73 | M3/M4/M12 cùng kiểm miễn gọi theo QĐ-13 A, GIFT_ONLINE, tin báo hủy, hiệu lực M3-QT-036, thu hồi trùng lúc bấm 1 và trần giữ hàng. Thêm ca số tự khai, bốn lượt khác kết quả, địa chỉ cũ, chuông duyệt và xác minh số. | m34, Phúc, Tài, m12 | trước khi bật luật tương ứng | [Điều kiện tái hiện và nhánh cần ghép](ra-soat/2026-12-14-quy-tac-tu-12-12.md). |
 
 ## D. Chặn bởi việc khác
 
@@ -76,7 +81,7 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 | V57 | Gọi lại số thử MobiFone đầu, bấm 1 (kỳ vọng M3 tự xác nhận; cũng là cuộc đầu đi qua Local `ra-nha-mang`) | m34 V49 (Phúc: tồn kho thật cho 19 sản phẩm trên .99, hạn 03/12) | Toàn 02/12 15:27: "xong hết rồi gọi lại luôn". 04/12 kiểm lại: M3 `.99` là `251c6abe8`, 5 dòng ảnh tồn DEMO, 0 SKU thật. Đơn 611 giữ 1 sản phẩm nhưng thiếu ảnh tồn đúng SKU/kho/thị trường, vẫn chờ nhân viên. M8 `.99` là `d64f1b08`, pilot sẵn sàng; chưa có cuộc mới sau triển khai. Phúc đồng bộ tồn và chỉ đúng SKU/kho thử, m8 đọc lại rồi báo Toàn đặt đơn |
 | V37 | Đo tải qua nhà mạng | quy mô Toàn chốt (SAN_SANG, rủi ro 3) | Mô phỏng 5.000 đơn chế độ luật đã đạt 02/12 (W-0609); phần nhà mạng theo `wp/M8-WP08.md` |
 | V38 | Lên chạy thật, gọi khách thật | V54, V51, V42, V34, PIA | Toàn quyết riêng `REAL_CUSTOMER_CALL_ALLOWED` |
-| V69 | Đổi gọi lại cho khách nghe không bấm hoặc bấm sai theo trả lời chú ("chỉ gọi lại khách không nghe máy", QT-CHUNG-015) | V72 (chú trả lời m8.176 câu 3) | Hiện bảng v4/V61 vẫn gọi lại các ca này (`DispositionMapper.cs:97-111,168-173`); chỉ V62 dừng chuỗi |
+| V69 | Xác nhận trường hợp nghe không bấm hoặc bấm sai theo QT-CHUNG-015 | V72, chú trả lời m8.176 câu 3 | Mẫu V62 từ 12/12 đã cho gọi lại hai nhóm này theo D-m8-194 khi còn giờ và lượt. Chờ chú xác nhận trước khi áp dụng. |
 
 ## Hướng dẫn việc mở
 
