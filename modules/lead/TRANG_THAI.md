@@ -1,6 +1,6 @@
 # Điều phối M1–M9 · 14/12/2026
 
-**16:20 (+07) · Môi trường thử.** [YC-TOAN-005 đã trình lần 1](ra-soat/2026-12-14-yc-toan-005.md). YC-TOAN-001 cần xác nhận máy quản lý đã nhận quyền riêng trước **11:11:58 ngày 15/12**. [Nhật ký](nhat-ky/2026-12-14.md) · [Việc ngoài code](VIEC_NGOAI.md) · [Biên bản theo lịch gần nhất](deploy-tu-dong/2026-12-13.md).
+**16:54 (+07) · Môi trường thử.** [Đã trình 001, 003, 004, 005. Còn bốn nháp](ra-soat/2026-12-14-phan-viec-phieu-ho-tro.md). YC-TOAN-001 cần xác nhận máy quản lý đã nhận quyền riêng trước **11:11:58 ngày 15/12**. [Nhật ký](nhat-ky/2026-12-14.md) · [Việc ngoài code](VIEC_NGOAI.md) · [Biên bản theo lịch gần nhất](deploy-tu-dong/2026-12-13.md).
 **GitLab .66 đã có cả ba bản sửa M1–M2, M7, M8.** M3 `dev` và `toandeptrai` cùng ở `2ad6fa7ab`. [Đã kiểm bản gộp](../m34/nhat-ky/2026-12-14.md). Phúc phụ trách đưa M3 lên .99. Giữ lịch 18:00 và 03:00.
 
 ## Bản đang chạy và công việc còn dở
@@ -31,14 +31,14 @@
 
 | Mã đối chiếu | Nội dung | Bằng chứng và bước tiếp theo |
 |---|---|---|
-| YC-TOAN-006 | Dữ liệu và bản sao .99 | Xưởng chưa dùng thật. Giữ toàn bộ dữ liệu thử. Khôi phục được bản sao cơ sở dữ liệu M1–M2 ngày 13/12 vào máy tạm, 230 bảng và 187 migration. Chưa kiểm phần tệp, khoá và toàn máy. |
-| YC-TOAN-007 | Hạ tầng cần Anh Tuấn phối hợp | Chờ bản sao máy ảo .99, RAM .98, cổng 80 và máy chính thức. Giữ truy cập hiện tại. Bản ngoài máy gác tới trước vận hành. |
+| YC-TOAN-006 | Dữ liệu và bản sao .99 | Xưởng thử, giữ dữ liệu. Khôi phục thử cơ sở dữ liệu được 230 bảng, 187 lần cập nhật cấu trúc. Đã sao lưu đủ 1.082 tệp mã hóa lúc 16:45, đối chiếu mã băm đạt. Chờ Toàn cất khóa riêng, thử mở tệp và xác nhận cùng anh Tuấn. |
+| YC-TOAN-007 | Hạ tầng cần anh Tuấn phối hợp | .98 đang có 4,4 GiB RAM. Còn biên nhận chụp toàn máy .99, nơi lưu cho Phúc, lịch nâng RAM và mốc dựng máy sạch. Tin nhắn cho anh Tuấn còn ở bản nháp. |
 | YC-TOAN-001 | Quyền gộp và chạy tác vụ | [Đã kiểm 5 quyền riêng và cấu hình 3 kho](ra-soat/2026-12-14-yc-toan-001.md). Đã đánh dấu trình. Chưa xác nhận máy chú nhận quyền, kiểm hai lớp chặn và gộp thử. |
-| YC-TOAN-002 | Quyền lưu Word | Mẫu mới yêu cầu quyền sửa và lưu trong thư mục 10 cùng tên Word từng người. Đã lưu, đọc lại phiếu 005 của Toàn. Chưa xác nhận cấu hình từng máy. Giữ quyền kho hồ sơ. |
-| YC-TOAN-003 | Đưa bản lên sau khi gộp | [Công cụ và cách kiểm](../../tools/trien_khai/README.md) đã có. Đã kiểm bằng mô phỏng GitLab và kiểm cục bộ. Chưa chạy lượt thật bằng tài khoản mới. Hai lịch cũ sẽ ghi thêm biên nhận vào ổ chung. |
+| YC-TOAN-002 | Quyền lưu Word | Đã xác nhận quyền ổ chung và thử lưu đúng tên Nguyễn Quốc Toàn. Chờ xác nhận tài khoản ổ chung, quyền lưu và tên Word của Phúc và Tài. |
+| YC-TOAN-003 | Đưa bản lên sau khi gộp | Đã trình 6 kết quả ngày 12–13/12 và lý do giữ lịch máy Toàn lúc 03:00, 18:00. Chờ AI máy chú thử cơ chế tránh ghi đè cùng lượt GitLab. |
 | YC-TOAN-005 | Thử trước khi gộp | [Máy chú nhận trình lần 1 lúc 15:45](ra-soat/2026-12-14-yc-toan-005.md). Bốn nhánh `may-thu` được bảo vệ và tám biến đúng phạm vi. AI máy chú viết bước chạy, thử và ghi mã bản. Chưa nghiệm thu triển khai. |
-| YC-TOAN-004 | Dọn đĩa .66 | 12:54 ngày 14/12 đã dọn 47 volume Docker của các lượt kiểm thử cũ. `/data` còn trống 100,5 GiB, mức sử dụng giảm từ 90% xuống 62%. Giữ lịch 05:30 dọn tối đa 5 mục bộ đệm Runner không dùng từ 7 ngày. Lịch này không xét volume ẩn danh. |
-| YC-TOAN-008 | SIM, tên miền, Drive và nhạc | Đã đặt nhắc hạn chứng chỉ. Chưa xác nhận số hiện trên máy nhận và cước. Cổng 80 còn trả 400, tên miền phụ chưa chuyển đúng. Cần tài khoản Drive công ty, 4 thư mục và nguồn nhạc do chú chọn. |
+| YC-TOAN-004 | Dọn đĩa .66 | Đã trình lịch 05:30 và báo lỗi cho Toàn lúc 06:10. Lúc 16:41 còn trống 80 GiB trên 275 GiB. Kiểm danh sách có 19/31 mục đủ điều kiện, không xóa. 12:54 đã dọn riêng 47 vùng lưu tạm. Chờ đo sau lượt dọn tự động đầu tiên. |
+| YC-TOAN-008 | SIM, tên miền, Drive và nhạc | Đã tạo tài khoản đọc Drive dành riêng cho M7. Chờ chú chia sẻ 4 thư mục và chọn nhạc. Còn thử SIM, xác minh số, cước, cổng 80 và chuyển tên miền cũ. Đã có lịch nhắc chứng chỉ. |
 
 ## Đã chốt lúc 13:00 · [Sổ quyết định](QUYET_DINH.md)
 - **lead.156 A** · Phúc kiểm đặt trước G-075 và Tài kiểm chat đọc mốc kho G-076 ngay sau khi Phúc cập nhật M3 trên .99. Lúc 12:59 vẫn là `7a4125c1e`. [Sổ việc giao](viec-giao.md) ghi mốc theo lần cập nhật.
