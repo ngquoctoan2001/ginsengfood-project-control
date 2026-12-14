@@ -1,107 +1,91 @@
-# Kịch bản Claude in Chrome: chạy thử toàn bộ app xưởng trên .99 như vận hành thật
+# Kịch bản chạy thử app xưởng trên Chrome
 
-Soạn 12/12/2026 (phiên m12). Đích: `ops.ginsengfood.vn` (admin-web), `pwa.ginsengfood.vn` (PWA xưởng), `trace.ginsengfood.vn` (tra cứu công khai). Tất cả đang dev/test (D-lead-066), dữ liệu thử sẽ clean sau.
+Cập nhật 14/12/2026 · M12-190 · Đợt UAT-1212 · Môi trường thử .99
 
-**Tệp này không chép lại từng bước.** Xương sống là bộ UAT A–Z trong repo ops-core: `docs/runbooks/release/07-10-12-35-uat-toan-he-thong-a-z-scenario.md`
-(Phần 10 = 94 bước đi trọn một lô `UAT-E2E-001…094`; Phần 11 = các việc "hệ thống phải chặn"; Phần 1–9 = từng màn). Tệp này thêm bốn thứ bộ UAT chưa có:
-chia lượt cho từng phiên Claude in Chrome, gắn từng lượt với đúng hồ sơ Chrome, danh sách dữ liệu giả phải nạp thêm, và các bẫy thao tác đã gặp hôm nay.
+Mục tiêu là đi trọn một mẻ từ kế hoạch đến nhập kho và truy xuất. Khi thao tác trên điện thoại, mở song song trang quản trị để so cùng chứng từ, số liệu và người ghi. Nếu web làm thay một bước, ghi kết quả của web riêng và để bước trên app ở trạng thái chưa kiểm hoặc bị chặn.
 
-Chưa kiểm lại hôm nay: các bước sau khi lệnh được duyệt (cấp phát NL, 4 công đoạn, đóng gói, QC, phát hành, nhập kho TP, thu hồi). Chuỗi này đã chạy 28 mẻ trên .99 (có 28 QR, 28 phiếu nhập kho, 28 mẻ đã phát hành) nên chạy được; tên nút có thể đã lệch so với bản UAT 07/10, cứ theo màn thật và ghi lệch vào sổ kết quả.
+- [Quản trị](https://ops.ginsengfood.vn) · [App xưởng](https://pwa.ginsengfood.vn) · [QR khách](https://trace.ginsengfood.vn)
+- [Sổ kết quả](../ra-soat/uat-chrome-1212/so-ket-qua.md) · [Lệnh sản xuất B1 ngày 12/12](../nhat-ky/2026-12-12.md) · [Quyết định](../QUYET_DINH.md)
+- Trong repo `ginsengfood-ops-core`, dùng `docs/runbooks/release/07-10-12-35-uat-toan-he-thong-a-z-scenario.md` để tra mã bước. Phần 9 gồm 178 ca PWA, phần 10 gồm 94 bước E2E, phần 11 gồm 65 ca phải chặn. Chi tiết từng màn có trong `docs/runbooks/release/01-12-so-tay-chuc-nang-va-kiem-thu-ui-toan-he-thong-runbook.md`, nhóm N01, N07, D01, D06, E07–08, F05, G03, H07, J04 và K03. Áp dụng các đính chính dưới đây khi tài liệu cũ khác quyết định hiện hành.
 
-## 1. Luật chạy
+## 1. Trước khi bấm
 
-**An toàn (không có ngoại lệ):**
-- Chỉ chạy trên .99. Mọi thứ tự tạo ghi chú hoặc tên bắt đầu bằng `UAT-1212` để lọc và dọn; không sửa, không xoá dữ liệu chính có sẵn (SKU, công thức, NCC, người dùng). Chỉ tạo mới; cần sửa thì sửa bản mình vừa tạo.
-- **Không đụng:** 4 mã TPCN thật và tồn thật của chúng; đơn COD 621 và mọi giữ hàng của M3 (`op_inventory_allocation`); lệnh/lô không mang chữ UAT. SKU chạy thử chỉ lấy trong 19 mã cháo sâm.
-- Không đăng nhập bằng mật khẩu, không dán mã phiên thiết bị hay token vào ô nào (kể cả khi được cho phép). Những chỗ cần đăng nhập thì Toàn tự làm: cổng NCC, PWA (đăng nhập + mã phiên thiết bị). Sau khi Toàn đăng nhập xong, Claude in Chrome thao tác tiếp bình thường.
-- Không gọi MISA thật, máy in thật, nhắn/gọi khách, đổi cờ production, push/deploy. Khoá bán/thu hồi làm M3 thấy SKU hết bán: báo phiên m34 trước khi áp, và chỉ áp trên mẻ UAT.
-- Mỗi lượt gồm việc của **một** hồ sơ Chrome. Hết việc của hồ sơ đó thì dừng, ghi sổ, báo Toàn đổi sang hồ sơ kế tiếp (Toàn không muốn bị hỏi đăng nhập lặp lại, nên xếp việc theo người để ít đổi nhất).
+1. Dùng tiện ích ChatGPT trên Chrome, kiểm hồ sơ và mục **Mở tài khoản** trong từng ứng dụng. Đợt này chỉ Nguyễn Quốc Toàn và Trương Công Phúc thử bằng tài khoản của mình. Không mượn hồ sơ người khác, không giao xưởng ký thật. Ghi rõ quyền thực tế. Hai tài khoản quản trị không chứng minh được phân quyền của công nhân.
+2. Chủ tài khoản tự đăng nhập và ghép máy. Chrome có thể tự điền dù biểu mẫu nhìn trống. Không bấm nút đăng nhập để thử ô trống, không đọc, dán, chụp hay lưu mật khẩu, mã ghép, QR ghép máy hoặc mã phiên. Không đổi mật khẩu hoặc quyền. Không xoá dữ liệu chưa gửi.
+3. Ghi giờ Việt Nam và phiên bản từng ứng dụng trước lượt thử. Tách kết quả .99, kiểm thử tự động và bản sửa cục bộ. Đợt này không triển khai, không đổi cờ, không gọi MISA, máy in hay đối tác thật, không gửi tin. Giữ dữ liệu thử để đối soát.
+4. Dùng tiền tố `UAT-1212` cho tên hoặc ghi chú và ghi mã hệ thống sinh ngay khi tạo. Chỉ sửa chứng từ thử của lượt này. Xem danh mục có sẵn để chọn đúng mã. Không cập nhật SKU, công thức, tài khoản, lệnh cũ, bốn mã TPCN, đơn 621 hoặc phiếu giữ hàng M3. Không đặt mốc bán, phát hành thông báo thật hay khoá toàn SKU. Bước có ảnh hưởng tới M3 chỉ làm trên mẻ thử khi Phúc đã phối hợp.
+5. Dùng nút và ô nhập trên màn hình. Không gọi API thay nút thiếu, không lấy thông tin đăng nhập từ trình duyệt, không ghi trực tiếp vào CSDL. Đợi màn trả kết quả, tra chứng từ trước khi lặp thao tác. Bằng chứng thử ghi rõ UAT, không dùng dữ liệu khách. Ghi S1/S2 thì dừng luồng liên quan, giữ nguyên chứng cứ.
+6. Đúng vai và đúng người. Khi cần hai người, người thứ hai phải đủ quyền và khác người lập/gửi theo luật của phiếu. Không dùng cùng tài khoản ký hai ô, không tự ký thay. Tách bước ở trạng thái chờ nếu thiếu người. Chỉ dùng tài khoản cổng NCC thử do Toàn tạo cho 2.6–2.7 và L13 (D-m12-224).
 
-**Thao tác (bẫy đã gặp hôm nay, 12/12):**
-1. Dùng `browser_batch`, mỗi lô 4–8 bước, chụp ảnh `scale 0.6`. Ảnh nhỏ 941×419, **toạ độ bấm là toạ độ gốc 1568×698** (nhân ảnh với 1/0,6). Vị trí nút trong ngăn chi tiết dịch theo độ dài chữ phía trên: luôn chụp lại trước khi bấm nút bấm một lần.
-2. Ô chọn tuỳ biến: bấm ô, gõ vài chữ để lọc, `ArrowDown Enter`. Ô ngày: bấm, gõ `dd/mm/yyyy`, `Enter`. Không gõ phím cách khi không có ô nhập (nó cuộn trang). Nút "Tạo lệnh sản xuất" trong hộp tạo lệnh phải bấm bằng toạ độ, bấm bằng `ref` bị trượt.
-3. Bằng chứng: tải bằng công cụ `file_upload` vào ô `File bằng chứng`, rồi nhập **Tên bằng chứng** (bắt buộc), rồi mới bấm Tải. Ảnh thử: một tệp PNG nhỏ có chữ "UAT-1212 KHONG PHAI CHUNG TU THAT".
-4. Phiếu nhập NL mua ngoài: "Xác nhận hộ NCC" đòi có bằng chứng trước (`SUPPLIER_EVIDENCE_REQUIRED`); "Tiếp nhận" đòi chọn **vị trí kho** (chọn kho khô hoặc kho mát, đừng để Khu tiếp nhận: có vị trí là điều kiện để nguyên liệu được tính vào tồn cấp được); "Xử lý KCS → Chấp nhận" từng dòng đòi lô đã KCS trước (`RAW_MATERIAL_LOT_QC_NOT_PASSED`).
-5. **KCS lô nguyên liệu bắt buộc hai người khác nhau**: người gửi ≠ người ký (trang `Lô nguyên liệu` → ngăn chi tiết → Gửi / Ký KCS; rồi "Đánh dấu sẵn sàng"). Gom nhiều lô cho người thứ nhất gửi một lượt, rồi đổi sang người thứ hai ký cả lượt. Phiếu vận hành thường chỉ đòi đúng vai ký (hôm nay Toàn ký PHIẾU 01–06 và 08, chú Dũng ký PHIẾU 07 và 11, đều một mình); chỗ UAT ghi "người khác duyệt" thì vẫn theo UAT.
-6. **Nhập đúng mã nguyên liệu theo công thức**, không theo tên gần giống: "Rong biển" (`ING_RONG_BIEN`) khác "Rong biển kombu / wakame" (`ING_RONG_BIEN_KOMBU_WAKAME`); nhập nhầm thì cổng mở lệnh báo thiếu. Nguyên liệu chọn được bị giới hạn theo danh sách được phép của NCC: gõ tên để lọc.
-7. Mẻ chạy thử không sinh dòng bao bì ở PHIẾU 05 nên nút lập phiếu 08 (mua bao bì) bị ẩn. Cách đi: ở PHIẾU 04 bấm "Đề nghị bao bì của đợt", rồi sinh phiếu 08 bằng chính chức năng của app: từ tab đang đăng nhập, `fetch POST /api/v1/admin/operational-forms/templates/PACKAGING_PURCHASE_REQUEST/resolve`, body `{"previousFormInstanceId":"<id PHIẾU 05>"}`, header `X-Idempotency-Key` (uuid mới), `X-CSRF-Token` (giá trị cookie `gf_admin_csrf`, không in ra). Mở phiếu 08 → nhập ngày cần, lượng, NCC → "Lưu quyết định mua bao bì" → kết luận "Yêu cầu mua bao bì" → Gửi xác nhận → Xác nhận. Sau đó: Phiếu nhập bao bì, quyết định dòng, **Nhận hàng vào kho**, **Chốt phiếu** (ra "Sẵn sàng đóng gói": đây mới là điều kiện để tạo lệnh).
-8. Phiếu Lệnh sản xuất (PHIẾU 11) hiện "5/7 đạt" theo bản chụp lúc sinh phiếu và không tự cập nhật; hệ thống tính lại lúc xác nhận. Cứ chọn Ca + "Mở lệnh sản xuất", Gửi xác nhận, Xác nhận; không dựa vào con số 5/7 để dừng.
-9. Gọi API từ trang chỉ để tạo dữ liệu thử cho nhanh và chỉ bằng đúng cơ chế của app (cookie phiên, CSRF). Chỉ GET khi kiểm. Mọi thứ khác đi bằng giao diện, vì mục tiêu là thử giao diện.
+## 2. Điểm xuất phát
 
-**Ghi kết quả:** mỗi bước một dòng trong sổ (mẫu §7): mã bước, hồ sơ, mã chứng từ thật sinh ra, Đạt / Lỗi / Bị chặn, một câu thấy gì. **Chỉ ghi Đạt khi thấy đủ mọi ý của "Kết quả mong đợi"**; thiếu bằng chứng thì Bị chặn, không suy ra Đạt. Lỗi ghi mức S1–S4 theo UAT 0.7 (S1 = lọt khoá cứng, sai tồn/truy xuất/chữ ký, lộ dữ liệu cấm). Bằng chứng ảnh để trong `modules/m12/ra-soat/uat-chrome-1212/` (đã loại khỏi git); sổ tóm tắt vào `modules/m12/nhat-ky/<ngày>.md`.
+Lúc 13:03 ngày 14/12, bốn dịch vụ .99 ở `94ee7bb7d`. L0 đã mở 60 màn bằng tài khoản Toàn, L1 có 14 bản ghi thử. Chưa có phiên thiết bị, máy in hay NCC mang nhãn UAT-1212. Toàn bộ 28 lệnh công việc cũ còn hiển thị đang làm đều đã phát hành mẻ và nhập kho. Không tiếp tục trên các mẻ ấy.
 
-**Ba điểm tồn phải soi ở mọi lượt** (UAT 0.9): chỉ "Thực hiện xuất nguyên liệu" làm giảm tồn NL; chỉ "Nhập kho thành phẩm" (từ mẻ đã phát hành) làm tăng tồn TP; chỉ "Áp dụng" điều chỉnh đã duyệt mới ghi giảm. QC đạt, phát hành, gửi in, ký phiếu kế toán **không** được làm đổi số tồn. Đối chiếu bằng Sổ kho trước và sau từng bước.
+- **Nối lượt từ phiếu 11 `LSX-20261214-000001` đang chờ ký duyệt**. Lúc 13:46 ngày 14/12 đã gửi phiếu Ca sáng, kết luận Mở lệnh sản xuất. Lệnh `PO-14122026-000004` vẫn Đang mở, chưa duyệt, chưa có mốc bán. Mẻ 1/1 của `MRP-12122026-000001` đã có lệnh cho `B1/CS/RM/ĐX` (Rau má và Đậu xanh), G1, 2 kg gạo. Tra lệnh trước khi thao tác, không tạo trùng. Giữ nguyên lệnh thử kết nối M3 đã huỷ `PO-14122026-000003`.
+- E2E-001…005. Tách tổng số SKU khỏi số công thức. Ngày 14/12 danh mục có 23 SKU, màn công thức có 19 kết quả. Kiểm trạng thái và mã sản phẩm đích. Mã vạch thương phẩm cho biết GTIN hộp và thùng. Muốn kết luận đủ ba cấp phải kiểm cả cấp gói. Không dùng số hiển thị trên .99 để chốt quy cách sản xuất đại trà.
+- PRD-044…048. So **từng dòng** của tab Bản chụp công thức với phiếu, theo nhóm, tên, mã, lượng và đơn vị. Đừng gộp theo mã nguyên liệu. B1 có hai dòng cà rốt, 0,359 kg và 0,505 kg. Với bộ dữ liệu thử này, Ca đêm đang hoạt động, ca `SHIFT_UAT1212` đã ngưng. So với danh mục thực tế trước khi kết luận bộ lọc sai.
+- Kiểm cả hai bảng trên phiếu 11. Phiếu tự sinh có thể hiện 6/7 khi chưa ký. Mục 7 trên .99 ghi chủ sở hữu / quản lý vận hành, trong khi bảng chữ ký và hướng dẫn FRM-11 ghi Trưởng ngày. Ghi riêng chênh lệch này. Để người có quyền ký thực hiện bước của mình. Khi xác nhận, kiểm lại điều kiện tại thời điểm ký, lịch sử ký và trạng thái lệnh mới.
+- Muốn kiểm lại L2 và L3 từ đầu thì dùng nhu cầu thử mới. Tái sử dụng hồ sơ cũ chỉ chứng minh các bước thực hiện lại. Rà tồn **khả dụng** theo từng nguyên liệu đúng mã và từng bao bì, hạn và vị trí. Chỉ bổ sung phần thiếu trong phạm vi thử. Phân biệt rong biển với kombu/wakame. Kiểm duyệt mẫu in nếu dùng bao bì in sẵn.
+- Vào **Hệ thống → Thiết bị xưởng**. Kiểm thiết bị và phiên hiện có. Người dùng tự ghép theo hướng dẫn trên **Tài khoản → Ghép máy** của đúng tài khoản và máy. Kiểm ghép thành công bằng danh sách việc. Chỉ đánh dấu E2E-006 và 007 sau khi hoàn tất từng bước. Cổng NCC là nhánh riêng, không chặn thử menu hay quét mã.
+- Trước mỗi thao tác ghi, lưu số dư và số bút toán của đúng lô, đúng kho. Ghi nhận trên app, mở Hàng đợi, đối chiếu trang quản trị, sổ kho và nhật ký. Nếu đã gửi nhưng đang chờ chữ ký, giữ nguyên lệnh.
 
-## 2. Ai làm việc gì (5 hồ sơ Chrome)
+## 3. Kiểm lại hai lỗi L1 trên bản có sửa
 
-| Hồ sơ | Vai trên .99 | Phụ trách trong kịch bản |
+| Ca | Thao tác | Điều kiện đạt |
 |---|---|---|
-| Toàn | R-ADMIN, R-DEVOPS | Dữ liệu chính, cấu hình, người dùng/vai trò, ghi đè quyền, nhật ký kiểm toán, outbox, tài khoản dịch vụ, thiết bị xưởng; người gửi KCS lô |
-| chú Dũng | R-OPS-MGR, R-PROD-MGR, R-RECALL-MGR, R-QA-REL (+ QC) | Kế hoạch (PHIẾU 01–07), ký "Trưởng ngày", mở lệnh, duyệt, thu hồi; người ký KCS lô thứ hai |
-| Khánh | R-QC-RAW, R-QC-PROD, R-QA-REL, R-TRACE | KCS, QC thành phẩm, phát hành lô, truy xuất; người gửi KCS lô |
-| Sang | R-PROD-OP, R-PACK-OP, R-PRINT-OP | Lệnh công việc, thực thi 4 công đoạn, đóng gói, in tem, PWA |
-| Lan | R-ACC-INT, R-AUDITOR, R-WH-RAW, R-WH-FG | Kho NL và kho TP, nhập/xuất/nhận, điều chỉnh tồn, MISA (chế độ khô), kiểm toán chỉ đọc |
+| L1-01 · Nguồn gốc | Mở nguồn gốc thử còn được phép thêm, tải một ảnh thử có tên. Kiểm thư viện, danh sách và trang chi tiết sau xác minh. Thử cả trường hợp tab cũ còn mở từ trước xác minh. | Thêm hợp lệ trước xác minh. Sau xác minh đọc được ảnh cũ, không thêm được từ cả hai màn. Máy chủ từ chối lệnh mới qua hai đường tải tệp và thêm tham chiếu, số bằng chứng không tăng. Kiểm đường ghi bằng test riêng. |
+| L1-04 · Phiếu bảo dưỡng | Chọn phiếu thử **Đã kiểm tra đạt, chờ bàn giao**. Mở **Bàn giao thiết bị → Người nhận lại thiết bị**. Gõ một phần tên, tên đăng nhập, chuỗi không khớp, xoá lọc rồi chọn đúng người. | Danh sách chỉ có nhân viên nội bộ đang hoạt động, lọc thật theo chữ gõ. Không có tài khoản cổng NCC. Không trúng thì danh sách rỗng. Khi đủ điều kiện bàn giao, mở lại và kiểm đúng người cùng lịch sử. |
 
-Ghép tên UAT cũ → người thật: `hai.tt`/`quan.dm`/`dat.lv` → chú Dũng; `trang.ntq`/`vinh.hq`/`huong.ltt`/`thao.pt`/`yen.tth` → Khánh; `tuan.pv`/`linh.vt`/`khoa.dq` → Sang; `nam.lh`/`mai.ntt`/`ngoc.btb`/`ha.ntn` → Lan; `admin`/`phuc.tm` → Toàn. Chỗ UAT đòi hai người khác nhau mà cả hai cùng quy về một người thật: người thứ hai là người còn lại có vai đó (KCS lô: Khánh gửi, chú Dũng ký, tương tự D-m12-180; hôm nay là Toàn gửi, chú Dũng ký). Chỗ vẫn không tìm được người thứ hai thì ghi Bị chặn kèm lý do, không dùng một người ký hai ô.
+Không dùng lại nguồn gốc đã ngưng hoặc phiếu đã bàn giao để chấm hai ca này. D-m12-222 còn chờ kết luận về tách người trong bảo dưỡng và xác minh nguồn gốc. Không suy rộng sang KCS. Mục gắn mẻ và công đoạn của phiếu vệ sinh có từ `d13a82eed`, tuỳ chọn, không thay phiếu kiểm thiết bị đầu lệnh.
 
-## 3. Hiện trạng .99 lúc 10:5x 12/12 (đọc DB, chỉ đọc)
+## 4. Các ca PWA cần chạy đúng lúc
 
-- 23 SKU (19 cháo sâm + 4 TPCN), 121 nguyên liệu/bao bì, 10 NCC (10 tài khoản cổng NCC), 2 kho / 7 vị trí, 36 thiết bị, 4 ca, 42 trade item (38 hồ sơ GTIN), 20 vai, 16 người dùng.
-- Đã đi trọn chuỗi 28 mẻ: 28 lệnh, 28 lệnh công việc, 28 QR, 84 lệnh đóng gói, 84 lệnh in, 28 phát hành, 28 phiếu nhập kho TP. **Tồn nguyên liệu lõi của cả 18 mã cháo sâm đã hết** (xem hướng dẫn tạo lệnh): mỗi mẻ mới phải nhập NL.
-- **Chưa bao giờ chạy** (0 dòng): sự cố, hồ sơ thu hồi, khoá bán, phiếu bảo dưỡng/sửa chữa thiết bị, ghi đè quyền, phê duyệt, máy in đăng ký, phiên thiết bị PWA, ánh xạ MISA; vùng trồng và nguồn gốc mới có 1 dòng mỗi loại.
-- 1 lệnh đã duyệt đang dùng cho Phúc kiểm M3: `PO-14122026-000003` (B1/CS/RM/ĐX), mốc 17/12 × 50 hộp. Toàn chưa chốt lệnh này huỷ hay chạy tiếp (câu m12.313).
+PWA-020 cần phân biệt chưa có phiên với có phiên nhưng bộ lọc không khớp. Thử khi chưa có dữ liệu, xoá lọc, rồi lặp lại khi đã ghép máy. PWA-023 dùng sáu đầu vào sai gồm thiếu người, thiếu mã, mã `Xưởng 01` và thời hạn `0`, `181`, `2.5`. Xem lại giá trị ngay trước khi bấm. Huỷ, tải lại danh sách và kiểm số phiên không tăng.
 
-## 4. Dữ liệu giả phải nạp thêm
-
-| Thiếu | Bổ sung thế nào | Ai |
+| Mã đối chiếu | Thao tác trên máy | Phải thấy |
 |---|---|---|
-| Tồn NL cho mẻ mới | Nhập "tồn nền" một lần: mỗi NCC một phiếu nhập mua ngoài nhiều dòng (nút Thêm dòng), lượng lớn (ví dụ 20 kg mỗi NL cần cho 2–3 SKU), ghi chú `UAT-1212`. KCS hai người cho từng lô, rồi đánh dấu sẵn sàng. Một lần nạp đủ chạy nhiều mẻ | Lan nhập; Khánh gửi KCS; chú Dũng ký |
-| Bao bì cấp gói/hộp/thùng | Đã có 54 lô đạt kiểm (đủ); riêng phiếu 08 đi đường API ở bẫy 7. Hộp/thùng in sẵn đòi trade item có artwork đã duyệt (`PACKAGING_ARTWORK_NOT_APPROVED`): kiểm trade item của SKU chạy trước | Toàn kiểm; Sang quét/nhận |
-| Máy in | Chưa có máy nào: đăng ký một máy giả `PRN-UAT-01` ở màn tình trạng máy in để thử vòng đời hàng đợi in; "Đã in" thật là Bị chặn có chủ đích (máy in hoãn) | Toàn, Sang |
-| Sự cố / thu hồi | Tạo trên mẻ UAT ở lượt L9 (đủ vòng: sự cố → hồ sơ → tác động → tạm giữ, khoá bán → thu về → xử lý → CAPA → đóng) | Khánh, chú Dũng, Lan |
-| Phiếu bảo dưỡng, vệ sinh thiết bị | Tạo 3–4 phiếu thử trên thiết bị có sẵn (bảo dưỡng, sửa chữa, vệ sinh). Phiếu vệ sinh **gắn mẻ + công đoạn** chưa làm (M12-QT-027): đừng ghi lỗi chỗ đó | Sang, Toàn |
-| Ghi đè quyền, phê duyệt | Tạo theo UAT 1.10–1.11 với hai tài khoản thật (người yêu cầu ≠ người duyệt) | Toàn + chú Dũng |
-| Phiên thiết bị PWA | Toàn cấp ở màn Thiết bị xưởng; **Toàn tự** dán mã vào PWA và đăng nhập | Toàn |
-| Cổng NCC | Toàn tự đăng nhập một tài khoản NCC ở cửa sổ riêng; không có thì ghi Bị chặn cả nhóm UAT 4.17–4.20 | Toàn |
-| MISA | Máy chủ đang chặn route MISA (404, CONT-004), ánh xạ 0 dòng: bước bàn giao chỉ ghi chỉ báo, đồng bộ thật là Bị chặn có chủ đích | Lan |
+| PWA-001…019 | Kiểm hướng chuyển trang, hạn phiên và quyền vào app. Để chủ tài khoản tự thao tác đăng nhập. Các ca sai mật khẩu, khoá tạm, đổi mật khẩu hoặc vô hiệu hoá cần tài khoản thử riêng. | Không hiện dữ liệu người khác. Giữ nháp và việc chờ gửi của chủ máy. Nếu thiếu tài khoản phù hợp, ghi Bị chặn cho từng ca, không thử sai trên tài khoản đang dùng. |
+| PWA-020…035, 039…041 | Kiểm đúng máy, đăng xuất và vào lại bằng cùng tài khoản khi chủ tài khoản sẵn sàng. Kiểm người thứ hai trên cùng máy. | PWA-034 đã đổi. Khi ghép còn hiệu lực, đúng người vẫn được nhớ qua đăng xuất. Người khác không dùng được liên kết và không thấy hàng đợi, ảnh của người trước. Chỉ kiểm thu hồi trên phiên thử riêng. |
+| PWA-037…038, 042…043 | Trên máy thử đã ghép, xem trạng thái kết nối, số lệnh chờ, mở lại khi mất mạng. Kiểm thao tác chạm, đọc dưới ánh sáng xưởng và mở từ biểu tượng đã cài. | Số lệnh khớp hàng đợi, hiển thị đúng khi mất mạng. Ghi riêng máy, trình duyệt và chế độ đã thử. |
+| PWA-036, 044…054 | So menu, thẻ việc và thao tác theo quyền thực có, thử một đường dẫn ngoài quyền với vai hạn chế. | Menu thay đổi theo vai, không yêu cầu đủ 15 mục. Ghi riêng khả năng thấy và khả năng làm. Không có vai hạn chế thì chưa chấm chặn vượt quyền. |
+| PWA-055…076 | Mở chi tiết khi có mạng. Quét đúng, sai, sửa mã sau nhận diện. Thử từ chối camera, nhập tay, dừng quét. | Quét không tự xác nhận, sửa mã làm mất kết quả khớp, mã sai không làm đổi số dư. Không tính nhập tay là camera đạt. |
+| PWA-077…092 | Trên máy thử mở sẵn một việc, kiểm mã trước khi ngắt mạng nếu việc cần nhận diện. Lưu, kiểm còn lệnh khi mất mạng, bật mạng lại. Thử nhấn hai lần hoặc hai thẻ cùng đồng bộ đúng yêu cầu đó. | PWA-082/083 đã đổi. Lưu khi đủ điều kiện sẽ tự gửi khi có mạng, kể cả lúc mở lại app. Lệnh nhập theo phiếu còn ảnh phải tiếp tục trong màn nhập. Không mất ảnh, không sinh phiếu trùng. Bị từ chối thì xem lý do. Khi xung đột, tải lại trước khi làm tiếp. |
+| PWA-093…110, D01-F15 | Chọn NCC và kho, quét phiếu giao, đối chiếu dòng, sửa sai kèm lý do và chụp ảnh. Thử lô cũ chưa ký trên dữ liệu thử riêng. | Nhập hiện trường tạo phiếu cần xử lý, không thay KCS. Đưa lô cũ về chờ kiểm cần duyệt và áp dụng, không đổi tồn khi vừa đề nghị. |
+| PWA-102, 134, 142 | Với nguyên liệu, sau sấy và thành phẩm, người thứ nhất gửi. Kiểm tự hoàn tất bị chặn. Người thứ hai đủ quyền ký hoặc trả lại có lý do. | Gửi xong vẫn chờ ký. Kết quả chỉ có hiệu lực sau khi hoàn tất. FRM-20 dùng đúng phiếu KCS thành phẩm đã gửi. Không tạo bản thứ hai để vượt bước. |
+| PWA-176…178 | Đi từ xuất đến nhập kho trên cùng mẻ. Đối chiếu giờ, đơn vị, số đo, chữ ký, người thao tác và kênh ghi. | Từng lệnh đồng bộ đúng một lần, số khớp phiếu và sổ. Ghi rõ bước nào thực hiện trên web. |
 
-## 5. Các lượt
+Kiểm trên Android thật theo [năm ca thiết bị](../ra-soat/2026-11-27-chot-ca-uat-bi-chan.md#chuẩn-bị-5-ca-thiết-bị). N07-F02-T01 dùng QR nghiệp vụ xưởng. Bốn ca J03 dùng QR khách. Thử mất mạng trên thiết bị thử riêng, giữ mạng của máy đang điều khiển. Kiểm khôi phục nháp cùng người khi rời việc, quay lại, mất mạng hoặc mở camera. Phân biệt nháp chưa gửi với lệnh đã vào hàng đợi.
 
-Lô xuyên suốt dùng SKU `B1/CS/RM/ĐX`. Nếu Toàn chọn chạy tiếp lệnh `PO-14122026-000003` (m12.313) thì L2–L4 gần như đã xong; nếu không thì làm một lô mới theo UAT-E2E-008 trở đi, sau khi nạp tồn nền. Mỗi lượt tự đủ để một phiên Claude in Chrome làm trọn.
+## 5. Thứ tự vận hành
 
-| Lượt | Hồ sơ | Việc (mã UAT) | Đạt khi |
-|---|---|---|---|
-| **L0** Quét menu và khung | từng hồ sơ một lần | Mở mọi mục của thanh bên (khoảng 60 mục, danh sách trong `apps/admin-web/src/lib/navigation/admin-menu.tsx`) và ghi: có hiện không, tải được không, lỗi console, nút nào bật/khoá. Đối chiếu ma trận vai × màn UAT 1.19. Thử mở thẳng đường dẫn một màn không có quyền, xem màn 403/404 (UAT 1.6) | Mọi màn trong quyền mở được, không lỗi console; màn ngoài quyền không hiện trong menu và mở thẳng thì bị chặn |
-| **L1** Dữ liệu chính | Toàn | UAT Phần 2: UOM, kho + vị trí, lý do và cấu hình, tồn min/max B3, NCC (+ allowlist NL), danh mục NL/bao bì, vùng trồng + nguồn gốc (+ bằng chứng, vòng đời xác minh), thiết bị, bước sơ chế, ca, SKU, công thức (nháp, vòng đời bản), trade item/GTIN, điều kiện bán. Tạo bản thử mang tiền tố UAT; **màn cấu hình đổi được và có nhật ký đổi** (D-m12-177) | Tạo, sửa, đổi trạng thái đều được; nhật ký kiểm toán có dòng cho từng thay đổi |
-| **L2** Kế hoạch → mua | chú Dũng (Toàn cũng ký được các phiếu kế hoạch) | E2E-008…015 (nhu cầu → PHIẾU 01–07). Bẫy 7 cho bao bì | Mỗi phiếu "Đã xác nhận", phiếu kế tiếp tự sinh; không sinh đơn mua; có cả nhánh thu hoạch Sâm Savigin |
-| **L3** Nhập NL và bao bì | Lan (nhập) → Khánh (gửi KCS) → chú Dũng (ký KCS, sẵn sàng) | E2E-016…029. Gồm Xác nhận hộ NCC, Tiếp nhận có vị trí, Xử lý KCS từng dòng, Đóng phiếu, "Đánh dấu sẵn sàng", Phiếu nhập kho NL (3 vai ký), nhập bao bì (checklist, quét GTIN), tồn nền ở §4 | Lô "Sẵn sàng sản xuất"; tồn NL tăng đúng một lần (ký phiếu không tăng lần hai); lô bao bì có tồn khả dụng |
-| **L4** Lệnh → cấp phát → xuất | chú Dũng, Sang, Lan | E2E-030…040. Tạo lệnh, Gửi duyệt, ký PHIẾU 11, phiếu kiểm tra thiết bị, lệnh công việc (1 lệnh = 1 mẻ), yêu cầu cấp, chấp thuận lô (2 chữ ký, FEFO), **thực hiện xuất NL**, phiếu kế toán xuất, nhận tại xưởng. Đặt mốc hàng cho bán hàng (nếu lệnh mới) | Lệnh "Đã duyệt"; tồn NL **chỉ** giảm ở "Thực hiện xuất", đúng một lần |
-| **L5** Thực thi 4 công đoạn | Sang, chú Dũng, Khánh | E2E-041…049. Sơ chế → chế biến → cấp đông → sấy thăng hoa + QC sau sấy; chấm công vào/ra (qua PWA nếu Toàn mở được, không thì qua phiếu chấm công trên admin-web và ghi Bị chặn phần PWA) | Mỗi công đoạn hoàn thành mở khoá công đoạn sau; phiếu theo dõi "Đã xác nhận" |
-| **L6** Đóng gói, QR, in | Sang, chú Dũng, Khánh | E2E-050…058. Lệnh Gói/Hộp/Thùng, tiêu hao bao bì theo lô, QR hộp, phiếu đóng gói cấp 1/2/3, hàng đợi in với máy giả | Tồn lô bao bì giảm đúng lượng tiêu hao; "Gửi in" không làm nhập kho; không tạo lệnh in trùng |
-| **L7** QC → phát hành → nhập kho TP | Khánh, chú Dũng, Lan | E2E-059…068. QC thành phẩm (người tạo ≠ người hoàn tất), phát hành lô (bằng chứng duyệt độc lập; ký ô cuối sau), nhập kho TP, điều kiện bán. Làm cả bước chặn: nhập kho mẻ chưa phát hành (E2E-063) | Mẻ RELEASED; 1 thùng = 1 bút toán tăng, đúng một lần; điều kiện bán chuyển Đạt |
-| **L8** Truy xuất | Khánh; tab ẩn danh cho khách | E2E-069…073. Tìm theo mẻ, phả hệ xuôi/ngược, xem trước công khai, khách quét QR ở `trace.` (không đăng nhập). Ctrl+F trang công khai tìm tên NCC, nhân sự, giá, lỗi QC, hao hụt, MISA: phải không có | Phả hệ không khoảng hở; trang công khai không lộ trường nội bộ |
-| **L9** Thu hồi | chú Dũng (RECALL-MGR), Khánh, Lan | E2E-074…081, Phần 8.8–8.22. **Báo m34 trước** khi áp khoá bán | Mỗi giai đoạn đóng đúng thứ tự; người tạo không tự duyệt; khoá bán thắng điều kiện bán; trang công khai báo chưa công khai, không nêu lý do |
-| **L10** Huỷ, điều chỉnh, giữ hàng, kế toán | Lan, chú Dũng, Khánh | E2E-082…088, Phần 7.9–7.15. Yêu cầu huỷ → duyệt → áp dụng ghi giảm; điều chỉnh tồn (tạo, duyệt, từ chối, áp dụng, đảo bút toán); giữ hàng **chỉ ở mẻ UAT** (không đụng giữ hàng M3); bàn giao MISA (khô); gói bằng chứng, kiểm thử khói | Tồn chỉ đổi ở "Áp dụng", đúng một lần |
-| **L11** Đối soát cuối | Lan (AUDITOR), Toàn | E2E-089…094. Sổ cái NL, lô bao bì, sổ kho TP; nhật ký kiểm toán lọc theo ngày; Toàn vẹn kiểm toán; hồ sơ sản xuất của lệnh | Tồn cuối = nhập − xuất − ghi giảm ở cả ba kho; mọi thao tác ghi có dòng audit đúng người, đúng giờ |
-| **L12** Hệ thống | Toàn + chú Dũng | UAT Phần 1: đổi mật khẩu tự phục vụ chỉ khi Toàn đồng ý (động tài khoản thật), người dùng & vai trò (gán/gỡ quyền trên **tài khoản thử**, không phải 5 tài khoản thật), đăng ký màn hình/menu, phê duyệt, ghi đè quyền, trung tâm cảnh báo, hàng đợi sự kiện (xem, thử lại), tài khoản dịch vụ (xem; không tạo khoá mới), thiết bị xưởng | Thao tác ghi đều có nhật ký; không làm mất quyền của 5 tài khoản thật |
-| **L13** Cổng NCC và PWA | Toàn đăng nhập tay; Claude in Chrome thao tác tiếp | UAT 4.17–4.20 (NCC: xác nhận phiếu, tự khai báo, từ chối, cô lập dữ liệu giữa hai NCC); UAT Phần 9 (PWA: danh sách việc, quét, ngoại tuyến, xuất/nhận NL, ghi công đoạn, QC, đóng gói, khoá bán) | NCC chỉ thấy phiếu của mình; PWA và admin-web khớp số liệu từng phiếu |
-| **L14** Thử phá | từng vai | UAT Phần 11 (65 việc cố tình làm sai): làm tồn sai, ký thiếu vai, bấm đúp gửi trùng, vượt quyền (mở thẳng URL của vai khác), mở lệnh khi thiếu NL/bao bì, nhập kho mẻ chưa phát hành | **Mọi thao tác phải bị chặn.** Lọt qua = S1, dừng lượt, ghi ngay |
-| **L15** Hiển thị | Toàn | UAT Phần 12: màn hẹp (`resize_window` mobile/tablet), nền sáng/tối, bản in, mạng chậm, hết phiên | Không vỡ bố cục, không mất dữ liệu đã nhập |
+Chạy L0, L1 rồi E2E-001…007 trước mẻ. Ghép các ca PWA và L14 vào **đúng lúc có chứng từ**. Không chờ mẻ nhập kho xong mới mở app. Khi dùng lại MRP như lượt 14/12, có thể kiểm các bước quản trị độc lập E2E-030…031 trong lúc chờ ghép máy. Ghi rõ các bước đã bỏ qua.
 
-Thứ tự gợi ý để ít đổi hồ sơ nhất: L0 (mỗi hồ sơ một lần, gộp với việc của lượt đang chạy) → L1 (Toàn) → nạp tồn nền (Lan, Khánh/chú Dũng ký) → L2 → L3 → L4 → L5 → L6 → L7 → L8 → L9 → L10 → L11 → L12 → L13 → L14 → L15. Lượt nào cần hai hồ sơ thì chia việc: hồ sơ thứ nhất làm hết phần của mình rồi dừng.
+| Lượt | Mã và thao tác | Điểm kiểm |
+|---|---|---|
+| L0 · Theo vai | UAT 1.6, 1.19. Mở menu, vào thẳng URL và kiểm thao tác theo quyền. | Lưu kết quả từng hồ sơ, ghi cả nút bị khoá và lý do. |
+| L1 · Danh mục | UAT phần 2. Kho, vị trí, đơn vị, lý do, cấu hình, min/max, NCC và danh sách được phép, vật tư, vùng, nguồn, thiết bị, ca, công thức, GTIN, điều kiện bán. Kiểm §3. | Chỉ tạo hoặc sửa dữ liệu UAT, ghi audit và các mục mới xem. Không sửa danh mục gốc. |
+| Chuẩn bị | E2E-001…007. Kiểm SKU, công thức, kho, NCC, thương phẩm, cấp và ghép đúng máy. | Danh sách việc mở được, đúng người. |
+| L2 · Kế hoạch | E2E-008…015. Nhu cầu → phiếu 01…07, nhánh thu hoạch và mua bao bì. | Đúng công thức và lịch mẻ. MRP không tạo đơn mua. Phiếu 08 ẩn khi chạy thử thì ghi chặn giao diện, không gọi API thay. |
+| L3 · Tiếp nhận | E2E-016…029. Nhập theo phiếu trên app. Xác nhận hộ NCC cần bằng chứng. Chọn vị trí kho hợp lệ, KCS hai người, xử lý từng dòng, ký phiếu nhập. Kiểm GTIN, chốt nhận bao bì. | Lô sẵn sàng sau khi đủ bước. Phiếu kế toán không tăng tồn lần hai. |
+| L4 · Mở lệnh và cấp phát | E2E-030…040, PWA-093…098. Kiểm lệnh mới và điều kiện hiện tại của phiếu 11, kiểm thiết bị, tạo việc, duyệt lô theo hạn gần nhất, thực hiện xuất, xưởng nhận. | Không lấy số điều kiện chụp lúc lập phiếu thay kết quả lúc xác nhận. Chỉ xuất làm giảm tồn nguyên liệu, xưởng nhận không trừ lần hai. |
+| L5 · Làm mẻ | E2E-041…049, PWA-111…138. Vào ca, sơ chế và biên bản, chế biến, cấp đông, sấy, KCS sau sấy, ra ca. Thử ghi phiếu thiết bị khi phù hợp. | Đồng bộ vào ca trước ra ca. Kiểm FRM-15, 16, 28, 29, máy, giờ, nhiệt độ, số đo. Không mặc định KCS đạt. |
+| L6 · Đóng gói | E2E-050…058, PWA-149…162. Gói → hộp → thùng theo quy cách được duyệt. Kiểm tiêu hao, FRM-18/19, tem và QR. | NSX theo lúc hoàn tất đóng gói cấp 1 thực tế giờ Việt Nam. Kiểm NSX và HSD trên đúng tem và QR. Gửi in không tăng tồn. Hàng đợi chưa in không tính đã in. Chế độ hoãn in chỉ được duyệt riêng trên lab. |
+| L7 · Kiểm và phát hành | E2E-059…068, PWA-139…148. Kiểm thành phẩm, FRM-20, phiếu kết quả chạy thử, thử nhập trước phát hành, phát hành rồi nhập kho. | Trước phát hành phải chặn nhập. KCS và phát hành không làm tăng tồn. Nhập kho tăng đúng một lần. Phiếu thử lưu SKU, máy, công thức, kg gạo, thực dùng, gói đạt, hao hụt, cảm quan và KCS, ký Trưởng ngày và KCS theo vai. Không ký duyệt thật. |
+| L8 · Truy xuất | E2E-069…073, PWA-163…167. Kiểm QR đã in và đã công bố, phả hệ xuôi/ngược, trang khách. | Không lộ NCC, nhân sự, giá vốn, lỗi KCS, hao hụt hoặc MISA. Quét nội bộ theo quyền. |
+| L9 · Thu hồi | E2E-074…081, UAT 8.8…8.22, PWA-168…175. Sự cố, phạm vi, giữ lô, khoá bán, quyết định, xử lý, CAPA và đóng. | Giữ hoặc khoá bán đơn thuần hiện thông báo chung. Có quyết định thu hồi đang hiệu lực và thông báo được duyệt thì QR công khai đúng lô hiện tên hàng, mã lô, dặn ngừng sử dụng, giữ bao bì, liên hệ và liên kết. Lô khác cùng SKU không mang cảnh báo. QR combo cần lô thực cấp. |
+| L10 · Điều chỉnh | E2E-082…088, UAT 7.9…7.15. Huỷ, duyệt, áp dụng, đảo trên chứng từ thử riêng, giữ hàng UAT, MISA chạy khô. | Chỉ áp dụng mới ghi giảm. Không làm thay đổi giữ hàng M3. |
+| L11 · Đối soát | E2E-089…094, PWA-176…178. So tồn đầu, nhập, xuất, tiêu hao, điều chỉnh, tồn cuối và nhật ký. | Khớp từng kho, lô, đơn vị và chứng từ. Không đếm hai lần cùng thao tác trên hai màn. |
+| L12 · Hệ thống | UAT phần 1. Kiểm thiết bị, vai, cảnh báo, phê duyệt, nhật ký, hàng đợi sự kiện và tài khoản dịch vụ. | Chỉ đọc cấu hình đang dùng, không tạo khoá hay phát lại sự kiện thật. |
+| L13 · Cổng NCC | UAT 4.17…4.20. Xác nhận, tự khai báo, từ chối, cách ly dữ liệu giữa NCC trên hồ sơ thử. | Chỉ thấy đúng phiếu được cấp quyền. Không có hồ sơ đối chứng thì để chặn phần cách ly. Đối soát các ca PWA §4 còn thiếu. |
+| L14 · Thử chặn | NEG-001…065. Lồng vào L2…L11, kiểm thiếu nguyên liệu, sai vai, sai mã, thiếu ký, lặp lệnh, nhập kho sớm. | Phải bị chặn và dữ liệu giữ nguyên. Nếu thao tác lọt qua, dừng và ghi S1. |
+| L15 · Hiển thị | UAT phần 12. Điện thoại, máy tính bảng, xoay ngang, bàn phím, ánh sáng xưởng, bản in, mạng chậm, hết phiên. | Không che nút hoặc mất dữ liệu. Mô phỏng khung hẹp và máy thật ghi riêng. |
 
-## 6. Lệnh mở đầu cho mỗi phiên Claude in Chrome (dán nguyên, điền chỗ trong ngoặc)
+## 6. Ghi và nối lượt
 
-> Bạn chạy lượt **[Lx]** trong kịch bản `modules/m12/huong-dan/2026-12-12_kich-ban-claude-in-chrome-van-hanh-xuong.md` trên `ops.ginsengfood.vn` (dev/test). Đọc §1 (luật chạy) và dòng của lượt này ở §5 trước. Dùng hồ sơ Chrome **[tên]**; kiểm bằng "Mở tài khoản" đúng người rồi mới làm. Không đăng nhập bằng mật khẩu, không dán mã/token, không đụng dữ liệu không mang chữ `UAT-1212`. Chi tiết từng bước theo mã UAT **[mã]** trong bộ UAT A–Z. Ghi mỗi bước vào sổ kết quả: mã bước, mã chứng từ thật, Đạt/Lỗi/Bị chặn, một câu thấy gì; chỉ Đạt khi thấy đủ ý. Lỗi S1/S2 thì dừng và báo. Hết việc của hồ sơ này thì dừng, tóm tắt "đã làm / lỗi / Bị chặn / hồ sơ kế tiếp cần đổi".
+Mở sổ kết quả trước lượt mới. Ghi mỗi ca một dòng theo mẫu dưới đây, ghi ngay sau thao tác. Nếu phải dừng, nêu đúng chứng từ, bước cuối đã xác nhận và bước còn chờ. Chỉ ghi Đạt khi đủ toàn bộ điều kiện của mã đó.
 
-## 7. Mẫu sổ kết quả
-
-| Mã bước | Hồ sơ | Mã chứng từ thật | Kết quả (Đạt / Lỗi S1–S4 / Bị chặn) | Thấy gì, bằng chứng |
+| Giờ VN · bản | Mã · vai · màn | Chứng từ | Kết quả | Quan sát, trước → sau, bước kế |
 |---|---|---|---|---|
-| UAT-E2E-0xx | | | | |
+| | | | Chưa chạy / Đạt / Lỗi S1–S4 / Bị chặn | |
 
-Kết thúc bộ chạy theo UAT 0.8: 100% Phần 10 Đạt (trừ máy in thật và MISA thật, ghi riêng), 100% Phần 11 Đạt, không còn lỗi S1/S2 mở.
-
-## 8. Việc cần Toàn quyết
-
-Trả lời dán sẵn nằm trong `TRANG_THAI.md` (m12.313 đến m12.315).
+Chốt bộ theo UAT 0.8 khi 94 bước xuyên suốt và 65 ca phải chặn có bằng chứng đạt theo phạm vi, không còn S1/S2 mở. Ghi riêng ngoại lệ máy in và MISA, không cộng vào số đạt. Không quy đổi kiểm cục bộ hoặc lượt thử của quản trị thành nghiệm thu của xưởng.
