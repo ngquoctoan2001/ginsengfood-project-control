@@ -1,6 +1,6 @@
-# Điều phối M1–M9 · 14/12/2026
+# Điều phối M1–M9 · 15/12/2026
 
-**16:54 (+07) · Môi trường thử.** [Đã trình 001, 003, 004, 005. Còn bốn nháp](ra-soat/2026-12-14-phan-viec-phieu-ho-tro.md). YC-TOAN-001 cần xác nhận máy quản lý đã nhận quyền riêng trước **11:11:58 ngày 15/12**. [Nhật ký](nhat-ky/2026-12-14.md) · [Việc ngoài code](VIEC_NGOAI.md) · [Biên bản theo lịch gần nhất](deploy-tu-dong/2026-12-13.md).
+**10:3x (+07) · Môi trường thử.** Chú đổi sang phiếu một trang (QĐ-85 A), đóng tám phiếu YC-TOAN và đã nhận 5 mã quyền gộp. [Nhật ký](nhat-ky/2026-12-14.md) · [Việc ngoài code](VIEC_NGOAI.md) · [Biên bản theo lịch gần nhất](deploy-tu-dong/2026-12-13.md).
 **GitLab .66 đã có cả ba bản sửa M1–M2, M7, M8.** M3 `dev` và `toandeptrai` cùng ở `2ad6fa7ab`. [Đã kiểm bản gộp](../m34/nhat-ky/2026-12-14.md). Phúc phụ trách đưa M3 lên .99. Giữ lịch 18:00 và 03:00.
 
 ## Bản đang chạy và công việc còn dở
@@ -27,18 +27,20 @@
 - Mốc 12:53 · 13 phiếu PX cũ được thay bằng 5 phiếu PR và 4 phiếu KT. GitLab mở 15 MR, gồm 8 kho bán hàng, 4 marketing, 3 M7. Trong đó 13 của chú. Thứ tự bán hàng !41 → !42 → !44 → !45 (V511–514). !37, !38 vướng xung đột. !23, !7 cần kiểm lại. [Chi tiết Phúc và Tài](../m34/ra-soat/2026-12-14_ra-soat-nhanh_Phuc.md).
 - KT-TOAN-001 · Theo hồ sơ của chú lúc 15:25, phiếu đã vào «Đã xong». M7 !2, !3, !4 đã gộp. Theo dõi nghiệp vụ còn lại ở GY-M7-008.
 
-### Tám phiếu hỗ trợ ghi tên Nguyễn Quốc Toàn
+### Tám phiếu YC-TOAN mẫu cũ · 15/12 10:3x
 
-| Mã đối chiếu | Nội dung | Bằng chứng và bước tiếp theo |
+AI máy chú ghi «AI nhận: đủ» cho 001 lúc 09:41 và 002–007 lúc 09:56; 008 nhận đủ lúc 10:54 từ bản lưu có dấu sửa, đóng luôn YC-HT-001, YC-M7-001, YC-M8-001 (chưa giao); bản máy chú sinh lại (không dấu sửa) ở «Nguyễn Quốc Toàn…\Đã xong\2026-12-15». Bản chữ đỏ + Track Changes của Toàn ở «…\Đã xong\2026-12-14» (D-lead-125). Bản gốc chưa điền 001–007 còn ở «…\2026-12-14»; 008 không còn bản gốc vì máy chú chuyển đi khi đóng. Việc chờ điều kiện của Toàn: `quan-ly-he-thong/trao-doi/VIEC-CHO-DIEU-KIEN.md`.
+
+| Mã | Đã trả lời | Còn lại |
 |---|---|---|
-| YC-TOAN-006 | Dữ liệu và bản sao .99 | Xưởng thử, giữ dữ liệu. Khôi phục thử cơ sở dữ liệu được 230 bảng, 187 lần cập nhật cấu trúc. Đã sao lưu đủ 1.082 tệp mã hóa lúc 16:45, đối chiếu mã băm đạt. Chờ Toàn cất khóa riêng, thử mở tệp và xác nhận cùng anh Tuấn. |
-| YC-TOAN-007 | Hạ tầng cần anh Tuấn phối hợp | .98 đang có 4,4 GiB RAM. Còn biên nhận chụp toàn máy .99, nơi lưu cho Phúc, lịch nâng RAM và mốc dựng máy sạch. Tin nhắn cho anh Tuấn còn ở bản nháp. |
-| YC-TOAN-001 | Quyền gộp và chạy tác vụ | [Đã kiểm 5 quyền riêng và cấu hình 3 kho](ra-soat/2026-12-14-yc-toan-001.md). Đã đánh dấu trình. Chưa xác nhận máy chú nhận quyền, kiểm hai lớp chặn và gộp thử. |
-| YC-TOAN-002 | Quyền lưu Word | Đã xác nhận quyền ổ chung và thử lưu đúng tên Nguyễn Quốc Toàn. Chờ xác nhận tài khoản ổ chung, quyền lưu và tên Word của Phúc và Tài. |
-| YC-TOAN-003 | Đưa bản lên sau khi gộp | Đã trình 6 kết quả ngày 12–13/12 và lý do giữ lịch máy Toàn lúc 03:00, 18:00. Chờ AI máy chú thử cơ chế tránh ghi đè cùng lượt GitLab. |
-| YC-TOAN-005 | Thử trước khi gộp | [Máy chú nhận trình lần 1 lúc 15:45](ra-soat/2026-12-14-yc-toan-005.md). Bốn nhánh `may-thu` được bảo vệ và tám biến đúng phạm vi. AI máy chú viết bước chạy, thử và ghi mã bản. Chưa nghiệm thu triển khai. |
-| YC-TOAN-004 | Dọn đĩa .66 | Đã trình lịch 05:30 và báo lỗi cho Toàn lúc 06:10. Lúc 16:41 còn trống 80 GiB trên 275 GiB. Kiểm danh sách có 19/31 mục đủ điều kiện, không xóa. 12:54 đã dọn riêng 47 vùng lưu tạm. Chờ đo sau lượt dọn tự động đầu tiên. |
-| YC-TOAN-008 | SIM, tên miền, Drive và nhạc | Đã tạo tài khoản đọc Drive dành riêng cho M7. Chờ chú chia sẻ 4 thư mục và chọn nhạc. Còn thử SIM, xác minh số, cước, cổng 80 và chuyển tên miền cũ. Đã có lịch nhắc chứng chỉ. |
+| 001 | 5 mã quyền gộp, cấu hình 3 kho; máy chú nhận đủ 5 mã | Toàn cấp lại mã trước 13/01/2027 |
+| 002 | Không cần cấp quyền, cả team vào được ổ chung | — |
+| 003 | Lịch đưa bản 18:00, 03:00; đăng ký lại `deploy-tu-dong-2` | lượt đầu 18:00 15/12 |
+| 004 | Lịch dọn .66 lúc 05:30 chạy tốt | — |
+| 005 | 4 nhánh `may-thu`, 8 biến | AI máy chú viết bước chạy; sau đó Toàn cài lại `m7-deploy-63` trên .63 (sudo) |
+| 006 | Dữ liệu .99 là thử, giữ tên miền; bằng chứng đã sao lưu, Toàn đã cất khoá | — |
+| 007 | Sao lưu do Anh Tuấn lo; không nâng RAM .98, không nới .66 | máy chú chờ Toàn chuyển đường dẫn sao lưu ngoài máy cho Phúc (YC-PHUC-002) |
+| 008 | Bỏ eSIM; cổng 80 và ssavimart.com giữ nguyên; tài khoản đọc Drive | QĐ-90 ssavimart chờ chú; giấy định danh, báo giá VNPT/Viettel; khoá Drive trên .63 khi AI xong phần đọc Drive; nhạc chờ chú chọn nguồn; eSIM trong kho M8 do AI máy chú bỏ sau khi V82 được đẩy lên (Toàn review) |
 
 ## Đã chốt lúc 13:00 · [Sổ quyết định](QUYET_DINH.md)
 - **lead.156 A** · Phúc kiểm đặt trước G-075 và Tài kiểm chat đọc mốc kho G-076 ngay sau khi Phúc cập nhật M3 trên .99. Lúc 12:59 vẫn là `7a4125c1e`. [Sổ việc giao](viec-giao.md) ghi mốc theo lần cập nhật.
@@ -53,7 +55,6 @@
 - [M7](../m7/VIEC_CON_LAI.md) · m7.328 ưu tiên ánh xạ mã hàng, .326 chọn video duyệt. Còn .307, .309–311, .324 về sản phẩm, quyền, lưu trữ, nguồn xu hướng và Flow. [M9](../m9/TRANG_THAI.md) · m9.12 chốt lại hạn phần giả lập, .14 và .16 đối chiếu !7 với Phúc, đổi V472 lên trên số lớn nhất trước khi gộp.
 - Từ sổ 10/12, cần đối chiếu trước khi mở lại lead.125 (nơi lưu bản khai M6), lead.127 (DL-122), lead.128 (phạm vi YouTube) và m7.342 (proxy Muse). Giữ các phần đã hoãn theo [quyết định](QUYET_DINH.md).
 - [Việc giao](viec-giao.md) còn 51 dòng quá hạn theo sổ, chưa kiểm lại từng kết quả. Sheet 15 dòng bị chặn. Chưa thấy báo cáo 07–12/12 trong thư mục tuần và trên Sheet. Không có thư lead mới. LEAD-WP01–03 đã đạt. Thiếu thư mục M4-PLAN và deploy.
-
 Phiên M7 giữ khoá kiểm và thư mục rà. Các tệp dở gồm manifest, biểu tượng và sổ tuần M1–M2, hai sổ tuần M3, ba tệp khoá gói và sổ tuần M7, sổ tuần M8. Không sửa các tệp này.
 
 **Đề xuất** · `/tinh-hinh` đối chiếu G-064 và G-075–078, `/phien m8` rà mốc so sánh và chờ bản Phúc đưa lên, `/ke-hoach lead` chấm lại điểm liên module. Chờ kết quả M7 đang kiểm, tránh chạy trùng.
