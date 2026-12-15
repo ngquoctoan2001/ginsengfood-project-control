@@ -105,6 +105,8 @@ Chạy L0, L1 rồi E2E-001…007 trước mẻ. Ghép các ca PWA và L14 vào 
 
 ## 6. Ghi và nối lượt
 
+Khi có bản sửa trên môi trường thử, chạy [phiếu kiểm lại 18 lỗi và các tình huống bổ sung](../wp/M12-UATFIX-1512.md) trước khi nối E2E. Ưu tiên đổi QR, đổi nhà cung cấp, thử lưu chậm và kiểm phiếu của lệnh bị huỷ. Đối chiếu số lệnh trên máy và số bản ghi máy chủ, tránh gửi lại dòng vệ sinh thừa lúc 11:43. Ghi riêng bằng chứng trên Chrome của từng lỗi.
+
 Mở sổ kết quả trước lượt mới. Ghi mỗi ca một dòng theo mẫu dưới đây, ghi ngay sau thao tác. Nếu phải dừng, nêu đúng chứng từ, bước cuối đã xác nhận và bước còn chờ. Chỉ ghi Đạt khi đủ toàn bộ điều kiện của mã đó.
 
 | Giờ VN · bản | Mã · vai · màn | Chứng từ | Kết quả | Quan sát, trước → sau, bước kế |
