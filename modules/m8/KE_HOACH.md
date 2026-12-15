@@ -172,7 +172,7 @@ Chú giải trạng thái: CHƯA LÀM · SẴN SÀNG · ĐANG LÀM · CHỜ KI�
 - **K-01** vùng 2 = W-0550 (chỉ quay di động VN `+84[35789]`, trần 120 giây, trần lượt/giây theo ngày + `QUEUE_PAUSE`) + W-0551 (đo cước): bảng tiêu chí ở `cong-nguy-hiem.md` "Vùng 2"; đột biến gợi ý: bỏ kiểm đầu số, bỏ trần 120 giây, bỏ `ADMIN_QUEUE_PAUSE` khỏi claim.
 - **K-02** thêm "Vùng 3" vào `cong-nguy-hiem.md` TRƯỚC khi chạy (giọng/lời nói với khách, trần tiền, .64) — mỗi vùng một verifier, một vòng, ≤ 2 giờ, ≤ 5 đột biến dưới `@dot-bien`; lỗi nặng/trung bình sửa ngay (phiên chính chạy lại test), nhẹ vào Nợ.
 - **K-03** bộ đủ dưới `@bo-kiem-du`: `dotnet test Ivr.sln` (cần Docker), `pytest deploy/m8/tests`, `node deploy/ci/scripts/gate-sweep.mjs`, `pre-push-scan`; **bộ đủ chưa chạy từ 20/11**.
-- **K-04** 07F: rà 161 mục `EVIDENCE_SUBMITTED`, 11 gate repo `BLOCKED_EXTERNAL` (G-CONTRACT, G-SPEECH, G-DIAL, G-AUTH, G-POLICY, G-LAB-SIM, G-ESIM32, G-LEGAL, G-RELEASE, G-GITLAB, G-PLATFORM), danh sách chữ ký.
+- **K-04** 07F: rà 161 mục `EVIDENCE_SUBMITTED`, 9 gate repo `BLOCKED_EXTERNAL` (G-CONTRACT, G-SPEECH, G-DIAL, G-AUTH, G-POLICY, G-LEGAL, G-RELEASE, G-GITLAB, G-PLATFORM; G-LAB-SIM và G-ESIM32 bỏ theo D-m8-200, repo sửa qua YC-M8-001), danh sách chữ ký.
 - **K-05** mức sẵn sàng theo thang chung (`chung/CONG_PRODUCTION.md`): **không** tính bằng số task; ghi "CHƯA CHẠY" nếu chưa chạy; hiện 55 (14/11) chưa chấm lại.
 
 ### B — Việc cần Toàn nói (phiên mới KHÔNG tự làm)

@@ -14,8 +14,7 @@ Nguồn: `ginsengfood-ivr` `docs/release/{readiness-board.md, work-register.md, 
 | G-DIAL | OD-V1-05 mở (M3 ký producer, threat model đường số trực tiếp) | M3 + Toàn + MobiFone | viết threat model ngắn |
 | G-AUTH | OD-V1-07 (sandbox/secret thật chưa nghiệm thu; ma trận 401/403/429 chưa đo trên máy thật; custody khoá chưa chốt) | M3 + Toàn | đo 07E trên .99 (Toàn nói), phiếu custody |
 | G-POLICY | OD-V1-08/16 cần nạp luật vào .99 + M3 nhận; sổ còn ghi `mock-lab-v3` trong khi .99 chạy `mock-lab-v4` + luật cấu hình được | Toàn + M3 | B-02/B-03; viết lại tiêu chí |
-| G-LAB-SIM | báo cáo lab/allowlist/kill switch 1 SIM; thực tế là trunk MobiFone qua .64: chưa cuộc nào từ worker M8 | MobiFone, Toàn (sudo .64), Anh Tuấn | khung bảo trì .64 (H-02/H-04), CDR (W-0572) |
-| G-ESIM32 | tiêu chí lịch sử 32 kênh; thiếu số kênh/CPS/cước thật (OD-V1-10) | Toàn đổi tiêu chí; MobiFone | B-05 đo tải (chặn X-01) |
+| G-LAB-SIM, G-ESIM32 | BỎ (D-m8-200): eSIM/SIM lab đã bỏ. Kiểm trunk MobiFone thật nằm ở V57 (cuộc số thử) và V53 (đối soát cước) | phiên lead nhờ AI máy chú sửa repo qua YC-M8-001 | không |
 | G-LEGAL | trống chữ ký Privacy/Legal (`docs/compliance/pia.md:35-36`); DF-07, DT-05, legal basis pack đều `LEGAL_SIGNOFF_REQUIRED`; VieNeu `MODELS.lock` PENDING_SEP_SIGNATURE | chú Dũng (cổng TTS từ chối chữ ký của người dựng); "Legal thật" không xác minh được | phần mềm không gỡ được; chỉ cập nhật hồ sơ (X-03) |
 | G-RELEASE | thiếu `specs/decisions/DF-03-signoff.md`, P9-1 (W-0050) BLOCKED, mọi cổng trên, người duyệt thứ hai thật (OD-V1-20) | Toàn + người thứ hai (chưa rõ) | viết lại `df03-signoff-input.md`, sinh lại board |
 | G-GITLAB | cần Premium/Ultimate + reviewer thứ hai (W-0061); Protected environment hạn 25/11 chưa làm | Toàn | probe đẩy bị từ chối (cần Toàn cho phép) |

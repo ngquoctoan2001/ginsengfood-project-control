@@ -24,7 +24,7 @@
 
 Nguồn ca chạy và kiểm: [sổ V](VIEC_CON_LAI.md), [đối chiếu release 04/12](ra-soat/2026-12-04-m8-doi-chieu-quyet-dinh-release.md), [WP-HS](wp/WP-HS.md), [M8-WP08](wp/M8-WP08.md). Kết quả CI, kiểm lọc và triển khai lấy theo mục M8-073 tại `C:/Projects/ginsengfood-ivr/docs/weekly-tracking/nguyen-quoc-toan.md:2271–2299`. Chi tiết bài 5.000 đơn tại `docs/reports/2026-12-ket-qua-5000-don-ban-hien-hanh.md:17–23` của repo IVR.
 
-**Mở rộng (ngoài trọng số).** Chọn tuyến theo mạng và giới hạn từng trunk đạt bậc 50 trong lab (`fbc646bf`, `ba8a0218`, 515/515 .NET, 7/7 WP06 và 223/223 hồi quy VM). Cờ chọn tuyến trên .99 theo sổ đang tắt. Tuyến Viettel/VNPT thật chờ cấp dịch vụ và nguồn tra mạng. CDR đã khớp giữa ba peer lab, còn V53 với CDR thật. `dial_evidence` M8 bậc 75 (W-0596 trên .99), phía M3 bậc 50, cần xác nhận cờ và chạy lại sau lượt G-003. [M8-WP06](wp/M8-WP06.md) · [DE](wp/DE-dial-evidence.md).
+**Mở rộng (ngoài trọng số).** Chọn tuyến theo mạng và giới hạn từng trunk đạt bậc 50 trong lab (`fbc646bf`, `ba8a0218`, 515/515 .NET, 7/7 WP06 và 223/223 hồi quy VM). Cờ chọn tuyến trên .99 theo sổ đang tắt. MobiFone đang chạy; đã liên hệ Viettel và VNPT, chờ báo giá. Chọn nhà mạng sau khi so báo giá và có số đơn thật theo từng mạng (D-m8-199); việc còn thiếu ở V82. CDR đã khớp giữa ba peer lab, còn V53 với CDR thật. `dial_evidence` M8 bậc 75 (W-0596 trên .99), phía M3 bậc 50, cần xác nhận cờ và chạy lại sau lượt G-003. [M8-WP06](wp/M8-WP06.md) · [DE](wp/DE-dial-evidence.md).
 
 ## Cổng G1–G8
 
@@ -70,7 +70,7 @@ Các mốc dưới đây dùng cho lập kế hoạch. Trạng thái lịch sử
 | G-003/G-006, V61, m34 V20 | Phúc lên M3 .99, nạp tồn, duyệt luật bằng tài khoản riêng; Toàn áp dụng, phối hợp ký với M3 | G-003 hạn 05/12 đã qua, V61 hạn 05/12 đã qua. Kiểm lại tối thiểu A3/CS/LUON và ghim draft.52 trên cặp dự kiến 09–10/12. |
 | Hồ sơ luật V60/V62 và quyền VieNeu X-03 | Chú Dũng duyệt luật, ký quyền và chốt kho artifact | Trước áp dụng luật vào vận hành và trước mở khách thật. Chưa có ngày duyệt. |
 | V55/V35 | Toàn xác nhận chỗ khóa CA, phiên lead phối hợp xoay thông tin xác thực | V55 xong 08/12 21:32 (cặp CA ARI mới). V35 còn mở. V36 sao lưu ngoài máy gác tới trước chạy thật (D-lead-099, D-m8-190). |
-| X-02 định danh, Viettel/VNPT | Toàn làm với đơn vị dịch vụ cấp định danh và nhà mạng | MobiFone (X-01) đã đóng 10/12: 400 cuộc/10 giây/IP (D-m8-106, D-m8-190). Hai cuộc nội mạng 01/12 đã có; chờ định danh (X-02) và cấp tuyến Viettel/VNPT trước thử tải hoặc mở từng tuyến. |
+| X-02 định danh, Viettel/VNPT | Toàn làm với đơn vị dịch vụ cấp định danh và nhà mạng | MobiFone (X-01) đã đóng 10/12: 400 cuộc/10 giây/IP (D-m8-106, D-m8-190). Hai cuộc nội mạng 01/12 đã có; tên định danh SSAVIGROUP đã xong thủ tục, chờ giấy chính thức (X-02, V33); Viettel/VNPT chờ báo giá, chọn nhà mạng theo D-m8-199 trước khi mở thêm tuyến. |
 | PIA, DF-03, lưu giữ dữ liệu | Toàn chỉ định Legal/Privacy và người ký DF-03 | Trước mở lô cho khách. PIA còn DRAFT_UNSIGNED, chưa có ngày. |
 | V27 cảnh báo, V56 ngoại lệ triển khai, V28 CI đêm | Toàn và Phúc chốt nhận cảnh báo; phiên lead chốt ngoại lệ; Toàn cấp quyền tác vụ CI đêm hiện có | Cảnh báo và ngoại lệ trước mở lô; CI đêm chờ X-08. |
 
