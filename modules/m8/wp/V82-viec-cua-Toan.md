@@ -1,6 +1,6 @@
 # V82 · Việc Toàn làm để chạy thật nhiều nhà mạng
 
-Cập nhật 15/12. Phiên m8 đã làm phần code M8, bộ cài .64, màn M3 (phiên m34), push và deploy M8 lên .99. Tệp này chỉ còn những việc cần Toàn, chú hoặc người khác.
+Cập nhật 15/12. Phiên m8 đã làm phần code M8, bộ cài .64, màn M3 (phiên m34), push M8 lên .66 (`4b55fa43`); deploy .99 chờ bước 0. Tệp này chỉ còn những việc cần Toàn, chú hoặc người khác.
 Công tắc chia tuyến `Ivr:Telephony:CarrierRouting:Enabled` vẫn tắt trên .99: M8 vẫn gọi qua trunk MobiFone cũ cho tới khi xong bước 6.
 
 | # | Việc | Ai | Bắt đầu khi | Xong khi |
