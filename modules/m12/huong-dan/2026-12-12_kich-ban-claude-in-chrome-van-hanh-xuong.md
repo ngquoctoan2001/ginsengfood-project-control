@@ -39,6 +39,14 @@ Ngày 15/12, bốn dịch vụ .99 vẫn ở `94ee7bb7d`. L0 đã mở 60 màn b
 
 Không dùng lại nguồn gốc đã ngưng hoặc phiếu đã bàn giao để chấm hai ca này. D-m12-222 còn chờ kết luận về tách người trong bảo dưỡng và xác minh nguồn gốc. Không suy rộng sang KCS. Mục gắn mẻ và công đoạn của phiếu vệ sinh có từ `d13a82eed`, tuỳ chọn, không thay phiếu kiểm thiết bị đầu lệnh.
 
+### Kiểm quản trị bổ sung ngày 15/12
+
+Trước khi lập hồ sơ mới, chạy [13 tình huống quản trị](../wp/M12-OPS-1512.md). Thử đổi nguồn nguyên liệu, đổi nhà cung cấp bao bì, đóng rồi mở lại phiếu, lọc theo ngày và đổi lô khi đang xuất truy xuất. Kiểm cả lệnh huỷ không có mẻ và chứng từ lịch sử đã ký. Không ghi hàng thử lên kho chung để ép lỗi.
+
+Riêng ca 13, trên bản sao thử giữ sẵn đường dẫn nháp và mở nháp ở một thẻ khác trước khi huỷ lệnh. Sau khi huỷ, kiểm số đếm trong danh mục, tải lại danh sách rồi tìm số phiếu. Nháp phải biến mất khỏi danh sách và số đếm. Đường dẫn cũ chỉ cho xem và huỷ nháp theo quyền, giải thích vì sao không sửa, gửi hoặc ký. Thử lưu từ thẻ chưa tải lại, kiểm dữ liệu giữ nguyên. Nếu có phiếu đã ký thì xem được lịch sử, không thể lập phiếu tiếp theo. Trên .99 dùng lệnh đã huỷ sẵn.
+
+Lượt tiếp từ 13h58 ngày 15/12 có chỉ đạo mới của Nguyễn Quốc Toàn. Kiểm cục bộ và kiểm đủ trước khi đưa bản lên máy thử .99. Mục 1.3 về việc giữ nguyên bản áp dụng cho các lượt trước đó. Giữ nguyên yêu cầu về người ký, máy in, dữ liệu và liên hệ bên ngoài.
+
 ## 4. Các ca PWA cần chạy đúng lúc
 
 ### Kiểm lại các tình huống ngày 15/12
