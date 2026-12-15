@@ -1,6 +1,6 @@
 # Kịch bản chạy thử app xưởng trên Chrome
 
-Cập nhật 14/12/2026 · M12-190 · Đợt UAT-1212 · Môi trường thử .99
+Cập nhật 15/12/2026 · M12-190 · Đợt UAT-1212 · Môi trường thử .99
 
 Mục tiêu là đi trọn một mẻ từ kế hoạch đến nhập kho và truy xuất. Khi thao tác trên điện thoại, mở song song trang quản trị để so cùng chứng từ, số liệu và người ghi. Nếu web làm thay một bước, ghi kết quả của web riêng và để bước trên app ở trạng thái chưa kiểm hoặc bị chặn.
 
@@ -11,7 +11,7 @@ Mục tiêu là đi trọn một mẻ từ kế hoạch đến nhập kho và tr
 ## 1. Trước khi bấm
 
 1. Dùng tiện ích ChatGPT trên Chrome, kiểm hồ sơ và mục **Mở tài khoản** trong từng ứng dụng. Đợt này chỉ Nguyễn Quốc Toàn và Trương Công Phúc thử bằng tài khoản của mình. Không mượn hồ sơ người khác, không giao xưởng ký thật. Ghi rõ quyền thực tế. Hai tài khoản quản trị không chứng minh được phân quyền của công nhân.
-2. Chủ tài khoản tự đăng nhập và ghép máy. Chrome có thể tự điền dù biểu mẫu nhìn trống. Không bấm nút đăng nhập để thử ô trống, không đọc, dán, chụp hay lưu mật khẩu, mã ghép, QR ghép máy hoặc mã phiên. Không đổi mật khẩu hoặc quyền. Không xoá dữ liệu chưa gửi.
+2. Chủ tài khoản tự đăng nhập. Nếu máy đã ghép đúng người và còn hiệu lực thì dùng tiếp. Khi cần ghép mới, chủ tài khoản tự ghép trừ khi giao riêng cho lượt thử đó. Không thử ô mật khẩu trống trên hồ sơ Chrome tự điền. Không nhập mật khẩu, không chụp hay lưu mã ghép, QR ghép máy hoặc mã phiên vào bằng chứng. Không đổi mật khẩu hoặc quyền. Không xoá dữ liệu chưa gửi.
 3. Ghi giờ Việt Nam và phiên bản từng ứng dụng trước lượt thử. Tách kết quả .99, kiểm thử tự động và bản sửa cục bộ. Đợt này không triển khai, không đổi cờ, không gọi MISA, máy in hay đối tác thật, không gửi tin. Giữ dữ liệu thử để đối soát.
 4. Dùng tiền tố `UAT-1212` cho tên hoặc ghi chú và ghi mã hệ thống sinh ngay khi tạo. Chỉ sửa chứng từ thử của lượt này. Xem danh mục có sẵn để chọn đúng mã. Không cập nhật SKU, công thức, tài khoản, lệnh cũ, bốn mã TPCN, đơn 621 hoặc phiếu giữ hàng M3. Không đặt mốc bán, phát hành thông báo thật hay khoá toàn SKU. Bước có ảnh hưởng tới M3 chỉ làm trên mẻ thử khi Phúc đã phối hợp.
 5. Dùng nút và ô nhập trên màn hình. Không gọi API thay nút thiếu, không lấy thông tin đăng nhập từ trình duyệt, không ghi trực tiếp vào CSDL. Đợi màn trả kết quả, tra chứng từ trước khi lặp thao tác. Bằng chứng thử ghi rõ UAT, không dùng dữ liệu khách. Ghi S1/S2 thì dừng luồng liên quan, giữ nguyên chứng cứ.
@@ -19,14 +19,15 @@ Mục tiêu là đi trọn một mẻ từ kế hoạch đến nhập kho và tr
 
 ## 2. Điểm xuất phát
 
-Lúc 13:03 ngày 14/12, bốn dịch vụ .99 ở `94ee7bb7d`. L0 đã mở 60 màn bằng tài khoản Toàn, L1 có 14 bản ghi thử. Chưa có phiên thiết bị, máy in hay NCC mang nhãn UAT-1212. Toàn bộ 28 lệnh công việc cũ còn hiển thị đang làm đều đã phát hành mẻ và nhập kho. Không tiếp tục trên các mẻ ấy.
+Ngày 15/12, bốn dịch vụ .99 vẫn ở `94ee7bb7d`. L0 đã mở 60 màn bằng tài khoản Toàn, L1 có 14 bản ghi thử ngày 12/12. Đã ghép `UAT-1212-TOAN` tới 11:37 ngày 16/12. Hàng đợi lúc 12:08 có 10 lệnh đã gửi, một lệnh lập phiếu vệ sinh bị từ chối lúc 11:43. **Không thử lại dòng này hoặc gửi tất cả** vì đã ghi phiếu đúng `VS-15122026-000001`. Chưa tìm thấy NCC thử theo tên UAT-1212.
 
 - **Nối lượt từ phiếu 11 `LSX-20261214-000001` đang chờ ký duyệt**. Lúc 13:46 ngày 14/12 đã gửi phiếu Ca sáng, kết luận Mở lệnh sản xuất. Lệnh `PO-14122026-000004` vẫn Đang mở, chưa duyệt, chưa có mốc bán. Mẻ 1/1 của `MRP-12122026-000001` đã có lệnh cho `B1/CS/RM/ĐX` (Rau má và Đậu xanh), G1, 2 kg gạo. Tra lệnh trước khi thao tác, không tạo trùng. Giữ nguyên lệnh thử kết nối M3 đã huỷ `PO-14122026-000003`.
 - E2E-001…005. Tách tổng số SKU khỏi số công thức. Ngày 14/12 danh mục có 23 SKU, màn công thức có 19 kết quả. Kiểm trạng thái và mã sản phẩm đích. Mã vạch thương phẩm cho biết GTIN hộp và thùng. Muốn kết luận đủ ba cấp phải kiểm cả cấp gói. Không dùng số hiển thị trên .99 để chốt quy cách sản xuất đại trà.
 - PRD-044…048. So **từng dòng** của tab Bản chụp công thức với phiếu, theo nhóm, tên, mã, lượng và đơn vị. Đừng gộp theo mã nguyên liệu. B1 có hai dòng cà rốt, 0,359 kg và 0,505 kg. Với bộ dữ liệu thử này, Ca đêm đang hoạt động, ca `SHIFT_UAT1212` đã ngưng. So với danh mục thực tế trước khi kết luận bộ lọc sai.
 - Kiểm cả hai bảng trên phiếu 11. Phiếu tự sinh có thể hiện 6/7 khi chưa ký. Mục 7 trên .99 ghi chủ sở hữu / quản lý vận hành, trong khi bảng chữ ký và hướng dẫn FRM-11 ghi Trưởng ngày. Ghi riêng chênh lệch này. Để người có quyền ký thực hiện bước của mình. Khi xác nhận, kiểm lại điều kiện tại thời điểm ký, lịch sử ký và trạng thái lệnh mới.
 - Muốn kiểm lại L2 và L3 từ đầu thì dùng nhu cầu thử mới. Tái sử dụng hồ sơ cũ chỉ chứng minh các bước thực hiện lại. Rà tồn **khả dụng** theo từng nguyên liệu đúng mã và từng bao bì, hạn và vị trí. Chỉ bổ sung phần thiếu trong phạm vi thử. Phân biệt rong biển với kombu/wakame. Kiểm duyệt mẫu in nếu dùng bao bì in sẵn.
-- Vào **Hệ thống → Thiết bị xưởng**. Kiểm thiết bị và phiên hiện có. Người dùng tự ghép theo hướng dẫn trên **Tài khoản → Ghép máy** của đúng tài khoản và máy. Kiểm ghép thành công bằng danh sách việc. Chỉ đánh dấu E2E-006 và 007 sau khi hoàn tất từng bước. Cổng NCC là nhánh riêng, không chặn thử menu hay quét mã.
+- Vào **Hệ thống → Thiết bị xưởng**. Đối chiếu đúng máy, người, hạn và lần kết nối. Mở **Việc của tôi** và **Hàng đợi** trên app. E2E-006 và 007 đã thực hiện cho tài khoản Toàn. Kiểm riêng vai xưởng khi có tài khoản thử đúng quyền.
+- Trước E2E-033, đối chiếu mã lệnh và trạng thái ở quản trị. Phiếu kiểm thiết bị chờ kiểm duy nhất ngày 15/12 thuộc lệnh đã huỷ `PO-14122026-000003`. Không nhập 31 đánh giá vào phiếu này. Không chấm công hay ghi sản xuất cho 28 lệnh cũ còn hiện Đang xử lý nhưng mẻ đã xuất xưởng.
 - Trước mỗi thao tác ghi, lưu số dư và số bút toán của đúng lô, đúng kho. Ghi nhận trên app, mở Hàng đợi, đối chiếu trang quản trị, sổ kho và nhật ký. Nếu đã gửi nhưng đang chờ chữ ký, giữ nguyên lệnh.
 
 ## 3. Kiểm lại hai lỗi L1 trên bản có sửa
@@ -39,6 +40,18 @@ Lúc 13:03 ngày 14/12, bốn dịch vụ .99 ở `94ee7bb7d`. L0 đã mở 60 m
 Không dùng lại nguồn gốc đã ngưng hoặc phiếu đã bàn giao để chấm hai ca này. D-m12-222 còn chờ kết luận về tách người trong bảo dưỡng và xác minh nguồn gốc. Không suy rộng sang KCS. Mục gắn mẻ và công đoạn của phiếu vệ sinh có từ `d13a82eed`, tuỳ chọn, không thay phiếu kiểm thiết bị đầu lệnh.
 
 ## 4. Các ca PWA cần chạy đúng lúc
+
+### Kiểm lại các tình huống ngày 15/12
+
+| Màn | Cách thử | Điều kiện đạt |
+|---|---|---|
+| Thiết bị và Hàng đợi | Tạo một phiếu thử có ký hiệu riêng, ghi giờ thiết bị và máy chủ. Theo dõi lượt tự gửi. Nếu bị từ chối, mở lý do, đối chiếu lịch sử và số phiếu trước khi chọn Thử lại đúng một dòng. Không bấm Lưu lần hai để gửi lại. | Một lần lưu sinh một lệnh và tối đa một phiếu. Kiểm trường hợp thiết bị đi trước khoảng 2 giây bằng bộ thử tách biệt. Cần phân biệt lỗi thời gian với thiếu thông tin trên phiếu. |
+| Bảo dưỡng | Đổi khu vực, kiểm máy cũ được bỏ chọn. Duyệt, bắt đầu, xử lý xong, yêu cầu làm lại, xử lý xong, kiểm đạt. Trước khi bàn giao thử L1-04 trên cả hai màn. | Người nhận đúng tài khoản nội bộ. Kiểm lại tám sự kiện từ lập đến bàn giao nếu có một vòng làm lại. Ghi riêng ai làm từng bước. |
+| Kiểm tem QR | Dùng tem thử riêng. Đổi ô Mã vừa quét sau khi khớp. Với PWA-160 và 161, tách lần nhận diện khỏi ô Mã đã quét thứ hai. Thử khớp và lệch, kiểm lại kết quả đồng bộ. | Đổi mã nhận diện phải xoá kết quả cũ. Mã ghi nhận khác tem phải bị từ chối. Dòng báo khớp ở bước nhận diện chưa đủ để chấm bước ghi. |
+| Truy xuất | So cùng mã ở Quét mã, Truy xuất và Lô nguyên liệu trên quản trị. Dùng một lô sẵn sàng đã hết việc, một lô thực sự bị giữ trong bộ thử. Kiểm lại trạng thái sau khi ghi quan sát. | Lô sẵn sàng không bị báo giữ hàng chỉ vì không còn việc. Lô bị giữ có đúng cảnh báo, không mất hạn chế sau truy xuất. Tồn và bút toán không đổi. |
+| Việc của tôi | Thử mã đã hết việc và mã có đúng một việc. Tải hết trang, so thẻ với chi tiết. Mở lại nháp và tải lại app. | Không hướng dẫn bấm Tải thêm khi hết trang. Việc không còn hiệu lực nêu lý do chặn. Nháp không tự xác nhận. Lệnh bị từ chối không tự gửi lại. |
+
+### Đối chiếu bộ ca đầy đủ
 
 PWA-020 cần phân biệt chưa có phiên với có phiên nhưng bộ lọc không khớp. Thử khi chưa có dữ liệu, xoá lọc, rồi lặp lại khi đã ghép máy. PWA-023 dùng sáu đầu vào sai gồm thiếu người, thiếu mã, mã `Xưởng 01` và thời hạn `0`, `181`, `2.5`. Xem lại giá trị ngay trước khi bấm. Huỷ, tải lại danh sách và kiểm số phiên không tăng.
 
