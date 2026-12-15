@@ -6,6 +6,7 @@ Công tắc chia tuyến `Ivr:Telephony:CarrierRouting:Enabled` vẫn tắt trê
 | # | Việc | Ai | Bắt đầu khi | Xong khi |
 |---|---|---|---|---|
 | 1 | Trình chú luật chọn nhà mạng (`docs/quy-tac/chon-nha-mang.md` trên main ivr) | Toàn gửi tin bên dưới | ngay | chú duyệt, tệp ghi "Chú duyệt dd/mm" |
+| 0 | Cấp lại deploy token chỉ đọc kho image cho .99, đăng nhập lại `docker --config /data/ginsengfood-ivr/.docker login 192.168.1.66:5050` | Toàn hoặc phiên lead | ngay | phiên m8 chạy lại deploy, .99 chạy `4b55fa43` |
 | 2 | Màn "Nhà mạng" M3 lên .99 | AI máy chú qua GitLab (D-lead-134); phiên m34 nhắc | MR của m34 vào `dev` | thấy màn trong Quản trị IVR trên .99 |
 | 3 | Lưu khoá nhà mạng vào sổ khoá | Toàn chạy `lay-khoa.ps1` | phiên m8 tạo khoá trên .99 xong | tệp KHOA mới có mục "M8 · khoá nhà mạng" |
 | 4 | Áp bộ cài .64 mới (dạng nhiều nhà mạng), giữ MobiFone như cũ | Toàn gõ sudo trên .64 | ngay | `verify` đạt, gọi thử số nội bộ qua MobiFone đi qua |
@@ -21,10 +22,10 @@ Công tắc chia tuyến `Ivr:Telephony:CarrierRouting:Enabled` vẫn tắt trê
 
 ## Lệnh .64 (bước 4, Toàn gõ sudo)
 
-Phiên m8 chép bộ cài mới lên `.64` vào `/opt/ivr/telephony-vm-src-<mã bản>` (thư mục của `ssv`, không cần sudo). Rồi Toàn chạy, đọc kết quả từng lệnh trước khi chạy lệnh sau:
+Phiên m8 đã chép bộ cài bản `4b55fa43` lên `.64` vào `/opt/ivr/telephony-vm-src-4b55fa43` (thư mục của `ssv`, mã băm `vm_deploy.py` và `extensions.conf` khớp bản ghim). Rồi Toàn chạy, đọc kết quả từng lệnh trước khi chạy lệnh sau:
 
 ```
-cd /opt/ivr/telephony-vm-src-<mã bản>
+cd /opt/ivr/telephony-vm-src-4b55fa43
 sudo python3 vm_deploy.py migrate-settings --settings /opt/ivr/input/settings.json
 sudo python3 vm_deploy.py plan --settings /opt/ivr/input/settings.json
 sudo python3 vm_deploy.py apply --settings /opt/ivr/input/settings.json
