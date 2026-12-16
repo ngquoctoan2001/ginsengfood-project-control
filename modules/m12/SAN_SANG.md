@@ -1,5 +1,46 @@
 # Sẵn sàng — M1–M2 Operational Core
 
+## Ưu tiên ngày 16/12/2026 · Bằng chứng app xưởng và Admin
+
+**Đang triển khai theo D-m12-228, chưa nghiệm thu.** [Kế hoạch 5 mục, 21 đường nhận, 20 điểm mở rộng và phiếu kiểm](ke-hoach/2026-12-16-bang-chung-app-xuong-admin.md). Nguyễn Quốc Toàn yêu cầu ưu tiên 14 chức năng còn thiếu. Mỗi tệp nhân viên đã gửi phải mở được trên đúng hồ sơ Admin mà không cần tải lại. Kiểm luôn 7 đường đã có vì còn trường hợp chỉ đọc một gói hoặc một tệp.
+
+**Mốc đối chiếu 16/12.** Bản thử `.99` lúc 10 giờ 16 có Admin, app và API cùng `00156babd`, [CI .66 lượt 133 đạt 14/14 trên bản nền](wp/M12-OPS-1512.md). Chưa có bằng chứng nghiệm thu nhiều tệp trên Android và Admin. Giữ bảng H1–H10 tổng trọng số 100, mức **53% là lần chấm toàn M12 ngày 09/12**. Lần này chỉ rà phần bằng chứng, không nâng bậc toàn module. Các số liệu và kế hoạch cũ bên dưới giữ theo ngày ghi.
+
+| Phần được rà | Hạng mục liên quan | Bậc có căn cứ cho phần nền | Khoảng trống và gói xử lý |
+|---|---|---|---|
+| 1. Đồng bộ đủ mọi tệp | H2–H6 | 30 · Có tải từng tệp và nối một phần, còn chọn gói đầu ở `SyncMobileOperationalEventsHandler.Dispatch.cs:227–230,466–469` | BC00–BC08. Mười bốn đường cần nối đủ, bảy đường cần kiểm lại. Đạt khi 21/21 đúng tệp, quyền và đích. |
+| 2. Cấu hình yêu cầu | H1–H3 | 30 · Có phiên bản và 18 loại việc tại `MobileOperationalConfigKeys.cs:14–45` | BC09. Thiếu số lượng, điều kiện và thời điểm áp dụng thống nhất hai giao diện. |
+| 3. Thêm 20 điểm | H1–H6 | 0 cho phần mở rộng mới. Có các phiếu gốc tại `formCatalog.ts:27–68` | BC10. Kiểm từng M01–M20, tận dụng tệp và phiếu gốc, giữ luật vệ sinh chỉ ghi nhận. |
+| 4. Kho nội bộ | H3, H5, H6, H9 | 20 · Có nguồn tệp, liên kết và quyền đọc tại `EvidenceFileAccess.cs:95–187` | BC11. Thiếu tra cứu xuyên hồ sơ, lọc theo quyền và đếm tệp không trùng. |
+| 5. Theo dõi và nhắc | H2, H10 | 10 · Có chuông việc ở `WorkItemsBell.tsx:22–66` | BC12. Thiếu mẫu số gồm cả việc chưa gửi, nhắc có người xử lý và tự đóng. |
+
+### Cổng của phần bằng chứng ngày 16/12
+
+| Cổng | Đánh giá | Bằng chứng để chốt |
+|---|---|---|
+| G1 · Chức năng | Chưa | BC08 nghiệm thu 14 + 7 đường, BC09–BC12 nghiệm thu riêng cho đủ 5 mục. |
+| G2 · Liên module | Không áp dụng cho thay đổi hợp đồng ngoài M12 | Giữ nguyên hợp đồng và QR công khai. Kiểm hồi quy quyền, không tự chia sẻ sang M3/M7. Liên thông app, API và Admin kiểm ở G1 và G7. |
+| G3 · Quyền | Chưa | Kiểm cả danh sách, số lượng, mở tệp, lịch sử, giới hạn theo vai và hồ sơ đã ký. |
+| G4 · Dữ liệu | Chưa | Thử hàng đợi cũ, nâng dữ liệu rỗng và đang dùng, đối soát lại, phục hồi cơ sở dữ liệu cùng kho tệp có thể giải mã. |
+| G5 · Triển khai | Chưa | Cùng mã ứng viên đã kiểm, tương thích hai phiên bản, có phương án lùi không mất tệp. |
+| G6 · Vận hành | Chưa | Có người nhận và xử lý cảnh báo, thống kê lỗi, tệp chờ nối, dung lượng, quy trình khôi phục. |
+| G7 · Kiểm thử | Chưa | 63 ca cơ sở, các tình huống riêng, kiểm quyền và thử thiết bị thật trên bản mới. |
+| G8 · Ngoài mã | Chưa | Xưởng, kho, KCS tham gia trước nghiệm thu. Chú Dũng duyệt các thay đổi nghiệp vụ trước khi áp dụng. |
+
+### Gói và đường găng ngày 16/12
+
+[Phạm vi và điều kiện nghiệm thu từng gói](ke-hoach/2026-12-16-bang-chung-app-xuong-admin.md#7-gói-triển-khai-người-phụ-trách-và-thứ-tự-ghép). Đã ghép 5 mục tại `4b538ffa4`, sửa tại `f1eb8b26e` và `890fe432b`. [Đối chiếu BC08](ra-soat/2026-12-16-bc08-doi-chieu-bang-chung.md) có kết quả 21/21 đường đọc bằng dữ liệu thử và phần còn chờ. M12-193 đến M12-205 đang REVIEW. Chưa đủ căn cứ bàn giao xưởng hoặc mở cổng sản xuất.
+
+| Sóng | Mục tiêu và phụ thuộc | Điều kiện bàn giao | Mức |
+|---|---|---|---|
+| 1 · BC00–BC03 | Danh mục → biên nhận API → app và Admin. Kiểm đầu tiên T05 nhận chênh lệch và T06 sơ chế. | Nhận đủ, thử lại không trùng, có thể chờ phiếu hoặc chữ ký, không dọn nháp sớm. | BC00 thường, còn lại nguy hiểm |
+| 2 · BC04–BC08 | Dùng nền sóng 1 nối 5 việc nguyên liệu, 3 việc sản xuất và ca, 6 việc tem, kho và truy xuất. Kiểm 7 việc còn lại, đối soát dữ liệu cũ. | BC08 có biên bản từng đường, 14/14 và 7/7 trên một bản. Bản tối thiểu bàn giao trước các mục sau. | Nguy hiểm |
+| Mở rộng · BC09–BC12 | Sau BC08, cấu hình BC09 và kho BC11 tách phạm vi. BC10 sau BC09. Báo cáo BC12 sau BC09 và BC11. | Đủ M01–M20, kho và báo cáo khớp hồ sơ, kiểm lại đồng bộ. | BC09–BC11 nguy hiểm, BC12 thường, kiểm quyền |
+
+Nguyễn Quốc Toàn điều phối từ bước A chốt yêu cầu. Nhóm M12 trên máy chú Dũng triển khai và kiểm khi được giao. B thử hai giao diện trên môi trường được phép với xưởng, kho và KCS. C nghiệm thu theo phiếu với Nguyễn Quốc Toàn hoặc chủ dự án. D vận hành khi có người trực và đã diễn tập phục hồi. Chưa có hạn mới cho phần này. Các mốc tháng 11 đã qua.
+
+## Mốc chấm toàn module ngày 09/12 và sổ các gói trước
+
 **09/12/2026 11:2x · 53% sẵn sàng (07/12: 53%, 01/12: 48%) · Chạy thật ĐỎ.** Mốc 15/11 và 30/11 đã qua. Từ 07/12 làm rất nhiều mã (96 commit, sóng QT 14 gói theo luật chú, dashboard mới, chip gợi ý, UX app xưởng, CI chuyển sang .66) nhưng **không hạng mục nào lên bậc**: chưa có người xưởng thao tác trên `.99`, cổng bán M12–M3 chưa chạy lại trên cặp mới, và 18 tệp luật còn chờ chú duyệt.
 
 - **Bản đang chạy.** ops-core `main` = `origin` = `196453cd0`, `.99` chạy bản này từ 09/12 11:00 (pipeline .66 #77 rút gọn, 4 container khoẻ, 8 migration 08–09/12 đã áp, seed 01/02/18/20/21/25 đã chạy). Bộ đủ xanh gần nhất là .66 #46 tại `cf3c277ee` (08/12, 13/13 job); 48 commit sau đó chỉ có kiểm cục bộ (governance 1137, unit 11673/11675, integration cổng 426/426, vitest admin 7058, app xưởng 1670, public-trace 426/429).
