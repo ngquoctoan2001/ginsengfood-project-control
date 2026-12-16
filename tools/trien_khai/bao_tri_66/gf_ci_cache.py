@@ -1,5 +1,8 @@
 #!/usr/bin/python3
-"""Kiểm cache CI của Runner trên .66. Chỉ --apply mới yêu cầu Docker xóa."""
+"""Kiểm cache CI của Runner trên .66. Chỉ --apply mới yêu cầu Docker xóa.
+
+YC-HT-002 (15/12/2026): chạy mỗi giờ; --apply chỉ dọn khi /data trống dưới MIN_FREE. Dọn: cache Runner cũ hơn 7 ngày,
+ảnh Runner treo, và volume vô danh không container nào tham chiếu, cũ hơn 1 ngày. Không đụng thư mục /data/kiem-thu-*."""
 from __future__ import annotations
 
 import json
@@ -14,8 +17,13 @@ from dataclasses import dataclass
 from datetime import datetime
 
 ROOT = "/data/docker"
+DATA = "/data"
+MIN_FREE = 60 * 2**30  # YC-HT-002: chỉ dọn khi /data trống dưới 60 GiB
 MIN_AGE_NS = 7 * 86400 * 10**9
-LIMIT = 5
+ANON_AGE_NS = 86400 * 10**9  # volume vô danh bỏ không quá 1 ngày
+LIMIT = 200  # chặn an toàn mỗi lượt, thay mức 5 mục mỗi ngày
+ANON = "com.docker.volume.anonymous"
+ANON_NAME = re.compile(r"[0-9a-f]{64}")
 VOLUME = re.compile(r"runner-[0-9a-f]{32}-cache-[0-9a-f]{32}(?:-protected)?")
 IMAGE = re.compile(r"sha256:[0-9a-f]{64}")
 LABEL = "com.gitlab.gitlab-runner."
@@ -32,6 +40,11 @@ VOLUME_META = (
     '[{{json .Name}},{{json .Driver}},{{json .Scope}},{{json .Mountpoint}},'
     '{{json .CreatedAt}},{{if .Options}}true{{else}}false{{end}},'
     + ",".join(label(key) for key in ("managed", "type", "reusable", "destination")) + "]"
+)
+ANON_META = (
+    '[{{json .Name}},{{json .Driver}},{{json .Scope}},{{json .Mountpoint}},'
+    '{{json .CreatedAt}},{{if .Options}}true{{else}}false{{end}},'
+    '{{if .Labels}}{{json (index .Labels "' + ANON + '")}}{{else}}null{{end}}]'
 )
 IMAGE_META = (
     '[{{json .Id}},{{json .Created}},{{if .RepoTags}}true{{else}}false{{end}},'
@@ -136,6 +149,9 @@ def volume_tree(name: str, cutoff: int) -> tuple | None:
 
 def list_ids(kind: str) -> list[str]:
     managed = "label=" + MANAGED + "=true"
+    if kind == "anon":
+        names = docker("volume", "ls", "--filter", "dangling=true", "--filter", "label=" + ANON, "--format", "{{.Name}}")
+        return [name for name in names if ANON_NAME.fullmatch(name)]
     if kind == "volume":
         names = docker(kind, "ls", "--filter", managed, "--format", "{{.Name}}")
         return [name for name in names if VOLUME.fullmatch(name)]
@@ -144,6 +160,15 @@ def list_ids(kind: str) -> list[str]:
 
 
 def metadata(kind: str, key: str, cutoff: int) -> tuple | None:
+    if kind == "anon":
+        rows = docker("volume", "inspect", "--format", ANON_META, key)
+        if len(rows) != 1:
+            raise Unverified
+        name, driver, scope, path, created, options, label_value = fields(rows[0], 7)
+        if (name != key or driver != "local" or scope != "local" or options is not False
+                or path != f"{ROOT}/volumes/{key}/_data" or label_value is None):
+            return None
+        return None if created_ns(created) > cutoff else (name, created)
     volume = kind == "volume"
     rows = docker(kind, "inspect", "--format", VOLUME_META if volume else IMAGE_META, key)
     if len(rows) != 1:
@@ -166,7 +191,7 @@ def metadata(kind: str, key: str, cutoff: int) -> tuple | None:
 
 def in_use(kind: str, key: str) -> bool:
     # Kể cả container đã dừng và những container tham chiếu ảnh con.
-    ref = ("volume=" if kind == "volume" else "ancestor=") + key
+    ref = ("ancestor=" if kind == "image" else "volume=") + key
     return bool(docker("container", "ls", "--all", "--no-trunc", "--filter", ref, "--format", "{{.ID}}"))
 
 
@@ -174,7 +199,7 @@ def snapshot(kind: str, key: str, cutoff: int) -> tuple | None:
     meta = metadata(kind, key, cutoff)
     if meta is None or in_use(kind, key):
         return None
-    if kind == "image":
+    if kind in ("image", "anon"):  # volume vô danh: không quét cây (cây Docker lồng rất lớn), dựa vào dangling + tuổi
         return meta
     tree = volume_tree(key, cutoff)
     return (meta, tree) if tree is not None else None
@@ -188,8 +213,8 @@ class Totals:
 
 
 def clean(apply: bool, totals: Totals) -> None:
-    cutoff = time.time_ns() - MIN_AGE_NS
-    for kind in ("volume", "image"):
+    for kind in ("volume", "anon", "image"):
+        cutoff = time.time_ns() - (ANON_AGE_NS if kind == "anon" else MIN_AGE_NS)
         ensure_idle()
         for key in list_ids(kind):
             ensure_idle()
@@ -211,7 +236,7 @@ def clean(apply: bool, totals: Totals) -> None:
             if in_use(kind, key):
                 continue
             ensure_idle()
-            if kind == "volume":
+            if kind in ("volume", "anon"):
                 docker("volume", "rm", key)
             else:
                 # Docker mặc định xóa cả ảnh cha không có tag. Chỉ cho xóa đúng ID đã kiểm.
@@ -229,12 +254,20 @@ def main(argv: list[str]) -> int:
     totals = Totals()
     status, code = "ok", 0
     try:
+        st = os.statvfs(DATA)
+        free = st.f_bavail * st.f_frsize
+    except OSError:
+        free = 0
+    if apply and free >= MIN_FREE:
+        print(f"mode=apply status=enough free_gb={free // 2**30} checked=0 eligible=0 removed=0")
+        return 0
+    try:
         clean(apply, totals)
     except Busy:
         status = "runner-active"
     except (Unverified, OSError, ValueError, TypeError, subprocess.SubprocessError, OverflowError, RecursionError):
         status, code = "unverified", 1
-    print(f"mode={'apply' if apply else 'report'} status={status} "
+    print(f"mode={'apply' if apply else 'report'} status={status} free_gb={free // 2**30} "
           f"checked={totals.checked} eligible={totals.eligible} removed={totals.removed}")
     return code
 

@@ -3,7 +3,7 @@
 Máy chú sinh lại Word trong «2. Trình ký» mỗi lượt quét, nên dấu sửa ở đó mất. Tệp người thêm vào «Đã xong» được công cụ
 ổ O: của chú giữ nguyên (loại «chu»), không sinh lại.
 Bản nguồn đã có dấu sửa thì chép nguyên. Bản nguồn máy đã sinh lại thì đánh dấu lại phần Toàn ghi: các dòng trong bảng
-«Lần N · Người hỗ trợ ghi / Người kiểm ghi» của lần mới nhất thành chữ chèn, tác giả Nguyễn Quốc Toàn, màu đỏ, rồi bật Track Changes.
+«Lần N · Người hỗ trợ ghi / Người kiểm ghi / Người nhận ghi» của lần mới nhất (trừ dòng ô bấm) thành chữ chèn, tác giả Nguyễn Quốc Toàn, màu đỏ, rồi bật Track Changes.
 
   python tools/phieu_ban_luu.py "<phiếu .docx>" [...] [--ghi-de]
 """
@@ -43,16 +43,16 @@ def to_do(run) -> None:
 
 
 def danh_dau(doc: etree._Element) -> int:
-    dau = [p for p in doc.iter(q("p")) if re.match(r"Lần \d+ · Người (hỗ trợ|kiểm) ghi", chu(p).strip())]
+    dau = [p for p in doc.iter(q("p")) if re.match(r"Lần \d+ · Người (hỗ trợ|kiểm|nhận) ghi", chu(p).strip())]
     if not dau:
-        raise SystemExit("không thấy mục «Lần N · Người hỗ trợ ghi / Người kiểm ghi»")
+        raise SystemExit("không thấy mục «Lần N · Người hỗ trợ / kiểm / nhận ghi»")
     bang = dau[-1].getnext()
     if bang is None or bang.tag != q("tbl"):
         raise SystemExit("mục người ghi không có bảng ngay sau")
     so, ngay = 0, datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     for tr in bang.findall(q("tr"))[1:]:
         o = tr.findall(q("tc"))
-        if len(o) < 2:
+        if len(o) < 2 or tr.find(".//" + q("sdt")) is not None:  # dòng ô bấm (Trình, Gửi AI): chữ mẫu, không phải Toàn ghi
             continue
         for run in list(o[1].iter(q("r"))):
             if not chu(run).strip():

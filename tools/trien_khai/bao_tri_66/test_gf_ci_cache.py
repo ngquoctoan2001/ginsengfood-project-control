@@ -43,6 +43,11 @@ class Linux:
         self.devices = {}
         self.inodes = {}
         self.scans = 0
+        self.free = 0  # mặc định thiếu chỗ: các bài cũ vẫn dọn
+
+    def statvfs(self, path):
+        assert path == "/data"
+        return SimpleNamespace(f_bavail=self.free, f_frsize=1)
 
     def open(self, name, flags, *, dir_fd=None):
         assert flags & self.O_NOFOLLOW and flags & self.O_DIRECTORY
@@ -78,6 +83,7 @@ class Docker:
         self.containers = []
         self.volumes = {VOL: volume()}
         self.images = {IMG: [IMG, OLD, False, False, "true"]}
+        self.anon = {}
         self.used = set()
         self.calls = []
         self.removed = []
@@ -101,9 +107,13 @@ class Docker:
         if command == "ls":
             if kind == "image":
                 assert "dangling=true" in args and "--no-trunc" in args
+            if "label=" + gc.ANON in args:
+                assert "dangling=true" in args
+                return list(self.anon)
             return list(items)
         assert command == "inspect"
-        return [json.dumps(items[args[-1]])]
+        key = args[-1]
+        return [json.dumps(self.anon[key] if key in self.anon else items[key])]
 
 
 class CacheTests(unittest.TestCase):
@@ -230,8 +240,28 @@ class CacheTests(unittest.TestCase):
         for i in range(9):
             key = "sha256:" + str(i) * 64
             self.docker.images[key] = [key, OLD, False, False, "true"]
-        self.invoke("--apply")
+        with patch.object(gc, "LIMIT", 5):
+            self.invoke("--apply")
         self.assertEqual(len(self.docker.removed), 5)
+
+    def test_enough_free_space_touches_nothing(self):
+        self.fs.free = gc.MIN_FREE
+        out = self.invoke("--apply")
+        self.assertIn("status=enough", out)
+        self.assertFalse(self.docker.calls)
+
+    def test_anonymous_volume_old_dangling_only(self):
+        self.docker.volumes.clear()
+        self.docker.images.clear()
+        old, new, used, bad = ("1" * 64, "2" * 64, "3" * 64, "4" * 64)
+        for key, created in ((old, OLD), (new, NEW), (used, OLD)):
+            self.docker.anon[key] = [key, "local", "local", f"{ROOT}/volumes/{key}/_data", created, False, ""]
+        self.docker.anon[bad] = [bad, "local", "local", "/elsewhere", OLD, False, ""]
+        self.docker.anon["named-volume"] = ["named-volume", "local", "local", "x", OLD, False, ""]
+        self.docker.used.add(used)
+        self.invoke("--apply")
+        self.assertEqual(self.docker.removed, [("volume", "rm", old)])
+        self.assertEqual(self.fs.scans, 0)  # không quét cây volume vô danh
 
     def test_image_change_before_delete(self):
         for change in ("tag", "label", "id", "age", "not-dangling", "container"):

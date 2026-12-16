@@ -1,6 +1,8 @@
 # M12 · Kiểm đồng bộ bằng chứng app xưởng và Admin
 
-Ngày 16/12/2026 · Nguyễn Quốc Toàn · D-m12-228 · BC00–BC12 · M12-193 đến M12-205
+Ngày 16/12/2026 · Nguyễn Quốc Toàn · D-m12-228 · BC00 là tài liệu, BC01–BC12 là M12-194 đến M12-205
+
+**Cập nhật sau rà ngày 16/12** · [12 việc cần sửa](2026-12-16-m12-bc00-bc12.md). Nhóm thử dưới đây kiểm đường đọc và một số ca gửi tệp. Chưa đạt 21/21 từ app đến Admin. GitLab đã chứa bản rà, .99 vẫn ở bản cũ lúc 14 giờ 02.
 
 [Phạm vi từng chức năng và tiêu chí tại xưởng](../ke-hoach/2026-12-16-bang-chung-app-xuong-admin.md)
 
@@ -8,7 +10,7 @@ Ngày 16/12/2026 · Nguyễn Quốc Toàn · D-m12-228 · BC00–BC12 · M12-193
 
 Đã triển khai cục bộ cả 5 mục. Bản cuối ở `890fe432b`. Cả 21 đường đọc Admin trả đủ tập mã với dữ liệu thử. Lượt kiểm cuối qua **114/114 ca đơn vị** và **19/19 ca tích hợp**, không bỏ qua ca nào. Trong ca HTTP hỗn hợp, bài kiểm mô phỏng lệnh của app có tham chiếu gõ tay cùng ảnh, video MP4 và PDF. Mã tệp trên Admin khớp, tải lại đúng từng byte và gửi lại không tạo bản trùng. Đã so mã băm của thư viện ứng dụng dùng bởi hai bộ kiểm với bản biên dịch cuối. Kiểm cục bộ chạy trong checkout dùng chung, chưa có CI trên bản sạch hoặc nghiệm thu 21 nghiệp vụ trên hai thiết bị.
 
-Trạng thái **chờ rà**. Chưa đẩy mã, chưa triển khai .99, chưa thay cờ hay quy tắc bắt buộc thật. Không dùng bản kiểm tự động này làm biên bản ký nhận sản xuất.
+Tại thời điểm kết thúc lượt kiểm ban đầu, mã chờ rà và chưa đẩy. Chưa triển khai .99 hoặc thay cờ hay quy tắc bắt buộc thật. Không dùng bản kiểm tự động này làm biên bản ký nhận sản xuất.
 
 ## Cách đọc kết quả
 

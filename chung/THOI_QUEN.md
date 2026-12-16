@@ -44,7 +44,7 @@ Repo công khai: không ghi bí mật, mật khẩu, số điện thoại, dữ 
 
 ## Git
 
-- Commit và push luôn tách lệnh. Có thể xem trước bằng `git log origin/<nhánh>..HEAD`. Theo quy tắc v2.1 của chú và D-lead-107, kiểm ba vòng cùng SHA và đưa bản lên máy thử ngay sau khi gộp khi đủ điều kiện. Toàn giữ cả hai lượt tự động 18:00 và 03:00 của M1–M2, M7, M8. Chỉ triển khai khi có thay đổi cần đưa lên, tránh đè bản đang thử hay chạy trùng. Quét trước khi đẩy, sao lưu trước khi triển khai, giữ nguyên cờ. Trong giai đoạn chuyển tiếp theo B3 giữ người phụ trách cũ. Các lần push, deploy khác vẫn theo phạm vi Toàn giao.
+- Commit và push luôn tách lệnh. Có thể xem trước bằng `git log origin/<nhánh>..HEAD`. Theo quy tắc v2.1 của chú và D-lead-107, kiểm ba vòng cùng SHA và đưa bản lên máy thử ngay sau khi gộp khi đủ điều kiện. Toàn giữ cả hai lượt tự động 18:00 và 03:00 của M1–M2, M7, M8. Chỉ triển khai khi có thay đổi cần đưa lên, tránh đè bản đang thử hay chạy trùng. Quét trước khi đẩy, sao lưu trước khi triển khai, giữ nguyên cờ. Từ 15/12 AI máy chú tự đưa bản lên máy thử của mọi kho qua GitLab, không cổng bài kiểm (D-lead-134). Các lần push, deploy khác vẫn theo phạm vi Toàn giao.
 - Git công ty (GitLab .66), nơi đẩy, MR, CI: `CLAUDE.md` §10.
 
 ## Máy, trình duyệt, kỹ thuật

@@ -2,7 +2,11 @@
 
 ## Ưu tiên ngày 16/12/2026 · Bằng chứng app xưởng và Admin
 
-**Đang triển khai theo D-m12-228, chưa nghiệm thu.** [Kế hoạch 5 mục, 21 đường nhận, 20 điểm mở rộng và phiếu kiểm](ke-hoach/2026-12-16-bang-chung-app-xuong-admin.md). Nguyễn Quốc Toàn yêu cầu ưu tiên 14 chức năng còn thiếu. Mỗi tệp nhân viên đã gửi phải mở được trên đúng hồ sơ Admin mà không cần tải lại. Kiểm luôn 7 đường đã có vì còn trường hợp chỉ đọc một gói hoặc một tệp.
+**14:17 · Đang sửa BC01–BC12** theo kết quả rà bên dưới, ưu tiên biên nhận, hai luồng ảnh riêng, nối phiếu và quyền xem. Bản nền `f07dde650`.
+
+**Cần sửa sau rà soát D-m12-228, chưa nghiệm thu.** [Kế hoạch 5 mục, 21 đường nhận, 20 điểm mở rộng và phiếu kiểm](ke-hoach/2026-12-16-bang-chung-app-xuong-admin.md). Nguyễn Quốc Toàn yêu cầu ưu tiên 14 chức năng còn thiếu và kiểm lại 7 đường đã có. Mỗi tệp nhân viên gửi phải mở và dùng được trên đúng hồ sơ Admin mà không cần tải lại.
+
+**Rà ngày 16/12 lúc 14 giờ** · [Kết quả 12 việc](ra-soat/2026-12-16-m12-bc00-bc12.md) · [Đối chiếu từng chức năng](ra-soat/2026-12-16-m12-bc00-bc12-doi-chieu.md). Chưa bàn giao. Ưu tiên sửa T05 duyệt chênh lệch, T06/T07 nối phiếu muộn, T15/T16 dọn ảnh sớm và quyền xem từng hồ sơ. Sau đó kiểm 63 ca và K02–K07. Bốn mục tiếp theo cần thống nhất điều kiện chênh lệch, sửa đích M03/M10/M18/M19, giới hạn kho theo vai và kiểm số liệu nhắc việc. Bảng bậc bên dưới ghi nền trước khi ghép mã.
 
 **Mốc đối chiếu 16/12.** Bản thử `.99` lúc 10 giờ 16 có Admin, app và API cùng `00156babd`, [CI .66 lượt 133 đạt 14/14 trên bản nền](wp/M12-OPS-1512.md). Chưa có bằng chứng nghiệm thu nhiều tệp trên Android và Admin. Giữ bảng H1–H10 tổng trọng số 100, mức **53% là lần chấm toàn M12 ngày 09/12**. Lần này chỉ rà phần bằng chứng, không nâng bậc toàn module. Các số liệu và kế hoạch cũ bên dưới giữ theo ngày ghi.
 
@@ -29,7 +33,7 @@
 
 ### Gói và đường găng ngày 16/12
 
-[Phạm vi và điều kiện nghiệm thu từng gói](ke-hoach/2026-12-16-bang-chung-app-xuong-admin.md#7-gói-triển-khai-người-phụ-trách-và-thứ-tự-ghép). Đã ghép 5 mục tại `4b538ffa4`, sửa tại `f1eb8b26e` và `890fe432b`. [Đối chiếu BC08](ra-soat/2026-12-16-bc08-doi-chieu-bang-chung.md) có kết quả 21/21 đường đọc bằng dữ liệu thử và phần còn chờ. M12-193 đến M12-205 đang REVIEW. Chưa đủ căn cứ bàn giao xưởng hoặc mở cổng sản xuất.
+[Phạm vi và điều kiện nghiệm thu từng gói](ke-hoach/2026-12-16-bang-chung-app-xuong-admin.md#7-gói-triển-khai-người-phụ-trách-và-thứ-tự-ghép). Đã ghép 5 mục tại `4b538ffa4`, sửa tại `f1eb8b26e` và `890fe432b`. [Đối chiếu BC08](ra-soat/2026-12-16-bc08-doi-chieu-bang-chung.md) kiểm 21/21 đường đọc trên dữ liệu thử. M12-194 đến M12-205 đều Cần sửa và đã chuyển về Đang làm. GitLab có bản rà, máy thử lúc 14 giờ 02 vẫn ở `00156babd`. Chưa đủ căn cứ mở cổng sản xuất.
 
 | Sóng | Mục tiêu và phụ thuộc | Điều kiện bàn giao | Mức |
 |---|---|---|---|

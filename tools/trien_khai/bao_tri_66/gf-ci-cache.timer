@@ -1,8 +1,9 @@
 [Unit]
-Description=Check GitLab Runner cache daily at 05:30 Vietnam time
+Description=Check GitLab Runner cache and /data free space hourly (YC-HT-002)
 
 [Timer]
-OnCalendar=*-*-* 05:30:00 Asia/Ho_Chi_Minh
+# Phút 40 mỗi giờ: tránh phút 06 (lượt rà phiếu của máy chú) và giờ chẵn của lịch CI.
+OnCalendar=*-*-* *:40:00
 Persistent=false
 Unit=gf-ci-cache.service
 

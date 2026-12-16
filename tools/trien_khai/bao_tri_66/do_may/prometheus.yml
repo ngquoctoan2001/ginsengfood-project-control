@@ -1,0 +1,20 @@
+# YC-HT-002 việc 3 (15/12/2026): số đo ổ, RAM, CPU của các máy cho AI máy chú đọc (chỉ đọc).
+# Chạy trên .66: container gf-prometheus, mạng host, nghe 192.168.1.66:9095 (127.0.0.1:9090 là Prometheus riêng của GitLab).
+# Đọc: http://192.168.1.66:9095/api/v1/query?query=<PromQL>
+global:
+  scrape_interval: 60s
+  scrape_timeout: 10s
+
+scrape_configs:
+  - job_name: may
+    static_configs:
+      - targets: ["127.0.0.1:9100"]      # node_exporter đi kèm GitLab trên .66
+        labels: {may: ".66"}
+      - targets: ["192.168.1.99:9100"]   # container gf-node-exporter
+        labels: {may: ".99"}
+      - targets: ["192.168.1.98:9100"]   # container gf-node-exporter
+        labels: {may: ".98"}
+      - targets: ["192.168.1.63:9100"]   # container gf-node-exporter
+        labels: {may: ".63"}
+      - targets: ["192.168.1.64:9100"]   # prometheus-node-exporter cài sẵn (apt) trên .64
+        labels: {may: ".64"}

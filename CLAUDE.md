@@ -25,12 +25,12 @@ Ngày giờ hiện tại: chạy `date`, không đoán.
 | Mã | Luồng | Repo chính (`C:\Projects\…`) | Người làm | Lead dùng phiên để |
 |---|---|---|---|---|
 | `m12` | M1–M2 Operational Core | `ginsengfood-ops-core` | Lead | code |
-| `m34` | M3 bán hàng (Phúc) · M3 vận chuyển + thanh toán (Tài) · M4 AI tư vấn (Tài) · M3 Siêu trí tuệ y dược YDH, `M3-YDH-*` (Tài, D-lead-070) · M3 → M8 + gói NK-b (Lead) · nhánh `chudung/*`: người review theo phần sửa (§10) | `ginsengfood-business-platform` (+ `M4-PLAN` để đối chiếu) | Phúc, Tài, Lead | rà soát, báo cáo; code M3 → M8 + gói NK-b trên `toandeptrai`, tự gộp vào `dev`; giữ `dev` trên .66 có code mới nhất của Lead và `toandeptrai` có code mới nhất của `dev` (D-m34-003, D-lead-054). **Lên .99 (bản mới, `.env`, compose, cờ) chỉ Phúc làm (D-lead-060)**: phiên chỉ đọc .99, cần gì thì nhắn Phúc |
+| `m34` | M3 bán hàng (Phúc) · M3 vận chuyển + thanh toán (Tài) · M4 AI tư vấn (Tài) · M3 Siêu trí tuệ y dược YDH, `M3-YDH-*` (Tài, D-lead-070) · M3 → M8 + gói NK-b (Lead) · nhánh `chudung/*`: người review theo phần sửa (§10) | `ginsengfood-business-platform` (+ `M4-PLAN` để đối chiếu) | Phúc, Tài, Lead | rà soát, báo cáo; code M3 → M8 + gói NK-b trên `toandeptrai`, tự gộp vào `dev`; giữ `dev` trên .66 có code mới nhất của Lead và `toandeptrai` có code mới nhất của `dev` (D-m34-003, D-lead-054). **Lên .99: AI máy chú tự đưa bản qua GitLab, không cổng chặn (D-lead-134)**; `.env`, cờ trên .99 Phúc giữ; phiên chỉ đọc .99 |
 | `m5` | M5 Facebook Gateway | `module5` (gốc; UI quản trị `web/` chung với M6) | Tài | giám sát, rà soát, quyết |
 | `m6` | M6 Đo quảng cáo / ROAS | `module5` thư mục `m6/` (từ 10/11, D-m5-025; `module6` = lưu trữ, chỉ đọc) | Tài | giám sát, rà soát, quyết |
 | `m7` | M7 Video Giờ Vàng | `ginsengfood-golden-hour-video` (`module7`, `module7-qa` = lưu trữ, chỉ đọc) | Lead | code |
 | `m8` | M8 IVR gọi xác nhận đơn | `ginsengfood-ivr` | Lead | code |
-| `m9` | M9 Tài chính: hoa hồng, chi trả, kế toán, kết nối MISA (D-lead-059) · chú Dũng tài liệu + sửa mã, Phúc rà + gộp + sửa test, Tài kết nối MISA | `ginsengfood-business-platform` (`finance/`, `commission/`, `docs/m9/`; + `M4-PLAN` để đối chiếu) | chú Dũng, Phúc, Tài | giám sát, rà soát, quyết, giao việc; lên .99 chỉ Phúc (D-lead-060) |
+| `m9` | M9 Tài chính: hoa hồng, chi trả, kế toán, kết nối MISA (D-lead-059) · chú Dũng tài liệu + sửa mã, Phúc rà + gộp + sửa test, Tài kết nối MISA | `ginsengfood-business-platform` (`finance/`, `commission/`, `docs/m9/`; + `M4-PLAN` để đối chiếu) | chú Dũng, Phúc, Tài | giám sát, rà soát, quyết, giao việc; lên .99: AI máy chú qua GitLab (D-lead-134) |
 | `lead` | Toàn hệ thống: tổng quan, nối liên module, báo cáo Chú | đọc mọi repo | Lead | điều phối |
 
 Repo dùng chung: `ginsengfood-contracts` (hợp đồng API/sự kiện), `deploy` (bộ triển khai chung, `MODULE_DEPLOY_CONTRACT.md`),
@@ -171,7 +171,7 @@ Mục tiêu: Toàn luôn biết từng người đang làm gì, tới đâu, tr�
   **Chưa chốt thì không vận hành trên giao diện thật** (.99). Câu hỏi về luật nghiệp vụ (ai ký, trần, quy cách…) chuyển chú qua Toàn hoặc phiếu trên .66, không để phiên tự chốt.
   Góp ý `GY-*` trong `SO-GOP-Y.md` là việc chú giao, và chỉ chú chốt Xong.
 - **Ba mức quyết định:** luật nghiệp vụ → chú Dũng; phạm vi, mốc, người làm → Toàn; kỹ thuật → phiên tự chọn mặc định rồi ghi, không hỏi.
-- **Đưa bản lên máy thử** (D-lead-107) theo `quan-ly-he-thong/nhat-ky-chung/QUY-TAC-LAM-VIEC.md` v2.1. Kiểm ba vòng cùng SHA và duyệt trước với thay đổi rủi ro cao. Sau khi gộp, triển khai ngay khi đủ điều kiện. **Giữ hai lượt tự động 18:00 và 03:00** cho M1–M2, M7, M8. Tránh chạy trùng hoặc lùi đè bản đang thử. Giữ nguyên quy trình quét, sao lưu, kiểm sức khoẻ và cờ. Trong giai đoạn chuyển tiếp theo B3, người phụ trách máy vẫn đưa bản lên theo phân công.
+- **Đưa bản lên máy thử** (D-lead-107) theo `quan-ly-he-thong/nhat-ky-chung/QUY-TAC-LAM-VIEC.md` v2.1. Kiểm ba vòng cùng SHA và duyệt trước với thay đổi rủi ro cao. Sau khi gộp, triển khai ngay khi đủ điều kiện. **Giữ hai lượt tự động 18:00 và 03:00** cho M1–M2, M7, M8. Tránh chạy trùng hoặc lùi đè bản đang thử. Giữ nguyên quy trình quét, sao lưu, kiểm sức khoẻ và cờ. Từ 15/12 bỏ chuyển tiếp B3: AI máy chú tự đưa bản lên máy thử của mọi kho qua GitLab, không chờ bài kiểm xanh (D-lead-134).
 - **Nhịp:** sáng đọc bản tin + gửi tin nhắc (~10 phút); thứ 6 họp 30 phút với chú (bảng việc, luật chờ duyệt, việc trễ); báo cáo tuần lấy số từ sổ việc giao + bản tin.
 
 ## 10. Git công ty: GitLab .66 (D-lead-076…079, 083)
