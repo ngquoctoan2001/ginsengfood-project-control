@@ -1,14 +1,14 @@
 # V82 · Việc Toàn làm để chạy thật nhiều nhà mạng
 
-Cập nhật 15/12. Phiên m8 đã làm phần code M8, bộ cài .64, màn M3 (phiên m34), push M8 lên .66 (`4b55fa43`); deploy .99 chờ bước 0. Tệp này chỉ còn những việc cần Toàn, chú hoặc người khác.
+Cập nhật 16/12. Phiên m8 đã làm phần code M8, bộ cài .64, màn M3 (phiên m34), push M8 lên .66 (`4b55fa43`) và deploy lên .99 (16/12 08:48, bước 0 xong). Tệp này chỉ còn những việc cần Toàn, chú hoặc người khác.
 Công tắc chia tuyến `Ivr:Telephony:CarrierRouting:Enabled` vẫn tắt trên .99: M8 vẫn gọi qua trunk MobiFone cũ cho tới khi xong bước 6.
 
 | # | Việc | Ai | Bắt đầu khi | Xong khi |
 |---|---|---|---|---|
 | 1 | Trình chú luật chọn nhà mạng (`docs/quy-tac/chon-nha-mang.md` trên main ivr) | Toàn gửi tin bên dưới | ngay | chú duyệt, tệp ghi "Chú duyệt dd/mm" |
-| 0 | Cấp lại deploy token chỉ đọc kho image cho .99, đăng nhập lại `docker --config /data/ginsengfood-ivr/.docker login 192.168.1.66:5050` | Toàn hoặc phiên lead | ngay | phiên m8 chạy lại deploy, .99 chạy `4b55fa43` |
+| 0 | ~~Đăng nhập kho image .66 cho thư mục M8 trên .99~~ **Xong 16/12**: hôm 07/12 token `may-99-m8-pull` chỉ được đăng nhập vào thư mục nhà `ssv`, sót `/data/ginsengfood-ivr/.docker`. Phiên m8 đăng nhập bằng token đó (chuyển thẳng .66 → .99, không in), chạy lại job deploy của pipeline 135; .99 chạy `4b55fa43`, khoá nhà mạng đã tạo. Từ giờ máy Toàn, AI máy chú qua GitLab và lượt 18:00/03:00 đều deploy được | phiên m8 | xong | .99 chạy `4b55fa43`, lối xuất cho .64 trả 200 khi có mã |
 | 2 | Màn "Nhà mạng" M3 lên .99 | AI máy chú qua GitLab (D-lead-134); phiên m34 nhắc | MR của m34 vào `dev` | thấy màn trong Quản trị IVR trên .99 |
-| 3 | Lưu khoá nhà mạng vào sổ khoá | Toàn chạy `lay-khoa.ps1` | phiên m8 tạo khoá trên .99 xong | tệp KHOA mới có mục "M8 · khoá nhà mạng" |
+| 3 | Lưu khoá nhà mạng vào sổ khoá | Toàn chạy `lay-khoa.ps1` (phiên m8 đã thêm hai mục `du-lieu/api/nha-mang/khoa`, `token-xuat`, chạy thử `-ThuTen` thấy đủ) | ngay | tệp KHOA mới có hai mục nhà mạng của M8 |
 | 4 | Áp bộ cài .64 mới (dạng nhiều nhà mạng), giữ MobiFone như cũ | Toàn gõ sudo trên .64 | ngay | `verify` đạt, gọi thử số nội bộ qua MobiFone đi qua |
 | 5 | Nhập kết nối MobiFone lên màn, người thứ hai duyệt | Toàn nhập, Phúc duyệt (D-m8-186) | bước 2 xong | thẻ Kết nối MobiFone "Đang dùng (đã duyệt)" |
 | 6 | Bật công tắc chia tuyến trên .99 | Toàn nói "bật chia tuyến", phiên m8 đổi | bước 1, 4, 5 xong | cuộc gọi thử ghi tuyến + cước trong Cước tháng |
@@ -35,3 +35,8 @@ sudo python3 vm_deploy.py verify --settings /opt/ivr/input/settings.json
 `migrate-settings` đổi khối `carrier` thành danh sách `carriers` (chỉ MobiFone, `legacy_default`), sao lưu tệp cũ cạnh tệp mới. `apply` chỉ thêm ngữ cảnh `wp06-mobifone` và đổi chú thích hai luật tường lửa; MobiFone gọi như cũ. Hỏng thì `rollback` (README bộ cài).
 
 Kéo cấu hình từ M8 (sau bước 5): token xuất nằm ở `/data/ginsengfood-ivr/du-lieu/api/nha-mang/token-xuat` trên .99. Toàn chép sang `.64` thành `/opt/ivr/input/m8-carrier-token` mode 0600, không in ra màn hình, rồi chạy `keo-cau-hinh` như README bộ cài mục "Kéo cấu hình", đọc phần in ra, rồi `plan`, `apply`, `verify`.
+
+## Gửi máy chú: bước deploy tự cập nhật compose
+
+`compose.yml` và `trien-khai.sh` trên .99 là bản chép tay. Job `deploy_m8_99` chỉ chạy bản đang nằm trên .99, không lấy theo commit. Ngày 16/12, phiên m8 đã chép bằng tay bản `4b55fa43`, bản cũ lưu ở `*.bak-103d1e7`.
+Đề xuất cho AI máy chú, vì đây là phần sửa CI và thuộc máy chú theo D-lead-116: trước bước kéo image, job deploy gửi `deploy/m8/compose.yml` và `trien-khai.sh` của đúng commit sang .99. Khoá deploy có `command=` nên cần thêm một lệnh nhận tệp, hoặc để `trien-khai.sh` tự lấy hai tệp đó từ .66 theo SHA. Xong khi: đổi compose trên main, deploy là .99 có bản mới, không cần chép tay.
