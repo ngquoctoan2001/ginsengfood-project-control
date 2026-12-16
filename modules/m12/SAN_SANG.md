@@ -2,7 +2,7 @@
 
 ## Ưu tiên ngày 16/12/2026 · Bằng chứng app xưởng và Admin
 
-**14:17 · Đang sửa BC01–BC12** theo kết quả rà bên dưới, ưu tiên biên nhận, hai luồng ảnh riêng, nối phiếu và quyền xem. Bản nền `f07dde650`.
+**16/12 · Đã sửa mã đồng bộ, chờ nghiệm thu.** [Kết quả theo 21 chức năng](ra-soat/2026-12-16-sua-bang-chung.md). Admin tải và đọc khớp 378/378 tệp ở 63 tổ hợp 1, 5 và 12 tệp. Trong đó 19 đường dựng dữ liệu và lưu tệp để kiểm đọc, T15/T16 tải qua HTTP. Bộ kiểm chọn lọc qua 42 tích hợp, 395 đơn vị máy chủ, 357 app xưởng và 163 Admin. Đã kiểm độc lập ba lỗi sau lượt sửa đầu. GitLab `main` có `c48360a19` lúc 15:26. Máy dùng chung còn `00156babd` lúc 15:27. Chưa chạy 63 ca từ thiết bị, phục hồi kho, CI cùng bản hoặc đầy đủ K08.
 
 **Cần sửa sau rà soát D-m12-228, chưa nghiệm thu.** [Kế hoạch 5 mục, 21 đường nhận, 20 điểm mở rộng và phiếu kiểm](ke-hoach/2026-12-16-bang-chung-app-xuong-admin.md). Nguyễn Quốc Toàn yêu cầu ưu tiên 14 chức năng còn thiếu và kiểm lại 7 đường đã có. Mỗi tệp nhân viên gửi phải mở và dùng được trên đúng hồ sơ Admin mà không cần tải lại.
 

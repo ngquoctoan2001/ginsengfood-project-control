@@ -2,7 +2,16 @@
 
 Nguyễn Quốc Toàn · 16/12/2026 · D-m12-228 · [Kế hoạch](../ke-hoach/2026-12-16-bang-chung-app-xuong-admin.md) · [Các lỗi phát hiện khi rà lần đầu](2026-12-16-m12-bc00-bc12.md)
 
-**Đang kiểm bản sửa cục bộ. Chưa nghiệm thu trên máy xưởng.** Xưởng chỉ gửi phần còn thiếu của lượt có biên nhận hợp lệ. Người duyệt xem lại gói của xưởng trên hồ sơ Admin. Tệp chưa được kiểm đủ, sai hồ sơ, mất quyền hoặc thiếu danh sách gốc cần được hiển thị đúng tình trạng.
+**Admin đã đọc đúng 378/378 tệp thử ở 21/21 đường nhận. Chưa nghiệm thu trên máy xưởng.** Mỗi đường được kiểm ba lượt 1, 5 và 12 tệp. Tệp đọc lại từ Admin trùng từng byte với dữ liệu gốc. Người có quyền dùng gói xưởng đã gửi trên hồ sơ tương ứng. Khi phản hồi bị ngắt, app tra biên nhận trước khi gửi phần thiếu. Với hồ sơ cũ không có danh sách gốc, giữ trạng thái chờ xác minh.
+
+| Phạm vi | Cách tạo dữ liệu | Kết quả đọc nội dung qua Admin |
+|---|---|---|
+| T01–T14, T17–T21 | Dựng sự kiện trong cơ sở dữ liệu kiểm thử và ghi tệp vào kho tách biệt | 19 đường × 3 lượt. Đọc khớp 342/342 tệp |
+| T15 | Tải ảnh qua HTTP, lặp một lần tải và kiểm số lượng khi lượt còn dở | 3 lượt. Đọc khớp 18/18 ảnh |
+| T16 | Tải ảnh qua HTTP, tạo điều chỉnh và kiểm liên hệ với lô và tồn | 3 lượt. Đọc khớp 18/18 ảnh |
+| **Tổng** | **63 tổ hợp kiểm đường đọc** | **378/378 tệp** |
+
+Bản chốt `c48360a190e08d36c71ac700760409b442883635` trên `main` của ops-core, sau `7e7f5ea11`. Cả ba lỗi phát hiện ở lượt kiểm độc lập thứ nhất đã được sửa, kiểm lại độc lập đạt ở mức mã. Bộ chọn lọc có 42/42 ca tích hợp, 395/395 ca đơn vị máy chủ, 357/357 ca app xưởng và 163/163 ca Admin. Hai giao diện dựng thành công. Lượt cuối chỉ thay ứng dụng xưởng, máy chủ và kiểm thử, giữ kết quả giao diện Admin từ lần liền trước. Còn thiếu ca HTTP T06 sang T07 với hai mẻ từ đầu đến cuối.
 
 ## Quyền và hồ sơ đối chiếu cho 21 chức năng
 
@@ -36,7 +45,7 @@ Nguồn đối chiếu ở ops-core gồm `EfWorkshopEvidence.Read.cs`, `EfWorks
 
 ## Thay đổi sau rà soát
 
-Bản nền trước khi ghi mã là `c855a3a97`. Commit `7e7f5ea11` sửa biên nhận, nối phiếu, ứng dụng xưởng, kho và nhắc việc. Kiểm độc lập tại bản này phát hiện ba điểm cần sửa tiếp. Cần đọc lại tệp thực trước khi báo đủ, chặn dùng lại ảnh sơ chế qua lượt làm khác và giữ trạng thái chờ khi lô cũ chỉ có tham chiếu dự phòng.
+Khi bắt đầu sửa, mã nguồn ở `f07dde650`. Các thay đổi khác về câu chữ và CI đưa nhánh đến `c855a3a97` trước lần lưu thứ nhất. Bản `7e7f5ea11` sửa biên nhận, nối phiếu, ứng dụng xưởng, kho và nhắc việc. Lượt kiểm độc lập phát hiện ba điểm cần sửa tiếp, đã xử lý tại `c48360a19`. Admin kiểm nội dung tệp đang lưu trước khi báo đủ. Hệ thống chặn ảnh sơ chế thuộc mẻ hoặc lượt đã đóng trước khi ghi lệnh. Lô cũ chỉ còn tham chiếu ảnh dự phòng được giữ ở trạng thái chờ.
 
 | Việc | Thay đổi | Phần cần kiểm tiếp |
 |---|---|---|
@@ -52,3 +61,26 @@ Bản nền trước khi ghi mã là `c855a3a97`. Commit `7e7f5ea11` sửa biên
 | BC10 · M12-203 | Tách lần vệ sinh, kiểm đếm, dòng hao hụt và điều chỉnh tồn. Xác minh đích và đọc lại trước khi dọn nháp. | Chạy đủ M01–M20 bằng hồ sơ có dữ liệu và đối chiếu từng vai. |
 | BC11 · M12-204 | Kho lọc quyền, hiển thị ca, chiều, dòng và đường về hồ sơ. Kiểm tệp trước khi tính đã nhận. | Đo tốc độ kho nhiều tệp, kiểm từng đường liên kết theo vai. |
 | BC12 · M12-205 | Tách số tệp, số lượt, hồ sơ đủ và hồ sơ duyệt. Nhắc người phụ trách khi thiếu tệp kể cả lúc chưa có phiếu. | Còn thử nhắc theo hạn và chuyển cấp. Chưa bật gửi bên ngoài. |
+
+## Kiểm tra có thể lặp lại
+
+- Chạy bằng .NET 10 với PostgreSQL và Redis tách biệt, kiểm thử ở thư mục `tests/backend`. Nhóm tích hợp gồm `WorkshopEvidence`, `WorkshopBinding`, `Mobile_level1_evidence_late_binding_preserves_metadata_and_supports_review`, `Mobile_after_drying_evidence_binds_before_review_without_mutating_evidence_or_releasing_batch`, `MobileEvidenceUploadFailure` và `ShopfloorPwaMobileWorkflowIntegrationTests`. Bật `REQUIRE_DATABASE_BACKED_TESTS=1`.
+- Ma trận đối chiếu tại API Admin gồm 19 loại lệnh có dữ liệu thử tạo qua kho và cơ sở dữ liệu, cùng hai đường tải ảnh qua HTTP cho T15, T16. Các bài kiểm dùng dữ liệu giả lập tách biệt, đọc cả nội dung qua API Admin. Mỗi đường có lượt 1, 5, 12 tệp. Kiểm gửi lại và đếm riêng theo mã, không nhân số tệp bởi số lần thử. Đây là kiểm đường đọc, chưa đủ nghiệm thu từng quy trình trên điện thoại.
+- T13 có kiểm truyền tệp thật qua HTTP với ảnh, video và PDF thử, gói chung và nhiều gói, thử lại và tạm chuyển kho tệp ra khỏi đường đọc. Admin phải báo chờ ngay khi thiếu tệp, trước khi thiết bị phát lại. T05 kiểm dùng chính gói của xưởng để duyệt chênh lệch. T06 kiểm nhật ký khi tạo phiếu sau lúc tạm dừng. M03, M10, M18, M19 kiểm đích có dữ liệu. Truy vấn thành công cho 20 mã mở rộng không tự chứng minh đủ 20 quy trình thực.
+- App xưởng chạy Vitest trên 25 tệp liên quan hàng đợi, biên nhận, dùng lại, nhận hàng, đặt lại QC, điểm bổ sung và phạm vi API. Admin chạy Vitest trên 9 tệp liên quan phiếu nhận, kho, cấu hình, thiết bị. Đã kiểm ESLint cho 28 tệp mã giao diện sửa, TypeScript và bản dựng Next.js với địa chỉ API dành cho kiểm thử của CI.
+- Đã xuất OpenAPI và kiểm đồng bộ kiểu dữ liệu ở Admin, app xưởng và truy xuất công khai. Hai đường mới là `/api/v1/mobile/operational/evidence-receipts` và `/api/v1/admin/raw-material/intakes/{id}/evidence/confirmation`. Không thay cấu trúc cơ sở dữ liệu.
+- Nhật ký kiểm trên máy làm việc ở `.artifacts/bc-fix` trong ops-core. Không đưa nhật ký thô hoặc tệp nghiệp vụ lên Project Control.
+
+## Giới hạn khi bàn giao
+
+Chưa có bằng chứng vận hành cho 63 lượt từ thiết bị tới giao diện Admin theo K01–K07, phục hồi đồng thời cơ sở dữ liệu và kho tệp, kiểm đủ 20 điểm mới với hồ sơ thật theo K08, kiểm CI trên bản cuối hoặc triển khai lên máy dùng chung. Đồng bộ thỏa khi tài khoản đúng quyền mở được đúng tệp, đúng hồ sơ. Tệp thất lạc cần phục hồi từ nguồn còn giữ bản gốc. Không suy ra tệp còn nguyên chỉ từ trạng thái thành công cũ.
+
+Quy tắc đang áp dụng được giữ nguyên. Việc xét lại nội dung trong kho khi đọc có chi phí theo số tệp, cần đo với dữ liệu lớn. Nhắc việc tính tại thời điểm truy vấn. Chưa có lịch tự chuyển cấp. Chưa bật kênh gửi bên ngoài.
+
+
+## Mốc kiểm cuối
+
+Lúc 15:26 ngày 16/12, truy vấn chỉ đọc nhánh chính GitLab công ty trả `c48360a19`. Phiên sửa không chạy lệnh đẩy. Lúc 15:27, kiểm chỉ đọc máy dùng chung cho thấy API, Admin, app xưởng và truy xuất công khai đều hoạt động ở `00156babd`. Không triển khai, đổi cấu hình, gửi thông báo hoặc ghi dữ liệu nghiệp vụ lên máy dùng chung. Chưa có bằng chứng CI cho bản sửa. Bộ kiểm tại máy làm việc dùng nhật ký `int6.log`, `unit3.log`, `pwa7.log`, `admin3.log`, `build5-shopfloor-pwa.log` và `build4-admin-web.log`. Các bài thử đã kết thúc và đã dừng máy chủ biên dịch .NET.
+
+
+Đã ghi và đọc lại Sheet lúc 15:28. Đủ 12/12 mã M12-194 đến M12-205 cùng trỏ đến `c48360a19`. Tám việc ở trạng thái chờ rà mã. BC06, BC08, BC10 và BC12 đang làm vì còn ca kiểm nghiệp vụ, nghiệm thu, kiểm 20 điểm và nhắc quá hạn. Cột đánh giá của người duyệt vẫn giữ kết luận “Cần sửa” từ lượt rà trước. Không tự đổi đánh giá hoặc đánh dấu hoàn tất. Không cập nhật M12-193.

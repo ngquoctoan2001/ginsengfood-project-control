@@ -1,5 +1,7 @@
 # Trạng thái: m12
 
+**16/12 · Đã sửa mã đồng bộ, chờ nghiệm thu.** [Kết quả theo 21 chức năng](ra-soat/2026-12-16-sua-bang-chung.md). Admin tải và đọc khớp 378/378 tệp ở 63 tổ hợp 1, 5 và 12 tệp. Trong đó 19 đường dựng dữ liệu và lưu tệp để kiểm đọc, T15/T16 tải qua HTTP. Bộ kiểm chọn lọc qua 42 tích hợp, 395 đơn vị máy chủ, 357 app xưởng và 163 Admin. Đã kiểm độc lập ba lỗi sau lượt sửa đầu. GitLab `main` có `c48360a19` lúc 15:26. Máy dùng chung còn `00156babd` lúc 15:27. Chưa chạy 63 ca từ thiết bị, phục hồi kho, CI cùng bản hoặc đầy đủ K08.
+
 **16/12 · BC00–BC12 · Chưa đạt nghiệm thu** · [Kết quả rà 5 mục](ra-soat/2026-12-16-m12-bc00-bc12.md) · [Chi tiết 21 chức năng và 20 điểm bổ sung](ra-soat/2026-12-16-m12-bc00-bc12-doi-chieu.md). GitLab có `890fe432b`, máy thử còn ở `00156babd` lúc 14 giờ 02. Kiểm 21/21 đường đọc bằng dữ liệu thử. Sheet đã ghi và đọc lại M12-194 đến M12-205, 12/12 Cần sửa. Ưu tiên T05, T06/T07, T15/T16 và quyền xem. Còn thiếu 63 ca xuyên suốt và nghiệm thu Android cùng Admin theo vai. M12-193 thuộc việc sửa chữ giao diện.
 
 Cập nhật thử xưởng 15/12/2026 (+07). Phiên M1–M2 Operational Core. **Cổng bán thật M12–M3 chưa đạt.** Các mốc lịch sử dưới đây giữ theo ngày ghi.
