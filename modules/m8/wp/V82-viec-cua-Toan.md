@@ -7,7 +7,7 @@ Công tắc chia tuyến `Ivr:Telephony:CarrierRouting:Enabled` vẫn tắt trê
 |---|---|---|---|---|
 | 1 | Trình chú luật chọn nhà mạng (`docs/quy-tac/chon-nha-mang.md` trên main ivr) | Toàn gửi tin bên dưới | ngay | chú duyệt, tệp ghi "Chú duyệt dd/mm" |
 | 0 | ~~Đăng nhập kho image .66 cho thư mục M8 trên .99~~ **Xong 16/12**: hôm 07/12 token `may-99-m8-pull` chỉ được đăng nhập vào thư mục nhà `ssv`, sót `/data/ginsengfood-ivr/.docker`. Phiên m8 đăng nhập bằng token đó (chuyển thẳng .66 → .99, không in), chạy lại job deploy của pipeline 135; .99 chạy `4b55fa43`, khoá nhà mạng đã tạo. Từ giờ máy Toàn, AI máy chú qua GitLab và lượt 18:00/03:00 đều deploy được | phiên m8 | xong | .99 chạy `4b55fa43`, lối xuất cho .64 trả 200 khi có mã |
-| 2 | Màn "Nhà mạng" M3 lên .99 | AI máy chú qua GitLab (D-lead-134); phiên m34 nhắc | MR của m34 vào `dev` | thấy màn trong Quản trị IVR trên .99 |
+| 2 | ~~Màn "Nhà mạng" M3 lên .99~~ **Xong 16/12 11:28**: M3 `d32811384` lên .99 (deploy tay theo lời Toàn ở phiên m34), có quyền `IVR.CARRIER.EDIT/APPROVE` (V521), `/admin/ivr/carriers` trả 200. Còn: gán quyền `IVR.CARRIER.*` cho tài khoản thử, rồi Toàn cho m34 ghi dữ liệu giả để thử các thẻ | phiên m34 | xong | thấy màn trong Quản trị IVR trên .99 |
 | 3 | Lưu khoá nhà mạng vào sổ khoá | Toàn chạy `lay-khoa.ps1` (phiên m8 đã thêm hai mục `du-lieu/api/nha-mang/khoa`, `token-xuat`, chạy thử `-ThuTen` thấy đủ) | ngay | tệp KHOA mới có hai mục nhà mạng của M8 |
 | 4 | Áp bộ cài .64 mới (dạng nhiều nhà mạng), giữ MobiFone như cũ | Toàn gõ sudo trên .64 | ngay | `verify` đạt, gọi thử số nội bộ qua MobiFone đi qua |
 | 5 | Nhập kết nối MobiFone lên màn, người thứ hai duyệt | Toàn nhập, Phúc duyệt (D-m8-186) | bước 2 xong | thẻ Kết nối MobiFone "Đang dùng (đã duyệt)" |
