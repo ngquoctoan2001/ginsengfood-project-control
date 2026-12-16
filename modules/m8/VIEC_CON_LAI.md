@@ -42,21 +42,20 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 
 | # | Mã | Việc | Toàn cần làm | Hạn | Ghi chú |
 |---|---|---|---|---|---|
-| 1 | V61 | Áp khung giờ gọi mới: 24/7 bản 3 + Giờ Vàng bản 2 **đã tạo và gửi duyệt 03/12 22:22/22:24** (khung 08:00–09:00, 13:00–14:00, 20:00–21:00 mỗi ngày, tầm xa 720 phút, các dòng khác giữ nguyên; kiểm hợp lệ, mô phỏng đúng) | 04/12 đã kiểm đủ `IVR.VIEW` + `IVR.RULE.APPROVE` cho Phúc. Phúc bấm Duyệt hai bản, Toàn bấm Áp dụng | 05/12 | D-m8-185/186. Phúc duyệt bằng tài khoản riêng |
-| 2 | V54 | Diễn tập `prod` mở theo danh sách và lùi về pilot giữ giờ bấm | Toàn lập phiếu, Phúc duyệt (D-m8-186) | CHỜ KIỂM .99, mã cổng và hồ sơ đã có. Còn cấu hình riêng, cặp M3–M8 và duyệt kịch bản | [REL-01](ra-soat/2026-12-04-m8-doi-chieu-quyet-dinh-release.md#các-việc-phát-hành-vẫn-mở) |
-| 3 | V26 | Diễn tập khôi phục DB trên schema hiện hành + tắt khẩn trên bản mới; duyệt RPO/RTO | buổi ngồi máy | 05/12 | DB cô lập diễn tập 03/12 đạt RTO 11,8 giây. Còn tắt khẩn trên bản hiện hành và duyệt RPO/RTO. Xem C05/C10 trong checklist 04/12 |
-| 4 | V53 | Đối soát CDR .64 với 2 cuộc gọi thật 01/12 | gõ sudo trên .64 (cùng buổi V26) | 05/12 | `cdr_tong_hop.py`, không in số |
-| 5 | V43 | Nghe tốc độ đọc trên màn M3, chọn tốc độ từng vùng, kích hoạt hồ sơ giọng | buổi ngồi máy | 05/12 | Hướng dẫn bên dưới |
-| 6 | V41 | Đọc danh sách nghiệm thu V39: 2 dòng ĐẠT trước, rồi 240 dòng XEM | đọc, báo m8 dòng nào nhận | sau bộ đủ | [V39 trên `713c6cc7`](wp/V39-danh-sach-nghiem-thu.md); 2 hồ sơ luật còn thiếu bằng chứng |
-| 7 | V27 | Kênh cảnh báo email cho Phúc theo Q4, Toàn trực ca | chốt đường SMTP/Alertmanager và ca nhận mail | trước mở lô | .99 chưa có Alertmanager hoạt động. C09 trong checklist 04/12 |
-| 8 | V28 | Lịch kiểm tự động hằng đêm | cấp khoá GitLab quyền `api` | 05/12 | X-08 |
-| 9 | V11 | Phần còn lại của lượt 2 đơn thử: đơn khách chỉ có email (không sang M8, vào thẳng hàng chờ nhân viên) | đặt 1 đơn chỉ email | 05/12 | Đơn số thử đã xong 01/12 |
-| 10 | V58 | Kết thúc đợt thử nội bộ: Phúc gỡ OTP 50/ngày + dòng số thử; m8 bật lại ngắt quay số nếu dừng thường trực | báo "xong đợt thử" | khi xong đợt | Hiện thường trực theo D-m8-183 |
-| 11 | V44 | Bộ giọng 9 cặp để đổi giọng giữa vùng | trả lời m8.166 | khi cần | Đề xuất B: hoãn |
-| 12 | m8.176 | Trình chú bốn tệp luật, tiêu chí miễn gọi và mẫu báo huỷ theo lý do. Các ý lịch Giờ Vàng, gọi lại và báo quà theo D-m8-194. | Toàn đã đồng ý trình theo D-m8-197 | trước áp dụng luật | Chờ chú duyệt, giữ luật và cờ đang áp dụng. |
-| 13 | m8.177 | Tham số V62 đổi được từ màn Luật gọi (V68). | Toàn đã chốt A theo D-m8-194 | — | Phần M8 đã có từ `b1d4faf4`. |
-| 14 | V81 | Kiểm đọc mẫu và lưu nháp trên đúng cặp M3–M8 tại .99. Verifier V77 kiểm, sau đó Phúc duyệt và Toàn áp dụng theo phạm vi được giao. | Toàn và Phúc | sau khi cặp bản có trên .99 | M3 đã gộp nút «Tạo từ mẫu» trong `2ad6fa7ab`. Chưa thử UI trọn luồng trên bản gộp. |
-| 15 | M8-080 | Cổng hợp đồng và lượt kiểm báo quà trên cặp M3–M8 tại .99 | M8 / Phúc | khi có cặp bản | m8.179 đã chốt giữ draft.50/.52. Phần rà tương thích M3 đã đạt. Cổng WARN và bằng chứng cặp máy thử còn mở. |
+| 1 | V54 | Diễn tập `prod` mở theo danh sách và lùi về pilot giữ giờ bấm | Toàn lập phiếu, Phúc duyệt (D-m8-186) | CHỜ KIỂM .99, mã cổng và hồ sơ đã có. Còn cấu hình riêng, cặp M3–M8 và duyệt kịch bản | [REL-01](ra-soat/2026-12-04-m8-doi-chieu-quyet-dinh-release.md#các-việc-phát-hành-vẫn-mở) |
+| 2 | V26 | Diễn tập khôi phục DB trên schema hiện hành + tắt khẩn trên bản mới; duyệt RPO/RTO | buổi ngồi máy | 05/12 | DB cô lập diễn tập 03/12 đạt RTO 11,8 giây. Còn tắt khẩn trên bản hiện hành và duyệt RPO/RTO. Xem C05/C10 trong checklist 04/12 |
+| 3 | V53 | Đối soát CDR .64 với 2 cuộc gọi thật 01/12 | gõ sudo trên .64 (cùng buổi V26) | 05/12 | `cdr_tong_hop.py`, không in số |
+| 4 | V43 | Nghe tốc độ đọc trên màn M3, chọn tốc độ từng vùng, kích hoạt hồ sơ giọng | buổi ngồi máy | 05/12 | Hướng dẫn bên dưới |
+| 5 | V41 | Đọc danh sách nghiệm thu V39: 2 dòng ĐẠT trước, rồi 240 dòng XEM | đọc, báo m8 dòng nào nhận | sau bộ đủ | [V39 trên `713c6cc7`](wp/V39-danh-sach-nghiem-thu.md); 2 hồ sơ luật còn thiếu bằng chứng |
+| 6 | V27 | Kênh cảnh báo email cho Phúc theo Q4, Toàn trực ca | chốt đường SMTP/Alertmanager và ca nhận mail | trước mở lô | .99 chưa có Alertmanager hoạt động. C09 trong checklist 04/12 |
+| 7 | V28 | Lịch kiểm tự động hằng đêm | cấp khoá GitLab quyền `api` | 05/12 | X-08 |
+| 8 | V11 | Phần còn lại của lượt 2 đơn thử: đơn khách chỉ có email (không sang M8, vào thẳng hàng chờ nhân viên) | đặt 1 đơn chỉ email | 05/12 | Đơn số thử đã xong 01/12 |
+| 9 | V58 | Kết thúc đợt thử nội bộ: Phúc gỡ OTP 50/ngày + dòng số thử; m8 bật lại ngắt quay số nếu dừng thường trực | báo "xong đợt thử" | khi xong đợt | Hiện thường trực theo D-m8-183 |
+| 10 | V44 | Bộ giọng 9 cặp để đổi giọng giữa vùng | trả lời m8.166 | khi cần | Đề xuất B: hoãn |
+| 11 | m8.176 | Trình chú bốn tệp luật, tiêu chí miễn gọi và mẫu báo huỷ theo lý do. Các ý lịch Giờ Vàng, gọi lại và báo quà theo D-m8-194. | Toàn đã đồng ý trình theo D-m8-197 | trước áp dụng luật | Chờ chú duyệt, giữ luật và cờ đang áp dụng. |
+| 12 | m8.177 | Tham số V62 đổi được từ màn Luật gọi (V68). | Toàn đã chốt A theo D-m8-194 | — | Phần M8 đã có từ `b1d4faf4`. |
+| 13 | V81 | Kiểm đọc mẫu và lưu nháp trên đúng cặp M3–M8 tại .99. Verifier V77 kiểm, sau đó Phúc duyệt và Toàn áp dụng theo phạm vi được giao. | Toàn và Phúc | sau khi cặp bản có trên .99 | M3 đã gộp nút «Tạo từ mẫu» trong `2ad6fa7ab`. Chưa thử UI trọn luồng trên bản gộp. |
+| 14 | M8-080 | Cổng hợp đồng và lượt kiểm báo quà trên cặp M3–M8 tại .99 | M8 / Phúc | khi có cặp bản | m8.179 đã chốt giữ draft.50/.52. Phần rà tương thích M3 đã đạt. Cổng WARN và bằng chứng cặp máy thử còn mở. |
 
 ## C. Chờ người khác, việc ngoài
 
@@ -118,12 +117,12 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 
 **V35, V36, V34, V33, V31, V56:** người nêu ở bảng C gỡ; m8 chỉ ghi khi có bằng chứng.
 
-**V61 · Khung giờ gọi mới (D-m8-185).** Phần tạo đã xong 03/12 tối (m8 bằng Chrome, tài khoản Toàn): 24/7 bản 3 và Giờ Vàng bản 2 ở trạng thái Đã gửi duyệt. Mô phỏng: 24/7 đơn 08:55 → 08:55, 13:00, 13:07; đơn 22:25 → 08:00, 08:07:30, 08:14:30 hôm sau; Giờ Vàng đơn 10:00 → 13:00, 13:02:30. 04/12 đã kiểm `IVR.VIEW` + `IVR.RULE.APPROVE` được cấp trực tiếp cho tài khoản M3 `phuc.it@ssavigroup.com` theo D-m8-186. Hai bản vẫn chờ duyệt. Phúc mở Quản trị IVR → Luật gọi → mở từng bản → Duyệt. Toàn mở lại → Áp dụng. Kiểm sau áp dụng: thẻ "Đang dùng" ra 24/7 bản 3 và Giờ Vàng bản 2.
 
 ## XONG (mỗi việc một dòng, mới nhất ở trên)
 
 | Mã | Việc | Xong | Bằng chứng |
 |---|---|---|---|
+| V61 | Khung giờ gọi mới trên .99: 24/7 bản 3 và Giờ Vàng bản 2 (ba khung 08:00–09:00, 13:00–14:00, 20:00–21:00 cả tuần, tầm xa 720 phút; khớp QT-CHUNG-015 của chú, D-m8-185) | 16/12 | Quản trị IVR → Luật gọi trên ginsengfood.vn: duyệt 13:36:08 và 13:37:18 bằng tài khoản Phúc IT do Toàn đăng nhập, m8 bấm theo lời Toàn (lý do duyệt ghi «lead thao tác thay»), Phúc không tự bấm; Toàn áp dụng 13:38:59 và 13:39:28. Thẻ Đang dùng: 24/7 bản 3 (3 cuộc, 720 phút), Giờ Vàng bản 2 (2 cuộc, 720 phút); 24/7 bản 2 và Giờ Vàng bản 1 tự ngừng. Gọi lại sáng hôm sau (V62) vẫn tắt |
 | V79 | Bộ sinh hồ sơ `gate-status.mjs` tự tính nấc từ sổ và ghi được nấc 1 khi đủ điều kiện, không tự ACCEPTED (m8.170, D-m8-195) | 12/12 | ivr `ab03ef78` (W-0632); selftest 13/13, đột biến 13/13; với sổ hiện tại tính ra nấc 0: 46/54 prompt đã lên kế hoạch xong (41 ACCEPTED có gói bằng chứng, 5 CANCELLED), 8 chưa: P4-5, P4-6 (DEFERRED_TARGET), P5-3 (TESTS_PASS), P8-1, P8-2, P9-1, P9-2, P10-5 (BLOCKED_EXTERNAL) |
 | V80 | Lệnh deploy tự động ivr cho tác vụ 18:00 và 03:00 (D-lead-106, D-m8-196) | 12/12 | ivr `e6434b7e` (W-0631): 56 test đạt, `--chi-kiem` chạy thật; CHƯA CHẠY thật quét, push, Ruby trên .66, bấm deploy (lượt 18:00 chạy lần đầu) |
 | V68 | Luật Giờ Vàng gọi lại sáng hôm sau đọc từ bản luật, cấu hình được trên màn Luật gọi, mẫu mặc định theo chú, API `call-rule-templates` | 12/12 | ivr `b1d4faf4` (W-0630), D-m8-194; unit 761, hợp đồng 59, tích hợp 365 + 88 + 269, đột biến 6 nhóm; CHƯA CHẠY verifier độc lập, ma trận API đủ; màn M3 do m34 |
