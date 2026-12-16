@@ -1,6 +1,6 @@
 # M8 — Theo dõi việc còn lại
 
-Cập nhật **16/12/2026 22:15** · M8 `.99` chạy `8be42a07`, `main` trên .66 ở `8be42a07`. M8 sẵn sàng **70,25%** theo [bảng sẵn sàng](SAN_SANG.md), giữ mốc chấm 07/12. Gọi khách thật còn đỏ.
+Cập nhật **17/12/2026 00:15** · M8 `.99` chạy `8be42a07`, `main` trên .66 ở `6d7996ee`. M8 sẵn sàng **70,25%** theo [bảng sẵn sàng](SAN_SANG.md), giữ mốc chấm 07/12. Gọi khách thật còn đỏ.
 Luật tệp: việc **mở ở trên**, chia nhóm A (m8 làm được ngay) → B (chờ Toàn) → C (chờ người khác, việc ngoài) → D (chặn bởi việc khác), trong nhóm xếp theo ưu tiên;
 việc **xong xuống cuối**, mỗi việc một dòng. Mỗi lượt phiên m8 trả lời đều nhắc tệp này và đề xuất việc kế tiếp. Mã mới lấy số kế tiếp (bỏ V49 cho khỏi lẫn V49 của m34).
 Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà mạng vào tệp này.
@@ -41,19 +41,20 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 
 | # | Mã | Việc | Toàn cần làm | Hạn | Ghi chú |
 |---|---|---|---|---|---|
-| 1 | V54 | Diễn tập `prod` mở theo danh sách và lùi về pilot giữ giờ bấm | Toàn lập phiếu, Phúc duyệt (D-m8-186) | CHỜ KIỂM .99, mã cổng và hồ sơ đã có. Còn cấu hình riêng, cặp M3–M8 và duyệt kịch bản | [REL-01](ra-soat/2026-12-04-m8-doi-chieu-quyet-dinh-release.md#các-việc-phát-hành-vẫn-mở) |
-| 2 | V26 | Diễn tập khôi phục DB trên schema hiện hành + tắt khẩn trên bản mới; duyệt RPO/RTO | buổi ngồi máy | 05/12 | DB cô lập diễn tập 03/12 đạt RTO 11,8 giây. Còn tắt khẩn trên bản hiện hành và duyệt RPO/RTO. Xem C05/C10 trong checklist 04/12 |
-| 3 | V53 | Đối soát CDR .64 với 2 cuộc gọi thật 01/12 | gõ sudo trên .64 (cùng buổi V26) | 05/12 | `cdr_tong_hop.py`, không in số |
-| 4 | V43 | Nghe tốc độ đọc trên màn M3, chọn tốc độ từng vùng, kích hoạt hồ sơ giọng | buổi ngồi máy | 05/12 | Hướng dẫn bên dưới |
-| 5 | V41 | Đọc danh sách nghiệm thu V39: 2 dòng ĐẠT trước, rồi 240 dòng XEM | đọc, báo m8 dòng nào nhận | sau bộ đủ | [V39 trên `713c6cc7`](wp/V39-danh-sach-nghiem-thu.md); 2 hồ sơ luật còn thiếu bằng chứng |
-| 6 | V27 | Kênh cảnh báo email cho Phúc theo Q4, Toàn trực ca | chốt đường SMTP/Alertmanager và ca nhận mail | trước mở lô | .99 chưa có Alertmanager hoạt động. C09 trong checklist 04/12 |
-| 7 | V28 | Lịch kiểm tự động hằng đêm | cấp khoá GitLab quyền `api` | 05/12 | X-08 |
-| 8 | V11 | Phần còn lại của lượt 2 đơn thử: đơn khách chỉ có email (không sang M8, vào thẳng hàng chờ nhân viên) | đặt 1 đơn chỉ email | 05/12 | Đơn số thử đã xong 01/12 |
-| 9 | V58 | Kết thúc đợt thử nội bộ: Phúc gỡ OTP 50/ngày + dòng số thử; m8 bật lại ngắt quay số nếu dừng thường trực | báo "xong đợt thử" | khi xong đợt | Hiện thường trực theo D-m8-183 |
-| 10 | V44 | Bộ giọng 9 cặp để đổi giọng giữa vùng | trả lời m8.166 | khi cần | Đề xuất B: hoãn |
-| 11 | m8.176 | Trình chú bốn tệp luật, tiêu chí miễn gọi và mẫu báo huỷ theo lý do. Các ý lịch Giờ Vàng, gọi lại và báo quà theo D-m8-194. | Toàn đã đồng ý trình theo D-m8-197 | trước áp dụng luật | Chờ chú duyệt, giữ luật và cờ đang áp dụng. |
-| 12 | m8.177 | Tham số V62 đổi được từ màn Luật gọi (V68). | Toàn đã chốt A theo D-m8-194 | — | Phần M8 đã có từ `b1d4faf4`. |
-| 13 | M8-080 | Cổng hợp đồng và lượt kiểm báo quà trên cặp M3–M8 tại .99 | M8 / Phúc | khi có cặp bản | m8.179 đã chốt giữ draft.50/.52. Phần rà tương thích M3 đã đạt. Cổng WARN và bằng chứng cặp máy thử còn mở. |
+| 1 | V87 | Sửa 2 test NFC báo quà hỏng ở lượt globalization invariant của pipeline đủ (bỏ `Assert.NotEqual` đầu test như `RegionReasonCharacterTests`), chạy lại pipeline đủ, báo m7 SHA và runner | một lời cho sửa (ngoại lệ D-lead-116) | trước pipeline đủ kế tiếp | Pipeline 162 (`6d7996ee`) đỏ dotnet chỉ vì UT-GIFT-SCRIPT-06 và `ASenderAndAProductAreSpokenInUnicodeNfc` (W-0625/W-0627, 12/12). Mọi pipeline đủ sẽ đỏ dotnet và bỏ qua `deploy_m8_99` tới khi sửa; đường nhanh không chạy dotnet. Image .99 có ICU, sản phẩm không ảnh hưởng. |
+| 2 | V54 | Diễn tập `prod` mở theo danh sách và lùi về pilot giữ giờ bấm | Toàn lập phiếu, Phúc duyệt (D-m8-186) | CHỜ KIỂM .99, mã cổng và hồ sơ đã có. Còn cấu hình riêng, cặp M3–M8 và duyệt kịch bản | [REL-01](ra-soat/2026-12-04-m8-doi-chieu-quyet-dinh-release.md#các-việc-phát-hành-vẫn-mở) |
+| 3 | V26 | Diễn tập khôi phục DB trên schema hiện hành + tắt khẩn trên bản mới; duyệt RPO/RTO | buổi ngồi máy | 05/12 | DB cô lập diễn tập 03/12 đạt RTO 11,8 giây. Còn tắt khẩn trên bản hiện hành và duyệt RPO/RTO. Xem C05/C10 trong checklist 04/12 |
+| 4 | V53 | Đối soát CDR .64 với 2 cuộc gọi thật 01/12 | gõ sudo trên .64 (cùng buổi V26) | 05/12 | `cdr_tong_hop.py`, không in số |
+| 5 | V43 | Nghe tốc độ đọc trên màn M3, chọn tốc độ từng vùng, kích hoạt hồ sơ giọng | buổi ngồi máy | 05/12 | Hướng dẫn bên dưới |
+| 6 | V41 | Đọc danh sách nghiệm thu V39: 2 dòng ĐẠT trước, rồi 240 dòng XEM | đọc, báo m8 dòng nào nhận | sau bộ đủ | [V39 trên `713c6cc7`](wp/V39-danh-sach-nghiem-thu.md); 2 hồ sơ luật còn thiếu bằng chứng |
+| 7 | V27 | Kênh cảnh báo email cho Phúc theo Q4, Toàn trực ca | chốt đường SMTP/Alertmanager và ca nhận mail | trước mở lô | .99 chưa có Alertmanager hoạt động. C09 trong checklist 04/12 |
+| 8 | V28 | Lịch kiểm tự động hằng đêm | cấp khoá GitLab quyền `api` | 05/12 | X-08 |
+| 9 | V11 | Phần còn lại của lượt 2 đơn thử: đơn khách chỉ có email (không sang M8, vào thẳng hàng chờ nhân viên) | đặt 1 đơn chỉ email | 05/12 | Đơn số thử đã xong 01/12 |
+| 10 | V58 | Kết thúc đợt thử nội bộ: Phúc gỡ OTP 50/ngày + dòng số thử; m8 bật lại ngắt quay số nếu dừng thường trực | báo "xong đợt thử" | khi xong đợt | Hiện thường trực theo D-m8-183 |
+| 11 | V44 | Bộ giọng 9 cặp để đổi giọng giữa vùng | trả lời m8.166 | khi cần | Đề xuất B: hoãn |
+| 12 | m8.176 | Trình chú bốn tệp luật, tiêu chí miễn gọi và mẫu báo huỷ theo lý do. Các ý lịch Giờ Vàng, gọi lại và báo quà theo D-m8-194. | Toàn đã đồng ý trình theo D-m8-197 | trước áp dụng luật | Chờ chú duyệt, giữ luật và cờ đang áp dụng. |
+| 13 | m8.177 | Tham số V62 đổi được từ màn Luật gọi (V68). | Toàn đã chốt A theo D-m8-194 | — | Phần M8 đã có từ `b1d4faf4`. |
+| 14 | M8-080 | Cổng hợp đồng và lượt kiểm báo quà trên cặp M3–M8 tại .99 | M8 / Phúc | khi có cặp bản | m8.179 đã chốt giữ draft.50/.52. Phần rà tương thích M3 đã đạt. Cổng WARN và bằng chứng cặp máy thử còn mở. |
 
 ## C. Chờ người khác, việc ngoài
 
