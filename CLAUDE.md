@@ -10,7 +10,7 @@ Ngày giờ hiện tại: chạy `date`, không đoán.
 
 ## 1. Mở phiên
 
-**Phân công từ 14/12/2026 (D-lead-116).** Claude và Codex trên máy Toàn dừng viết, sửa mã ứng dụng và các bước CI. Khi nhận phiếu YC hoặc KT của chú Dũng, đọc mẫu mới nhất, kiểm bằng chứng, mô tả cách làm cho AI trên máy chú và trình ký theo [hướng dẫn chung](chung/THOI_QUEN.md). Chỉ thực hiện phần đã giao cần chính Toàn, máy hoặc quyền của Toàn rồi ghi lại kết quả. AI máy chú thực hiện phần phát triển và kiểm thử. Phân công này thay việc giao code cho phiên máy Toàn trong bảng luồng và các quy trình cũ.
+**Phân công từ 14:00 ngày 17/12/2026: quy tắc làm việc 3.0 của chú** (QĐ-128 A, QT-CHUNG-077, D-lead-157; thay D-lead-116). Chú và AI máy chú viết, sửa code. Toàn phụ trách kiểm thử (thử trên máy thử theo cách thử, bấm Đạt hoặc Chưa đạt), hạ tầng, cấp quyền và kiểm an toàn kỹ thuật M1–M2, M7, M8; code M1–M2, M7, M8 bàn giao dần cho AI máy chú (B7). **Nhánh chính (D-lead-173, 17/12; thay phần «một cửa» của D-lead-157 cho ba kho):** M1–M2 (`ginsengfood-ops-core`), M7 (`ginsengfood-golden-hour-video`), M8 (`ginsengfood-ivr`) phiên máy Toàn làm thẳng trên `main`, không tạo nhánh `toan/*` mới (nhánh còn sót thì gộp vào `main`). Commit theo đường dẫn, quét bí mật, rồi đẩy `main` lên .66 bằng URL SSH như trước 17/12. Commit và push tách lệnh. Ghi loại thay đổi theo A5 vào sổ (loại 1 giá, tiền, thanh toán, pháp lý; loại 2 kho, vận chuyển, dữ liệu, migration, quyền, cấu hình; loại 3 còn lại). Kho bán hàng (M3, M4, M9) giữ **một cửa** của 3.0: chỉ AI máy chú gộp vào `dev` qua yêu cầu gộp; Toàn giao sửa code thì phiên làm nhánh `toan/<luồng>-<việc>`, đẩy nhánh lên .66 kèm yêu cầu gộp. Phiếu YC, KT của chú: đọc mẫu mới nhất, kiểm bằng chứng, trả lời theo [hướng dẫn chung](chung/THOI_QUEN.md).
 
 - Lead gõ `/phien <mã>`. Chưa có mã thì hỏi đúng một câu "Phiên này là luồng nào?", không tự đoán.
 - Phiên chỉ nạp: `chung/CACH_LAM.md`, @chung/THOI_QUEN.md (lời dặn của Toàn; Claude tự nạp, Codex đọc theo `AGENTS.md`), `modules/<mã>/PHIEN.md`, `modules/<mã>/SAN_SANG.md`, `modules/<mã>/TRANG_THAI.md`.
@@ -24,12 +24,12 @@ Ngày giờ hiện tại: chạy `date`, không đoán.
 
 | Mã | Luồng | Repo chính (`C:\Projects\…`) | Người làm | Lead dùng phiên để |
 |---|---|---|---|---|
-| `m12` | M1–M2 Operational Core | `ginsengfood-ops-core` | Lead | code |
-| `m34` | M3 bán hàng (Phúc) · M3 vận chuyển + thanh toán (Tài) · M4 AI tư vấn (Tài) · M3 Siêu trí tuệ y dược YDH, `M3-YDH-*` (Tài, D-lead-070) · M3 → M8 + gói NK-b (Lead) · nhánh `chudung/*`: người review theo phần sửa (§10) | `ginsengfood-business-platform` (+ `M4-PLAN` để đối chiếu) | Phúc, Tài, Lead | rà soát, báo cáo; code M3 → M8 + gói NK-b trên `toandeptrai`, tự gộp vào `dev`; giữ `dev` trên .66 có code mới nhất của Lead và `toandeptrai` có code mới nhất của `dev` (D-m34-003, D-lead-054). **Lên .99: AI máy chú tự đưa bản qua GitLab, không cổng chặn (D-lead-134)**; `.env`, cờ trên .99 Phúc giữ; phiên chỉ đọc .99 |
+| `m12` | M1–M2 Operational Core | `ginsengfood-ops-core` | Lead | kiểm thử, an toàn kỹ thuật; sửa code khi Toàn giao, thẳng trên `main`, đẩy .66 (D-lead-173) |
+| `m34` | M3 bán hàng (Phúc) · M3 vận chuyển + thanh toán (Tài) · M4 AI tư vấn (Tài) · M3 Siêu trí tuệ y dược YDH, `M3-YDH-*` (Tài, D-lead-070) · M3 → M8 + gói NK-b (Lead) · nhánh `chudung/*`: người review theo phần sửa (§10) | `ginsengfood-business-platform` (+ `M4-PLAN` để đối chiếu) | Phúc, Tài, Lead | rà soát, báo cáo; code M3 → M8 + gói NK-b trên nhánh riêng, vào `dev` qua yêu cầu gộp do AI máy chú gộp (QĐ-128 A, D-m34-191); `toandeptrai` chỉ nhận `dev` gộp xuống. **Lên .99: AI máy chú tự đưa bản qua GitLab, không cổng chặn (D-lead-134)**; `.env`, cờ trên .99 Phúc giữ; phiên chỉ đọc .99 |
 | `m5` | M5 Facebook Gateway | `module5` (gốc; UI quản trị `web/` chung với M6) | Tài | giám sát, rà soát, quyết |
 | `m6` | M6 Đo quảng cáo / ROAS | `module5` thư mục `m6/` (từ 10/11, D-m5-025; `module6` = lưu trữ, chỉ đọc) | Tài | giám sát, rà soát, quyết |
-| `m7` | M7 Video Giờ Vàng | `ginsengfood-golden-hour-video` (`module7`, `module7-qa` = lưu trữ, chỉ đọc) | Lead | code |
-| `m8` | M8 IVR gọi xác nhận đơn | `ginsengfood-ivr` | Lead | code |
+| `m7` | M7 Video Giờ Vàng | `ginsengfood-golden-hour-video` (`module7`, `module7-qa` = lưu trữ, chỉ đọc) | Lead | kiểm thử, an toàn kỹ thuật; sửa code khi Toàn giao, thẳng trên `main`, đẩy .66 (D-lead-173) |
+| `m8` | M8 IVR gọi xác nhận đơn | `ginsengfood-ivr` | Lead | kiểm thử, an toàn kỹ thuật; sửa code khi Toàn giao, thẳng trên `main`, đẩy .66 (D-lead-173) |
 | `m9` | M9 Tài chính: hoa hồng, chi trả, kế toán, kết nối MISA (D-lead-059) · chú Dũng tài liệu + sửa mã, Phúc rà + gộp + sửa test, Tài kết nối MISA | `ginsengfood-business-platform` (`finance/`, `commission/`, `docs/m9/`; + `M4-PLAN` để đối chiếu) | chú Dũng, Phúc, Tài | giám sát, rà soát, quyết, giao việc; lên .99: AI máy chú qua GitLab (D-lead-134) |
 | `lead` | Toàn hệ thống: tổng quan, nối liên module, báo cáo Chú | đọc mọi repo | Lead | điều phối |
 
@@ -171,7 +171,7 @@ Mục tiêu: Toàn luôn biết từng người đang làm gì, tới đâu, tr�
   **Chưa chốt thì không vận hành trên giao diện thật** (.99). Câu hỏi về luật nghiệp vụ (ai ký, trần, quy cách…) chuyển chú qua Toàn hoặc phiếu trên .66, không để phiên tự chốt.
   Góp ý `GY-*` trong `SO-GOP-Y.md` là việc chú giao, và chỉ chú chốt Xong.
 - **Ba mức quyết định:** luật nghiệp vụ → chú Dũng; phạm vi, mốc, người làm → Toàn; kỹ thuật → phiên tự chọn mặc định rồi ghi, không hỏi.
-- **Đưa bản lên máy thử** (D-lead-107) theo `quan-ly-he-thong/nhat-ky-chung/QUY-TAC-LAM-VIEC.md` v2.1. Kiểm ba vòng cùng SHA và duyệt trước với thay đổi rủi ro cao. Sau khi gộp, triển khai ngay khi đủ điều kiện. **Giữ hai lượt tự động 18:00 và 03:00** cho M1–M2, M7, M8. Tránh chạy trùng hoặc lùi đè bản đang thử. Giữ nguyên quy trình quét, sao lưu, kiểm sức khoẻ và cờ. Từ 15/12 bỏ chuyển tiếp B3: AI máy chú tự đưa bản lên máy thử của mọi kho qua GitLab, không chờ bài kiểm xanh (D-lead-134).
+- **Đưa bản lên máy thử** (D-lead-107) theo `quan-ly-he-thong/nhat-ky-chung/QUY-TAC-LAM-VIEC.md` v3.0. Kiểm ba vòng cùng SHA và duyệt trước với thay đổi rủi ro cao. Sau khi gộp, triển khai ngay khi đủ điều kiện. Hai lượt tự động 18:00 và 03:00 cho M1–M2, M7, M8 **tạm dừng từ 17/12** (D-lead-158) vì lệnh tự đẩy `main`, trái quy tắc 3.0; bật lại khi Toàn chốt cách deploy mới với chú. Tránh chạy trùng hoặc lùi đè bản đang thử. Giữ nguyên quy trình quét, sao lưu, kiểm sức khoẻ và cờ. Từ 15/12 bỏ chuyển tiếp B3: AI máy chú tự đưa bản lên máy thử của mọi kho qua GitLab, không chờ bài kiểm xanh (D-lead-134).
 - **Nhịp:** sáng đọc bản tin + gửi tin nhắc (~10 phút); thứ 6 họp 30 phút với chú (bảng việc, luật chờ duyệt, việc trễ); báo cáo tuần lấy số từ sổ việc giao + bản tin.
 
 ## 10. Git công ty: GitLab .66 (D-lead-076…079, 083)
@@ -190,10 +190,10 @@ Từ 07/12 nơi chính của code là GitLab công ty `http://192.168.1.66` (ch�
 | `deploy`, `bao-cao-tuan`, Project Control | (chưa có) | chưa chuyển |
 
 - **Đẩy** · Kho đã chuyển dùng SSH tới `git@192.168.1.66:ssavigroup/<kho>.git`. Kiểm `git remote get-url --push --all origin` trước khi đẩy. Nếu còn địa chỉ cũ, chỉ dùng đúng URL SSH .66 đã đối chiếu và đúng ref được giao. Không đẩy kèm GitHub hay gitlab.com. Giữ quy định riêng của kho bán hàng ở `modules/m34/PHIEN.md`.
-- **Gộp:** MR trên .66 thay PR GitHub; số PR GitHub cũ chỉ còn để tra. Nhánh chính mọi kho đã khoá, chỉ Maintainer đẩy và gộp:
-  ops-core, golden-hour, ivr, contracts là Toàn; business-platform là Toàn, Phúc, Tài; marketing là Toàn, Tài.
-- **Nhánh của chú.** AI máy chú tạo yêu cầu gộp trên .66, kiểm ba vòng và lập phiếu theo v2.1 mục A3–A5, A8, B3. Người phụ trách module kiểm an toàn kỹ thuật theo phần sửa. Chú Dũng thử và duyệt gộp thay đổi rủi ro cao.
-  - Toàn phụ trách M1–M2, M7, M8. Phiên module rà thay đổi trước và sau, đối chiếu ba vòng đúng SHA, ghi xung đột và số migration nếu có. Dùng `may-thu` trên GitLab để ghép thử theo YC-TOAN-005 (D-lead-117). Giữ lịch 18:00 và 03:00 theo D-lead-107.
+- **Gộp:** MR trên .66 thay PR GitHub; số PR GitHub cũ chỉ còn để tra. Từ 14:00 ngày 17/12 **chỉ AI máy chú gộp vào nhánh chính**, qua yêu cầu gộp (QĐ-128 A); riêng ops-core, golden-hour, ivr phiên máy Toàn làm và đẩy thẳng `main` (D-lead-173, §1).
+  Quyền Maintainer vẫn giữ để quản trị (ops-core, golden-hour, ivr, contracts: Toàn; business-platform: Toàn, Phúc, Tài; marketing: Toàn, Tài), không dùng để gộp tay.
+- **Nhánh của chú.** AI máy chú tạo yêu cầu gộp trên .66, kiểm ba vòng và lập phiếu theo v3.0 mục A3–A5, A8, B3. Người phụ trách module kiểm an toàn kỹ thuật theo phần sửa. Chú Dũng thử và duyệt gộp thay đổi rủi ro cao.
+  - Toàn phụ trách M1–M2, M7, M8. Phiên module rà thay đổi trước và sau, đối chiếu ba vòng đúng SHA, ghi xung đột và số migration nếu có. Dùng `may-thu` trên GitLab để ghép thử theo YC-TOAN-005 (D-lead-117). Lịch 18:00, 03:00 tạm dừng (D-lead-158).
   - Phúc: M3, kể cả phần M3 nối M8 và M1–M2 (thu hồi, tồn, gọi xác nhận), và M9.
   - Tài: M3 thanh toán và vận chuyển, M4, M5, M6.
 

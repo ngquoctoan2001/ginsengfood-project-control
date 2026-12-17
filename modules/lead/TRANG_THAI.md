@@ -1,38 +1,41 @@
-# Điều phối M1–M9 · 17/12/2026 · 10:47 (+07)
+# Điều phối M1–M9 · 17/12/2026 · 15:10 (+07)
 
-**[LEAD-WP08](wp/LEAD-WP08.md) · [Nghiệm thu bổ sung tại máy](ra-soat/2026-12-17-kiem-bo-sung.md).** Đã đồng bộ V529. Đã kiểm hộp cuối, hai mẻ, hai đơn cùng số, ngắt báo quà, hai ca không ổn định M7 và cùng tệp video qua M5. Vận đơn đã kiểm từng lô tại máy. Còn xác nhận quyền đọc tồn và V530 trên bản chung. Không đẩy hoặc triển khai. Chưa mở bán.
+**Phiên lead mới (tài khoản mới) nhận [bàn giao 14:56](ban-giao/2026-12-17_ban-giao-phien-lead.md).** Quy tắc 3.0 của chú từ 14:00 (D-lead-157, 159): chỉ AI máy chú gộp vào nhánh chính qua yêu cầu gộp; phiên máy Toàn đi nhánh `toan/<luồng>-<việc>`. Tài khoản này **không thấy** 6 phiên luồng của tài khoản cũ (m7, m7-fork-2, m8, m12, m34, m5) và không có tác vụ hẹn giờ `ban-tin-sang`, `deploy-tu-dong-2` (D-lead-158 đang tạm dừng).
 
-**13:41 · [LEAD-WP07](wp/LEAD-WP07.md) · [Kết quả từng phần](ra-soat/2026-12-17-sua-va-nghiem-thu.md).** Đã sửa tại máy trên M3, M12, M8, M7 và M5. Không đẩy hoặc đưa bản lên máy thử. Các mốc dưới giữ theo giờ quan sát. Chưa nghiệm thu vận hành thật.
+**ĐỎ · Chưa mở bán.** Bán thử đầu tháng 01/2027 (QT-CHUNG-063). Bốn TPCN đi trước, cháo sau pilot. [Biên bản từng ca](ra-soat/2026-12-17-van-hanh.md) · [Kiểm bổ sung WP08](ra-soat/2026-12-17-kiem-bo-sung.md) · [Sửa và nghiệm thu WP07](ra-soat/2026-12-17-sua-va-nghiem-thu.md) · [G1–G8](SAN_SANG.md) · [Nhật ký](nhat-ky/2026-12-17.md). Điểm % là lịch sử, chưa chấm lại.
 
-**12:49 · [Kế hoạch của Nguyễn Quốc Toàn](ke-hoach/2026-12-17-van-hanh-toan.md) · [Kết quả đợt A](ra-soat/2026-12-17-ket-qua-trien-khai.md).** Đã chạy LEAD-WP04–06, bộ đọc `2405b96`. Đạt đối chiếu 12 lô, 8 lượt giữ và 13 phiên. Gỡ cách đếm phiếu bán lẻ sau V528, ánh xạ MISA, V88, GY-M7-013, hồ sơ và mã sản phẩm đường video. Cần ca mới xuyên kho, gọi và truyền tệp. M3 dev `7763dc871`, quà V529 `53051c531` trên nhánh riêng. M7 .63 `9ca5492a`, M5 .98 `13c8fd332561`.
+## Bản đang chạy (fetch 15:05)
 
-**Bổ sung 11:38 · [Phần Nguyễn Quốc Toàn](ra-soat/2026-12-17-phan-toan.md).** Tồn thử 4/4 mã và 8/8 lượt giữ khớp. Kiểm hạn gọi M3 → M8. QT-CHUNG-073 đưa quà và đơn nhà phân phối nối kho, vận đơn vào trước vận hành. M7 `46ae1464` vẫn đủ 352 việc, chỉ 64 thuộc bốn mã bán trước. M5 `2b769228` chưa có bằng chứng tải video. Bảng chung dưới đây giữ mốc 10:47.
+| Module | Nhánh chính .66 | Thay đổi từ mốc 10:47 và việc kế |
+|---|---|---|
+| M1–M2 | main `6544b8d54` (máy = .66) | MR !1 sửa 28 bài đỏ đã gộp (D-lead-164), thêm bản sửa hook nhận `toan/*`. Hai route giữ/nhả cả đơn còn dở trên đĩa (khoá `m12-goc/batch` 29 tệp; khoá `@bo-kiem-du` treo đã giải). |
+| M3–M4 | dev `1744b6bc5` (+24) | Phúc gộp nhánh chú «mua X tặng Y» 13:53, sửa 17 ca đỏ 14:34. Gói QĐ-113 C `a7ed79dc5` (V530) trên toandeptrai, đang verifier (khoá `m34/verifier-qd113c`), rồi đẩy `toan/m34-giu-kho-ca-don` + MR vào dev. |
+| M5–M6 | main `0449844a` (+21) | Tài gộp M5-202, M5-206 trước 14:00. Tài chờ video M7 để duyệt ở `/admin/lich-dang`; còn dựng lại container bật `M5_M3_NOTICE_MODE=real`. |
+| M7 | main `3d2465f0` (máy = .66) | MR !8 đã gộp + docs `toan/*` (D-lead-165). Pipeline main chạy đủ rồi tự lên .63. [MR !9](http://192.168.1.66/ssavigroup/ginsengfood-golden-hour/-/merge_requests/9) sửa 720p `d842fae2` chờ. Flow bị Google khoá tới 18/12 15:26 → m7.353 chờ Toàn. · 21:52 M5 nhận video thử M7 (D-m7-261, trần Reels M5 tạm 150 giây, ghi TẠM): 22:12 M5 đăng bài thử bằng bộ đăng Facebook GIẢ LẬP (chưa lên Facebook thật; đăng thật cần Tài bật bộ đăng thật + quyền pages_manage_posts), M7 nhận PUBLISHED, trần Reels về 90; YC-M7-004 đã gửi AI. |
+| M8 | main `165c363d` (máy = .66) | MR !1 W-0653 đã gộp + hook `toan/*` (D-lead-165). **.99 chạy `165c363d` từ 18:23** (pipeline nhanh #228, D-lead-166); đo 21:47 khoẻ, cờ gọi khách thật vẫn NO. Đơn thử MOCK CHƯA CHẠY (.99 không có đường MOCK, phải đặt qua M3). YC-M8-002 đã gửi AI 22:04; thử gọi thật hoãn tới khi có giấy chứng nhận tên công ty (khoảng 4–5 ngày) rồi ký Viettel/VNPT (D-m8-217). |
+| M9 | cùng dev | Không đổi. |
+| contracts | main `1a68cf7` | Hợp đồng giữ kho cả đơn v2. |
 
-**ĐỎ · Chưa mở bán.** Bán thử đầu tháng 01/2027 theo QT-CHUNG-063. Bốn thực phẩm chức năng đi trước. Cháo sau pilot, sản xuất và nhập kho. [Biên bản từng ca](ra-soat/2026-12-17-van-hanh.md) · [G1–G8](SAN_SANG.md) · [Điều kiện ngoài mã](VIEC_NGOAI.md) · [Nhật ký](nhat-ky/2026-12-17.md).
-Mức liên module 35% ngày 25/11 và các điểm dưới đây là lịch sử. Chưa có đủ bằng chứng để chấm lại tổng. Sáu nhóm dịch vụ trên máy thử đồng nhất trong từng nhóm. Không dùng tình trạng container để nghiệm thu bán thật.
+Yêu cầu gộp mở trên .66 lúc 15:05: golden-hour !8, ivr !1 (của Toàn), marketing !1 (Tài, từ 07/12), thu-ci !1. Kho hồ sơ chú `24afd47` 15:01. CI 15:05: .63, .66 RẢNH; kho bán hàng còn 3 pipeline thủ công của Phúc trên dev (#151, #153, #158).
 
-| Module | Điểm cũ | Bản thử → nguồn .66 | Kết luận và việc kế |
-|---|---|---|---|
-| M1 | 53% chung M1–M2 | .99 `1d4376d4d` → `8fa3695ea` | Kiểm lô, tem và tệp. #164 lỗi nhiều nhóm, #169 lỗi tải gói. Phiên xưởng đang sửa. |
-| M2 | cùng M1 | cùng M1 | Xác nhận tồn lô bốn mã. Kiểm giữ, nhả, xuất, thu hồi, G-075/076. Admin về đăng nhập. |
-| M3 | 45,5% chung M3–M4 theo sổ 14/12 | .99 `5c202a0d7` → dev `8cd9fb46f` | Giá 24/7, giỏ và ngưỡng giao đạt. 4 nhãn giá cũ. #183 chờ triển khai. Chú thử PR-M3-010. |
-| M4 | cùng M3 | cùng M3 | Mở được khung chat. Chưa thử hồi đáp, mốc kho, giới thiệu, an toàn nội dung và trần chi. |
-| M5 | Chưa chấm lại | .98 `6a94b909` = main | !24 đã gộp, #191 đạt, #190 đang kiểm. YC-M5-003 lần 3 giao Tài. Kênh thử đăng giả lập. |
-| M6 | Chưa chấm lại | .98 `2c355bc5` → `6a94b909` | m6/ không đổi. Thiếu đường nhận doanh thu xác minh, đối soát hoàn, chi phí và S4. |
-| M7 | 56,3% tạm | .63 `b621b21d` = main | #188 đạt. Đếm đủ 352 việc trên hai bản. YC-M7-004 việc 2 còn video, M5 nhận và trả kết quả. |
-| M8 | 70,25% | .99 `8be42a07` → `428ddb0e` | R5 khớp. #162 lỗi dotnet. W-0651 ở máy `87a70c1f` chưa lên .66, chờ R6 và E01–E10. |
-| M9 | Chưa chấm | cùng M3 | YC-M9-001 phần thư đã đủ. MISA còn thiếu chuyển đổi, kiểm chi và đối soát COD. |
+## Đã chốt 15:1x (lead.159–162 đều A, D-lead-160…163)
 
-## Thứ tự điều phối
+- **lead.159** → phiên [M7 video](#local_d11fbfad-3ebc-4b24-a7c2-dde38b392fd2) mới (`phien-m7-video`): 360p thử nối M5 ngay, sửa 720p trên `toan/m7-…` + MR (D-m7-256).
+- **lead.160** → commit `58a70d1a0` (28 bài, 63 tệp, cha `8fa3695ea`) tìm lại trong kho; quét gitleaks: 2 cảnh báo là mã băm OpenAPI sinh tự động. Hook pre-push ops-core cấm agent dùng break-glass → **Toàn tự chạy lệnh đẩy** (D-m12-232).
+- **lead.161** → bản sửa hook nhận `toan/*` đã lên main ba kho (ops-core `6544b8d54`, ivr `165c363d`, M7 `3d2465f0`); thử trên kho tạm 46/46 ca hook, 11/11 DEV01. Toàn cho gộp thẳng main (D-lead-165).
+- **lead.162** → tác vụ `ban-tin-sang-3` (8:00 thứ 2–7, Bypass) đã đăng ký trên tài khoản mới.
 
-1. M34, M12, M8 kiểm giá, giữ kho và kết quả xác nhận trên cùng đơn thử. Chốt đúng bản trước khi thử lại. Số tiền, tồn và lô phải khớp cả khi hủy, hoàn, báo trùng hoặc trễ.
-2. M9 làm bộ chuyển đổi ngay, tuần 21/12 nhận AMIS và KT-1…11. Tài chuẩn bị đăng ký web theo YC-CHU-006, kiểm SPX và các kênh.
-3. Claude Lead và M7 đang nối M5. Tránh tạo lượt trùng. M6 kiểm doanh thu, chi phí và thu hồi. Anh Tuấn chuẩn bị máy và sao lưu ngoài máy. Diễn tập dừng và khôi phục trước quyết định mở.
+## Toàn tự làm
 
-## Quyền và việc dở
+- Báo chú ngoại lệ D-lead-164, 165: phiên lead gộp vào main theo lời Toàn, không qua AI máy chú: ops-core MR !1 và bản sửa hook, ivr MR !1 và bản sửa hook, golden-hour MR !8 và docs.
+- YC-HT-006 và YC-M3-008: ghi số Zalo rồi bấm «Xong – gửi AI». Secret Key Zalo đã lộ trong chat: chạy được thì nhờ Tài đặt lại.
+- Bàn với chú cách deploy theo 3.0 để bật lại 18:00, 03:00 (D-lead-158). V53 M8: so hai dòng bảng kê MobiFone.
+- Chưa chốt: chuyển job không Docker từ .63 sang .66, Sysbox overlay2 trên .66, nâng GitLab 19.6.4 và giảm puma một tối rảnh.
 
-- Codex được Nguyễn Quốc Toàn giao nghiệm thu thay phần Lead trong lượt này. Đã kiểm trực tiếp các ca trong biên bản. Cần phiên Chrome đăng nhập sẵn cho quản trị M3 và xưởng. Chưa có phép đăng Page thật, gọi khách, chuyển tiền, nối đối tác thật hoặc bật vận hành. Chú Dũng duyệt rủi ro cao, người làm xưởng ký số đo thật.
-- QĐ-119/120 đã chốt Claude API có trần. Không mở lại m9.12 theo phương án hoãn MISA. Các việc m12.316, m8.176 về tách người và luật gọi cần đối chiếu ý kiến chú trước khi áp dụng. G-077/078 chưa đủ kết quả.
-- Git đã fetch, pull FF kho hồ sơ đến `b672463`, contracts `2a5826f`, marketing `6a94b909`. Chưa pull M12, M34, M7, M8 vì tệp dở hoặc khóa. Bán hàng đúng toandeptrai. Chi tiết trong biên bản. Không sửa phần Claude đang giữ. Thiếu checkout deploy và M4-PLAN.
-- LEAD-WP01–03 đã đạt theo phiếu. Sổ luật gọi còn mốc cũ, theo V13/V57 và R5 hiện hành. Không có thư Lead mới. Sheet 19 dòng Bị chặn lúc 10:40. [Sổ việc giao](viec-giao.md) chưa chấm lại theo từng việc.
-- [Quyết định](QUYET_DINH.md) D-lead-127…151 giữ các việc hạ tầng trước đó. Tám YC-TOAN cũ đã đủ, lưu ý cấp lại quyền trước 13/01/2027. YC-HT-005 đã gửi lúc 10:36. Giữ lịch 18:00 và 03:00, theo dõi tải .63 và .66, chưa nâng GitLab trong khi CI bận.
+## Việc dở và lưu ý
+
+- Khoá còn giữ lúc 15:05: `m34/qd113c`, `m34/verifier-qd113c` (@bo-kiem-du), `m12-goc/batch` (@bo-kiem-du). Phiên cũ đã dừng thì phiên mới của luồng kiểm cây rồi `giai`.
+- Codex còn worktree `~/.codex/worktrees/ops1512` (ops-core, detached `fca8b815f`), trái D-lead-063.
+- Token trang thử M5 thiếu `pages_manage_posts`; đăng thật chờ Toàn cho phép. Zalo `appsecret_proof`: AI máy chú sửa `cong-cu/zalo_zns.py`.
+- 24/12: xoá volume và ảnh của cụm thử `m7trial3e1821d9` trên .66 (đã dừng 16:18 17/12, lệnh trong ghi chú lead-phieu). - Principal đo SVC-M12-PERF hết hạn 19/12 13:47. YC-HT-005 runner .63 đo ba ngày, đạt thì lên 5.
+- Chưa commit trong Project Control: `CLAUDE.md`, `chung/THOI_QUEN.md`, `modules/lead/QUYET_DINH.md`, ra-soát luật 3.0, bàn giao, tệp này. Quét bí mật trước khi đẩy.
