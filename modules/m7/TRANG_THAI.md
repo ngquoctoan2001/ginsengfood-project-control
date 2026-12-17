@@ -8,11 +8,12 @@
 - **Cắt video 84 giây không gắn được (D-m7-260):** rào toàn vẹn M7 không cho đổi tệp của video đã duyệt. Bản cắt còn ở `~/m7-drive/cat-video-m5-1712/` trên .63.
 - **Sửa 720p: [MR !9](http://192.168.1.66/ssavigroup/ginsengfood-golden-hour/-/merge_requests/9)** nhánh `toan/m7-17122026-flow-720p-canh-dai`, commit `d842fae2`, A5 loại 3, chờ AI máy chú gộp (DL-488, D-m7-258). CHƯA CHẠY: Integration, CI .66, Flow 720p thật. Trên .63 tạm `flow.download_quality=ORIGINAL`.
 - **Chặn Flow:** Google khoá tài khoản Flow lần 3 lúc 15:26, worker dừng Flow tới **18/12 15:26**; lượt `01a2831d-…` tự chạy tiếp lúc đó nếu không ai huỷ. Toàn xem cảnh báo tài khoản trước khi chạy Flow lại.
-- **Phiếu YC-M7-004** (ổ Y, thư mục 17/12): máy chú sinh lại lúc 16:33, gộp chữ đã ghi; đã thêm hai đoạn cập nhật ô việc 2 (chữ đỏ, Track Changes). Ô Zalo trống (Toàn tự gõ). **Chưa tích «Xong – gửi AI»:** «Xong khi» của phiếu còn đăng trên trang thử và M5 báo kết quả về M7.
+- **Phiếu YC-M7-004** (ổ Y, thư mục 17/12): máy chú sinh lại lúc 16:33, gộp chữ đã ghi; đã thêm hai đoạn cập nhật ô việc 2 (chữ đỏ, Track Changes). Ô Zalo đã điền (D-lead-171). **Chưa tích «Xong – gửi AI»:** «Xong khi» của phiếu còn đăng trên trang thử và M5 báo kết quả về M7.
 
 ## Cần Toàn quyết
 
 - **m7.355 · Cho Tài duyệt bài thử ở M5 để đăng lên trang thử «Sâm & Sức Khoẻ» không?** A: cho, Toàn gửi tin đã soạn cho Tài (Tài duyệt, cấp quyền đăng bài cho token trang thử, đăng xong trả trần Reels về 90). B: chưa đăng, bài nằm chờ duyệt, trần 150 giữ tới khi quyết. Đề xuất A: «Xong khi» của phiếu cần bài lên trang thử và kết quả về M7.
+- **m7.356 · Đưa bản `main` `27f04faa` (có màn Thư viện nhạc nền !10) lên .63 bằng đường nhanh `M7_FAST_DEPLOY=true` để thử PR-M7-004 trước 10:00 18/12?** Pipeline #227 đỏ ở ba job (hai lỗi có sẵn từ trước !10) nên chưa deploy; .63, .66 RẢNH lúc 22:0x. Đề xuất có: deploy khởi động lại M7 trên .63, không đụng M5. Không thì phiếu ghi chưa thử được (đã ghi lý do).
 - Còn mở từ trước: m7.307, m7.309, m7.310, m7.311, m7.324 (tài khoản Flow), m7.326, m7.328, m7.342.
 
 ## Việc kế
