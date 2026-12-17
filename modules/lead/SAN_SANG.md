@@ -2,6 +2,10 @@
 
 ## Ngày 17/12/2026 · Chưa mở bán
 
+### [LEAD-WP08 · Kiểm bổ sung tại máy](ra-soat/2026-12-17-kiem-bo-sung.md)
+
+Đã có V529 và bằng chứng thử S09, T06 → T07 hai mẻ, phản hồi 1/0 cho hai đơn cùng số, báo quà bị ngắt, video đi hết M7 → M5 ở kênh giả, lặp lại cả hai ca M7. Trước khi mở bước vận đơn phải xác minh quyền đọc lô, khả năng truy đúng phân bổ và phản ứng với lô thu hồi khi còn lô sạch. Giữ nguyên điểm lịch sử tới khi có kết quả trên bản chung.
+
 ### [LEAD-WP07 · Sửa và nghiệm thu tại máy](ra-soat/2026-12-17-sua-va-nghiem-thu.md) · 13:41
 
 K02, K05, K07, G01, G03 và đường mã sản phẩm N03–05 đã có bản sửa tại máy. GY-M7-013 đã kiểm định dạng và danh mục. Chưa nâng bậc vận hành. Chờ bản chung, kiểm thu hồi theo lô, dữ liệu kế toán, kiểm thiết bị xưởng, ba cặp gọi mới, hồ sơ sản phẩm và một tệp qua M7, M5.

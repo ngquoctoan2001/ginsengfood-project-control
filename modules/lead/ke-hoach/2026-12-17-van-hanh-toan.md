@@ -8,6 +8,8 @@ Ngày lập 17/12/2026 · mục tiêu bán thử đầu tháng 01/2027 · **chư
 
 **Bổ sung 13:41 · [Đã sửa và kiểm tại máy](../ra-soat/2026-12-17-sua-va-nghiem-thu.md).** K02 tách đúng phiếu. K03, K05, K06 và K07 đã có kiểm tích hợp cục bộ. G01–04 sửa đường chuyển cờ, số tự khai và kết quả cuộc gọi hỗn hợp. V13 đạt 4/4 trên cặp cục bộ. N02–05 sửa mã truyền hai đầu, đối chiếu bốn mã kho và kiểm kênh giả. GY-M7-013 đạt định dạng và hợp đồng. Các bước cần bản ghép, quyền, hồ sơ thật, người ký và thiết bị vẫn mở.
 
+**[Kiểm bổ sung tại máy · WP08](../ra-soat/2026-12-17-kiem-bo-sung.md)** · V529 đã có trong bản đồng bộ. Đã chạy S09, kiểm quà cùng mã, vận đơn theo lô, hai mẻ T06 → T07, khôi phục tệp, kết quả 1/0 cho hai đơn cùng số, ngắt báo quà giây 3 và 9, hai ca M7 và một video qua M7 → M5. Các kết luận đầu ngày dưới đây giữ để so sánh. Xem biên bản mới trước khi lên lịch thử lại.
+
 ## Đích của từng đợt
 
 | Hạn dự kiến | Kết quả cần bàn giao | Điều kiện chuyển bước |
