@@ -1,5 +1,7 @@
 # Điều phối M1–M9 · 17/12/2026 · 10:47 (+07)
 
+**12:49 · [Kế hoạch của Nguyễn Quốc Toàn](ke-hoach/2026-12-17-van-hanh-toan.md) · [Kết quả đợt A](ra-soat/2026-12-17-ket-qua-trien-khai.md).** Đã chạy LEAD-WP04–06, bộ đọc `2405b96`. Đạt đối chiếu 12 lô, 8 lượt giữ và 13 phiên. Gỡ cách đếm phiếu bán lẻ sau V528, ánh xạ MISA, V88, GY-M7-013, hồ sơ và mã sản phẩm đường video. Cần ca mới xuyên kho, gọi và truyền tệp. M3 dev `7763dc871`, quà V529 `53051c531` trên nhánh riêng. M7 .63 `9ca5492a`, M5 .98 `13c8fd332561`.
+
 **Bổ sung 11:38 · [Phần Nguyễn Quốc Toàn](ra-soat/2026-12-17-phan-toan.md).** Tồn thử 4/4 mã và 8/8 lượt giữ khớp. Kiểm hạn gọi M3 → M8. QT-CHUNG-073 đưa quà và đơn nhà phân phối nối kho, vận đơn vào trước vận hành. M7 `46ae1464` vẫn đủ 352 việc, chỉ 64 thuộc bốn mã bán trước. M5 `2b769228` chưa có bằng chứng tải video. Bảng chung dưới đây giữ mốc 10:47.
 
 **ĐỎ · Chưa mở bán.** Bán thử đầu tháng 01/2027 theo QT-CHUNG-063. Bốn thực phẩm chức năng đi trước. Cháo sau pilot, sản xuất và nhập kho. [Biên bản từng ca](ra-soat/2026-12-17-van-hanh.md) · [G1–G8](SAN_SANG.md) · [Điều kiện ngoài mã](VIEC_NGOAI.md) · [Nhật ký](nhat-ky/2026-12-17.md).

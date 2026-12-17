@@ -2,6 +2,30 @@
 
 ## Ngày 17/12/2026 · Chưa mở bán
 
+### [Kế hoạch phần Nguyễn Quốc Toàn](ke-hoach/2026-12-17-van-hanh-toan.md) · Kết quả đợt A lúc 12:49
+
+Phạm vi riêng lần đầu ngày 17/12, trọng số theo ảnh hưởng tới đơn và truyền thông của bốn mã. Bậc kỹ thuật từng mẫu theo CONG_PRODUCTION, không quy đổi sang điểm chủ hệ thống QT-CHUNG-072. [Bằng chứng gốc](ra-soat/2026-12-17-phan-toan.md) và [kết quả từng gói](ra-soat/2026-12-17-ket-qua-trien-khai.md).
+
+| Mẫu kiểm | Trọng số | Bậc | Căn cứ và phần cần nâng |
+|---|---:|---:|---|
+| Xưởng đưa tệp về Admin | 15 | 50 | [378 tệp cục bộ](../m12/ra-soat/2026-12-16-sua-bang-chung.md). K06–08, thiết bị và khôi phục |
+| Giữ và nhả kho | 20 | 50 | [S15–18 trên bản cũ](../m12/nhat-ky/2026-12-01.md), 8 lượt thử. K01–03 |
+| Quà và đơn nhà phân phối | 15 | 40 | Có mã giao diện, máy chủ và bài kiểm ở V529 53051c531 và V528 đã vào dev 7763dc871, thiếu kiểm bản chung. K04–05 |
+| Kết quả cuộc gọi về đơn | 15 | 50 | [Cặp V13](../m8/wp/V13-hai-loi-ket-qua.md), cần G01–03 |
+| Luật gọi và báo quà | 10 | 50 | [W-0650/51](../m8/nhat-ky/2026-12-17.md). G02–04 chờ V88 |
+| Việc M7 nhận từ M3 | 10 | 75 | [YC-M7-004 việc 1](ra-soat/2026-12-17-van-hanh.md). N01–02 |
+| Dựng và chuyển video | 15 | 50 | M7-265/266 kiểm cục bộ, N03–05 phải đối chiếu đúng tệp và kênh |
+
+Tổng trọng số 100, riêng bảy mẫu đạt 51/100 theo thang kỹ thuật cũ. Mốc so sánh này không phải điểm KPI, không áp dụng cho toàn bộ M1–M9.
+
+| Gói đối chiếu · mức Thường | Tệp ghi độc lập và hạn | Trạng thái |
+|---|---|---|
+| [LEAD-WP04](wp/LEAD-WP04.md) | kho.py và kiểm riêng · 17/12 · 4 giờ | Đạt đối chiếu tồn. Cần sửa số phiếu, bổ sung ánh xạ |
+| [LEAD-WP05](wp/LEAD-WP05.md) | goi.py và kiểm riêng · 17/12 · 2 giờ | Đã ghép 11 cặp cũ, chờ mẫu mới |
+| [LEAD-WP06](wp/LEAD-WP06.md) | bai.py và kiểm riêng · 17–18/12 · 5 giờ | Đạt lịch, vướng mã, hồ sơ và chuyển tệp |
+
+Phiên chính giữ bộ đọc dùng chung trong `tools/doi_chieu`. Đường găng và người gỡ theo [kế hoạch A–D](ke-hoach/2026-12-17-van-hanh-toan.md). Giao dịch thật, phát hành và gọi thật là cổng Nguy hiểm riêng.
+
 **Bổ sung 11:38 · QT-CHUNG-072/073.** [Năm việc của Nguyễn Quốc Toàn và bằng chứng từng ca](ra-soat/2026-12-17-phan-toan.md). Trước vận hành phải nối kho và vận đơn cho đơn nhà phân phối, xử lý cả quà mua X tặng Y. Đo hạn xác nhận, kiểm xuất hoặc nhả đúng một lần. Giữ nội dung cháo ở bước chuẩn bị đến khi đủ điều kiện bán.
 
 [Biên bản nghiệm thu và việc tiếp theo](ra-soat/2026-12-17-van-hanh.md) · [Điều kiện bên ngoài](VIEC_NGOAI.md) · [Bản đang chạy](TRANG_THAI.md). QT-CHUNG-037, 048, 063, 065 và 071 thay phạm vi tháng 11. Bốn thực phẩm chức năng bán trước, cháo theo cổng xưởng riêng. Chưa chấm lại tổng trọng số khi chưa đủ bằng chứng trên bản cuối.

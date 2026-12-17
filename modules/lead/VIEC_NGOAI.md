@@ -5,6 +5,8 @@ quá hạn hoặc còn ≤ 2 ngày → đưa lên bảng đầu phiên. Chỉ so
 
 ## Điều kiện mở bán đối chiếu ngày 17/12/2026
 
+Bổ sung 12:49 theo [kế hoạch A–D](ke-hoach/2026-12-17-van-hanh-toan.md). Trước 21/12 cần Phúc và Tài xác minh kênh đơn nhà phân phối, vận đơn, quà và quyết định đang áp dụng của chủ hệ thống. Trước 22/12 cần hồ sơ quảng cáo đúng bốn mã để M7 đối chiếu, quyền kênh thử của Tài và thống nhất đầu số với nhà mạng. Trước 23/12 kho, kế toán và Tài cần xác nhận số đầu kỳ và ánh xạ xuất nguyên liệu. Mốc đề xuất chờ xác nhận.
+
 Nguồn hồ sơ chú Dũng `b672463`, D-lead-127…151 và [biên bản kiểm](ra-soat/2026-12-17-van-hanh.md). Mốc bán thử đầu tháng 01/2027. Các mốc bên dưới ngày 17/12 giữ để tra.
 
 | Khi cần | Đầu mối | Điều kiện khép |
