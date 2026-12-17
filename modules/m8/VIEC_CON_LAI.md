@@ -1,6 +1,6 @@
 # M8 — Theo dõi việc còn lại
 
-Cập nhật **17/12/2026 09:50** · M8 `.99` chạy `8be42a07`, `main` trên .66 ở `6d7996ee`, máy Toàn đi trước 5 commit (`b8cc9486`, chưa đẩy).
+Cập nhật **17/12/2026 11:11** · M8 `.99` chạy `8be42a07`, `main` trên .66 ở `428ddb0e` (W-0649), máy Toàn đi trước 6 commit (`b3bf0cb8`, W-0650, W-0651, chưa đẩy).
 Luật tệp: việc **mở ở trên**, chia nhóm A (m8 làm được ngay) → B (chờ Toàn) → C (chờ người khác, việc ngoài) → D (chặn bởi việc khác), trong nhóm xếp theo ưu tiên;
 việc **xong xuống cuối**, mỗi việc một dòng. Mỗi lượt phiên m8 trả lời đều nhắc tệp này và đề xuất việc kế tiếp. Mã mới lấy số kế tiếp (bỏ V49 cho khỏi lẫn V49 của m34).
 Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà mạng vào tệp này.
@@ -32,7 +32,7 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 
 | # | Mã | Việc | Hạn | Ghi chú |
 |---|---|---|---|---|
-| 1 | V62 | Luật gọi lại Giờ Vàng theo bảng chú: giữ đơn 12 giờ (QT-CHUNG-030, D-m8-208 thay D-m8-203, M3 không đổi) và gọi lại trong khung 13:00–14:00, 20:00–21:00, 08:00–09:00 sáng hôm sau (QT-CHUNG-015, D-m8-209). W-0651: bộ luật bỏ qua dòng gọi lại hết chỗ, mẫu ba khung, 720 phút (đang code). | trước khi áp dụng | Phiên trưa: 13:10, 13:11, 20:00. Phiên tối: 21:10, 08:00, 08:01, 08:03. Còn: sửa bản nháp Giờ Vàng bản 3 trên .99 (chờ Chrome), verifier trước khi áp luật, chú duyệt bốn tệp luật (m8.176). [Phiếu V62](wp/V62-luat-goi-gio-vang.md) |
+| 1 | V62 | Luật gọi lại Giờ Vàng theo bảng chú: giữ đơn 12 giờ (QT-CHUNG-030, D-m8-208, M3 không đổi), gọi lại trong khung 13:00–14:00, 20:00–21:00 và 08:00–09:00 sáng hôm sau, khung hết chỗ thì chuyển khung kế (QT-CHUNG-015, D-m8-209). W-0651 `87a70c1f` + `cfc0dc3f` xong, verifier ĐẠT; hợp đồng draft.54 lần sáu `597531f6…` (đã báo m34). | trước khi áp dụng | Còn: đẩy và deploy W-0650/W-0651 khi Toàn cho; sửa bản nháp Giờ Vàng bản 3 trên .99 theo mẫu mới (cần Chrome, sau deploy); chú duyệt bốn tệp luật (m8.176); phiên trưa hết lượt ra «hết hạn, đối soát» chờ V72. [Phiếu V62](wp/V62-luat-goi-gio-vang.md) |
 | 2 | V78 | Báo quà: bank mới 531 đoạn (`38d9ac8e…`, manifest sau duyệt `121df5a7…`): 522 đoạn trùng từng byte bank .99, 9 đoạn báo quà mới. Toàn nghe duyệt 17/12 08:52, `CLIP_BANK_PASS`, đã chép lên .99 ở `du-lieu/bank-v78-20261217` (chỉ đọc). | khi bật cờ | Còn: chuyển .99 sang bank mới (ghim ManifestSha256 api, worker, Asterisk) cùng lúc bật cờ, sau khi chú duyệt câu báo quà. Hồ sơ: `ra-soat/2026-12-17-v78-bank/` (không vào git) |
 | 3 | V76 | Báo quà: Mock 62/62 IT + 160/160 UT trên `428ddb0e`; lab Asterisk 22.10.1 thật: cúp giữa câu ra `failed`, nghe hết ra `done`, M8 ghi đúng ([biên bản](ra-soat/2026-12-17-v76-lab-ari-cup-giua-cau.md)) | sau chú duyệt | Còn: kịch bản `SCRIPT-GIFT-NOTICE` duyệt hai người thật trên .99; luồng trọn M8 lab cần bộ model VieNeu đã kiểm trên máy Toàn |
 | 4 | V77 | Báo quà: verifier độc lập. Vòng 1 (`428ddb0e`) CẦN SỬA hai lỗi; W-0650 `10a4f06b` + `b8cc9486`: cờ tắt ở worker dừng cuộc đã xếp hàng (IT-GIFT-CALL-12), test ARI giữ `PlayedToEnd` (UT-AST-GIFT-PLAYED-01/02). Vòng 2 ĐẠT phần logic, ba việc nhỏ đã sửa. | trước khi bật cờ | Bật cờ khi: chú duyệt luật báo quà, chuyển bank V78, bật `Ivr:GiftNotice:Enabled` cả api và worker. Nợ nhẹ: failed trước HangupRequest và done rồi Destroyed khác 16 ra lỗi kỹ thuật |
