@@ -9,7 +9,7 @@ Nguyễn Quốc Toàn · [LEAD-WP08](../wp/LEAD-WP08.md) · [Kế hoạch](../ke
 | Ca kiểm | Dấu hiệu và cách xử lý | Cách kiểm lại |
 |---|---|---|
 | N03 · Mã kho của bài đã duyệt | Lượt 14 gặp HTTP 422 với lý do `DIGIT_RUN`. Bộ kiểm nội dung coi hậu tố UUID chứa ít nhất 10 chữ số liên tiếp là số điện thoại. Chỉ nhận ngoại lệ khi giá trị ở đúng `post.product_pages.<mã>.sku_id` là UUID chuẩn, khác rỗng. Giữ kiểm văn bản và liên kết. | Cố định hai UUID đuôi 12 chữ số khác nhau. Lưu được cả hai mã thương mại có dấu gạch chéo, gồm mã có Đ. Đổi UUID hoặc bỏ ánh xạ đều làm mất hiệu lực duyệt cũ. Kiểm âm ở URL, số điện thoại và cài đặt Muse. |
-| N04 · Duyệt quảng cáo khi tắt nhận kết quả M5 | Không lặp lại lỗi sau 36 lượt riêng. Trước sửa, nếu bật nhận kết quả trong môi trường tiến trình thử thì máy chủ của ca “tắt” cũng bật, trả **200 thay vì 409**. Đặt rõ trạng thái của từng máy chủ thử. Ca kiểm trần chi trước đó để lại trần trong cơ sở dữ liệu chung của nhóm. Các ca liên quan nay trả lại trần, đường dẫn và số liên hệ trong `finally`. | Cùng một yêu cầu. Khi tắt phải nhận 409, giữ PRODUCING và không có lệnh gửi. Khi bật mới duyệt được, đúng một yêu cầu đăng và một yêu cầu quảng cáo. Sau sửa đạt cả 5 phép kiểm kể cả khi môi trường ngoài bật. |
+| N04 · Duyệt quảng cáo khi tắt nhận kết quả M5 | Không lặp lại lỗi sau 36 lượt riêng. Trước sửa, nếu bật nhận kết quả trong môi trường tiến trình thử thì máy chủ của ca “tắt” cũng bật, trả **200 thay vì 409**. Đặt rõ trạng thái của từng máy chủ thử. Ca kiểm trần chi trước đó để lại trần trong cơ sở dữ liệu chung của nhóm. Các ca liên quan nay trả lại trần, đường dẫn và số liên hệ trong `finally`. | Cùng một yêu cầu. Khi tắt phải nhận 409, giữ PRODUCING và không có lệnh gửi. Khi bật mới duyệt được, đúng một yêu cầu đăng và một yêu cầu quảng cáo. Sau sửa, cùng nhóm đạt 5/5 khi môi trường ngoài bật và 5/5 khi tắt. Lượt đối chứng cuối lúc 14:42. |
 
 Đã tái hiện được hai điều kiện gây lỗi. Lượt lỗi duyệt đầu tiên ở WP07 không lưu đủ chi tiết để xác định nó có cùng nguyên nhân hay không. Không thêm cơ chế chạy lại để biến lỗi thành đạt, không bỏ khẳng định về quyền, trạng thái hay số lệnh.
 
@@ -61,4 +61,4 @@ Nguyễn Quốc Toàn · [LEAD-WP08](../wp/LEAD-WP08.md) · [Kế hoạch](../ke
 4. N01–05 cần hồ sơ đã duyệt cho bốn mã, phát lại phiên đổi hoặc dừng từ M3 sang M7, kiểm trên mạng máy thử, đúng hạn và đúng trang. Không tự bật tích hợp có phí hoặc đăng thật.
 5. Theo quy tắc 3.0 đã cập nhật trong phiên, cần chuẩn bị yêu cầu gộp riêng, kiểm độc lập cùng phiên bản và phê duyệt tương ứng khi được phép đưa mã đi. Chưa có bước nào chuyển mã lên nhánh chung trong lần này.
 
-Các kết quả ở đây bổ sung cho WP07. Các nhóm có thể trùng ca. Không cộng thành số kịch bản vận hành độc lập.
+Lúc 14:41 đối chiếu lại SHA-256 của cả 30 tệp WP08 với bảng đã lưu, không có tệp lệch. Các kết quả ở đây bổ sung cho WP07. Các nhóm có thể trùng ca. Không cộng thành số kịch bản vận hành độc lập.
