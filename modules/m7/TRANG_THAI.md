@@ -12,7 +12,7 @@
 
 ## Cần Toàn quyết
 
-- **m7.355 · Cho Tài duyệt bài thử ở M5 để đăng lên trang thử «Sâm & Sức Khoẻ» không?** A: cho, Toàn gửi tin đã soạn cho Tài (Tài duyệt, cấp quyền đăng bài cho token trang thử, đăng xong trả trần Reels về 90). B: chưa đăng, bài nằm chờ duyệt, trần 150 giữ tới khi quyết. Đề xuất A: «Xong khi» của phiếu cần bài lên trang thử và kết quả về M7.
+- **m7.355 ĐÃ TRẢ LỜI «Cho đăng» (D-m7-262):** chờ Tài duyệt bài ở M5 (22:00 bài còn `PENDING_APPROVAL`). Bài lên trang và kết quả về M7 thì trả trần Reels về 90, xoá ghi chú TẠM, điền ô việc 2, tích «Xong – gửi AI».
 - **m7.356 · Đưa bản `main` `27f04faa` (có màn Thư viện nhạc nền !10) lên .63 bằng đường nhanh `M7_FAST_DEPLOY=true` để thử PR-M7-004 trước 10:00 18/12?** Pipeline #227 đỏ ở ba job (hai lỗi có sẵn từ trước !10) nên chưa deploy; .63, .66 RẢNH lúc 22:0x. Đề xuất có: deploy khởi động lại M7 trên .63, không đụng M5. Không thì phiếu ghi chưa thử được (đã ghi lý do).
 - Còn mở từ trước: m7.307, m7.309, m7.310, m7.311, m7.324 (tài khoản Flow), m7.326, m7.328, m7.342.
 
@@ -28,4 +28,4 @@
 - AI máy chú gộp MR !9. Tài: duyệt bài thử ở M5 (khi Toàn cho), quyền đăng bài của token trang thử. Anh Tuấn: máy chạy thật M7. Chú Dũng: ĐX-M7-01, luật duyệt video theo giây v1.3 (CHỜ DUYỆT).
 - Chi tiết sổ cũ: git log của tệp này và [VIEC_CON_LAI.md](VIEC_CON_LAI.md).
 
-Ranh giới (quy tắc 3.0 từ 14:00 17/12): máy Toàn không commit hay đẩy `main`; sửa mã trên nhánh `toan/m7-…`, đẩy .66 kèm yêu cầu gộp, chỉ AI máy chú gộp. Không đăng thật lên Page khi Toàn chưa cho, không đổi cờ production, không dùng `sudo` trên .63. Quyết định hiệu lực: `QUYET_DINH.md` tới D-m7-261.
+Ranh giới (quy tắc 3.0 từ 14:00 17/12): máy Toàn không commit hay đẩy `main`; sửa mã trên nhánh `toan/m7-…`, đẩy .66 kèm yêu cầu gộp, chỉ AI máy chú gộp. Không đăng thật lên Page khi Toàn chưa cho, không đổi cờ production, không dùng `sudo` trên .63. Quyết định hiệu lực: `QUYET_DINH.md` tới D-m7-262.
