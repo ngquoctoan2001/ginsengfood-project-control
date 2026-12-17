@@ -2,6 +2,10 @@
 
 ## Ngày 17/12/2026 · Chưa mở bán
 
+### [WP09 · Kiểm 2 → 1 → 3 → 4 tại máy](ra-soat/2026-12-17-kiem-tai-may-2-1-3-4.md)
+
+**Giữ trạng thái chưa mở bán.** Cả bốn mã đi trước đều nhập ngoài, không có mẻ. M3 chặn vận đơn nhà phân phối. Khi giữ hết lô, số lượng không đủ phân biệt khóa bán. Cần xác minh quyền và trạng thái giao đúng lô đã giữ. Hai đơn bán lẻ thử đã qua tổng đài, kho và vận đơn giả. Phục hồi hai DB thử đạt. Chưa xác nhận thiết bị, 28 nguồn kế toán, hồ sơ đang dùng và quyền thực tế của trang. Tách kết quả tại máy với điểm vận hành.
+
 ### [LEAD-WP08 · Kiểm bổ sung tại máy](ra-soat/2026-12-17-kiem-bo-sung.md)
 
 Đã có V529 và bằng chứng thử S09, T06 → T07 hai mẻ, phản hồi 1/0 cho hai đơn cùng số, báo quà bị ngắt, video đi hết M7 → M5 ở kênh giả, lặp lại cả hai ca M7. Trước khi mở bước vận đơn phải xác minh quyền đọc lô, khả năng truy đúng phân bổ và phản ứng với lô thu hồi khi còn lô sạch. Giữ nguyên điểm lịch sử tới khi có kết quả trên bản chung.
