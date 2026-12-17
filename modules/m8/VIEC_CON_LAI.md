@@ -1,6 +1,6 @@
 # M8 — Theo dõi việc còn lại
 
-Cập nhật **17/12/2026 11:11** · M8 `.99` chạy `8be42a07`, `main` trên .66 ở `428ddb0e` (W-0649), máy Toàn đi trước 6 commit (`b3bf0cb8`, W-0650, W-0651, chưa đẩy).
+Cập nhật **17/12/2026 14:49** · M8 `.99` chạy `8be42a07`; `main` .66 ở `b6c60d1d` (W-0650, W-0651, W-0652); nhánh `toan/m8-w0653-khoa-alpine` `3552ba1e` (W-0653) chờ AI máy chú gộp và đưa lên .99 theo quy tắc 3.0.
 Luật tệp: việc **mở ở trên**, chia nhóm A (m8 làm được ngay) → B (chờ Toàn) → C (chờ người khác, việc ngoài) → D (chặn bởi việc khác), trong nhóm xếp theo ưu tiên;
 việc **xong xuống cuối**, mỗi việc một dòng. Mỗi lượt phiên m8 trả lời đều nhắc tệp này và đề xuất việc kế tiếp. Mã mới lấy số kế tiếp (bỏ V49 cho khỏi lẫn V49 của m34).
 Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà mạng vào tệp này.
