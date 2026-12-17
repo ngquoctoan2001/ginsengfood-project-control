@@ -25,6 +25,7 @@ Vì `/api/admin/` ra Internet: Tài gỡ 2 route admin cũ (`/api/admin/gateway/
 proxy .98 trả 404 tạm hai đường này (kế hoạch `modules/lead/may-chu/2026-11-17-ke-hoach-ten-mien-public.md` §4). Trang chính sách + trang công khai M5 (D-m5-064):
 `https://mkt.ginsengfood.vn/policy/`, tuyến tĩnh Caddy edge-98 (phiên lead), Tài đặt HTML trên .98; một trang chung Facebook + YouTube, cùng URL cho Meta và Google.
 Triển khai .98 (D-m5-044/046): deploy key chỉ đọc, đóng image trên .98 theo commit tới khi có kho image; tự quay lui chỉ khi bản mới không có migration.
+Trước khi chạy pipeline, dựng hay đề xuất deploy (D-lead-152, 17/12): chạy `bash "C:/Projects/Project Control/tools/ci_dang_chay.sh" ginsengfood-marketing`; job module5 chạy trên runner .66; máy BẬN thì chờ rảnh mới đề xuất, báo Toàn kèm dòng kết quả.
 Đăng nhập UI (D-m5-065, thay D-m5-052): đăng nhập bằng mã một lần gửi về mail @ssavigroup.com trong danh sách Toàn duyệt (kèm vai); M5 tự ký JWT 8 giờ (`iat`, `jti`, vai)
 bằng khoá riêng trên .98 (không vào repo/sổ); M6 dùng chung JWT, kiểm bằng khoá công khai (D-m5-045). Phiên này code (làn UI quản trị), R3, Toàn duyệt diff. Tạm thời phát mã tay 8 giờ bằng cùng khoá.
 Pilot (D-m5-063): có URL chính sách thì Tài phát hành app Meta, gắn Page pilot + token thật, nộp App Review song song; trước Go/No-go chỉ người có vai trò trên app thử.

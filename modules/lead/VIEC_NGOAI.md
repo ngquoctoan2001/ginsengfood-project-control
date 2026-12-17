@@ -3,7 +3,21 @@
 Việc chờ bên ngoài chặn chạy thật dù mã xong. Phiên `lead` gom từ mục việc ngoài code trong `modules/*/SAN_SANG.md` mỗi sáng;
 quá hạn hoặc còn ≤ 2 ngày → đưa lên bảng đầu phiên. Chỉ soạn tin khi bạn yêu cầu (D-lead-005).
 
-## Việc đang mở ngày 14/12/2026
+## Điều kiện mở bán đối chiếu ngày 17/12/2026
+
+Nguồn hồ sơ chú Dũng `b672463`, D-lead-127…151 và [biên bản kiểm](ra-soat/2026-12-17-van-hanh.md). Mốc bán thử đầu tháng 01/2027. Các mốc bên dưới ngày 17/12 giữ để tra.
+
+| Khi cần | Đầu mối | Điều kiện khép |
+|---|---|---|
+| Ngay khi có bản thử đúng | Chú Dũng, Phúc, Tài | Chú thử PR-M3-010 theo QĐ-110. Bản sửa rủi ro cao cần phiếu mới theo QĐ-111. Xác nhận số lô, hạn, tồn thực và nội dung bốn mã bán trước. |
+| Tuần 21/12 và trước vận hành | Chú Dũng, kế toán trưởng, Tài | YC-CHU-006 mục 5. Nhận tài khoản AMIS theo kênh riêng và câu trả lời KT-1…11. Nối và đối soát đủ 17 loại chứng từ. |
+| Khi hệ thống xong, trước dùng thật | Tài, Phúc | YC-CHU-006 mục 3. VNPAY, GHN, SPX đã ký. Tài thực hiện đăng ký website với Bộ Công Thương theo chốt nội bộ. Cần bằng chứng hoạt động từng hãng. |
+| Trước mở các kênh | Tài, Nguyễn Quốc Toàn, chú Dũng | Haravan đã dừng trên Page chính. YC-M5-003 lần 3 giao Tài 10:40 để cấu hình YouTube, nối và nộp duyệt. Kiểm Website, Facebook, Instagram, Zalo và YouTube, trực tin, OTP ZNS và trần chi. Drive đã đọc 4 thư mục. Đăng Page thử vẫn cần phép riêng. |
+| Trước gọi tự động | Nguyễn Quốc Toàn, Phúc, chú Dũng | Định danh, quyền giọng, kịch bản và luật gọi, xử lý dữ liệu, người nhận cảnh báo. Kiểm V13/V57 và nhận kết quả muộn trước khi mở. |
+| Trước chuyển máy | Anh Tuấn, Nguyễn Quốc Toàn, Phúc | Dựng máy chính thức sạch. Anh Tuấn cung cấp nơi nhận bản sao, Toàn chuyển cho Phúc. Thử phục hồi ngoài máy cho từng dịch vụ và mở được tệp, không đưa dữ liệu thử sang bán thật. |
+| Trước mở cháo | Xưởng, QC, R&D, chú Dũng | Pilot thực tế, người ký, quy cách, tem, QR, lô và nhập kho. Không áp thay cho bốn mã bán trước. |
+
+## Lịch sử ngày 14/12/2026
 
 Đối chiếu lúc 12:51 (+07) theo [bàn giao](TRANG_THAI.md), [sổ việc giao](viec-giao.md), [nhật ký](nhat-ky/2026-12-14.md), hồ sơ chú Dũng `26df076`, GitLab .66, Sheet và thẻ ứng dụng. Các mốc cũ bên dưới giữ để tra. Mọi ứng dụng vẫn ở môi trường thử.
 

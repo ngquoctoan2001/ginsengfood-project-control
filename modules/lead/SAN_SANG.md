@@ -1,4 +1,23 @@
-# Sẵn sàng — liên module và hệ thống chung (tới chạy thật 30/11)
+# Sẵn sàng liên module · Bán thử đầu tháng 01/2027
+
+## Ngày 17/12/2026 · Chưa mở bán
+
+**Bổ sung 11:38 · QT-CHUNG-072/073.** [Năm việc của Nguyễn Quốc Toàn và bằng chứng từng ca](ra-soat/2026-12-17-phan-toan.md). Trước vận hành phải nối kho và vận đơn cho đơn nhà phân phối, xử lý cả quà mua X tặng Y. Đo hạn xác nhận, kiểm xuất hoặc nhả đúng một lần. Giữ nội dung cháo ở bước chuẩn bị đến khi đủ điều kiện bán.
+
+[Biên bản nghiệm thu và việc tiếp theo](ra-soat/2026-12-17-van-hanh.md) · [Điều kiện bên ngoài](VIEC_NGOAI.md) · [Bản đang chạy](TRANG_THAI.md). QT-CHUNG-037, 048, 063, 065 và 071 thay phạm vi tháng 11. Bốn thực phẩm chức năng bán trước, cháo theo cổng xưởng riêng. Chưa chấm lại tổng trọng số khi chưa đủ bằng chứng trên bản cuối.
+
+| Cổng | Kết luận tại máy thử | Bằng chứng cần bổ sung |
+|---|---|---|
+| G1 Chức năng | Một phần. Bốn giá 24/7 và ngưỡng giao hàng đạt hiển thị. Chữ giá chưa đúng M3-QT-067. | Giá sự kiện và đồng ý vượt suất, link, VNPAY, thanh toán, lô hàng, hoàn và thu hồi trên bản cuối. |
+| G2 Liên module | M3 → M7 đạt việc 1 YC-M7-004. Hợp đồng M3 ↔ M8 khớp R5. | Đơn → giữ → xác nhận → xuất/nhả → giao → đối soát → MISA. M7 ↔ M5, M5 ↔ M4, M3 → M6 → M9. |
+| G3 Bảo mật | Đã có kiểm độc lập phần quyền M5/M7. Chưa đạt toàn hệ thống. | Rà quyền và OTP, chữ ký tin báo, xử lý lặp, kiểm chi đúng người. Git vẫn theo dõi 1 tệp cấu hình Sheet ở bán hàng và 2 ở marketing theo tên. Kiểm bằng quét kín, xác minh thu hồi thông tin cũ nếu có, chưa đọc nội dung. |
+| G4 Dữ liệu | Có bản sao cục bộ, chưa đủ chứng cứ phục hồi toàn bộ. | Dựng sạch và nâng cấp từ bản cũ trong môi trường tách biệt, phục hồi ngoài máy cả dữ liệu và tệp, đối soát và đo thời gian. |
+| G5 Triển khai | 6/6 nhóm cùng phiên bản trong từng nhóm lúc 10:47. #188 và #191 đạt. | Ghim đúng bản sau #183, máy chính thức sạch, cờ an toàn, chứng chỉ và kiểm cách lùi. |
+| G6 Vận hành | Đã có [kịch bản diễn tập](ra-soat/2026-12-17-van-hanh.md). | Chốt đầu mối trực và dự phòng, chứng minh nhận cảnh báo, dừng, đối soát và khôi phục. |
+| G7 Kiểm thử | Chưa đủ. #164, #169 M1–M2 và #162 M8 lỗi. | Bộ đầy đủ, tải và kiểm độc lập đúng bản mở. Phiếu rủi ro cao cần chú Dũng thử và duyệt đúng lần. |
+| G8 Ngoài mã | Chưa đủ. MISA phải nối trước vận hành. | AMIS và KT-1…11 tuần 21/12, đăng ký web, quyền kênh, xác nhận kho và điều kiện nhà mạng. |
+
+## Lịch sử trước ngày 17/12 · Không dùng làm lệnh triển khai
 
 ## Cập nhật 14/12/2026 · G5
 
