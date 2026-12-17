@@ -1,6 +1,6 @@
 # Trạng thái — m7
 
-**17/12/2026 · 16h2x · YC-M7-004 việc 2 (video thử M7 → M5) · D-m7-256, D-m7-258.** GitLab .66 `main` `3d2465f0` (đã gồm MR !8). .63 chạy `d331459c`. Checkout Windows ở `main` `d331459c`, 15 tệp dở của phiên khác (GY-M7-013, M7-269), không phải của phiên này.
+**17/12/2026 · 16h3x · YC-M7-004 việc 2 (video thử M7 → M5) · D-m7-256, D-m7-258.** GitLab .66 `main` `3d2465f0` (đã gồm MR !8). .63 chạy `d331459c`. Checkout Windows ở `main` `d331459c`, 15 tệp dở của phiên khác (GY-M7-013, M7-269), không phải của phiên này.
 
 ## Đã khác hôm nay (phiên M7 mới, tài khoản mới)
 
@@ -14,7 +14,7 @@
 ## Cần Toàn quyết
 
 - **m7.353 ĐÃ TRẢ LỜI A (D-m7-259)** và đã làm: clip giả DL-486 qua đủ 10 cảnh, ghép, kiểm lời đọc, nhưng bộ tự kiểm chặn hình đứng (`GH_RENDER_FREEZE`, clip giả `testsrc2` đứng hình 1 giây mỗi khoảng 4 giây). Bộ kiểm cứng trong mã, không bỏ qua được, nên đường clip giả không ra video vào QA.
-- **m7.354** Video thử nối M5: (A) Toàn vào Flow xem cảnh báo tài khoản, rồi phiên M7 làm lại 8 cảnh còn lại bằng Flow 360p thật trên lượt `01a2833d-…` (giữ 2 clip thật và 10 khung đã qua; Flow tự mở 18/12 15:26 hoặc sớm hơn khi phiên dò báo hợp lệ); hay (B) sửa bộ tạo clip giả cho qua bộ kiểm hình đứng trên nhánh `toan/m7-…` + yêu cầu gộp (chỉ để thử, chờ AI máy chú gộp rồi lên .63). Đề xuất A.
+- **m7.354 BỎ** (Toàn 16:3x: dừng làm video, gửi đại video có sẵn sang M5, sửa video sau). Yêu cầu thử đã trỏ sang SV-20261203-004 (video Flow thật 03/12, `IN_QA`). **Chờ Toàn:** QA video ở `/duyet/video-ngan/01a23c79-5d7a-7153-83ec-0b438b66449c`, rồi Duyệt bài ở `/video-ngan/cau-lenh/01a282d5-3862-77b7-b0d9-3527b27d986c` (Studio .63 cổng 6700); Duyệt là gửi M5 ngay.
 
 ## Việc kế
 
