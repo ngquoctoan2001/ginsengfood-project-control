@@ -2,6 +2,10 @@
 
 ## Ngày 17/12/2026 · Chưa mở bán
 
+### [LEAD-WP07 · Sửa và nghiệm thu tại máy](ra-soat/2026-12-17-sua-va-nghiem-thu.md) · 13:41
+
+K02, K05, K07, G01, G03 và đường mã sản phẩm N03–05 đã có bản sửa tại máy. GY-M7-013 đã kiểm định dạng và danh mục. Chưa nâng bậc vận hành. Chờ bản chung, kiểm thu hồi theo lô, dữ liệu kế toán, kiểm thiết bị xưởng, ba cặp gọi mới, hồ sơ sản phẩm và một tệp qua M7, M5.
+
 ### [Kế hoạch phần Nguyễn Quốc Toàn](ke-hoach/2026-12-17-van-hanh-toan.md) · Kết quả đợt A lúc 12:49
 
 Phạm vi riêng lần đầu ngày 17/12, trọng số theo ảnh hưởng tới đơn và truyền thông của bốn mã. Bậc kỹ thuật từng mẫu theo CONG_PRODUCTION, không quy đổi sang điểm chủ hệ thống QT-CHUNG-072. [Bằng chứng gốc](ra-soat/2026-12-17-phan-toan.md) và [kết quả từng gói](ra-soat/2026-12-17-ket-qua-trien-khai.md).

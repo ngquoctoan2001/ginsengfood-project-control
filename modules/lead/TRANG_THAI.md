@@ -1,5 +1,7 @@
 # Điều phối M1–M9 · 17/12/2026 · 10:47 (+07)
 
+**13:41 · [LEAD-WP07](wp/LEAD-WP07.md) · [Kết quả từng phần](ra-soat/2026-12-17-sua-va-nghiem-thu.md).** Đã sửa tại máy trên M3, M12, M8, M7 và M5. Không đẩy hoặc đưa bản lên máy thử. Các mốc dưới giữ theo giờ quan sát. Chưa nghiệm thu vận hành thật.
+
 **12:49 · [Kế hoạch của Nguyễn Quốc Toàn](ke-hoach/2026-12-17-van-hanh-toan.md) · [Kết quả đợt A](ra-soat/2026-12-17-ket-qua-trien-khai.md).** Đã chạy LEAD-WP04–06, bộ đọc `2405b96`. Đạt đối chiếu 12 lô, 8 lượt giữ và 13 phiên. Gỡ cách đếm phiếu bán lẻ sau V528, ánh xạ MISA, V88, GY-M7-013, hồ sơ và mã sản phẩm đường video. Cần ca mới xuyên kho, gọi và truyền tệp. M3 dev `7763dc871`, quà V529 `53051c531` trên nhánh riêng. M7 .63 `9ca5492a`, M5 .98 `13c8fd332561`.
 
 **Bổ sung 11:38 · [Phần Nguyễn Quốc Toàn](ra-soat/2026-12-17-phan-toan.md).** Tồn thử 4/4 mã và 8/8 lượt giữ khớp. Kiểm hạn gọi M3 → M8. QT-CHUNG-073 đưa quà và đơn nhà phân phối nối kho, vận đơn vào trước vận hành. M7 `46ae1464` vẫn đủ 352 việc, chỉ 64 thuộc bốn mã bán trước. M5 `2b769228` chưa có bằng chứng tải video. Bảng chung dưới đây giữ mốc 10:47.

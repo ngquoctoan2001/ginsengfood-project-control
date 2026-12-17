@@ -6,3 +6,5 @@
 - G01 · M3-023 cần một lệnh giờ vàng trưa, một tối, một 24/7 với M8 thử. Chỉ ghi thời điểm, kết quả và mã đối chiếu nội bộ. Kiểm giờ khách chọn riêng. Phúc rà phần M3, Tài rà vận đơn theo phân công.
 
 [Ca kiểm và bằng chứng](../modules/lead/ra-soat/2026-12-17-ket-qua-trien-khai.md) · [Kế hoạch](../modules/lead/ke-hoach/2026-12-17-van-hanh-toan.md).
+
+**Bổ sung 17/12 · [Đã sửa tại máy](../modules/lead/ra-soat/2026-12-17-sua-va-nghiem-thu.md).** M3-347 sửa đếm phiếu bán lẻ, kiểm từng dòng nhà phân phối và hỏi DELIVERY trước vận đơn. Chưa rõ một lô bị thu hồi khi mã vẫn giao được. M3-023 sửa nhận dạng số tự khai và chuyển cờ tháng 12 mặc định tắt. Cần bản ghép V529, không bật cờ từ ghi chú này. Chưa đẩy hoặc triển khai.

@@ -5,3 +5,5 @@
 - V59 không áp yêu cầu cũ giữ quá 48 giờ. Kiểm chuyển xử lý thủ công khi hết trần tổng. W-0650 cần ngắt giây 3 và 9, không ghi nghe đủ, không phát lại nhiệm vụ khi tắt. Không gọi thuê bao thật trong đợt đối chiếu.
 
 [Ca kiểm và bằng chứng](../modules/lead/ra-soat/2026-12-17-ket-qua-trien-khai.md) · [Kế hoạch](../modules/lead/ke-hoach/2026-12-17-van-hanh-toan.md).
+
+**Bổ sung 17/12 · [Đã sửa tại máy](../modules/lead/ra-soat/2026-12-17-sua-va-nghiem-thu.md).** M8-097 sửa chuỗi Giờ Vàng hỗn hợp có lần cuối đổ chuông hết. Kết quả yêu cầu rà thay vì báo toàn bộ lượt không nghe. Kiểm mới đạt 403 đơn vị, 67 hợp đồng, 46 tích hợp. M3-023 đã sửa miễn gọi và chuyển cờ mặc định tắt. Còn ba cặp nhiệm vụ mới. Chưa đẩy hoặc triển khai.

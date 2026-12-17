@@ -6,3 +6,5 @@
 - N04 · Yêu cầu mới đúng trang thử, 12:49 vẫn đang dựng với mã giả. Khi có tệp, đối chiếu tải 200/206 và dấu kiểm trước kết quả mô phỏng. Không dùng yêu cầu cũ trỏ trang khác.
 
 [Ca kiểm và bằng chứng](../modules/lead/ra-soat/2026-12-17-ket-qua-trien-khai.md) · [Kế hoạch](../modules/lead/ke-hoach/2026-12-17-van-hanh-toan.md).
+
+**Bổ sung 17/12 · [Đã sửa tại máy](../modules/lead/ra-soat/2026-12-17-sua-va-nghiem-thu.md).** M7-269 sửa GY-M7-013 và nhận mã M3 có / và Đ. Giữ UUID kho riêng, cần hồ sơ duyệt bốn sản phẩm. Cấu hình nháp chỉ bổ sung, không ghi đè bảng. Giữ ca thay đổi cấu hình cần kiểm lại trên CI. Chưa đẩy hoặc triển khai.
