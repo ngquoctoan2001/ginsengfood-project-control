@@ -4,6 +4,8 @@
 
 **ĐỎ · Chưa mở bán.** Bán thử đầu tháng 01/2027 (QT-CHUNG-063). Bốn TPCN đi trước, cháo sau pilot. [Biên bản từng ca](ra-soat/2026-12-17-van-hanh.md) · [Kiểm bổ sung WP08](ra-soat/2026-12-17-kiem-bo-sung.md) · [Sửa và nghiệm thu WP07](ra-soat/2026-12-17-sua-va-nghiem-thu.md) · [G1–G8](SAN_SANG.md) · [Nhật ký](nhat-ky/2026-12-17.md). Điểm % là lịch sử, chưa chấm lại.
 
+**Bổ sung ngày 18/12 · [WP13 tại máy](ra-soat/2026-12-18-wp13-ket-qua.md)** · Nguyễn Quốc Toàn đã kiểm bốn mã qua 13 mục. 20 vận đơn giao và 10 hoàn đã đối chiếu tiền cùng kho. Kiểm lại M3, M5, M7 và M12 sau sửa. Chưa đủ dữ liệu M3 cho M7, chưa có bằng chứng duyệt 28 mã kế toán. Chưa đẩy hay triển khai. Bảng dưới đây giữ nguyên mốc ngày 17/12.
+
 ## Bản đang chạy (fetch 15:05)
 
 | Module | Nhánh chính .66 | Thay đổi từ mốc 10:47 và việc kế |

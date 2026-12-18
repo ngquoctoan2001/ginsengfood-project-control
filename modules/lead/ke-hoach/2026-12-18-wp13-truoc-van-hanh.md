@@ -1,6 +1,6 @@
 # WP13 · Từ đơn đã đóng gói đến giao hàng, thu tiền và xử lý hàng hoàn
 
-Nguyễn Quốc Toàn · Lập ngày 18/12/2026 · **Sẵn sàng kiểm tại máy, chưa chạy WP13**
+Nguyễn Quốc Toàn · Lập ngày 18/12/2026 · **Đã kiểm cả 13 mục tại máy** · [Kết quả và phần chưa nghiệm thu](../ra-soat/2026-12-18-wp13-ket-qua.md)
 
 [Phiếu WP13](../wp/LEAD-WP13.md) · [Bảng sẵn sàng](../SAN_SANG.md) · [Kế hoạch từ 17/12](2026-12-17-van-hanh-toan.md) · [Biên bản WP12](../ra-soat/2026-12-18-wp12-bon-san-pham.md)
 
@@ -32,7 +32,7 @@ WP12 khớp 80 đơn và 124 dòng. **38 vận đơn mới ở bước đóng g�
 
 ## 3. Lịch đề xuất và thứ tự
 
-Đây là dự tính công kiểm và đối chiếu, chưa giao thêm cho người khác. Tổng **43 giờ công**, chưa tính thời gian chờ, điều tra lỗi mới và sửa mã. Nếu phải chờ qua đêm thì ghi riêng giờ thực. Mỗi ngày tối đa năm đầu việc cho một người. Ngày 19/12 là phương án tranh thủ thứ Bảy.
+Bảng dưới giữ dự tính công kiểm và đối chiếu ban đầu. Lượt tại máy đã thực hiện ngày 18/12. Tổng **43 giờ công**, chưa tính thời gian chờ, điều tra lỗi mới và sửa mã. Nếu phải chờ qua đêm thì ghi riêng giờ thực. Mỗi ngày tối đa năm đầu việc cho một người. Ngày 19/12 là phương án tranh thủ thứ Bảy.
 
 | Mốc dự kiến | Việc cần hoàn tất | Giờ công | Điều kiện chuyển bước |
 |---|---|---:|---|

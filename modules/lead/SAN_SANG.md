@@ -4,7 +4,7 @@
 
 ### [WP13 · Giao, hoàn, thu tiền và phục hồi](ke-hoach/2026-12-18-wp13-truoc-van-hanh.md)
 
-**Sẵn sàng kiểm tại máy, chưa chạy WP13.** [Phiếu 13 việc](wp/LEAD-WP13.md) · Nguyễn Quốc Toàn · Cập nhật 18/12. [WP12](ra-soat/2026-12-18-wp12-bon-san-pham.md) dừng ở 38 đơn đóng gói, 22 đơn hủy, 8 đơn chờ người xử lý và 12 đơn đã xuất chưa giao. Chưa có bằng chứng giao hàng và thu tiền thực tế.
+**Đã kiểm 13 mục tại máy · Chưa mở bán.** [Biên bản WP13](ra-soat/2026-12-18-wp13-ket-qua.md) · [Phiếu](wp/LEAD-WP13.md) · Nguyễn Quốc Toàn · 18/12. Bốn mã, 98 đơn bán lẻ, 53 vận đơn giả gồm 20 đã giao, 10 đã hoàn và 23 dừng ở đóng gói. Đã sửa và kiểm lại M3, M5, M7, M12. Tám dòng M3 chưa đủ định danh để M7 hỏi kho. Còn nguồn số bán, 28 xác nhận kế toán, ca 25 giờ và các cổng thực tế. Chưa đẩy hoặc triển khai.
 
 #### Bảy mẫu theo dõi từ 17/12
 
