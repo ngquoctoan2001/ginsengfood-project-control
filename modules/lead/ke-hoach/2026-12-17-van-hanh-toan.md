@@ -10,6 +10,8 @@ Ngày lập 17/12/2026 · mục tiêu bán thử đầu tháng 01/2027 · **chư
 
 **[Kiểm bổ sung tại máy · WP08](../ra-soat/2026-12-17-kiem-bo-sung.md)** · V529 đã có trong bản đồng bộ. Đã chạy S09, kiểm quà cùng mã, vận đơn theo lô, hai mẻ T06 → T07, khôi phục tệp, kết quả 1/0 cho hai đơn cùng số, ngắt báo quà giây 3 và 9, hai ca M7 và một video qua M7 → M5. Các kết luận đầu ngày dưới đây giữ để so sánh. Xem biên bản mới trước khi lên lịch thử lại.
 
+**[WP11 · Từ đơn COD đến vận đơn ngày 18/12](../ra-soat/2026-12-18-don-goi-kho-van-don.md)** · Hoàn tất tại máy với 4 đơn lẻ, 1 đơn gộp được xác nhận và 1 đơn gộp bị hủy. Chạy lại từ kho mới khi đổi chéo hai hãng mô phỏng. Hai lượt đều khớp số giữ, xuất, nhả và thu hộ. Cần kiểm tiếp cấu hình hai đầu và đường truyền trên bản dùng chung khi được phép.
+
 **[WP10 · Nghiệm thu vận đơn nhập ngoài ngày 18/12](../ra-soat/2026-12-18-van-don-nhap-ngoai.md)** · Đã xử lý điểm chặn ở WP09 cho bốn mã tại máy. Chỉ cho giao khi M12 xác nhận đúng lô của phần đã giữ hoặc đã xuất. Đã kiểm 8 ca nhà phân phối và 16 ca bán lẻ với hãng giả. Bước còn lại của phần này là kiểm quyền và vận đơn trên bản triển khai chung sau khi được duyệt.
 
 **[WP09 · Kiểm 2 → 1 → 3 → 4 tại máy](../ra-soat/2026-12-17-kiem-tai-may-2-1-3-4.md)** · Hai đơn COD qua tổng đài, kho và hãng giả, phục hồi hai cơ sở dữ liệu thử, kiểm ba lịch gọi và 4 hồ sơ. Ưu tiên gỡ chặn vận đơn nhà phân phối cho thành phẩm nhập ngoài khi đã giữ hết lô. Không suy ra an toàn từ lượng khóa bằng 0. Còn quyền và ứng dụng trên bản triển khai chung, thiết bị, 28 nguồn kế toán, giấy và kênh được phép.

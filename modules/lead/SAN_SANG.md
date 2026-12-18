@@ -2,6 +2,10 @@
 
 ## Ngày 18/12/2026 · Chưa mở bán
 
+### [WP11 · Đặt hàng, tổng đài, giữ và xuất kho, vận đơn](ra-soat/2026-12-18-don-goi-kho-van-don.md)
+
+**Đạt 4/4 sản phẩm tại máy** trong hai lượt đổi chéo GHN và SPX mô phỏng. Mỗi lượt có 5 đơn nhận vận đơn, 1 đơn hủy nhả đủ hàng, 8 hộp đã xuất và 72 hộp còn bán được. M3 giữ hàng ngay khi đặt. Cả 11 lần tạo vận đơn quá sớm đều bị chặn. Đã kiểm luật 24/7 V4, chưa có cuộc gọi hoặc vận đơn thật.
+
 ### [WP10 · Vận đơn hàng nhập ngoài không có mã mẻ](ra-soat/2026-12-18-van-don-nhap-ngoai.md)
 
 **Đã gỡ chặn tạo vận đơn tại máy cho cả bốn mã.** BeautySAM, BojoSAM, NeuroSAM và PowerSAM đều qua hai trạng thái giữ đã xác nhận và xuất bán, tổng cộng 24/24 ca với hãng giả. M3 chặn lô đích không được giao dù cùng mã còn lô bán được. Cần ghim cùng hợp đồng và kiểm lại quyền, cờ, đường truyền, gửi lại với hãng thử trên bản chung. Các việc thiết bị, kế toán, hồ sơ và kênh đăng ở WP09 vẫn mở.
