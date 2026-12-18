@@ -1,5 +1,11 @@
 # Sẵn sàng liên module · Bán thử đầu tháng 01/2027
 
+## Ngày 18/12/2026 · Chưa mở bán
+
+### [WP10 · Vận đơn hàng nhập ngoài không có mã mẻ](ra-soat/2026-12-18-van-don-nhap-ngoai.md)
+
+**Đã gỡ chặn tạo vận đơn tại máy cho cả bốn mã.** BeautySAM, BojoSAM, NeuroSAM và PowerSAM đều qua hai trạng thái giữ đã xác nhận và xuất bán, tổng cộng 24/24 ca với hãng giả. M3 chặn lô đích không được giao dù cùng mã còn lô bán được. Cần ghim cùng hợp đồng và kiểm lại quyền, cờ, đường truyền, gửi lại với hãng thử trên bản chung. Các việc thiết bị, kế toán, hồ sơ và kênh đăng ở WP09 vẫn mở.
+
 ## Ngày 17/12/2026 · Chưa mở bán
 
 ### [WP09 · Kiểm 2 → 1 → 3 → 4 tại máy](ra-soat/2026-12-17-kiem-tai-may-2-1-3-4.md)
