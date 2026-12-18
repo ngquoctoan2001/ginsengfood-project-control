@@ -2,6 +2,8 @@
 
 [Quay lại kết luận và thứ tự xử lý](2026-12-18-audit-m12.md). Các liên kết mã dẫn tới đúng phiên bản trên GitLab nội bộ. Thời gian theo giờ Việt Nam. Dấu hiệu đọc từ mã và ví dụ có dữ liệu giả được ghi riêng với kết quả trên máy thử. Các số lượng ca khác đợt có phần trùng nhau.
 
+**Mốc tài liệu.** Phụ lục này giữ nguyên bằng chứng vòng đầu đến 15h47. [Lượt kiểm sâu](2026-12-18-audit-m12-kiem-tra-lai.md) có bản M3 mới, đối chiếu WP13 và thử PostgreSQL cho những tình huống lúc đầu mới đọc mã, gồm giữ hàng quá hạn, nhả cách ly, duyệt Pilot và QR túi. [Bảng 109 ca](2026-12-18-audit-m12-109-ca.md) phân biệt biên nhận chi tiết và dòng chỉ có trong sổ. Khi có mốc khác nhau, dùng kết quả mới hơn trong [báo cáo tổng hợp](2026-12-18-audit-m12.md).
+
 ## 1. Chấm lại tám tiêu chí
 
 Bản [điểm ngày 18/12](http://192.168.1.66/ssavigroup/quan-ly-he-thong/-/blob/16d568071bf0490294b784185cd39e7825d3960d/nhat-ky-chung/kpi/diem/2026-12-18.json) lưu tại `1923b02d` lúc 07h15. Mốc hồ sơ dùng để đối chiếu là `16d568071b`. Áp dụng [QT-CHUNG-072](http://192.168.1.66/ssavigroup/quan-ly-he-thong/-/blob/16d568071bf0490294b784185cd39e7825d3960d/nhat-ky-chung/HO-SO-CHUNG.md#L195) và [cách tính trong kpi.py](http://192.168.1.66/ssavigroup/quan-ly-he-thong/-/blob/16d568071bf0490294b784185cd39e7825d3960d/cong-cu/kpi.py#L47-104). Tính độc lập từ các mức thành phần, trung bình theo từng cột rồi làm tròn một chữ số trước khi cộng. Tám hàng M12 có trọng số bằng nhau. Cả tám đều chưa có điểm chủ hệ thống thử đạt và nghiệm thu thật. Hai cột đó lần lượt tối đa 15 và 15 điểm.
