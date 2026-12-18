@@ -2,6 +2,10 @@
 
 ## Ngày 18/12/2026 · Chưa mở bán
 
+### [WP12 · Chín nhóm tình huống bất thường cho bốn sản phẩm](wp/LEAD-WP12.md)
+
+**Đạt 9/9 mục cho 4/4 mã tại máy.** [Biên bản](ra-soat/2026-12-18-wp12-bon-san-pham.md) ghi 80 đơn thử, 38 vận đơn mô phỏng, 22 đơn hủy, 8 đơn chờ nhân viên và 12 đơn đã xuất dừng giao. Đã sửa 3 lỗi M12 và 1 lỗi M3. Chưa đẩy mã hoặc triển khai WP12.
+
 ### [WP11 · Đặt hàng, tổng đài, giữ và xuất kho, vận đơn](ra-soat/2026-12-18-don-goi-kho-van-don.md)
 
 **Đạt 4/4 sản phẩm tại máy** trong hai lượt đổi chéo GHN và SPX mô phỏng. Mỗi lượt có 5 đơn nhận vận đơn, 1 đơn hủy nhả đủ hàng, 8 hộp đã xuất và 72 hộp còn bán được. M3 giữ hàng ngay khi đặt. Cả 11 lần tạo vận đơn quá sớm đều bị chặn. Đã kiểm luật 24/7 V4, chưa có cuộc gọi hoặc vận đơn thật.
