@@ -10,6 +10,8 @@ Ngày lập 17/12/2026 · mục tiêu bán thử đầu tháng 01/2027 · **chư
 
 **[Kiểm bổ sung tại máy · WP08](../ra-soat/2026-12-17-kiem-bo-sung.md)** · V529 đã có trong bản đồng bộ. Đã chạy S09, kiểm quà cùng mã, vận đơn theo lô, hai mẻ T06 → T07, khôi phục tệp, kết quả 1/0 cho hai đơn cùng số, ngắt báo quà giây 3 và 9, hai ca M7 và một video qua M7 → M5. Các kết luận đầu ngày dưới đây giữ để so sánh. Xem biên bản mới trước khi lên lịch thử lại.
 
+**[WP13 · Sau đóng gói, đối soát và phục hồi](2026-12-18-wp13-truoc-van-hanh.md)** · Kế hoạch ngày 18/12, chưa chạy. 13 việc dự kiến 43 giờ công. Bắt đầu bằng ghim phiên bản, quyền và kiểm gửi lại M5 → M7. Ưu tiên quà, nhà phân phối, xử lý đơn chờ và giao hoàn. Hạn mới áp dụng cho phần việc còn lại tại máy. [Phiếu điều phối](../wp/LEAD-WP13.md).
+
 **[WP12 · Chín nhóm tình huống cho bốn sản phẩm ngày 18/12](../ra-soat/2026-12-18-wp12-bon-san-pham.md)** · Đã kiểm 80 đơn tại máy. 38 đơn có vận đơn mô phỏng, 22 đơn hủy, 8 đơn chờ nhân viên và 12 đơn đã xuất dừng giao. Đã sửa cách xử lý phản hồi bị mất, phiếu đã xuất, phiếu hết hạn và bằng chứng giao sau nhập trả. Cần rà mã, kiểm cấu hình và xác thực trên cùng bản khi được phép. Chưa đẩy hoặc triển khai WP12.
 
 **[WP11 · Từ đơn COD đến vận đơn ngày 18/12](../ra-soat/2026-12-18-don-goi-kho-van-don.md)** · Hoàn tất tại máy với 4 đơn lẻ, 1 đơn gộp được xác nhận và 1 đơn gộp bị hủy. Chạy lại từ kho mới khi đổi chéo hai hãng mô phỏng. Hai lượt đều khớp số giữ, xuất, nhả và thu hộ. Cần kiểm tiếp cấu hình hai đầu và đường truyền trên bản dùng chung khi được phép.

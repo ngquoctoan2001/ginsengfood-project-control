@@ -2,6 +2,39 @@
 
 ## Ngày 18/12/2026 · Chưa mở bán
 
+### [WP13 · Giao, hoàn, thu tiền và phục hồi](ke-hoach/2026-12-18-wp13-truoc-van-hanh.md)
+
+**Sẵn sàng kiểm tại máy, chưa chạy WP13.** [Phiếu 13 việc](wp/LEAD-WP13.md) · Nguyễn Quốc Toàn · Cập nhật 18/12. [WP12](ra-soat/2026-12-18-wp12-bon-san-pham.md) dừng ở 38 đơn đóng gói, 22 đơn hủy, 8 đơn chờ người xử lý và 12 đơn đã xuất chưa giao. Chưa có bằng chứng giao hàng và thu tiền thực tế.
+
+#### Bảy mẫu theo dõi từ 17/12
+
+Giữ thang kỹ thuật và trọng số để so sánh. **51/100** cho bảy mẫu, tính bằng tổng trọng số nhân bậc chia 100. Đây là mốc tham khảo cũ. Chưa chấm lại KPI theo QT-CHUNG-072 hoặc xác nhận đạt ngưỡng mở bán 85%. Không suy rộng kết quả cục bộ sang máy đang chạy.
+
+| Mẫu | Trọng số | Bậc giữ lại | Bằng chứng và việc còn lại |
+|---|---:|---:|---|
+| Tệp xưởng về Admin | 15 | 50 | [WP08](ra-soat/2026-12-17-kiem-bo-sung.md), [WP09](ra-soat/2026-12-17-kiem-tai-may-2-1-3-4.md). 09 khôi phục cùng mốc, đúng vai. |
+| Giữ, nhả và xuất | 20 | 50 | WP12 mục 3–6. 01, 03–05, 10 và 13 kiểm thu hồi, nhập trả và sổ tiền. |
+| Quà và nhà phân phối | 15 | 40 | [WP10](ra-soat/2026-12-18-van-don-nhap-ngoai.md) và WP12 mục 2 mới kiểm một phần. 06–07 kiểm điều kiện từ lúc tính giá đến khi hoàn. |
+| Kết quả gọi về đơn | 15 | 50 | WP12 mục 7. 02–03 kiểm quyền xử lý tiếp và trần giữ. |
+| Lịch gọi và báo quà | 10 | 50 | [Sổ M8](../m8/ra-soat/2026-12-18-viec-con-lai.md). 08 kiểm suất, giây và hạn. |
+| M7 nhận chương trình | 10 | 75 | [YC-M7-004 việc 1](ra-soat/2026-12-17-van-hanh.md) trên bản đã thử. 12 kiểm số bán và trần trên bản mới. |
+| M7 chuyển nội dung sang M5 | 15 | 50 | [WP08](ra-soat/2026-12-17-kiem-bo-sung.md) kênh giả. 11 kiểm gửi lại sau lỗi. Chờ kênh được phép. |
+
+#### Các cổng còn mở cho phạm vi của Nguyễn Quốc Toàn
+
+| Cổng | Kết luận | Bằng chứng cần thêm |
+|---|---|---|
+| G1 Chức năng | Chưa đạt | Bảy mẫu chưa đủ bậc 90. Cần giao, hoàn, thu tiền, xác nhận của chủ hệ thống. |
+| G2 Liên module | Chưa đạt toàn luồng | 01–08, 11–12. Xác minh HTTP, hạn, quà, nhà phân phối, kết quả hãng và kênh nhận. |
+| G3 Quyền | Chưa đạt | 01, 02, 04, 09. Tách vai, quyền theo chủ, xác thực tin báo và chặn xử lý lặp. |
+| G4 Dữ liệu | Chưa đạt | 09–10. Nâng từ bản cũ, phục hồi đồng thời, đối chiếu nguồn, bản sao ngoài máy. |
+| G5 Triển khai | Chưa đạt | 01 chỉ ghim bản tại máy. Chờ cùng bản đã duyệt, cấu hình và phương án lùi. |
+| G6 Vận hành | Chưa đạt | 03, 05, 13. Cần truy dấu, người trực, cảnh báo và diễn tập dừng, mở lại. |
+| G7 Kiểm thử | Chưa đạt | 13, kiểm độc lập và CI đầy đủ trên đúng bản. |
+| G8 Ngoài mã | Chưa đạt | [Đầu mối và hạn](ke-hoach/2026-12-18-wp13-truoc-van-hanh.md#6-giới-hạn-và-người-cần-phối-hợp), [sổ chung](VIEC_NGOAI.md). |
+
+**A–D dự kiến.** A đã có kết quả WP12. B kiểm quyền, quà, nhà phân phối đến 21/12. C xử lý đơn chờ, giao hoàn và phục hồi 22–24/12. D chốt tại máy ngày 25/12, dành 25–29/12 cho kiểm trên bản chung nếu được phép. 43 giờ công chia theo ba mảng đơn và kho, tổng đài và đối chiếu, nội dung. Dùng lần lượt các bộ kiểm chung. Lịch cũ tháng 11 đã qua. Nếu trễ, giữ bốn mã ở mức thử nội bộ và dời mốc phụ thuộc. Chưa mở bán, chưa đưa cháo vào phạm vi này.
+
 ### [WP12 · Chín nhóm tình huống bất thường cho bốn sản phẩm](wp/LEAD-WP12.md)
 
 **Đạt 9/9 mục cho 4/4 mã tại máy.** [Biên bản](ra-soat/2026-12-18-wp12-bon-san-pham.md) ghi 80 đơn thử, 38 vận đơn mô phỏng, 22 đơn hủy, 8 đơn chờ nhân viên và 12 đơn đã xuất dừng giao. Đã sửa 3 lỗi M12 và 1 lỗi M3. Chưa đẩy mã hoặc triển khai WP12.
