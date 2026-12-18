@@ -1,32 +1,32 @@
 # Trạng thái — m8
 
-Mốc **14/12/2026 13:35** (+07) · IVR `main` và `origin/main` ở `ff0b2a4f`. M3 `dev` và `toandeptrai` cùng `2ad6fa7ab`. Kho hợp đồng `2a5826f` theo sổ lead, hồ sơ quy tắc `b041679`. [Việc còn lại](VIEC_CON_LAI.md) · [Nhật ký 14/12](nhat-ky/2026-12-14.md).
+Mốc **18/12/2026 03:1x** (+07) · IVR `main` .66 = máy Toàn = `55aa14bc`; .99 chạy `d711d38d` (W-0654…W-0657, `phien_ban.py` 01:02). Sau đó chỉ W-0658 `b3d7272a` (ghim dòng test tắt khẩn) và ghi Sheet, không đổi mã chạy nên không đưa lên .99. Pipeline đủ 238: dotnet đạt, governance đỏ 3 ca ghim dòng, đã sửa W-0658. Checkout sạch. Hợp đồng draft.54 `0383d74c…`, M3 ghim ở MR !64 chưa gộp. [Việc còn lại](VIEC_CON_LAI.md) · [Nhật ký 17/12](nhat-ky/2026-12-17.md) · [Bàn giao B7](2026-12-17_ban-giao-B7-M8.md).
 
-**Sẵn sàng 70,25%** theo mốc chấm 07/12. Hồ sơ phát hành ở nấc 0, 46/54 prompt kế hoạch đã xong. Gọi khách thật còn đỏ. [Bảng sẵn sàng](SAN_SANG.md).
+**Sẵn sàng 70,25%** theo mốc chấm 07/12. Hồ sơ phát hành ở nấc 0, gọi khách thật còn đỏ. [Bảng sẵn sàng](SAN_SANG.md).
 
-## Mốc máy thử
+## Quy tắc 3.0 (từ 14:00 17/12, QĐ-128 A)
 
-- .99 theo lượt đọc 14/12 của lead/m34. M8 `103d1e75`, API khỏe, chậm 32 commit so với GitLab. Web và backend M3 `7a4125c1e`, Phúc phụ trách cập nhật lên bản đã gộp. Luật V62 và cờ báo quà giữ theo bản đang thử. [Trạng thái lead](../lead/TRANG_THAI.md) · [Trạng thái m34](../m34/TRANG_THAI.md).
-- .64 ghi gần nhất `8060f491`. V55 hoàn tất 08/12 21:32 theo D-m8-189. Cặp CA ARI mới đã chạy, hai lá tới 08/03/2027. [Phiếu V55](wp/V55-chuan-bi-chung-thu-ari.md).
-- Lịch D-lead-106 là 18:00 và 03:00. Lượt mở phiên đọc mốc đã ghi và tình trạng source. Kết quả CI hoặc triển khai đúng SHA `ff0b2a4f` còn chờ bằng chứng.
+- D-lead-173 (17/12): không tạo nhánh `toan/*` nữa, làm thẳng trên `main` (M1–M2, M7, M8), quét bí mật rồi đẩy .66 như trước 17/12; `CLAUDE.md`, `THOI_QUEN.md` đã sửa. Kho ivr không còn nhánh `toan/*`. Toàn kiểm thử, giữ hạ tầng và kiểm an toàn kỹ thuật. Code M8 bàn giao dần cho AI theo B7, hạn gửi danh sách 17:00 18/12.
+- MR !1 (W-0653 khoá Alpine) đã gộp 15:24 (`63619bb7`, D-m8-212). Lịch 18:00 và 03:00 tạm dừng (D-lead-158).
 
-## Đổi từ mốc 12/12 14:43
+## Máy thử
 
-- IVR thêm 17 commit. W-0633 sửa tạo pipeline, khóa gói và image, sinh lại tài liệu hợp đồng, bổ sung kiểm bốn phản hồi báo quà. M8-080 đọc lại trên Sheet ở **Bị chặn**, mã `ff0b2a4f`.
-- Nhật ký 14/12 ghi lượt quét trước đẩy trên `ff0b2a4f` đạt, Trivy đạt 8/8 ảnh cần quét, Gitleaks và PII đạt. 73 ca lịch và 138 ca báo quà có bằng chứng kiểm lọc. .NET và ma trận đầy đủ trên SHA mới còn chờ CI. [Bằng chứng W-0633](nhat-ky/2026-12-14.md).
-- M3 đã gộp nút **Tạo từ mẫu** và ghim draft.53 vào `2ad6fa7ab`, 231/231 ca backend lọc và 72/72 ca giao diện Luật gọi theo nhật ký m34. M8 OpenAPI draft.53 băm `edda337f…582d` khớp ghim WPD. So mốc .50/.52 với .53 còn 4 cảnh báo liên quan `IVR_NOTICE_DELIVERED`. So callback 1.2.0-draft đạt. Phiên bản M3 đọc được kết quả báo quà, giữ riêng với xác nhận/hủy đơn.
-- V79 đã có bộ sinh tự tính nấc từ bằng chứng và trạng thái, vẫn ở nấc 0. X-01 MobiFone đã đóng. V36 sao lưu ngoài máy gác tới trước chạy thật.
+- .99 M8 `d711d38d` từ 01:02 18/12 (pipeline nhanh 237, D-lead-175; trước đó `165c363d` 18:23 qua pipeline 228, D-m8-213). Kiểm đạt: health 200, 4 container cùng thẻ, restart 0, không lỗi, `REAL_CUSTOMER_CALL_ALLOWED=NO`. Đơn thử MOCK CHƯA CHẠY: hồ sơ thử nội bộ không có đường MOCK riêng. Lệnh gọi đơn thử 623 không quay (số ngoài danh sách thí điểm), kiểm lại 08:10.
+- YC-M8-002 · Đã gửi AI lúc 22:04. Việc 1 giữ trần (D-m8-215). Việc 2 hoãn (D-m8-217): công ty chưa có số MobiFone để thử, chờ giấy tên định danh khoảng 4–5 ngày rồi ký Viettel/VNPT; lúc đó Toàn chạy `~/m8_them_so.py` trên .99. Việc 3 xong.
+- .64 ghi gần nhất `8060f491`. Chứng chỉ ARI V55 tới 08/03/2027.
 
 ## Đang dở và đường găng
 
-- **V62/V59/V73** · Hai phiên Giờ Vàng chuẩn chỉ xếp được cuộc đầu. Hết hạn thiếu lượt thì M3 chuyển chờ nhân viên, còn D-m8-194 ghi tự hủy. Cần kiểm căn cứ hủy khi cuộc cuối đổ chuông hết, ba cuộc trước có người nghe. Tái hiện trên M3 trường hợp cùng dữ liệu số tự khai cho hai kết quả miễn gọi khác nhau. [Rà quy tắc từ 12/12](ra-soat/2026-12-14-quy-tac-tu-12-12.md).
-- **M8-080/W-0633** · Rà xong 4/4 cảnh báo phía M3 trên cặp `2ad6fa7ab` / `ff0b2a4f`. Kiểm lọc 112/112 M3 và 2/2 M8. D-m8-198 giữ mốc .50/.52. Cổng `--fail-on WARN` vẫn có 4 cảnh báo; còn bằng chứng CI và chạy cặp `.99`. [Biên bản M8-080](ra-soat/2026-12-14-m8-080-canh-bao-hop-dong.md). W kế là W-0634.
-- **K99/E99 · V57/V13/V59** · Phiếu còn mở. Chờ đúng cặp M3–M8 trên .99 và tồn thử đúng SKU/kho. M3 `7a4125c1e` đã chứa mã V13. Ngoại lệ lần 0 đầu của IVR-17 được đặt sau công tắc mặc định tắt theo D-m34-182. Kiểm 4/4 ngày 07/12 thuộc cặp local cũ. Còn E01–E10 và đối chiếu đầu mối hoàn tiền KB-22 trên cặp nghiệm thu.
-- **V62/V81** · M8 đã cấu hình tham số qua bộ luật, M3 đã gộp nút tạo từ mẫu. Chờ đúng cặp .99 để kiểm đọc mẫu và lưu nháp, rồi mới đến verifier V77 và lượt Phúc duyệt, Toàn áp dụng. 24/7 bản 2 và Giờ Vàng bản 1 là mốc ACTIVE đã ghi gần nhất.
-- **Báo quà V78 → V76 → V77** · Còn dựng lại ba đoạn cố định mỗi giọng theo câu đã chốt, nghe/duyệt kịch bản và kiểm lab ca ARI cúp giữa câu. M3 và M8 giữ cờ báo quà tắt.
-- **Release** · V54 cần ứng viên và diễn tập lùi giữ lớp giờ bấm. Trình luật và quyền VieNeu, PIA/DF-03, cảnh báo V27 và các việc ngoài theo bảng sẵn sàng.
+- **V62** · Phần M8 xong: W-0651, verifier ĐẠT, hợp đồng draft.54 R6 `597531f6…`, đã báo m34 ghim lại (M3 `dev` còn R5 `83fb6d5b…`). Bản nháp Giờ Vàng bản 3 trên .99 đã sửa theo mẫu mới 17/12 21:5x (Kiểm hợp lệ, mô phỏng đúng), chưa gửi duyệt. Còn chờ chú duyệt bốn tệp luật (m8.176).
+- **Chuỗi lẫn rồi hết chuông** · Tệp dở của Codex trên checkout: `HasNoAnswerProof` không coi là bằng chứng không nghe khi chuỗi có cuộc người nghe mà cuộc cuối hết chuông. Việc này nằm đầu danh sách B7: làm xong test rồi commit lên `main`, đẩy .66.
+- **Báo quà V78/V76/V77** · Bank 531 đoạn đã duyệt và chép lên .99, chỗ chỉ đọc. Chuyển bank và bật cờ sau khi chú duyệt luật báo quà. Còn nợ nhẹ ARI: `failed` trước HangupRequest.
+- **V53** · M8 và CDR .64 khớp 2/2. Chờ Toàn so hai dòng bảng kê MobiFone theo [phiếu](ra-soat/2026-12-17-v53-cdr/phieu-so-bang-ke-mobifone.md) (không vào git).
+- **M8-080** · Cổng hợp đồng WARN còn 4 cảnh báo `IVR_NOTICE_DELIVERED` so với .50/.52 (D-m8-198).
+- **K99/E99 · V57/V13/V59, V54, V26** · Chờ đúng cặp M3–M8 trên .99 và Toàn ngồi máy.
+- **V82 nhiều nhà mạng** · Phần M8 đã chạy trên .99, chia tuyến tắt. Viettel và VNPT chờ cấu hình từ nhà mạng.
 
 ## Cần Toàn
 
-- **m8.176 ý 2 đã chốt** theo D-m8-197. Toàn đồng ý trình chú bốn tệp luật, quan hệ miễn gọi theo hạng và mẫu báo hủy theo lý do. Chờ chú duyệt. Các ý của D-m8-194 tiếp tục theo sổ.
-- **m8.179 đã chốt** theo D-m8-198. Giữ .50/.52 làm mốc so của M8-080.
+- Phiên tối Giờ Vàng: giữ hai cuộc gọi lại cách 90 giây trong khung 20:00–21:00 như mẫu, hay mỗi khung một cuộc.
+- V53: điền phiếu so bảng kê MobiFone.
+- B7: duyệt danh sách bàn giao và gửi chú trước 17:00 18/12.

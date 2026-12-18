@@ -66,6 +66,7 @@ Tài còn đồng bộ DL-170/tài liệu/tracker và kiểm phần triển khai
   `C:\Projects\module6` / `sasamviet-ai/module6` chỉ còn để đọc lịch sử, không commit. Giữ tên `module5` tới sau 30/11 (D-m5-026).
 - Quy trình của Tài (sprint plan §2): mỗi task một phiên, worktree + nhánh `m5/M5-0xx-<tên>` từ `main` (worktree ở máy Tài `D:/M5-worktrees`),
   MR vào `main` trên .66 (trước 07/12 là PR GitHub), Tài tự gộp MR của mình (Lead soát cuối tuần). Tác giả commit `claude-subagent/m5-0xx`.
+- Từ 14:00 17/12 (quy tắc chú bản 3.0, QĐ-128 A, QT-CHUNG-077): chỉ AI máy chú gộp vào `main`, qua yêu cầu gộp. Người trong team không gộp tay, không đẩy thẳng lên `main`, kể cả khi Toàn bảo tự gộp. Phiên m5 chỉ đẩy nhánh riêng.
 - Bản clone này của Lead: mỗi lượt rà kiểm sạch/nhánh/upstream rồi `git -C C:\Projects\module5 pull --ff-only --no-rebase`
   trên `main` theo dõi `origin/main`, theo bước đồng bộ của `.claude/commands/ra-soat.md`; ghim SHA dùng để kiểm.
   Không pull khi dirty hoặc có phiên đang dùng checkout; báo lý do, không tự đổi nhánh/stash/reset.

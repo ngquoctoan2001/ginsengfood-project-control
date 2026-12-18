@@ -1,9 +1,31 @@
 # M8 — Theo dõi việc còn lại
 
-Cập nhật **17/12/2026 14:49** · M8 `.99` chạy `8be42a07`; `main` .66 ở `b6c60d1d` (W-0650, W-0651, W-0652); nhánh `toan/m8-w0653-khoa-alpine` `3552ba1e` (W-0653) chờ AI máy chú gộp và đưa lên .99 theo quy tắc 3.0.
+Cập nhật **18/12/2026 01:0x** · M8 `.99` chạy `d711d38d` (= `main` .66) từ 01:02, pipeline nhanh 237 (D-lead-175): W-0654 chuỗi lẫn sang duyệt người, W-0655 báo quà nghe hết là đã giao, W-0656 bộ kiểm dòng gọi lại lồng nhau + hợp đồng draft.54 `0383d74c…` (M3 ghim ở MR !64), W-0657 khoá gói Asterisk; kiểm sau lên đạt. YC-M8-002 đã gửi AI 22:04 (việc 1 giữ trần; việc 2 hoãn thử gọi thật tới khi có giấy tên định danh và hợp đồng Viettel/VNPT, D-m8-217). Danh sách bàn giao code cho AI ở [B7](2026-12-17_ban-giao-B7-M8.md).
 Luật tệp: việc **mở ở trên**, chia nhóm A (m8 làm được ngay) → B (chờ Toàn) → C (chờ người khác, việc ngoài) → D (chặn bởi việc khác), trong nhóm xếp theo ưu tiên;
 việc **xong xuống cuối**, mỗi việc một dòng. Mỗi lượt phiên m8 trả lời đều nhắc tệp này và đề xuất việc kế tiếp. Mã mới lấy số kế tiếp (bỏ V49 cho khỏi lẫn V49 của m34).
 Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà mạng vào tệp này.
+
+## Rà chuẩn bị vận hành 17/12 tối (D-lead-175)
+
+Đối chiếu `main` `165c363d` (đang chạy .99) với quy tắc chú đã chốt: M8-QT-001 và QT-CHUNG-080 (chỉ gọi báo quà cho đơn biếu trả trước, câu «đã thanh toán đầy đủ» ở `GiftNoticeSpeech.cs:37`) khớp mã. GY-M8-001 tới 003 chú duyệt miệng (D-m8-214), chờ máy chú ghi Xong. Không có quy tắc chú nào mà mã còn lệch.
+
+| Nhóm | Việc | Ai / chờ gì |
+|---|---|---|
+| **1. Code xong, chờ môi trường hoặc người thử** | Gọi thật: V57 bấm 1, V13 E01–E10 trên .99, V37 tải qua nhà mạng, YC-M8-002 việc 2 (số của chú, lệnh `~/m8_them_so.py` sẵn) | Hoãn tới khi có giấy tên định danh (V33, khoảng 21–22/12) rồi hợp đồng Viettel/VNPT (D-m8-217); hiện không có số MobiFone để thử |
+| | V82 tuyến Viettel/VNPT (mã đã lên .99, chia tuyến tắt) | Nhà mạng gửi cấu hình; Toàn sudo .64 |
+| | Báo quà V76/V77/V78: mã, bank 531 đoạn đã duyệt, chú duyệt miệng GY-M8-003 | Chuyển bank và bật cờ khi Toàn cho, gọi thật theo lịch trên |
+| | V53 đối soát cước, V54 diễn tập mở theo danh sách và lùi, V26 khôi phục và tắt khẩn, V43 nghe giọng, V41 đọc V39, V11 đơn chỉ email | Toàn ngồi máy |
+| | V59 giữ hàng, V73 miễn gọi, V86 nhãn màn, M8-080 cổng hợp đồng, ghim draft.54 R6 | m12, m34, Phúc |
+| **2. Code còn thiếu hoặc chưa chuẩn (m8 làm ngay trên `main`, D-lead-173). C1–C4 XONG, lên .99 `d711d38d` 18/12 01:02: C1 W-0654 `6125e162`, C2 W-0655 `177aced3`, C3 W-0656 `0b388119`, C4 `0951f45a`; thêm W-0657 khoá gói. C5 pipeline đủ 238: dotnet đạt, governance đỏ ghim dòng → W-0658 `b3d7272a`; còn chạy lại pipeline đủ** | C1 `HasNoAnswerProof`: chuỗi có cuộc nghe máy mà cuộc cuối hết chuông không được tính là không nghe (tệp dở của Codex nghiệm thu, đã hỏi lead ai nhận) | m8 rà, test, commit |
+| | C2 Báo quà ARI: `failed` tới trước HangupRequest, hoặc `done` rồi Destroyed cause khác 16, đang ra lỗi kỹ thuật (nợ V77) | m8 |
+| | C3 Claim khung gọi lại không xét `calls_made` của dòng; câu «first matching row wins» trong hợp đồng đã sai sau W-0651 | m8; đổi băm hợp đồng thì báo m34 ghim một lần cùng R6 |
+| | C4 `CLAUDE.md`, `AGENTS.md` của ivr còn ghi quy tắc 3.0 (đẩy nhánh `toan/*`, không đẩy `main`), trái D-lead-173 | m8 sửa chữ, giữ hook |
+| | C5 Pipeline đủ 238 trên `d711d38d` (18/12 01:1x–02:54): dotnet đạt; governance đỏ 3 ca ghim dòng lệch sau W-0650, đã sửa W-0658 `b3d7272a` | Chạy lại pipeline đủ trên `b3d7272a` khi .63 rảnh để thấy governance xanh |
+| **3. Cần chú hoặc Toàn quyết** | Phiên tối Giờ Vàng gọi lại hai cuộc cách 90 giây trong khung 20:00–21:00: giữ như mẫu hay mỗi khung một cuộc | Toàn |
+| | Gửi duyệt bản nháp Giờ Vàng 3 (đã sửa 21:5x, Kiểm hợp lệ) sau khi chú duyệt bốn tệp luật (m8.176) | chú, rồi Toàn |
+| | V72: phiên trưa hết lượt ra «hết hạn, đối soát» (`RULES_EXHAUSTED`) hay mã riêng; CC-04, CHT-22, nghe không bấm (V69) | chú |
+| | V80 cách deploy tự động mới (lượt 18:00, 03:00 đang dừng, D-lead-158) | Toàn với chú |
+| | V34 pháp lý giọng VieNeu, PIA/DF-03, V27 kênh cảnh báo, V28 khoá API lịch đêm, V35 xoay bí mật, V36 sao lưu ngoài máy (gác), V44 bộ giọng (hoãn) | chú, Toàn |
 
 ## Bước kế tiếp đề xuất
 
@@ -32,7 +54,7 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 
 | # | Mã | Việc | Hạn | Ghi chú |
 |---|---|---|---|---|
-| 1 | V62 | Luật gọi lại Giờ Vàng theo bảng chú: giữ đơn 12 giờ (QT-CHUNG-030, D-m8-208, M3 không đổi), gọi lại trong khung 13:00–14:00, 20:00–21:00 và 08:00–09:00 sáng hôm sau, khung hết chỗ thì chuyển khung kế (QT-CHUNG-015, D-m8-209). W-0651 `87a70c1f` + `cfc0dc3f` xong, verifier ĐẠT; hợp đồng draft.54 lần sáu `597531f6…` (đã báo m34). | trước khi áp dụng | Còn: đẩy và deploy W-0650/W-0651 khi Toàn cho; sửa bản nháp Giờ Vàng bản 3 trên .99 theo mẫu mới (cần Chrome, sau deploy); chú duyệt bốn tệp luật (m8.176); phiên trưa hết lượt ra «hết hạn, đối soát» chờ V72. [Phiếu V62](wp/V62-luat-goi-gio-vang.md) |
+| 1 | V62 | Luật gọi lại Giờ Vàng theo bảng chú: giữ đơn 12 giờ (QT-CHUNG-030, D-m8-208, M3 không đổi), gọi lại trong khung 13:00–14:00, 20:00–21:00 và 08:00–09:00 sáng hôm sau, khung hết chỗ thì chuyển khung kế (QT-CHUNG-015, D-m8-209). W-0651 `87a70c1f` + `cfc0dc3f` xong, verifier ĐẠT; hợp đồng draft.54 lần sáu `597531f6…` (đã báo m34). | trước khi áp dụng | Còn: W-0650/W-0651 đã lên .99 (`165c363d`, 17/12 18:23); bản nháp Giờ Vàng bản 3 trên .99 đã sửa theo mẫu mới 17/12 21:5x (5 dòng, ba khung gọi lại, 720 phút; Kiểm hợp lệ, mô phỏng phiên 13:00 và 21:00 đúng D-m8-209), chưa gửi duyệt; chú duyệt bốn tệp luật (m8.176); phiên trưa hết lượt ra «hết hạn, đối soát» chờ V72. [Phiếu V62](wp/V62-luat-goi-gio-vang.md) |
 | 2 | V78 | Báo quà: bank mới 531 đoạn (`38d9ac8e…`, manifest sau duyệt `121df5a7…`): 522 đoạn trùng từng byte bank .99, 9 đoạn báo quà mới. Toàn nghe duyệt 17/12 08:52, `CLIP_BANK_PASS`, đã chép lên .99 ở `du-lieu/bank-v78-20261217` (chỉ đọc). | khi bật cờ | Còn: chuyển .99 sang bank mới (ghim ManifestSha256 api, worker, Asterisk) cùng lúc bật cờ, sau khi chú duyệt câu báo quà. Hồ sơ: `ra-soat/2026-12-17-v78-bank/` (không vào git) |
 | 3 | V76 | Báo quà: Mock 62/62 IT + 160/160 UT trên `428ddb0e`; lab Asterisk 22.10.1 thật: cúp giữa câu ra `failed`, nghe hết ra `done`, M8 ghi đúng ([biên bản](ra-soat/2026-12-17-v76-lab-ari-cup-giua-cau.md)) | sau chú duyệt | Còn: kịch bản `SCRIPT-GIFT-NOTICE` duyệt hai người thật trên .99; luồng trọn M8 lab cần bộ model VieNeu đã kiểm trên máy Toàn |
 | 4 | V77 | Báo quà: verifier độc lập. Vòng 1 (`428ddb0e`) CẦN SỬA hai lỗi; W-0650 `10a4f06b` + `b8cc9486`: cờ tắt ở worker dừng cuộc đã xếp hàng (IT-GIFT-CALL-12), test ARI giữ `PlayedToEnd` (UT-AST-GIFT-PLAYED-01/02). Vòng 2 ĐẠT phần logic, ba việc nhỏ đã sửa. | trước khi bật cờ | Bật cờ khi: chú duyệt luật báo quà, chuyển bank V78, bật `Ivr:GiftNotice:Enabled` cả api và worker. Nợ nhẹ: failed trước HangupRequest và done rồi Destroyed khác 16 ra lỗi kỹ thuật |
@@ -44,7 +66,7 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 | 1 | V87 | Đã sửa 2 test NFC báo quà (W-0649 `99fbbcb1`, D-m8-206; máy Toàn: ICU 2/2, invariant 2/2). Còn đẩy lên .66, chạy lại pipeline đủ, báo m7 SHA và runner | cho đẩy và chạy lại pipeline đủ | trước pipeline đủ kế tiếp | Pipeline 162 (`6d7996ee`) đỏ dotnet chỉ vì UT-GIFT-SCRIPT-06 và `ASenderAndAProductAreSpokenInUnicodeNfc` (W-0625/W-0627, 12/12). Mọi pipeline đủ sẽ đỏ dotnet và bỏ qua `deploy_m8_99` tới khi sửa; đường nhanh không chạy dotnet. Image .99 có ICU, sản phẩm không ảnh hưởng. |
 | 2 | V54 | Diễn tập `prod` mở theo danh sách và lùi về pilot giữ giờ bấm | Toàn lập phiếu, Phúc duyệt (D-m8-186) | CHỜ KIỂM .99, mã cổng và hồ sơ đã có. Còn cấu hình riêng, cặp M3–M8 và duyệt kịch bản | [REL-01](ra-soat/2026-12-04-m8-doi-chieu-quyet-dinh-release.md#các-việc-phát-hành-vẫn-mở) |
 | 3 | V26 | Diễn tập khôi phục DB trên schema hiện hành + tắt khẩn trên bản mới; duyệt RPO/RTO | buổi ngồi máy | 05/12 | DB cô lập diễn tập 03/12 đạt RTO 11,8 giây. Còn tắt khẩn trên bản hiện hành và duyệt RPO/RTO. Xem C05/C10 trong checklist 04/12 |
-| 4 | V53 | Đối soát 2 cuộc thật 01/12: M8 ↔ CDR .64 đã khớp 17/12 (2/2 mã kênh, ANSWERED; billsec 23 và 27 giây, M8 đo 23,5 và 27,2, tính cước 6+1 ra 24 và 28; lệch 1 giây do Asterisk cắt phần lẻ, trong dung sai). [Kết quả](ra-soat/2026-12-17-v53-cdr/) không vào git | Toàn so hai dòng bảng kê MobiFone ngày 01/12 (khoảng 15:57 và 16:15): giây tính cước phải là 23–24 và 27–28, số tiền theo đơn giá MobiFone | khi có bảng kê | Phần cần sudo đã chạy 17/12 (Toàn). Tệp CDR trên .64 ở `~/m8-v53/` |
+| 4 | V53 | Đối soát 2 cuộc thật 01/12: M8 ↔ CDR .64 đã khớp 17/12 (2/2 mã kênh, ANSWERED; billsec 23 và 27 giây, M8 đo 23,5 và 27,2, tính cước 6+1 ra 24 và 28; lệch 1 giây do Asterisk cắt phần lẻ, trong dung sai). [Kết quả](ra-soat/2026-12-17-v53-cdr/) không vào git | Toàn điền [phiếu so](ra-soat/2026-12-17-v53-cdr/phieu-so-bang-ke-mobifone.md) (không vào git) hai dòng bảng kê MobiFone ngày 01/12 (khoảng 15:57 và 16:15): giây tính cước phải là 23–24 và 27–28, số tiền theo đơn giá MobiFone | khi có bảng kê | Phần cần sudo đã chạy 17/12 (Toàn). Tệp CDR trên .64 ở `~/m8-v53/` |
 | 5 | V43 | Nghe tốc độ đọc trên màn M3, chọn tốc độ từng vùng, kích hoạt hồ sơ giọng | buổi ngồi máy | 05/12 | Hướng dẫn bên dưới |
 | 6 | V41 | Đọc danh sách nghiệm thu V39: 2 dòng ĐẠT trước, rồi 240 dòng XEM | đọc, báo m8 dòng nào nhận | sau bộ đủ | [V39 trên `713c6cc7`](wp/V39-danh-sach-nghiem-thu.md); 2 hồ sơ luật còn thiếu bằng chứng |
 | 7 | V27 | Kênh cảnh báo email cho Phúc theo Q4, Toàn trực ca | chốt đường SMTP/Alertmanager và ca nhận mail | trước mở lô | .99 chưa có Alertmanager hoạt động. C09 trong checklist 04/12 |
