@@ -39,3 +39,15 @@ Task của Phúc · từ Toàn. Em rà giùm anh phần M3 nối M1–M2 này tr
 - `application.yml` có hai khoá mới. Chúng có mặc định nên không phải thêm vào `.env` trên .99.
 
 Gói này chỉ lên .99 sau khi bản M1–M2 có hai route mới đã lên trước.
+
+## Thêm 18/12: gộp dòng cùng mã, trần 25 dòng
+
+Chú lo đơn đã có 20 dòng mà máy tách thêm dòng vì vượt suất giá sự kiện thì thành 21 dòng và bị từ chối. Anh đã thêm ba commit vào !62 (nay ở `b1d07ded0`), không viết lại lịch sử:
+
+- `c54b626e7`: khi giữ kho ở M1–M2, các dòng đơn cùng mã hàng (dòng tách vượt suất, quà cùng mã) gộp thành một dòng giữ. Số hộp cộng lại, nguồn là mã dòng đơn nhỏ nhất. Trần dòng đếm theo mã hàng; trần hộp vẫn xét từng dòng đơn (100). Hàng chờ kho coi dòng có phiếu cùng mã là đủ phiếu. Dòng đơn, giá, hoá đơn khách thấy giữ nguyên.
+- `c49df839b` nâng trần lên 35, rồi `b1d07ded0` hạ về **25**: M1–M2 đo lại khi 3 đơn giữ, gia hạn và nhả đan nhau thì 25 dòng chậm nhất 5,44 giây, không đơn nào quá 7 giây; 30 dòng đã quá 6 giây. `compose.yml` và `env.mau` mặc định 25. Trên .99 nếu `.env` đang ghi `OPS_CORE_ALLOCATION_MAX_LINES_PER_ORDER=20` thì em đổi thành 25 khi bản này lên.
+
+Em rà thêm giùm anh:
+
+- Chỗ nào ở M3 còn hiểu «một dòng giữ = một order item» theo mã dòng đơn, ngoài hàng chờ kho (anh đã sửa `WarehouseQueueRules` và `OrderWarehouseQueueServiceImpl` để nhận phiếu theo mã hàng).
+- Gia hạn giữ kho vẫn một lệnh cho mỗi dòng giữ. 3 đơn gia hạn cùng lúc thì quá 7 giây từ 20 dòng; anh để gia hạn cả đơn (gửi lại route batch bằng khoá mới) sang sau, vì hai chỗ gọi đều chạy nền theo lịch, lượt sau hỏi lại. Em thấy chỗ nào có người chờ bước gia hạn thì báo anh.

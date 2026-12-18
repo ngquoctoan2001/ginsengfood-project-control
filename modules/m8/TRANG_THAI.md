@@ -1,6 +1,6 @@
 # Trạng thái — m8
 
-Mốc **18/12/2026 03:1x** (+07) · IVR `main` .66 = máy Toàn = `55aa14bc`; .99 chạy `d711d38d` (W-0654…W-0657, `phien_ban.py` 01:02). Sau đó chỉ W-0658 `b3d7272a` (ghim dòng test tắt khẩn) và ghi Sheet, không đổi mã chạy nên không đưa lên .99. Pipeline đủ 238: dotnet đạt, governance đỏ 3 ca ghim dòng, đã sửa W-0658. Checkout sạch. Hợp đồng draft.54 `0383d74c…`, M3 ghim ở MR !64 chưa gộp. [Việc còn lại](VIEC_CON_LAI.md) · [Nhật ký 17/12](nhat-ky/2026-12-17.md) · [Bàn giao B7](2026-12-17_ban-giao-B7-M8.md).
+Mốc **18/12/2026 11:3x** (+07) · IVR `main` .66 = máy Toàn = .99 = `785fefb8` (W-0654…W-0661; pipeline nhanh 260, `phien_ban.py` 11:28). Trần ngày 5.000 cuộc / 300.000 giây (D-m8-220). Thử gọi thật hoãn (D-m8-221). [Việc còn lại](VIEC_CON_LAI.md) · [Nhật ký 17/12](nhat-ky/2026-12-17.md) · [Bàn giao B7](2026-12-17_ban-giao-B7-M8.md).
 
 **Sẵn sàng 70,25%** theo mốc chấm 07/12. Hồ sơ phát hành ở nấc 0, gọi khách thật còn đỏ. [Bảng sẵn sàng](SAN_SANG.md).
 
@@ -11,7 +11,7 @@ Mốc **18/12/2026 03:1x** (+07) · IVR `main` .66 = máy Toàn = `55aa14bc`; .9
 
 ## Máy thử
 
-- .99 M8 `d711d38d` từ 01:02 18/12 (pipeline nhanh 237, D-lead-175; trước đó `165c363d` 18:23 qua pipeline 228, D-m8-213). Kiểm đạt: health 200, 4 container cùng thẻ, restart 0, không lỗi, `REAL_CUSTOMER_CALL_ALLOWED=NO`. Đơn thử MOCK CHƯA CHẠY: hồ sơ thử nội bộ không có đường MOCK riêng. Lệnh gọi đơn thử 623 không quay (số ngoài danh sách thí điểm), kiểm lại 08:10.
+- .99 M8 `785fefb8` từ 11:27 18/12 (pipeline nhanh 260; lượt 248 đỏ trivy CVE-2026-124747, sửa W-0661). Kiểm đạt: health 200, 4 container cùng bản, restart 0, log 10 phút 0 lỗi, `REAL_CUSTOMER_CALL_ALLOWED=NO`, trần GLOBAL 5.000/300.000.
 - YC-M8-002 · Đã gửi AI lúc 22:04. Việc 1 giữ trần (D-m8-215). Việc 2 hoãn (D-m8-217): công ty chưa có số MobiFone để thử, chờ giấy tên định danh khoảng 4–5 ngày rồi ký Viettel/VNPT; lúc đó Toàn chạy `~/m8_them_so.py` trên .99. Việc 3 xong.
 - .64 ghi gần nhất `8060f491`. Chứng chỉ ARI V55 tới 08/03/2027.
 
@@ -27,6 +27,6 @@ Mốc **18/12/2026 03:1x** (+07) · IVR `main` .66 = máy Toàn = `55aa14bc`; .9
 
 ## Cần Toàn
 
-- Phiên tối Giờ Vàng: giữ hai cuộc gọi lại cách 90 giây trong khung 20:00–21:00 như mẫu, hay mỗi khung một cuộc.
+- Không gấp: khi tiện đăng nhập https://ginsengfood.vn/admin trên Chrome hồ sơ Google công ty (Browser 1) để m8 chạy mô phỏng nháp Giờ Vàng 3 trên bản W-0659 (phiên 09:4x đã hết lúc 11:3x).
 - V53: điền phiếu so bảng kê MobiFone.
 - B7: duyệt danh sách bàn giao và gửi chú trước 17:00 18/12.

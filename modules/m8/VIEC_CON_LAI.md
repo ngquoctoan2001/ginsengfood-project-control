@@ -1,6 +1,6 @@
 # M8 — Theo dõi việc còn lại
 
-Cập nhật **18/12/2026 01:0x** · M8 `.99` chạy `d711d38d` (= `main` .66) từ 01:02, pipeline nhanh 237 (D-lead-175): W-0654 chuỗi lẫn sang duyệt người, W-0655 báo quà nghe hết là đã giao, W-0656 bộ kiểm dòng gọi lại lồng nhau + hợp đồng draft.54 `0383d74c…` (M3 ghim ở MR !64), W-0657 khoá gói Asterisk; kiểm sau lên đạt. YC-M8-002 đã gửi AI 22:04 (việc 1 giữ trần; việc 2 hoãn thử gọi thật tới khi có giấy tên định danh và hợp đồng Viettel/VNPT, D-m8-217). Danh sách bàn giao code cho AI ở [B7](2026-12-17_ban-giao-B7-M8.md).
+Cập nhật **18/12/2026 11:3x** · M8 `.99` chạy `785fefb8` (= `main` .66) từ 11:27, pipeline nhanh 260: thêm W-0658 ghim dòng test, W-0659 Giờ Vàng tối gọi lại một cuộc (D-lead-177), W-0660 trần ngày mặc định 5.000 / 300.000 (D-m8-220), W-0661 busybox r35 (CVE-2026-124747). Thử gọi thật hoãn tới khi có giấy chứng nhận định danh và hợp đồng Viettel/VNPT (D-m8-221). KPI M8-T03/CHT-47: bài kiểm ops-core `fa961e9db` (trên .66). Việc kế: mô phỏng nháp Giờ Vàng 3 khi Toàn đăng nhập; Tài thử chéo W-0659…W-0661 (quy tắc 3.1).
 Luật tệp: việc **mở ở trên**, chia nhóm A (m8 làm được ngay) → B (chờ Toàn) → C (chờ người khác, việc ngoài) → D (chặn bởi việc khác), trong nhóm xếp theo ưu tiên;
 việc **xong xuống cuối**, mỗi việc một dòng. Mỗi lượt phiên m8 trả lời đều nhắc tệp này và đề xuất việc kế tiếp. Mã mới lấy số kế tiếp (bỏ V49 cho khỏi lẫn V49 của m34).
 Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà mạng vào tệp này.
@@ -21,7 +21,7 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 | | C3 Claim khung gọi lại không xét `calls_made` của dòng; câu «first matching row wins» trong hợp đồng đã sai sau W-0651 | m8; đổi băm hợp đồng thì báo m34 ghim một lần cùng R6 |
 | | C4 `CLAUDE.md`, `AGENTS.md` của ivr còn ghi quy tắc 3.0 (đẩy nhánh `toan/*`, không đẩy `main`), trái D-lead-173 | m8 sửa chữ, giữ hook |
 | | C5 Pipeline đủ 238 trên `d711d38d` (18/12 01:1x–02:54): dotnet đạt; governance đỏ 3 ca ghim dòng lệch sau W-0650, đã sửa W-0658 `b3d7272a` | Chạy lại pipeline đủ trên `b3d7272a` khi .63 rảnh để thấy governance xanh |
-| **3. Cần chú hoặc Toàn quyết** | Phiên tối Giờ Vàng gọi lại hai cuộc cách 90 giây trong khung 20:00–21:00: giữ như mẫu hay mỗi khung một cuộc | Toàn |
+| **3. Cần chú hoặc Toàn quyết** | ~~Phiên tối Giờ Vàng gọi lại hai cuộc hay một~~ Toàn chốt một cuộc (D-lead-177), W-0659 `02e1aa6b`; còn sửa nháp Giờ Vàng 3 (thêm hai dòng sáng) khi Toàn đăng nhập | Toàn |
 | | Gửi duyệt bản nháp Giờ Vàng 3 (đã sửa 21:5x, Kiểm hợp lệ) sau khi chú duyệt bốn tệp luật (m8.176) | chú, rồi Toàn |
 | | V72: phiên trưa hết lượt ra «hết hạn, đối soát» (`RULES_EXHAUSTED`) hay mã riêng; CC-04, CHT-22, nghe không bấm (V69) | chú |
 | | V80 cách deploy tự động mới (lượt 18:00, 03:00 đang dừng, D-lead-158) | Toàn với chú |
