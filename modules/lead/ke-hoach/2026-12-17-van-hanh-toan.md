@@ -10,7 +10,7 @@ Ngày lập 17/12/2026 · mục tiêu bán thử đầu tháng 01/2027 · **chư
 
 **[Kiểm bổ sung tại máy · WP08](../ra-soat/2026-12-17-kiem-bo-sung.md)** · V529 đã có trong bản đồng bộ. Đã chạy S09, kiểm quà cùng mã, vận đơn theo lô, hai mẻ T06 → T07, khôi phục tệp, kết quả 1/0 cho hai đơn cùng số, ngắt báo quà giây 3 và 9, hai ca M7 và một video qua M7 → M5. Các kết luận đầu ngày dưới đây giữ để so sánh. Xem biên bản mới trước khi lên lịch thử lại.
 
-**[WP14 · Ưu tiên nối M3 với M7](2026-12-18-wp14-ket-noi-m3-m7.md)** · Kế hoạch ngày 18/12 gồm 14 việc, 50 giờ công. Dành 34 giờ cho bốn mã ở hai phiên, từ cấp đúng mã kho đến duyệt, tính số bán và chuyển nội dung thử sang M5. Mục tiêu đầu tiên là 8/8 dòng qua HTTP tại máy, chặn cả trường hợp tráo hai mã kho hợp lệ. Chưa thực hiện WP14. [Phiếu điều phối](../wp/LEAD-WP14.md).
+**[WP14 · Ưu tiên nối M3 với M7](2026-12-18-wp14-ket-noi-m3-m7.md)** · Kế hoạch ngày 18/12 gồm 14 việc, 50 giờ công. Dành 34 giờ cho bốn mã ở hai phiên, từ cấp đúng mã kho đến duyệt, tính số bán và chuyển nội dung thử sang M5. Mục tiêu đầu tiên là 8/8 dòng qua HTTP tại máy, chặn cả trường hợp tráo hai mã kho hợp lệ. [Biên bản tại máy](../ra-soat/2026-12-18-wp14-ket-qua.md) ghi nhận 8/8, chặn 15 tình huống lỗi và đang đo 25 giờ. [Phiếu điều phối](../wp/LEAD-WP14.md).
 
 **[WP13 · Sau đóng gói, đối soát và phục hồi](2026-12-18-wp13-truoc-van-hanh.md)** · [Đã thực hiện 13 mục tại máy ngày 18/12](../ra-soat/2026-12-18-wp13-ket-qua.md). 30 vận đơn đã kiểm cuối, 20 giao và thu đủ, 10 hoàn. Sửa và kiểm lại điều kiện trả trước, phản hồi cũ, ảnh bị tráo, lý do trả bài và mã sản phẩm. Còn kết nối dữ liệu nội bộ M3 → M7, chứng cứ kế toán, ca dài và nghiệm thu trên bản chung. [Phiếu điều phối](../wp/LEAD-WP13.md).
 

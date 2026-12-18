@@ -6,6 +6,8 @@
 
 **Bổ sung ngày 18/12 · [WP13 tại máy](ra-soat/2026-12-18-wp13-ket-qua.md)** · Nguyễn Quốc Toàn đã kiểm bốn mã qua 13 mục. 20 vận đơn giao và 10 hoàn đã đối chiếu tiền cùng kho. Kiểm lại M3, M5, M7 và M12 sau sửa. Chưa đủ dữ liệu M3 cho M7, chưa có bằng chứng duyệt 28 mã kế toán. Chưa đẩy hay triển khai. Bảng dưới đây giữ nguyên mốc ngày 17/12.
 
+**18/12 · 19:06 · [WP14 tại máy](ra-soat/2026-12-18-wp14-ket-qua.md)** · Nguyễn Quốc Toàn đã nối M3, M7, M1 và M2 cho cả bốn sản phẩm ở hai phiên. Từ 0/8 lên 8/8, 15 lỗi đều chặn, phục hồi 8/8. Kiểm lô, thu hồi, tiền, quà và tệp xưởng đã có kết quả. Đang theo dõi 25 giờ trên 8 đơn thử. M7-272 và M8-108 chờ rà. M3-023 và M12-219 đang làm. Chưa chốt m7.328, chưa mở quyền chung, chưa đẩy hay triển khai.
+
 ## Bản đang chạy (fetch 15:05)
 
 | Module | Nhánh chính .66 | Thay đổi từ mốc 10:47 và việc kế |

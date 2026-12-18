@@ -4,7 +4,7 @@
 
 ### [WP14 · Ưu tiên kết nối M3 với M7](ke-hoach/2026-12-18-wp14-ket-noi-m3-m7.md)
 
-**18/12 · 16:47 · ĐỎ cho vận hành · Đã lập kế hoạch, chưa thực hiện.** Nguyễn Quốc Toàn · [Phiếu 14 việc](wp/LEAD-WP14.md) · [Kết quả làm căn cứ](ra-soat/2026-12-18-wp13-ket-qua.md). Bốn sản phẩm × hai phiên, **0/8 dòng đến được kho** từ nguồn phiên công khai. M3 có liên kết kho trong phạm vi nội bộ. M7 còn dùng mã chữ ở chỗ cần UUID. Đề xuất cấp dữ liệu theo phiên có kiểm quyền ở M3 và hoàn thiện bộ đọc M7. Phải xác minh cả hai đầu trước khi cho duyệt.
+**18/12 · 19:06 · ĐỎ cho vận hành.** Nguyễn Quốc Toàn · [Biên bản WP14](ra-soat/2026-12-18-wp14-ket-qua.md) · [Phiếu 14 việc](wp/LEAD-WP14.md). M3 → M7 → kho tại máy từ 0/8 lên 8/8. Chặn đủ 15 tình huống lỗi và phục hồi 8/8. Chờ kết quả 25 giờ, chốt m7.328, quyền và hồ sơ thật. Giữ điểm WP13 để đối chiếu.
 
 #### Bảy mẫu theo dõi sau WP13
 
@@ -20,17 +20,17 @@
 | M7 nhận chương trình | 10 | 75 | Chỉ bước H10a trên bản đã thử theo [sổ M7](../m7/SAN_SANG.md) và [YC-M7-004 việc 1](ra-soat/2026-12-17-van-hanh.md). H9 liên module còn 40. Kiểm riêng phiên, số bán và bản phát hành ở 01–08. |
 | M7 chuyển nội dung sang M5 | 15 | 50 | WP13 mục 11, 16/16 ca giữa hai tiến trình dùng JSON. Kiểm lại bằng HTTP có lưu dữ liệu ở 09. |
 
-Mốc của bậc mới là [WP13 dòng 37–38 và 75](ra-soat/2026-12-18-wp13-ket-qua.md). Từ bộ riêng `wp13/gift-final/` dùng `python -B test13.py repo 07 06` rồi `python -B audit.py`. Giữ kết quả WP13, không tính thêm lượt kiểm khi lập WP14.
+Mốc của bậc WP13 là [WP13 dòng 37–38 và 75](ra-soat/2026-12-18-wp13-ket-qua.md). Từ bộ riêng `wp13/gift-final/` dùng `python -B test13.py repo 07 06` rồi `python -B audit.py`. Giữ kết quả WP13, không tính thêm lượt kiểm khi lập WP14.
 
 #### Gói việc và lịch dự kiến
 
 | Nhóm | Trạng thái và tiêu chí | Rủi ro, phụ thuộc | Mốc | Giờ công |
 |---|---|---|---|---:|
-| 01 | Sẵn sàng chuẩn bị. Có bộ mẫu và tái hiện 0/8. | Nhầm mã kho, phải đối chiếu từ nguồn độc lập. | 18/12 | 2 |
-| 02–04, 11 | Chưa chạy. Hai đầu đọc cùng mẫu, trả trần theo giờ mở, khởi động theo dõi 25 giờ. | Quyền nội bộ, máy và dữ liệu riêng. 02 chưa đủ quyền thì chỉ kiểm mô phỏng. | 21–22/12 | 16 |
-| 05, 07, 12 | Chưa chạy. 8/8 qua HTTP, bốn đơn có tám hộp, đảo tiền an toàn. | 05 cần 02–04, 07 cần quy tắc số bán, 12 kế thừa WP13. | 22/12 | 12 |
-| 06, 08, 10, 13 | Chưa chạy. Dừng bản cũ, đúng yêu cầu duyệt, lô và tệp. | 06 cần 05. Hai ca M12 dùng lượt riêng. | 23/12 | 14 |
-| 09, 14 | Chưa chạy. Không nhân bài khi gửi lại, truy được lỗi và phục hồi. | 09 cần 05–08. 14 ghép cả 13 kết luận. | 24/12 | 6 |
+| 01 | Đã tái hiện 0/8 với mẫu nền. | Nhầm mã kho, phải đối chiếu từ nguồn độc lập. | 18/12 | 2 |
+| 02–04, 11 | M3 162/162. M8 qua 27/27 PostgreSQL. Đã bắt đầu đo 25 giờ. | Quyền nội bộ, máy và dữ liệu riêng. 02 chưa đủ quyền thì chỉ kiểm mô phỏng. | 21–22/12 | 16 |
+| 05, 07, 12 | 05 đạt 8/8 tại máy. Doanh số khớp 4 đơn 8 hộp. 379 ca chọn về tiền, quà và kho đã đạt. | 05 cần 02–04, 07 cần quy tắc số bán, 12 kế thừa WP13. | 22/12 | 12 |
+| 06, 08, 10, 13 | Đã chặn duyệt lại bản cũ. 8 việc duyệt đã đóng. Hai lô mỗi mã đã kiểm, thu hồi đạt 41/41. Tệp qua 24 ca đơn vị, 97 kiểm riêng và 16 HTTP. | 06 cần 05. Hai ca M12 dùng lượt riêng. | 23/12 | 14 |
+| 09, 14 | 8/8 bài HTTP không trùng sau khởi động lại. Đã rà chéo quyền, tiền, tệp. Đã ghép kho, còn kết quả dài mục 11. | 09 cần 05–08. 14 ghép cả 13 kết luận. | 24/12 | 6 |
 
 **Đường găng** 01 → (02, 03, 04) → 05 → 06 → 09 → 14. Mục 07 và 08 cùng nhập vào 09. Mục 10–13 có thể chuẩn bị độc lập. 50 giờ công cần chia theo ba nhóm đơn hàng, nội dung và kho. Hai ngày cao điểm cần ít nhất hai người làm song song. Lượt 25 giờ tính theo thời gian thực. Tệp được phép, thành phần dùng chung và thứ tự bàn giao ở [phiếu](wp/LEAD-WP14.md).
 
