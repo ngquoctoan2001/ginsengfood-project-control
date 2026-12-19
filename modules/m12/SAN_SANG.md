@@ -1,8 +1,12 @@
 # Sẵn sàng — M1–M2 Operational Core
 
+## 19/12 · M12-226
+
+Đã triển khai `72b266e85` lên .99 qua [pipeline 286](http://192.168.1.66/ssavigroup/ginsengfood-ops-core/-/pipelines/286). Máy thử đã có các phần dưới đây. Chưa nghiệm thu theo vai. Hai commit WP14 chỉ ở máy Toàn. [Chi tiết](nhat-ky/2026-12-19.md).
+
 ## 19/12 · [M12-225](wp/WP-BANG-1912.md)
 
-Bảng Admin theo D-m12-242 đã sửa trên máy. Chờ kiểm chéo các vai, độ rộng màn hình, mã thiếu khoá và CI cùng bản. Giữ điểm cũ đến khi nghiệm thu.
+Bảng Admin theo D-m12-242 đã có trên GitLab .66. Chờ kiểm chéo các vai, độ rộng màn hình và mã thiếu khoá. Giữ điểm cũ đến khi nghiệm thu.
 
 ## 19/12 · [M12-224](wp/WP-NHATKY-1912.md)
 
@@ -10,7 +14,7 @@ Bảng Admin theo D-m12-242 đã sửa trên máy. Chờ kiểm chéo các vai, 
 
 ## 19/12 · [M12-223](wp/WP-NHOM-223.md)
 
-Đang xử lý D-m12-240. Kiểm tại máy theo bốn phần dữ liệu, luồng phiếu, sơ chế và các màn liên quan.
+D-m12-240 đã có trên GitLab .66. Đã ghép nhóm công thức, lượng thực nhận, app xưởng và 24 trang chi tiết. Chờ kiểm trên bản chạy theo vai.
 
 ## Ưu tiên 19/12/2026 · Sáu vấn đề trước phát hành
 
