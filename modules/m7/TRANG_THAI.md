@@ -1,6 +1,6 @@
 # Trạng thái — m7
 
-**19/12 · 12h46 · [Bổ sung !14](ra-soat/2026-12-19-mr14-bo-sung.md) · D-m7-282** · `f4496f97` chờ Nguyễn Phát Tài kiểm chéo. Ba ca T054 lỗi ở #1829 đã đạt cả chín lượt chạy riêng tại máy Toàn. CI #279 đạt 20/21 nhóm. Ghép thử với `109eb5e1` không có xung đột. .63 đang chạy `109eb5e1`, chưa có !14. Giữ nháp, 22 bài mới ở bản xem trước. Flow vẫn dừng.
+**19/12 · 16h49 · [!14 và CI #283](ra-soat/2026-12-19-mr14-bo-sung.md)** · `main` đã có đủ bốn sửa đổi ở `387bb19f`, kèm M7-272 ngoài phạm vi D-m7-282. !14 còn nháp, Tài chưa xác nhận. .63 đang ở `109eb5e1`, #1905 sẽ tự dựng nếu CI đạt. Đã dừng lịch trong chat, chờ Nguyễn Quốc Toàn chọn bản trước khi đổi hotline và soạn 22 bài. Giữ dừng Flow.
 
 **19/12 · 08:00 · [M7-272](ra-soat/2026-12-19-m7-272.md) · D-m7-280** · Đã commit tại máy `a045c0d4` và `c77d636d`. Giữ DL-065, M3 trả mã kho đã ký. Hai quyền đọc riêng, số bán theo quy tắc thử. Chờ kiểm chéo, quyền môi trường chung và đối chiếu nghiệp vụ ở C62. Chưa đẩy, chưa dựng. Giữ dừng Flow.
 
