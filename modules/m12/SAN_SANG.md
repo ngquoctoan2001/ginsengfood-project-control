@@ -1,5 +1,9 @@
 # Sẵn sàng — M1–M2 Operational Core
 
+## 19/12 · [M12-223](wp/WP-NHOM-223.md)
+
+Đang xử lý D-m12-240. Kiểm tại máy theo bốn phần dữ liệu, luồng phiếu, sơ chế và các màn liên quan.
+
 ## Ưu tiên 19/12/2026 · Sáu vấn đề trước phát hành
 
 **[Rà sau ba sóng](ra-soat/2026-12-19-ra-lai-m12-sau-ba-song.md)** · [M12-222](wp/WP-M12-RA-1912.md) chờ rà. Bản tại máy `30a4a85d7` sửa thêm bảy nhóm và dọn cảnh báo, kiểm ghép 163/163, hợp đồng 65/65 và X01 đạt. Giữ năm việc chờ chú. Cần kiểm chéo, CI đúng bản và nghiệm thu vận hành. Chưa đẩy hoặc triển khai.
