@@ -12,14 +12,14 @@ Nguyễn Quốc Toàn · 19/12/2026 · **[Kết quả sóng 1 tại máy](../ra-
 
 | Mục | Nguy cơ và bằng chứng | Trạng thái ngày 19/12 | Gói đã có để theo dõi |
 |---|---|---|---|
-| 1 · Hạn cháo | Cao. 4/6 tình huống lệch, một lần giữ được hàng sau hạn in | Cần sửa cách tra ngày và kiểm khi ghi | [WP-NSX-TEM-QR](../wp/WP-NSX-TEM-QR.md) · M12-159 |
+| 1 · Hạn cháo | Cao. 4/6 tình huống lệch, một lần giữ được hàng sau hạn in | `5be4ee554` đạt 21/21 PostgreSQL, chờ tem thật và kiểm M3 | [WP-NSX-TEM-QR](../wp/WP-NSX-TEM-QR.md) · M12-159 |
 | 2 · Nhả cách ly | Cao. Từ 0 lên 8 hộp có thể bán khi hồ sơ còn mở | `0503f171f` đạt 51/51 ca kho, đã đóng qua API. Chờ xác nhận vai duyệt và kiểm liên thông | [WP14 mục 10](../../lead/wp/LEAD-WP14.md) · M12-219, M12-162 |
 | 3 · Đơn theo lô | Cao. Một nguồn đã xuất vẫn ra 0 ảnh hưởng, 0 cảnh báo thiếu dữ kiện | Mẫu ngoại tuyến `46efae63c` đạt 27/27. Chờ duyệt phạm vi và cách phân loại, chưa nối M3 | [M12-220](../wp/M12-DOI-SOAT-1912.md), M12-211, M12-216, M12-219 và M3-023 |
 | 4 · Hạn combo | Cao. Sau hạn đầu tiên một ngày vẫn ký được và đếm bán được 1 túi | Cần kiểm khi ký và khi tính tồn tại thời điểm đọc | [WP-QT-QR](../wp/WP-QT-QR.md) · M12-169, M12-160 |
-| 5 · Chốt Pilot | Cao với đại trà. 2/5 tình huống lọt đến trạng thái chính thức khi giả lập nguồn phiếu | Cần kiểm lại số kg có căn cứ khi trình và duyệt | [WP-KQCT-PILOT](../wp/WP-KQCT-PILOT.md) · M12-161, M12-129 |
+| 5 · Chốt Pilot | Cao với đại trà. 2/5 tình huống lọt đến trạng thái chính thức khi giả lập nguồn phiếu | `4ffffb830`, `54e3f019c` đạt 51/51 PostgreSQL và 89/89 Admin, chờ xưởng | [WP-KQCT-PILOT](../wp/WP-KQCT-PILOT.md) · M12-161, M12-129 |
 | 6 · Đổi hồ sơ xưởng | Trước sửa trượt cả 4 ca đổi trực tiếp. Cả 4 ca tìm lại đạt | `71f05f2e9` đạt 8/8 ca chính trên thành phần. Chờ kiểm máy xưởng và Admin | [BC08 và BC10](2026-12-16-bang-chung-app-xuong-admin.md) · M12-201, M12-203 |
 
-Các mã việc dẫn tới phạm vi liên quan. Chưa đổi trạng thái trên Sheet. Các ca là thử nghiệm có kiểm soát. Chưa có bằng chứng giao hàng quá hạn cho khách, phát tán thông tin khách hoặc chuyển nhầm tệp thật tại xưởng.
+Các mã việc dẫn tới phạm vi liên quan. [Sóng 2](../ra-soat/2026-12-19-song-2-han-lo-va-pilot.md) đã ghi và đọc lại Sheet M12-159, M12-161, cùng chờ review. Các ca là thử nghiệm có kiểm soát. Chưa có bằng chứng giao hàng quá hạn cho khách, phát tán thông tin khách hoặc chuyển nhầm tệp thật tại xưởng.
 
 ### Bản đã kiểm và độ tin cậy
 
@@ -102,7 +102,7 @@ Các mốc dưới đây bám [kế hoạch vận hành](../../lead/ke-hoach/202
 | Sóng | Kho và ngày trên lô | Thu hồi và M3 | Xưởng và Pilot | Chuyển bước khi |
 |---|---|---|---|---|
 | 1 · Đã kiểm cục bộ 19/12 | Mục 2, đã kiểm đóng hồ sơ và nhả hàng bằng API | Mục 3, đã có mẫu hai lô và kiểm hợp đồng. Giữ đề xuất chờ quyết định | Mục 6, đã tách dữ liệu và kiểm 8 ca chính | [Kết quả và hai việc cần chú Dũng chốt](../ra-soat/2026-12-19-song-1-truoc-phat-hanh.md). Chưa nghiệm thu chung |
-| 2 · Sau phần tương ứng của sóng 1 | Mục 1, đồng bộ ngày trên các đường đọc và ghi, 10–16 giờ | Mục 3, sau duyệt quy tắc và thống nhất nguồn, nối dữ liệu và màn hình, 12–20 giờ | Mục 5, đối chiếu phiếu thật trước khi chốt, 6–10 giờ | H1–H6, P1–P5 đạt tại máy. Hai lô, nhiều phân bổ và thiếu nguồn cho đúng kết quả |
+| 2 · Đã kiểm 1 và 5 tại máy 19/12 | Mục 1 đạt H1–H6, giữ cả đơn, xác nhận, xuất, in lại và cận hạn | Mục 3 còn chờ chốt nguồn và vai, chưa ghép | Mục 5 đạt P1–P5, có đối chiếu lại sau trình | [Kết quả](../ra-soat/2026-12-19-song-2-han-lo-va-pilot.md). Có thể kiểm hạn túi riêng. Còn thử chéo, đối chiếu tem thật và ghép M3 |
 | 3 · Sau mục 1 | Mục 4, ký và tính tồn theo ngày, 6–10 giờ | Ghép lại mục 2 và 3, kiểm cả lô sạch và lô cũ | Thử thiết bị và Admin, kiểm hồ sơ ký đúng vai | Dành chung 6–10 giờ kiểm lại cả ba nhóm trên bản ứng viên, lưu bằng chứng và ghi phần chưa đạt |
 
 **Tổng dự kiến 53–86 giờ công**, gồm 13–20 giờ sóng 1, 28–46 giờ sóng 2, 6–10 giờ combo và 6–10 giờ kiểm ghép. Nếu chỉ có một người rảnh 8 giờ mỗi ngày từ 21 đến 24/12 thì có 32 giờ, chưa đủ cho 47–76 giờ trước kiểm ghép. Nếu ba nhóm độc lập cùng có thời gian thì nhánh kho dài nhất cần 20–32 giờ trước khi ghép. Ở mức cao nhất chưa có dự phòng cho lượt dùng chung cơ sở dữ liệu. Khi thiếu người hoặc chưa chốt dữ liệu, ưu tiên 2 và 3 cho bốn mã, giữ cháo và combo ngoài đợt mở bán.

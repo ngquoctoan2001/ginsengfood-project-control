@@ -4,6 +4,8 @@ Trạng thái CHỜ NGHIỆM THU XƯỞNG · Mức Thường · Sheet M12-161 ·
 
 ## Brief
 
+[Sóng 2 ngày 19/12](../ra-soat/2026-12-19-song-2-han-lo-va-pilot.md) · Admin `54e3f019c`, máy chủ `4ffffb830`. Đạt 51/51 ca PostgreSQL, 89/89 ca Admin và kiểm kiểu. Đối chiếu cỡ gạo khi trình, lưu và duyệt. Chờ thử thật, chú Dũng chốt phạm vi nhiều cỡ và định mức đại trà. Chưa triển khai.
+
 1. `C:/Projects/ginsengfood-ops-core` · checkout chính `main`.
 2. Phiếu hiển thị bối cảnh lệnh, ghi đủ dữ liệu thực và ký theo vai Trưởng ngày, KCS. Có đủ ba kết luận và nối bước duyệt công thức chính thức chỉ khi đủ điều kiện.
 3. Giữ vùng riêng KQCT backend/admin-web, đặc tả phiếu và kiểm thử trực tiếp. Phiên chính khoá tệp sau khi nhận danh sách. Ký thật bằng tài khoản xưởng theo biên bản nghiệm thu.

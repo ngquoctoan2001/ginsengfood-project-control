@@ -2,6 +2,8 @@
 
 ## Ưu tiên 19/12/2026 · Sáu vấn đề trước phát hành
 
+**[Sóng 2 đã kiểm tại máy](ra-soat/2026-12-19-song-2-han-lo-va-pilot.md)** · 964/964 ca chọn lọc đạt. Hạn lô `5be4ee554`. Pilot `54e3f019c` và `4ffffb830`. Chờ quyết định lô lịch sử, nhiều cỡ và phần nối đơn M3. Chưa triển khai.
+
 **[Sóng 1 đã kiểm tại máy](ra-soat/2026-12-19-song-1-truoc-phat-hanh.md)** · 252/252 ca chọn lọc đạt. [Cách ly](wp/M12-CACH-LY-1912.md) `0503f171f` · [Đối soát mẫu](wp/M12-DOI-SOAT-1912.md) `46efae63c` · [Đổi hồ sơ xưởng](wp/BC10.md) `71f05f2e9`. Chưa đẩy mã, chưa triển khai.
 
 **M12 chưa đủ điều kiện mở bán.** Theo [QT-CHUNG-072 và 073](http://192.168.1.66/ssavigroup/quan-ly-he-thong/-/blob/a25e93fe91facb226e07f7075a970003666a4a83/nhat-ky-chung/HO-SO-CHUNG.md#L195-196), [điểm gần nhất](http://192.168.1.66/ssavigroup/quan-ly-he-thong/-/blob/a25e93fe91facb226e07f7075a970003666a4a83/nhat-ky-chung/kpi/diem/2026-12-18.json) là **57,2/100** ngày 18/12, ngưỡng 85. Chưa có lượt chấm mới. Phần bốn mã nhập ngoài ưu tiên cách ly và truy đơn theo lô. Phần cháo kiểm riêng ngày trên tem, hạn túi và duyệt Pilot. App xưởng sửa độc lập.
@@ -35,8 +37,8 @@ Bậc dưới đây theo [thang kiểm nội bộ](../../chung/CONG_PRODUCTION.m
 | 2 · 50 cục bộ | M12-219, WP14 mục 10 · `EfInventoryRestrictionReader.cs` | Đã kiểm 51/51, gồm đóng hồ sơ qua API | Xác nhận vai duyệt, kiểm chéo với M3 và người dùng đúng quyền trên cùng bản | Đã kiểm cục bộ 19/12 |
 | 3 · 30, có hai nguồn chưa nối | M12-220, M12-211/216, M3-023 · phân tích thu hồi và sổ giữ M3 | Mẫu đạt 27/27. Phạm vi lô và cách xác định đơn chờ duyệt | Tìm đủ đơn theo từng lô hoặc chỉ rõ chỗ thiếu trên M3 và M12 | Mẫu 19/12, ghép sau duyệt |
 | 6 · 50 ở cấp thành phần | M12-201/203 · `shopfloor-evidence-points.tsx` | Đã kiểm 8/8 ca chính trong 164 ca liên quan | So tệp trên Android và Admin, giữ nháp, kiểm đúng quyền từng vai | Đã sửa 19/12, dự kiến thử 22/12 |
-| 1 · 40, tem có ngày nhưng kho lệch | M12-159 · cùng tệp kho với mục 2 | Sau khi nhận phần sửa mục 2 | H1–H6, tem, QR, giữ, xác nhận, xuất và tồn M3 khớp ngày của lô | 23/12 · 10–16 giờ |
-| 5 · 40, còn lọt P4 và P5 | M12-161 · `RecipePilotCommands.cs` và duyệt | Sau mục 6 trong cùng nhóm, độc lập về mã | P1–P5 đạt, đổi căn cứ sau khi trình phải bị phát hiện | 24/12 · 6–10 giờ |
+| 1 · 50 cục bộ | M12-159 · `5be4ee554` | 21/21 PostgreSQL gồm H1–H6, qua ngày, in lại, giữ cả đơn | Xưởng và KCS đối chiếu tem thật. Kiểm đồng bộ M3 và chờ duyệt ngoại lệ lô lịch sử | Đã kiểm tại máy 19/12 |
+| 5 · 50 cục bộ | M12-161 · `54e3f019c`, `4ffffb830` | 51/51 PostgreSQL và 89/89 Admin, có P1–P5 và đổi căn cứ | Đối chiếu phiếu ký tại xưởng. Chú Dũng duyệt định mức đại trà và phạm vi nhiều cỡ | Đã kiểm tại máy 19/12 |
 | 4 · 40, nháp có kiểm nhưng ký và đếm sai | M12-169 · `PackagingComboSlipSign.cs` | Có cách lấy ngày thống nhất từ mục 1 | Qua ngày không ký được, túi đã ký vẫn còn tồn vật lý nhưng bán được 0 | 24/12 hoặc sau khi đủ đầu vào · 6–10 giờ |
 
 **A → B → C → D.** Từ bằng chứng 18/12, sóng 1 kiểm mục 2, dựng bảng mẫu mục 3 và tách hồ sơ mục 6. Sóng 2 xử lý 1, nối 3 sau duyệt và kiểm 5. Sóng 3 kiểm 4 rồi ghép. Nhóm kho đi 2 → 1 → 4. Nhóm nhập ngoài cần 2 và 3 cùng đạt. Dành 6–10 giờ kiểm ghép trong ngày 25–29/12, tổng 53–86 giờ công với ba nhóm. Ngày 30–31/12 dành kiểm lại. Khi thiếu thời gian, ưu tiên hai lô của bốn mã nhập ngoài. Mức tối thiểu hiện tại là **thử nội bộ có kiểm soát**, chưa có ngày mở bán.
