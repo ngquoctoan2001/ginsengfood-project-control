@@ -135,7 +135,9 @@ merge/deploy/nghiệm thu production. Chi tiết bắt buộc ở `.claude/comma
 ## 7. Ngôn ngữ
 
 Tiếng Việt có dấu, ngắn, có đường dẫn tệp. Gọi Lead là "bạn" trừ khi Lead dặn khác. Gọi người khác bằng tên
-(Phúc, Tài, Tuấn), không đoán đại từ. Tên tệp, thư mục mới: ASCII không dấu.
+(Phúc, Tài, Tuấn), không đoán đại từ. Tên tệp, thư mục kỹ thuật mới dùng ASCII không dấu.
+
+**Việc Toàn cần chú Dũng xem, trả lời hoặc nghiệm thu (D-lead-211).** Dùng Word, tên bắt đầu bằng ngày `YYYY-MM-DD` và viết tiếng Việt đầy đủ dấu. Đặt thẳng vào «Toàn cần Chú xem và trả lời» trên ổ Y, không chia theo ngày. Mỗi câu có ba phương án, một đề xuất và ô «Ý kiến của chú». Mỗi việc nghiệm thu có lý do, đường dẫn, cách thử và kết quả cần thấy. Xem [nơi đặt, mẫu và cách lưu phản hồi](chung/THOI_QUEN.md#cách-làm).
 
 **Tin nhắn Toàn gửi người** (Anh Tuấn, Tài, Phúc, chú Dũng, người khác; Lead dặn 14/11): ngắn, đơn giản, giọng miền Tây
 gần gũi như nhắn Zalo thường ngày ("dạ", "nha", "nghen", "hen", "được hông", "tụi em"…), không cứng, không kiểu máy, không khúm núm.
