@@ -2,10 +2,8 @@
 
 ## Repo
 
-- **Nguồn chính:** `C:\Projects\ginsengfood-golden-hour-video`, nhánh `main`. **`origin` lấy về từ GitLab công ty .66 và đẩy cùng lúc lên hai đích**
-  (D-lead-076, D-lead-081): `git@192.168.1.66:ssavigroup/ginsengfood-golden-hour.git` (kho `ginsengfood-golden-hour`) và GitHub
-  `https://github.com/ngquoctoan2001/ginsengfood-golden-hour-video.git` (giữ, không khoá, vẫn nhận `main`); một lệnh `git push origin main` đẩy cả hai. Trên .63 checkout `~/dev/ginsengfood-golden-hour-video` kéo từ .66 qua bí danh SSH `gitlab66-m7` (khoá chỉ đọc trên .66):
-  .63 chỉ fetch/pull, không push được; push từ máy Toàn (lên cả .66 và GitHub). Cấu hình SSH cũ của .63 lưu `~/.ssh/config.bak-20261207`.
+- **Nguồn chính:** `C:\Projects\ginsengfood-golden-hour-video`, nhánh `main`. Từ 19/12 theo D-m7-283, `origin` trên máy Toàn chỉ lấy và đẩy tới GitLab .66, kho `ssavigroup/ginsengfood-golden-hour`. Đã bỏ đích đẩy kèm GitHub.
+  Trên .63 checkout `~/dev/ginsengfood-golden-hour-video` chỉ kéo từ .66 qua bí danh SSH `gitlab66-m7`. Quyền kỹ thuật của Nguyễn Quốc Toàn không thay điều kiện giao việc cho từng lượt push, merge, triển khai hay kiểm chéo.
   Tên module mới: "Golden Hour AI Video Program Orchestrator" — dựng chương trình 70 phút (master đúng 4.200 giây) cho mỗi phiên Giờ Vàng
   M3 mở (DL-001, DL-029 trong `docs/00-overview/DECISION_LOG.md`).
 - Đã duyệt docs v2 và thiết kế L0; T001 commit `d82f8fd`. T002 khung solution .NET 10 đã commit `274bfd6` (D-m7-019),
