@@ -1,23 +1,25 @@
 # Sẵn sàng liên module · Bán thử đầu tháng 01/2027
 
-## Ngày 18/12/2026 · Chưa mở bán
+## Ngày 19/12/2026 · Chưa mở bán
 
 ### [WP14 · Ưu tiên kết nối M3 với M7](ke-hoach/2026-12-18-wp14-ket-noi-m3-m7.md)
 
-**18/12 · 19:06 · ĐỎ cho vận hành.** Nguyễn Quốc Toàn · [Biên bản WP14](ra-soat/2026-12-18-wp14-ket-qua.md) · [Phiếu 14 việc](wp/LEAD-WP14.md). M3 → M7 → kho tại máy từ 0/8 lên 8/8. Chặn đủ 15 tình huống lỗi và phục hồi 8/8. Chờ kết quả 25 giờ, chốt m7.328, quyền và hồ sơ thật. Giữ điểm WP13 để đối chiếu.
+**19/12 · 20:06 · ĐỎ cho vận hành.** Nguyễn Quốc Toàn · [Biên bản WP14](ra-soat/2026-12-18-wp14-ket-qua.md) · [Phiếu 14 việc](wp/LEAD-WP14.md). M3 → M7 → kho tại máy từ 0/8 lên 8/8. Chặn đủ 15 tình huống lỗi và phục hồi 8/8. Đo đủ 25 giờ, giữ đúng 8 phiếu, 392 lượt gia hạn. Đã chốt phương án kỹ thuật m7.328. Còn quyền C62, tải đồng thời, vai và hồ sơ thật. Giữ điểm WP13 để đối chiếu.
 
-#### Bảy mẫu theo dõi sau WP13
+Riêng đường M3 → M7 → kho đã có mã và kiểm tự động tại máy, đủ bậc 50 theo phạm vi phiếu WP14. Chưa chấm 75 cho cả luồng. Chưa cộng thêm mẫu vào điểm chung.
+
+#### Bảy mẫu ở mốc WP13 để đối chiếu
 
 **52,5/100** theo thang kỹ thuật, từ 51/100. Chỉ thay bậc quà và nhà phân phối từ 40 lên 50 theo bằng chứng kiểm tự động tại máy. Trọng số giữ nguyên, cộng các tích trọng số × bậc rồi chia 100. Phạm vi bảy mẫu hẹp hơn toàn bộ nghiệp vụ. Chưa chấm lại KPI hoặc đạt điều kiện mở bán.
 
-| Mẫu | Trọng số | Bậc | Bằng chứng và mục kiểm tiếp trong WP14 |
+| Mẫu | Trọng số | Bậc | Bằng chứng ban đầu và mục tương ứng của WP14 |
 |---|---:|---:|---|
 | Tệp xưởng về Admin | 15 | 50 | WP13 mục 09, 14/14 ca trên bản sửa và khôi phục hai tệp. Kiểm hồ sơ cũ, video và quyền ở 13. |
 | Giữ, nhả và xuất | 20 | 50 | WP13 mục 01, 03–04, 32 lượt gia hạn cùng phiếu, 6/6 ca M12. Kiểm quyết định bán và hai lô ở 05, 10, 11. |
 | Quà và nhà phân phối | 15 | 50 | WP13 mục 06–07, M3 128/128 gồm 25, 64 và 39 ca trên bản cuối. Đảo tiền và trả quà ở 12. |
 | Kết quả gọi về đơn | 15 | 50 | WP13 mục 02, 32 quyết định, 8 ca tranh thao tác. Kiểm lại hai đầu ở 11. |
 | Lịch gọi và báo quà | 10 | 50 | WP13 mục 08, M3 132 ca đơn vị và 31 ca PostgreSQL, M8 118 ca đơn vị. Báo quà vẫn tắt. Kiểm hạn và phản hồi ở 11. |
-| M7 nhận chương trình | 10 | 75 | Chỉ bước H10a trên bản đã thử theo [sổ M7](../m7/SAN_SANG.md) và [YC-M7-004 việc 1](ra-soat/2026-12-17-van-hanh.md). H9 liên module còn 40. Kiểm riêng phiên, số bán và bản phát hành ở 01–08. |
+| M7 nhận chương trình | 10 | 75 | Chỉ bước H10a trên bản đã thử theo [sổ M7](../m7/SAN_SANG.md) và [YC-M7-004 việc 1](ra-soat/2026-12-17-van-hanh.md). H9 liên module ở mốc WP13 là 40. Kiểm riêng phiên, số bán và bản phát hành ở 01–08. |
 | M7 chuyển nội dung sang M5 | 15 | 50 | WP13 mục 11, 16/16 ca giữa hai tiến trình dùng JSON. Kiểm lại bằng HTTP có lưu dữ liệu ở 09. |
 
 Mốc của bậc WP13 là [WP13 dòng 37–38 và 75](ra-soat/2026-12-18-wp13-ket-qua.md). Từ bộ riêng `wp13/gift-final/` dùng `python -B test13.py repo 07 06` rồi `python -B audit.py`. Giữ kết quả WP13, không tính thêm lượt kiểm khi lập WP14.
@@ -27,10 +29,10 @@ Mốc của bậc WP13 là [WP13 dòng 37–38 và 75](ra-soat/2026-12-18-wp13-k
 | Nhóm | Trạng thái và tiêu chí | Rủi ro, phụ thuộc | Mốc | Giờ công |
 |---|---|---|---|---:|
 | 01 | Đã tái hiện 0/8 với mẫu nền. | Nhầm mã kho, phải đối chiếu từ nguồn độc lập. | 18/12 | 2 |
-| 02–04, 11 | M3 162/162. M8 qua 27/27 PostgreSQL. Đã bắt đầu đo 25 giờ. | Quyền nội bộ, máy và dữ liệu riêng. 02 chưa đủ quyền thì chỉ kiểm mô phỏng. | 21–22/12 | 16 |
+| 02–04, 11 | M3 162/162. M8 qua 27/27 PostgreSQL. 25 giờ đạt 301 mẫu, có đủ 8 cảnh báo. | Quyền nội bộ, máy và dữ liệu riêng. 02 chưa đủ quyền thì chỉ kiểm mô phỏng. | 21–22/12 | 16 |
 | 05, 07, 12 | 05 đạt 8/8 tại máy. Doanh số khớp 4 đơn 8 hộp. 379 ca chọn về tiền, quà và kho đã đạt. | 05 cần 02–04, 07 cần quy tắc số bán, 12 kế thừa WP13. | 22/12 | 12 |
-| 06, 08, 10, 13 | Đã chặn duyệt lại bản cũ. 8 việc duyệt đã đóng. Hai lô mỗi mã đã kiểm, thu hồi đạt 41/41. Tệp qua 24 ca đơn vị, 97 kiểm riêng và 16 HTTP. | 06 cần 05. Hai ca M12 dùng lượt riêng. | 23/12 | 14 |
-| 09, 14 | 8/8 bài HTTP không trùng sau khởi động lại. Đã rà chéo quyền, tiền, tệp. Đã ghép kho, còn kết quả dài mục 11. | 09 cần 05–08. 14 ghép cả 13 kết luận. | 24/12 | 6 |
+| 06, 08, 10, 13 | Đã chặn duyệt lại bản cũ. 8 việc duyệt đã đóng. Hai lô mỗi mã đã kiểm, thu hồi đạt 41/41, bản sau thêm kiểm hạn lô đạt 47/47. Tệp qua 24 ca đơn vị, 97 kiểm riêng và 16 HTTP. | 06 cần 05. Hai ca M12 dùng lượt riêng. | 23/12 | 14 |
+| 09, 14 | 8/8 bài HTTP không trùng sau khởi động lại. Đã rà chéo quyền, tiền, tệp. Đã ghép kho và kiểm mẫu cuối mục 11. | 09 cần 05–08. 14 ghép cả 13 kết luận. | 24/12 | 6 |
 
 **Đường găng** 01 → (02, 03, 04) → 05 → 06 → 09 → 14. Mục 07 và 08 cùng nhập vào 09. Mục 10–13 có thể chuẩn bị độc lập. 50 giờ công cần chia theo ba nhóm đơn hàng, nội dung và kho. Hai ngày cao điểm cần ít nhất hai người làm song song. Lượt 25 giờ tính theo thời gian thực. Tệp được phép, thành phần dùng chung và thứ tự bàn giao ở [phiếu](wp/LEAD-WP14.md).
 
@@ -39,12 +41,12 @@ Mốc của bậc WP13 là [WP13 dòng 37–38 và 75](ra-soat/2026-12-18-wp13-k
 | Cổng | Kết luận | Cần chứng minh |
 |---|---|---|
 | G1 Chức năng | Chưa đạt | Bảy mẫu còn dưới 90. Cần xác nhận của đúng vai. |
-| G2 Liên module | Chưa đạt | 01–09 và 11. Chốt cách ghép mã, số bán, bản phát hành, đầu nhận và đường trả kết quả. |
+| G2 Liên module | Chưa đạt | 01–09 và 11 đã kiểm tại máy. Còn C62, chốt quy tắc tính bán, gắn bài với quyết định và kiểm chung các đầu. |
 | G3 Quyền | Chưa đạt | 02, 04–06, 08, 13. Kiểm giới hạn từng dịch vụ và thu hồi quyền giữa chừng. |
 | G4 Dữ liệu | Chưa đủ | 07, 10, 12–14. Đơn nhiều mã, lô, đảo tiền và phục hồi tệp theo cùng mốc. |
 | G5 Triển khai | Chưa đạt | Ghim mã tại máy, còn cần bản chung và kiểm cách quay lui được duyệt. |
-| G6 Vận hành | Chưa đủ | 11, 14. Cảnh báo, xử lý việc dở, dừng và mở lại. |
-| G7 Kiểm thử | Chưa đủ | Độc lập ở 14, CI đầy đủ và nghiệm thu đúng bản. |
+| G6 Vận hành | Chưa đủ | 11, 14. Đã kiểm 25 giờ và diễn tập tại máy. Còn xác nhận khi có tải, theo đúng vai người trực. |
+| G7 Kiểm thử | Chưa đủ | Đã rà chéo và đối chiếu bằng chứng. Còn kiểm độc lập ở bản phát hành, CI đầy đủ và nghiệm thu đúng bản. |
 | G8 Ngoài mã | Chưa đủ | [Đầu mối phối hợp](ke-hoach/2026-12-18-wp14-ket-noi-m3-m7.md#5-thứ-tự-đầu-mối-và-phạm-vi-tại-máy) và [sổ chung](VIEC_NGOAI.md). |
 
 **Việc ngoài mã dự kiến** Phúc và Nguyễn Quốc Toàn chốt quyền cấp mã kho qua đường nội bộ trước 21/12, cách tính bán trước 22/12. Kho, KCS và Nguyễn Quốc Toàn xác nhận nguồn hồ sơ, lô và quyền cách ly trước 23/12. Tài phối hợp kiểm chéo, kế toán trưởng và chủ hệ thống xác nhận căn cứ 28 mã và các đầu mối cần thiết trước vận hành, rà lại 24/12. Những việc này mới là đề xuất phối hợp.

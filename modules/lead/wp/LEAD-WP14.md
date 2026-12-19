@@ -1,6 +1,6 @@
 # LEAD-WP14 · Nối M3 với M7 cho cả bốn sản phẩm
 
-Nguyễn Quốc Toàn · 18/12/2026 · **ĐANG ĐO 25 GIỜ TẠI MÁY** · Nguy hiểm do liên quan quyền, tồn kho và tiền · Mốc B–D
+Nguyễn Quốc Toàn · 18–19/12/2026 · **ĐÃ KIỂM 14 MỤC TẠI MÁY** · Nguy hiểm do liên quan quyền, tồn kho và tiền · Mốc B–D
 
 [Kế hoạch và tiêu chí từng ca](../ke-hoach/2026-12-18-wp14-ket-noi-m3-m7.md) · [Căn cứ WP13](../ra-soat/2026-12-18-wp13-ket-qua.md) · [Bảng sẵn sàng](../SAN_SANG.md) · Theo dõi m7.328, M3-023, M12-219, M8-080. M7-272 theo dõi từng phiên và số bán. M8-108 theo dõi kết quả M8. [Biên bản WP14](../ra-soat/2026-12-18-wp14-ket-qua.md).
 
@@ -54,8 +54,12 @@ Nguyễn Quốc Toàn · 18/12/2026 · **ĐANG ĐO 25 GIỜ TẠI MÁY** · Nguy
 
 - 19:06 · Chốt mã cho 01–10, 12–13. M3 162/162, M7 thêm 67/67 ca về đọc M1 gồm thử lại. M3 → M7 → kho đạt 8/8. 15 tình huống lỗi đều dừng, phục hồi 8/8. Cách ly A vẫn bán được B, khóa toàn mã thì 0/8. Đã rà 74 tệp tại máy, gồm 55 tệp sửa WP14. Đã đọc lại M7-272, M8-108 chờ rà và M3-023, M12-219 đang làm.
 
-- 19:06:19 · Bắt đầu quan sát 25 giờ trên dữ liệu riêng. Mẫu đầu đủ 8 đơn và 8 phiếu. Theo dõi trong `soak/evidence` tại thư mục riêng của WP14. Chưa chấm đạt lượt dài.
+- 19:06:19 · Bắt đầu quan sát 25 giờ trên dữ liệu riêng. Mẫu đầu đủ 8 đơn và 8 phiếu. Theo dõi trong `soak/evidence` tại thư mục riêng của WP14. Lúc bắt đầu chưa chấm lượt dài.
+
+- 19/12 · Đã kiểm bản M7 nhận phương án B với M3 đến V531.1 và M12 có kiểm hạn lô lúc xác nhận. Ba lượt 8/8 liên tiếp. Kiểm 47/47 ca thu hồi và hạn. Một lần ở lượt trước bị dừng khi máy đang biên dịch, chưa đủ dữ liệu xác định nguyên nhân.
+
+- 19/12 · 20:06:19 · Đã đo đủ 25 giờ. 301 mẫu, 392 lần gia hạn trên cùng 8 phiếu, 8 cảnh báo, không gọi lại hoặc xuất kho. Đã đối chiếu độc lập, các tiến trình thử đã dừng. Ghi tiếp M3-023 và M12-219 đang làm, M7-272 chờ rà, giữ phần việc chung của các phiên khác.
 
 ## Bước kế tiếp
 
-Đối chiếu kết quả 11 sau 20:06 ngày 19/12, thời lượng, khoảng gián đoạn, cảnh báo, cùng mã phiếu và hạn tại hai đầu. Chốt lại 14. Chưa bật nguồn ngoài, chưa đẩy hoặc đưa lên máy thử.
+C62 còn quyền đọc từng nguồn và thống nhất quy tắc bán. Kiểm thêm tải đồng thời trước khi kết luận công suất. Còn phạm vi thu hồi theo lô, liên kết duyệt video và kênh, người có thẩm quyền cùng thiết bị thật. Xem [giới hạn](../ra-soat/2026-12-18-wp14-ket-qua.md#giới-hạn-trước-vận-hành). Chưa bật nguồn ngoài, chưa đẩy hay đưa lên máy thử.
