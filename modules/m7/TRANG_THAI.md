@@ -1,6 +1,6 @@
 # Trạng thái — m7
 
-**19/12 · [Kiểm trước khi gộp !14](ra-soat/2026-12-19-mr14.md) · D-m7-281** · Nguyễn Quốc Toàn giao phiên M7 tiếp nhận !14. Bản `6b12eff7` ghép được với `5f7d4936`. Còn hai lỗi ở lý do đổi hotline và Tải lại lúc mạng lỗi. Bản vá tại máy đạt 21/21 ca API và 17/17 ca giao diện. Chờ bổ sung vào MR và kiểm chéo trên cùng mã trước khi gộp. Giữ .63, 22 bài và Flow như cũ.
+**19/12 · [Bổ sung !14](ra-soat/2026-12-19-mr14-bo-sung.md) · D-m7-282** · Đã đưa `f8364fd1` và `f4496f97` lên GitLab .66. Tài đã được mời kiểm chéo đúng bản. CI #279 đạt 8/8 nhóm tự động, các nhóm tích hợp đang chạy hoặc chờ máy. Chờ Tài xác nhận Đạt trước khi gộp. Đã có bản xem trước 22 bài ở máy Toàn với số mới và dữ liệu M3 bản 1. Chưa dựng .63 hoặc đổi cấu hình. Giữ dừng Flow.
 
 **19/12 · 08:00 · [M7-272](ra-soat/2026-12-19-m7-272.md) · D-m7-280** · Đã commit tại máy `a045c0d4` và `c77d636d`. Giữ DL-065, M3 trả mã kho đã ký. Hai quyền đọc riêng, số bán theo quy tắc thử. Chờ kiểm chéo, quyền môi trường chung và đối chiếu nghiệp vụ ở C62. Chưa đẩy, chưa dựng. Giữ dừng Flow.
 

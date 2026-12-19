@@ -41,7 +41,7 @@ Bậc theo bằng chứng. 10–40 là đang làm, 50 có mã và kiểm tự đ
 
 ## Hai đợt kiểm đề nghị
 
-**Đợt 1 chờ sửa và kiểm chéo · 19/12** · [WP60, WP62 và WP63 trên .63](ra-soat/2026-12-18-dot-1-bon-san-pham.md) ở `5f7d4936`. Giá theo M3 V1 đã được Nguyễn Quốc Toàn chốt. Đã soạn lại 44 nháp, gồm đủ banner và kịch bản cho BeautySAM, BojoSAM, NeuroSAM và PowerSAM. 22 bài còn số thử, khóa duyệt. Nguyễn Quốc Toàn giao phiên M7 tiếp nhận [!14](ra-soat/2026-12-19-mr14.md) theo D-m7-281. Còn hai lỗi ở lý do đổi hotline và giữ góp ý khi Tải lại gặp lỗi mạng. Chờ đưa bản sửa vào yêu cầu gộp, chạy lại ba vòng trên cùng mã và có kết quả thử chéo. Sau khi gộp, dựng .63, lưu số công ty qua EP-177 và soạn lại 22 bài theo M3. Giữ điểm cũ tới khi kiểm đủ luồng. Flow vẫn chờ.
+**Đợt 1 chờ kiểm chéo · 19/12** · [WP60, WP62 và WP63 trên .63](ra-soat/2026-12-18-dot-1-bon-san-pham.md) ở `5f7d4936`. Giá theo M3 V1 đã được Nguyễn Quốc Toàn chốt. Đã soạn lại 44 nháp, gồm đủ banner và kịch bản cho BeautySAM, BojoSAM, NeuroSAM và PowerSAM. 22 bài còn số thử, khóa duyệt. [!14](ra-soat/2026-12-19-mr14-bo-sung.md) đã có hai sửa bổ sung tại `f4496f97`. Đã giao Tài kiểm chéo trên GitLab theo D-m7-282. Chờ kết quả trước khi gộp. Dựng .63 sau khi gộp, đặt đúng số Nguyễn Quốc Toàn chốt ngày 19/12 qua EP-177 và soạn lại 22 bài theo M3. Giữ điểm cũ tới khi kiểm đủ luồng. Flow vẫn chờ.
 
 | Phạm vi | Tiêu chí đạt | Phần cần sửa hoặc kiểm | Phụ thuộc và tình trạng |
 |---|---|---|---|
