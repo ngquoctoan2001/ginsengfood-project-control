@@ -1,6 +1,7 @@
 # M7 — Theo dõi việc còn lại
 
 Cập nhật: **09/12/2026 14:3x** · phiên m7 máy Lead · sau `/ke-hoach` 09/12 ([SAN_SANG.md](SAN_SANG.md), 55,3%).
+Rà riêng ngày 19/12/2026 cho C59 và C62 theo [M7-272](ra-soat/2026-12-19-m7-272.md). Các dòng khác giữ mốc cũ.
 Luật tệp: việc **mở ở trên**, chia nhóm A (m7 làm được ngay) → B (chờ Toàn) → C (chờ người khác, việc ngoài) → D (bị chặn bởi việc khác), trong nhóm xếp theo ưu tiên; việc **xong xuống cuối**, mỗi việc một dòng. Mã mới từ C64. Câu mới cho Toàn từ m7.340 (m7.327–m7.329 và m7.330–m7.339 đã nêu). Mỗi lượt phiên m7 trả lời đều nhắc tệp này và đề xuất việc kế tiếp. Không ghi ước lượng ngày.
 **Phạm vi từ 10/12 (D-lead-100/104, D-m7-231/232):** Mốc 2 và chương trình 70 phút (H7, WP49, phần master của WP45) HOÃN: giữ mã, không làm thêm, bỏ khỏi việc chặn; sao lưu ngoài máy GÁC (D-lead-099), sao lưu đêm trên máy vẫn phải sửa (C52). M7 chỉ làm video ngắn dưới 3 phút nhiều tỉ lệ khung bằng Flow Pro và Muse (không API trả tiền theo giây, không phần cứng AI). Chờ chú quyết ĐX-M7-01 (lead.155); trong lúc chờ không code phần ghép chuỗi clip cho phiên Giờ Vàng.
 Repo công khai: không ghi số điện thoại, email, mật khẩu vào tệp này. Ranh giới còn hiệu lực: không chạy gì trên .63 khi Toàn chưa cho; không thử Muse (bị khoá, chỉ Google Flow); dữ liệu MẪU.
@@ -40,7 +41,6 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu vào tệp
 | # | Mã | Việc | Toàn cần làm | Ghi chú |
 |---|---|---|---|---|
 | 1 | C58 | m7.327 cho chạm .63: ĐÃ TRẢ LỜI 09/12, có (D-m7-223) | lần chạm thứ hai đã làm 10/12 theo lời Toàn "push và dựng lên .63" | Xong: đẩy `cbcdcbf9`, .63 đồng bộ |
-| 2 | C59 | **m7.328** khoá SKU M3 ↔ ops-core: (a) sửa DL-065, M7 tự ánh xạ mã sang UUID qua `GET /v1/skus` của ops-core; (b) Phúc thêm `sku_id` vào phiên | trả lời | Đề xuất (a); chuỗi M3 → M2 đang luôn bị chặn |
 | 3 | C60 | ~~**m7.329** kênh M7 → M6~~ ĐÃ TRẢ LỜI 12/12: phương án (a), M6 kéo từ EP-235 (D-m7-245) | — | Phía M7 không làm thêm; phần M6 ở C77 |
 | 4 | C09 | Xem sáu IN_QA hoặc chọn ca mới (m7.326), duyệt, ký Mốc 1, UAT đợt 2 (WP41; T163 0/9 TC-UAT ký) | xem và duyệt ở Kiểm duyệt | Cả sáu có trước D-m7-217 |
 | 5 | C12 | ~~**m7.308** duyệt DL-397…DL-401~~ ĐÃ TRẢ LỜI 12/12: duyệt cả 5, `DECISION_LOG` v2.108 (D-m7-245) | — | DL-401: nâng cpus worker chỉ khi WP49 chạy lại |
@@ -61,7 +61,7 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu vào tệp
 | 1 | C17 | Máy chạy thật M7 → WP48 và phần máy của WP50 | Anh Tuấn | CHỜ, chưa có ngày; dùng tạm bản nội bộ .63 (D-m7-181) |
 | 2 | C18 | Tên sự kiện M7 → M6 và bên nhận (DL-O21 của M6) | Tài, Toàn | Chưa thấy trả lời |
 | 3 | C19 | Tài khoản máy `SVC-M7` ở ops-core và danh mục claim M1 | m12 (Toàn) | Chưa xác nhận; claim sản phẩm thật bị chặn (đúng thiết kế) |
-| 4 | C62 | Phiên Giờ Vàng thử và `sku_id` ops-core trong phiên | Phúc | Chưa có (cần nếu m7.328 chọn (b)) |
+| 4 | C62 | Cấp riêng quyền đọc bản chụp và số bán, kiểm với M3 trên môi trường chung | Trương Công Phúc và Nguyễn Quốc Toàn | Đã nối thử tại máy ngày 18/12. Chờ quyền từng nguồn, đối chiếu cách tính số bán và kiểm chéo trước khi bật. Xem [M7-272](ra-soat/2026-12-19-m7-272.md). |
 | 5 | C20 | Xoay token Sheet lộ trong lịch sử git, chung 6 repo (D-m7-196) | phiên lead, Toàn | CHƯA LÀM (DL-442 chỉ miễn quét) |
 | 6 | C43, C44 | Chú Dũng duyệt `docs/quy-tac/hinh-san-pham.md` và `boi-canh-video.md`, phân loại 19 SKU cháo sâm (QT-CHUNG-021), MC AI cố định | chú Dũng (qua Toàn) | CHỜ |
 | 7 | C63 | Phụ lục hợp đồng triển khai M7 và hợp đồng M7 trong contracts | phiên lead | Chưa có |
@@ -88,6 +88,7 @@ Chi tiết câu m7.327 đến m7.329, m7.326 và m7.308 ở [SAN_SANG.md](SAN_SA
 
 | Mã | Việc | Xong | Bằng chứng |
 |---|---|---|---|
+| C59 | m7.328 · Giữ DL-065 cho M7, phương án B. M3 trả mã kho trong bản chụp nội bộ có chữ ký. | 19/12/2026, phần kỹ thuật M7 | [M7-272](ra-soat/2026-12-19-m7-272.md) · Việc mở quyền chung ở C62. |
 | C71 | Gộp nhánh chú Dũng tạo video từ một câu lệnh vào `main`, bỏ khoá `require_approval`, kiểm lại trần lúc duyệt, sửa 2 bài T078, tài liệu DL-457 và SCR-79 | 12/12 (đã đẩy `5521b0c2` lên .66 và GitHub) | D-m7-238; merge `2a255763`, sửa `048491c6`, `83effea8`, `5521b0c2` |
 | C41 đến C48 | Góp ý Toàn 03–04/12: bật/tắt phụ đề và chữ trên hình, cỡ tô cháo, bối cảnh từng cảnh, nhân vật và bối cảnh hàng loạt, 7 góc bối cảnh 16:9, gộp Bảng luồng vào tab Lượt, nút tạo chống gửi trùng | 05/12 | `2f6d012` `35c94a1` `0151088` `96ae36d` `994aa7f` `2ac8f72` `ce4874b` `bab731e` `e6f82d6` `9bfec23` `93291a5` `38591f4`, đều là tổ tiên của `bcd38f20`; lên .63 theo D-m7-218 |
 | C06 | Bộ đủ ở một SHA cố định: CI GitLab .66 đầy đủ xanh trọn 11/11 | 08–09/12 | pipeline #21 `76bd74b5`, #23 `15362967`, #24 `bcd38f20`; D-m7-221, DL-440 |
