@@ -1,6 +1,10 @@
 # Trạng thái — m7
 
+**18/12 · 17h17 · [Đợt 1 M7](ra-soat/2026-12-18-dot-1-bon-san-pham.md) · D-m7-277 đến 279** · Đã giao [!14](http://192.168.1.66/ssavigroup/ginsengfood-golden-hour/-/merge_requests/14) cho AI bên chú trên GitLab .66. Nhánh `toan/m7-hotline-tai-lai` có đúng hai bản sửa, đầu nhánh `6b12eff7`. CI [#275](http://192.168.1.66/ssavigroup/ginsengfood-golden-hour/-/pipelines/275) đạt 8/8 nhóm tự chạy, 13 nhóm tích hợp chưa bấm chạy. MR nháp chờ AI bên chú gộp. M7-265, 267 và 268 REVIEW. `main` và .63 ở `5f7d4936`, đủ 44 nháp chờ người duyệt gồm 8/12 nháp ưu tiên. 22 bài xem trước chỉ ở máy. Đã có quyền dựng sau khi gộp, lưu số công ty qua EP-177 và soạn lại 22 bài theo M3. Flow chờ Nguyễn Quốc Toàn kiểm tra tài khoản.
+
 **18/12/2026 · 14h45 · D-m7-256…276.** GitLab .66 `main` `3a7aa9a2` (M7-T01, DL-491 trần 24 USD/tuần, MR !12, M7-T02 compose). .63 chạy `3a7aa9a2` (đường nhanh #268, 14:41): sinh kịch bản MỞ từ 14:15:44, tạo video và vòng sự kiện TẮT, lịch kiểm lại lần phát BẬT. Checkout Windows ở `main` `3a7aa9a2`.
+
+**18/12 · 15h05 · [Rà sản phẩm M7-271](ra-soat/2026-12-18-san-pham-m7.md)** · [53,8/100 ước tính](SAN_SANG.md), chỉ đề nghị soạn và xem nháp nội bộ. Chrome và API .63 xác nhận 66 nháp trên 352 việc. Có 11 yêu cầu đã lỗi nhưng còn báo đang làm, mất ghi chú sau khi làm mới và 22 bài còn hotline thử. Chưa nối duyệt sự kiện tới thành phẩm và đăng năm kênh. [1.367 ca lọc đạt, giới hạn và điều kiện kiểm lại](ra-soat/2026-12-18-san-pham-m7-kiem.md). Mốc 25/12 cần kiểm đề xuất khi chưa có chương trình và chống trùng khi đã có bản 1. Không đổi cờ hay phiên bản.
 
 ## Đã khác hôm nay
 

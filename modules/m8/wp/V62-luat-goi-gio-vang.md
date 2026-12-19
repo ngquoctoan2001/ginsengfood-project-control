@@ -24,3 +24,12 @@ Chỗ làm: `C:/Projects/ginsengfood-ivr`, nhánh `main`, nền `9138ebf6` · Kh
 ## Bước kế tiếp
 
 V72 chốt giờ gọi lại theo phiên và cách xử lý nếu thiếu lượt lúc hết hạn. V81 kiểm bản nháp trên đúng cặp máy thử, lấy giờ đóng thực của cả hai phiên. V59 và V73 kiểm trạng thái đơn, hàng giữ, tin báo và trường hợp chỉ cuộc cuối đổ chuông hết. Kiểm cả khi M3 phải đọc lại kết quả thay cho callback.
+
+## Kiểm lại ngày 18/12
+
+- [Bảng so sánh bản 2 và 3](../ra-soat/2026-12-18-kiem-m8-080-v62-v73.md). Hai bản đều hợp lệ. Xác nhận bản 3 lưu bảy dòng, hiệu lực vẫn thuộc bản 2.
+- Mã 785fefb8 đọc cấu hình thật và mô phỏng tại máy bằng dữ liệu giả. Đạt 5.184 tổ hợp, 18 ca biên và kiểm khoảng cách. Đơn 20:30 gọi lại một lần trong buổi tối. Đơn trưa hết hạn lúc 01:00.
+- Sửa ví dụ tài liệu theo W-0654. Nếu từng nghe máy rồi lần cuối đổ chuông hết giờ, chuyển đối soát. Không thêm mã lý do mới.
+- Còn kiểm màn quản trị bằng Browser 1, thử chéo và kiểm đúng cặp áp chính sách mới. Chưa gửi duyệt, chưa kích hoạt hoặc gọi thật.
+
+- 17:17 · [CI 270](http://192.168.1.66/ssavigroup/ginsengfood-ivr/-/pipelines/270) trên `785fefb8` đạt 8/8 bước bắt buộc, .NET 5.773/5.773. Ảnh phụ được phép lỗi vẫn đỏ. Sáu commit tại máy đến `043b1b77` chưa có CI. [Kết quả và cặp bản .99 mới nhất](../ra-soat/2026-12-18-kiem-m8-080-v62-v73.md).

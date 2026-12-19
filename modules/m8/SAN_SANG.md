@@ -1,5 +1,12 @@
 # Sẵn sàng — M8 IVR
 
+**18/12/2026** · Trên .99 lúc 17:17 M8 chạy 785fefb8, M3 chạy 426add084. Mã đặt đơn và IVR của M3 trùng 400f5ca65. M8 tại máy có sáu commit tới 043b1b77, chưa đẩy hoặc triển khai. Không gọi thật theo D-m8-221. [Kết quả M8-080, V62, V73](ra-soat/2026-12-18-kiem-m8-080-v62-v73.md) · [Nhật ký](nhat-ky/2026-12-18.md).
+
+[CI đầy đủ 270](http://192.168.1.66/ssavigroup/ginsengfood-ivr/-/pipelines/270) thành công trên 785fefb8, đủ tám bước bắt buộc. Ảnh phụ lỗi ở bước cho phép lỗi. W-0663 đã sửa tại máy, chưa kiểm GitLab trên bản mới. Bước triển khai vẫn thủ công. Giữ nấc 0 và số chấm lịch sử, chưa đủ gói nghiệm thu cùng phiên bản. WP12 có 9/9 mục tại máy trên bốn mã. Còn xác nhận liên thông với bản đang chạy.
+
+- **M8-080** · Bốn cảnh báo trên .50 và .52 hết ở đề xuất draft.55, giữ WARN và cả bốn mốc. Còn chặn tích hợp do M3 chỉ gửi và nhận JSON thường. Cần sửa bộ đọc, kiểm cặp bản, sau đó mới xem xét mở báo quà. Cờ giữ tắt.
+- **V62, V73** · Giờ Vàng bản 2 đang áp dụng. Đã so bản 2 với nháp số 3 tại máy, qua 5.184 đầu vào và 18 ca biên. Chờ kiểm trên màn quản trị và thử chéo. M3 trên .99 vẫn thiếu sửa số tự khai của !80. Sáu cặp mới chỉ có 24/7 theo luật cũ 48 giờ, còn thiếu ba ca chính sách tháng 12.
+
 **07/12/2026 · 70,25% theo trọng số (làm tròn 70%) · Gọi khách thật ĐỎ.** Giữ trọng số ngày 02/12. Điều chỉnh Giờ Vàng 5.000 đơn từ 75 xuống 50 vì bài đạt ở quy mô này dùng mô phỏng. Số cũ 72,75% (làm tròn 73%) dùng bậc 75 cho kết quả lab. G1–G8 đều còn mở. Bậc từng hạng mục theo [cổng production](../../chung/CONG_PRODUCTION.md#1-thang-sẵn-sàng).
 
 **Mốc 14/12 theo sổ.** .99 còn M8 `103d1e75` và M3 `7a4125c1e`. Nguồn trên .66 đã tới M8 `ff0b2a4f` và M3 `2ad6fa7ab`. .64 ghi gần nhất `8060f491`. Cấu hình thử nội bộ giữ gọi khách thật tắt. Luật ACTIVE ghi lần cuối là 24/7 bản 2 và Giờ Vàng bản 1. V52/V39 giữ bằng chứng `713c6cc7`. [Nhật ký lead 14/12](../lead/nhat-ky/2026-12-14.md) · [Trạng thái M8](TRANG_THAI.md) · [Việc còn lại](VIEC_CON_LAI.md).

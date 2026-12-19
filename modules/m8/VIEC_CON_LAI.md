@@ -1,11 +1,18 @@
 # M8 — Theo dõi việc còn lại
 
-Cập nhật **18/12/2026 11:3x** · M8 `.99` chạy `785fefb8` (= `main` .66) từ 11:27, pipeline nhanh 260: thêm W-0658 ghim dòng test, W-0659 Giờ Vàng tối gọi lại một cuộc (D-lead-177), W-0660 trần ngày mặc định 5.000 / 300.000 (D-m8-220), W-0661 busybox r35 (CVE-2026-124747). Thử gọi thật hoãn tới khi có giấy chứng nhận định danh và hợp đồng Viettel/VNPT (D-m8-221). KPI M8-T03/CHT-47: bài kiểm ops-core `fa961e9db` (trên .66). Việc kế: mô phỏng nháp Giờ Vàng 3 khi Toàn đăng nhập; Tài thử chéo W-0659…W-0661 (quy tắc 3.1).
+**18/12/2026** · Trên .99 lúc 17:17 M8 chạy 785fefb8, M3 chạy 426add084. Mã đặt đơn và IVR của M3 trùng 400f5ca65. M8 tại máy có sáu commit tới 043b1b77, chưa đẩy hoặc triển khai. Không gọi thật theo D-m8-221. [Kết quả M8-080, V62, V73](ra-soat/2026-12-18-kiem-m8-080-v62-v73.md) · [Nhật ký](nhat-ky/2026-12-18.md). Trần ngày 5.000 lượt và 300.000 giây. [CI đầy đủ 270](http://192.168.1.66/ssavigroup/ginsengfood-ivr/-/pipelines/270) thành công trên 785fefb8, đủ tám bước bắt buộc. Ảnh phụ lỗi ở bước cho phép lỗi. W-0663 đã sửa tại máy, chưa kiểm GitLab trên bản mới. Bước triển khai vẫn thủ công.
+
 Luật tệp: việc **mở ở trên**, chia nhóm A (m8 làm được ngay) → B (chờ Toàn) → C (chờ người khác, việc ngoài) → D (chặn bởi việc khác), trong nhóm xếp theo ưu tiên;
 việc **xong xuống cuối**, mỗi việc một dòng. Mỗi lượt phiên m8 trả lời đều nhắc tệp này và đề xuất việc kế tiếp. Mã mới lấy số kế tiếp (bỏ V49 cho khỏi lẫn V49 của m34).
 Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà mạng vào tệp này.
 
-## Rà chuẩn bị vận hành 17/12 tối (D-lead-175)
+## Việc đã đối chiếu ngày 18/12
+
+- C1 đến C4 đã làm. C5 đã kiểm lại, governance trên pipeline 270 đạt sau W-0658. Xem [kết quả CI](ra-soat/2026-12-18-kiem-m8-080-v62-v73.md) và [đối chiếu V39](ra-soat/2026-12-18-v39.md).
+- Bản đề xuất chưa ghép. Ưu tiên rà bộ đọc hai kiểu phản hồi với Phúc, kiểm đúng cặp M3–M8 rồi kiểm ba ca mới có giữ lô. Bản nháp Giờ Vàng 3 đã có bảy dòng. Chưa gửi duyệt.
+- Các mốc C1 đến C5 và phần mô tả việc dở bên dưới là ghi nhận cũ. Theo [bàn giao B7](2026-12-17_ban-giao-B7-M8.md), nhánh failed trước HangupRequest vẫn đợi bằng chứng.
+
+## Ghi nhận cũ ngày 17/12 và đầu ngày 18/12 (D-lead-175)
 
 Đối chiếu `main` `165c363d` (đang chạy .99) với quy tắc chú đã chốt: M8-QT-001 và QT-CHUNG-080 (chỉ gọi báo quà cho đơn biếu trả trước, câu «đã thanh toán đầy đủ» ở `GiftNoticeSpeech.cs:37`) khớp mã. GY-M8-001 tới 003 chú duyệt miệng (D-m8-214), chờ máy chú ghi Xong. Không có quy tắc chú nào mà mã còn lệch.
 
@@ -29,10 +36,13 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 
 ## Bước kế tiếp đề xuất
 
-- **V62, V59 và V73 · Ưu tiên trước khi áp luật.** Chốt giờ gọi lại cho hai phiên chuẩn và cách xử lý khi chưa gọi đủ mà hết hạn. Kiểm chuỗi có người nghe rồi lần cuối không nghe, điều kiện tự hủy, nhả giữ và thông báo khách. M3 cần thống nhất cách nhận dạng số tự khai trước khi xét miễn gọi. [Biên bản và câu bổ sung trình chú](ra-soat/2026-12-14-quy-tac-tu-12-12.md).
-- **Báo quà và M8-080.** M3 `2ad6fa7ab` và M8 `ff0b2a4f` khớp draft.53. Đã rà 4/4 cảnh báo `IVR_NOTICE_DELIVERED` với bên đọc M3. Cổng hợp đồng vẫn đỏ với cả hai mốc draft.50 và draft.52 ở ngưỡng WARN theo D-m8-198. Ba cảnh báo đến từ phản hồi có thể trả giá trị mới. Cảnh báo mô phỏng đến từ enum dùng chung trong đặc tả. Báo quà giữ cờ tắt. V78 dựng lại đoạn cố định, V76 kiểm lab, V77 kiểm độc lập. [Biên bản M8-080](ra-soat/2026-12-14-m8-080-canh-bao-hop-dong.md).
+- **V31 và V59** · Cần M3 rà lỗi khách vẫn hủy được khi trạng thái chuyển sang đã đóng gói ngay trước lúc khóa. Ca giả lập đã tái hiện tại máy. Cần kiểm đồng thời hai giao dịch và đối chiếu nhả lô, hoàn tiền, thu hồi việc gọi. [Bằng chứng](ra-soat/2026-12-18-kiem-m8-080-v62-v73.md).
+- [Danh sách 34 mục đầu ngày](ra-soat/2026-12-18-viec-con-lai.md) có việc đối chiếu đơn thử sau 20:05 đã phân công. Không quay số.
+
+- **V62, V73** · Giờ Vàng bản 2 đang áp dụng. Đã so bản 2 với nháp số 3 tại máy, qua 5.184 đầu vào và 18 ca biên. Chờ kiểm trên màn quản trị và thử chéo. M3 trên .99 vẫn thiếu sửa số tự khai của !80. Sáu cặp mới chỉ có 24/7 theo luật cũ 48 giờ, còn thiếu ba ca chính sách tháng 12. V59 còn chờ kiểm xử lý lô khi gọi lại và khi thu hồi trùng phím.
+- **M8-080** · Bốn cảnh báo trên .50 và .52 hết ở đề xuất draft.55, giữ WARN và cả bốn mốc. Còn chặn tích hợp do M3 chỉ gửi và nhận JSON thường. Cần sửa bộ đọc, kiểm cặp bản, sau đó mới xem xét mở báo quà. Cờ giữ tắt. [Bốn cảnh báo ban đầu](ra-soat/2026-12-14-m8-080-canh-bao-hop-dong.md).
 - **V53 · Đối soát cước MobiFone.** Đối soát hai cuộc thử ngày 01/12: ghép mã lượt M8 với CDR Asterisk và dòng bảng kê MobiFone để xác nhận giây nghe, đơn vị tính cước và số tiền. Khi có giấy định danh thì ghi thêm tên hiện trên máy nhận. Bảng kê có số đầy đủ để ở hồ sơ nội bộ.
-- **Quy tắc trình chú Dũng.** Bản trình đã có ba câu cần xác nhận theo D-m8-197, gồm điều kiện miễn gọi, gọi lại đơn Giờ Vàng khi nghe mà không bấm hoặc bấm sai, và lời báo huỷ sau khi đơn đã huỷ. Chờ gửi và ghi quyết định của chú trước khi áp dụng. [Bản trình chú Dũng](../lead/ra-soat/2026-12-14_luat-xuong-va-goi-xac-nhan_chu-Dung.md).
+- **Quy tắc** · GY-M8-001 đến 003 đã có xác nhận miệng theo D-m8-214. Đối chiếu văn bản ở máy chú, không xin lại quyết định đã có. V72 và các câu chưa chốt giữ mở. [Biên bản gốc](../lead/ra-soat/2026-12-14_luat-xuong-va-goi-xac-nhan_chu-Dung.md).
 
 **10/12, lead chốt hai việc chung** (thư `hop-thu/xong/m8-2026-12-10-dong-x01-mobifone.md`): X-01/V32 MobiFone đóng (D-lead-101, D-m8-190); V36 sao lưu ngoài máy gác tới trước chạy thật (D-lead-099). Hợp đồng M3 ↔ M8 đã một hash: M3 ghim draft.52 (`f47bac93…`, `IvrContractPinTest`, `origin/dev` `4a1424c0f`) = OpenAPI `main` M8 `39d9eb67`. Kế tiếp đề xuất không đổi: V70, V71 làm ngay; V68 sau m8.177; m8.176 mang sang chú buổi thứ 6 (11/12).
 
