@@ -1,6 +1,6 @@
 # WP-QT-QR — QR khách ba cấp, túi combo và tự bật QR
 
-Trạng thái XONG · Mức **Nguy hiểm** (tồn combo, cân đối mẻ, trang công khai): verifier ở cổng · Sóng 2 · **Giữ suất migration sóng 2** · Sheet M12-169 · D-m12-202/203.
+Trạng thái CHỜ RÀ sau bổ sung hạn túi ngày 19/12 · Mức **Nguy hiểm**, cần kiểm độc lập trước phát hành · M12-169 · D-m12-200, 202, 203, 208. Sóng 3 không thêm migration.
 
 ## Brief
 
@@ -18,6 +18,11 @@ Trạng thái XONG · Mức **Nguy hiểm** (tồn combo, cân đối mẻ, tran
 8. Đầu ra theo `WP-QT-chung.md`.
 
 ## Diễn biến
+- 19/12 09h31 · Sóng 3 trên `c1287b678` theo giao việc Nguyễn Quốc Toàn. M12-169, kiểm cả QR liên quan M12-160. Giữ khóa m12/s31912-goi cho xử lý ký, nguồn, tồn và kiểm đơn vị. M12/s31912-it giữ tệp kiểm tích hợp mới. Tái hiện trước sửa trên PostgreSQL tạm, thử ngày 14–16/01/2027, 4/6/9 gói, nửa đêm, nguồn đổi, hạn thiếu, truy xuất và thu hồi. Phiên chính kiểm ghép sóng 1–2, giữ riêng việc cần duyệt và chưa triển khai.
+- 09h36 · Đã viết 15 ca tích hợp cho ba quy cách, nguồn đổi và QR. Đối chứng 11 ca trên mã nền có 4 ca đỏ gồm ký sau hạn, QR khi giữ chất lượng hoặc khóa gián tiếp và mốc tự bật sau khi dựng tem. Để lại quyết định mốc in.
+- 09h48 · Đã kiểm và commit riêng ký và tồn `567c604e1`, QR `366d7723a`, hai màn quản trị `349ae935f` và danh mục API `45b11170c`. 28/28 ca combo trong kho mã, gồm 15 ca mới. Đối chứng riêng 10/11, còn chờ chốt mốc tự mở QR khi tạo tệp in. 13/13 ca màn combo. Đã nhả khóa mã và giữ lượt PostgreSQL cho kiểm ghép. Không thêm migration.
+- 09h52 · Đã đặt và đọc lại phiếu M12-169 trong thư mục “Toàn cần Chú xem và trả lời”. Tách rõ xác nhận tem và quyết định hạn. Chưa xác nhận in thật.
+- 10h11 · [Kiểm ghép ba sóng](../ra-soat/2026-12-19-song-3-combo-va-kiem-ghep.md) đạt 312/312 ca tích hợp, 11/11 hợp đồng, Admin 117/117, xưởng 164/164. QR liên quan 180/180. Toàn bộ giao diện QR còn 3 ca biểu tượng ở tệp dở ngoài gói. Đã đọc lại Sheet M12-169 chờ rà. Sổ tuần `dbc51abc5`. Chưa chạy CI hoặc triển khai.
 - 09/12 00:3x · Giao coder, nền `2f76f9dc1`, giữ suất migration (THIETBI đã nhả).
 - 09/12 00:4x · Vòng 1: CD-8 công tắc `public_trace.auto_activate_qr` (mặc định bật; tự bật khi lô phát hành, không giữ/khoá/thu hồi, tem đã in, dữ liệu đủ; không mở lại QR đã tắt/đã xét) qua bộ nhận sự kiện outbox; CD-3 phần thùng (QR khách cho thùng, không cần GTIN, mẫu tem thiếu `{{qr_data}}` thì chặn in). Đặc tả 10 + bảng thuật ngữ sửa. Unit lọc 385/385, API có DB 6/6, governance 4/4, vitest 19/19. Không test đỏ trước đúng nghĩa (coder tự khai). Commit `e0814031d` (33 tệp), giải khoá. Ghi chú: trang thùng lấy lô của chính thùng (chuỗi đóng thùng buộc cùng lô). Còn vòng 2: CD-4 túi combo + CD-3 QR túi (cần migration).
 
