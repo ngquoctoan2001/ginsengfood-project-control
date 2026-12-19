@@ -1,5 +1,7 @@
 # Trạng thái — m7
 
+**19/12 · [Kiểm trước khi gộp !14](ra-soat/2026-12-19-mr14.md) · D-m7-281** · Nguyễn Quốc Toàn giao phiên M7 tiếp nhận !14. Bản `6b12eff7` ghép được với `5f7d4936`. Còn hai lỗi ở lý do đổi hotline và Tải lại lúc mạng lỗi. Bản vá tại máy đạt 21/21 ca API và 17/17 ca giao diện. Chờ bổ sung vào MR và kiểm chéo trên cùng mã trước khi gộp. Giữ .63, 22 bài và Flow như cũ.
+
 **19/12 · 08:00 · [M7-272](ra-soat/2026-12-19-m7-272.md) · D-m7-280** · Đã commit tại máy `a045c0d4` và `c77d636d`. Giữ DL-065, M3 trả mã kho đã ký. Hai quyền đọc riêng, số bán theo quy tắc thử. Chờ kiểm chéo, quyền môi trường chung và đối chiếu nghiệp vụ ở C62. Chưa đẩy, chưa dựng. Giữ dừng Flow.
 
 **18/12 · 17h17 · [Đợt 1 M7](ra-soat/2026-12-18-dot-1-bon-san-pham.md) · D-m7-277 đến 279** · Đã giao [!14](http://192.168.1.66/ssavigroup/ginsengfood-golden-hour/-/merge_requests/14) cho AI bên chú trên GitLab .66. Nhánh `toan/m7-hotline-tai-lai` có đúng hai bản sửa, đầu nhánh `6b12eff7`. CI [#275](http://192.168.1.66/ssavigroup/ginsengfood-golden-hour/-/pipelines/275) đạt 8/8 nhóm tự chạy, 13 nhóm tích hợp chưa bấm chạy. MR nháp chờ AI bên chú gộp. M7-265, 267 và 268 REVIEW. `main` và .63 ở `5f7d4936`, đủ 44 nháp chờ người duyệt gồm 8/12 nháp ưu tiên. 22 bài xem trước chỉ ở máy. Đã có quyền dựng sau khi gộp, lưu số công ty qua EP-177 và soạn lại 22 bài theo M3. Flow chờ Nguyễn Quốc Toàn kiểm tra tài khoản.
