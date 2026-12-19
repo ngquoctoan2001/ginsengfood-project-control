@@ -1,6 +1,6 @@
 # Trạng thái — m7
 
-**19/12 · 11h31 · [Bổ sung !14](ra-soat/2026-12-19-mr14-bo-sung.md) · D-m7-282** · Đầu nhánh `f4496f97` chờ Tài kiểm chéo. CI #279 có ba ca T054 lỗi ở định dạng thời gian trong #1829. Đã tái hiện lỗi kiểm với phần mili giây có số 0 cuối. Chờ kiểm lại trên đúng mã, giữ nháp. 22 bài xem trước ở máy Toàn, .63 chưa cập nhật. Giữ dừng Flow.
+**19/12 · 12h46 · [Bổ sung !14](ra-soat/2026-12-19-mr14-bo-sung.md) · D-m7-282** · `f4496f97` chờ Nguyễn Phát Tài kiểm chéo. Ba ca T054 lỗi ở #1829 đã đạt cả chín lượt chạy riêng tại máy Toàn. CI #279 đạt 20/21 nhóm. Ghép thử với `109eb5e1` không có xung đột. .63 đang chạy `109eb5e1`, chưa có !14. Giữ nháp, 22 bài mới ở bản xem trước. Flow vẫn dừng.
 
 **19/12 · 08:00 · [M7-272](ra-soat/2026-12-19-m7-272.md) · D-m7-280** · Đã commit tại máy `a045c0d4` và `c77d636d`. Giữ DL-065, M3 trả mã kho đã ký. Hai quyền đọc riêng, số bán theo quy tắc thử. Chờ kiểm chéo, quyền môi trường chung và đối chiếu nghiệp vụ ở C62. Chưa đẩy, chưa dựng. Giữ dừng Flow.
 
