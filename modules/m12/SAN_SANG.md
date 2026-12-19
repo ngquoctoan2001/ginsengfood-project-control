@@ -2,7 +2,7 @@
 
 ## Ưu tiên 19/12/2026 · Sáu vấn đề trước phát hành
 
-**[Sóng 3 đã kiểm tại máy](ra-soat/2026-12-19-song-3-combo-va-kiem-ghep.md)** · [WP-QT-QR](wp/WP-QT-QR.md) chặn ký và loại túi hết hạn khỏi số bán được. Đã kiểm ghép 312/312 ca và 11/11 hợp đồng. Đối chứng riêng còn mốc xác nhận in, giao diện công khai còn 3 ca biểu tượng cài ứng dụng ngoài gói. Đã đặt bốn phiếu Word để chú Dũng cho ý kiến. Chưa nghiệm thu chung.
+**[Sóng 3 đã kiểm tại máy](ra-soat/2026-12-19-song-3-combo-va-kiem-ghep.md)** · [WP-QT-QR](wp/WP-QT-QR.md) chặn ký và loại túi hết hạn khỏi số bán được. Đã kiểm ghép 312/312 ca và 11/11 hợp đồng. Đối chứng riêng còn mốc xác nhận in. M12-221 đã sửa 3 lỗi giao diện QR tại `4886e7cb9`, kiểm lại 434/434 đạt. Đã đặt bốn phiếu Word để chú Dũng cho ý kiến. Chưa nghiệm thu chung.
 
 **[Sóng 2 đã kiểm tại máy](ra-soat/2026-12-19-song-2-han-lo-va-pilot.md)** · 964/964 ca chọn lọc đạt. Hạn lô `5be4ee554`. Pilot `54e3f019c` và `4ffffb830`. Chờ quyết định lô lịch sử, nhiều cỡ và phần nối đơn M3. Chưa triển khai.
 
@@ -136,7 +136,7 @@ Thang: 30 có mã · 50 có kiểm tự động · 75 đã chạy thử trên m�
 | H10 Vận hành, bàn giao xưởng | 10 | 40 | Giám sát 15 phút chạy đều (07/12 đến nay 207 lượt, 198 đạt, 9 lỗi 08/12 13:30–15:47 do tên miền công khai từ máy Lead, có mail). Thiếu Phúc nhận trực, diễn tập quay lui cả bản, tập huấn xưởng. |
 | **Tổng** | **100** | **53** | Không hạng mục nào đổi bậc. |
 
-Mở rộng: in tem tại xưởng và MISA thật hoãn; icon PWA chờ logo (D-m12-166, đang làm dở trong cây); WAL/PITR xem lại khi có mẻ thật đều (D-m12-172); SVC-M7, M6, đối soát M9/AMIS theo phạm vi liên module riêng.
+Mở rộng: in tem tại xưởng và MISA thật hoãn; biểu tượng cài trang QR chờ logo thật (D-m12-166, D-m12-239, đã tách bản nháp); WAL/PITR xem lại khi có mẻ thật đều (D-m12-172); SVC-M7, M6, đối soát M9/AMIS theo phạm vi liên module riêng.
 
 ## Cổng G1–G8
 

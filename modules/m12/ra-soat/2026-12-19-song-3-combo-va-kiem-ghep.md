@@ -52,10 +52,10 @@ Khi kiểm tên, phát hiện bộ lọc theo lớp chỉ lấy được một c
 | Quy tắc mã và hợp đồng | 101/101 | Kiểm ranh giới mã, đồng hồ, điều kiện công thức và hợp đồng |
 | Giao diện quản trị | 117/117 | Hai màn combo, kho và Pilot. Kiểm kiểu đạt |
 | App xưởng | 164/164 | Đổi hồ sơ, bằng chứng và hàng chờ. Kiểm kiểu đạt sau khi sinh lại mã |
-| Trang QR công khai | 180/180 liên quan | Là một phần của lượt đầy đủ 430/433. Ba lỗi còn lại ở phần cài ứng dụng |
+| Trang QR công khai | 180/180 liên quan | Lúc kiểm ghép đạt 430/433. Sau khi sửa riêng M12-221 đạt 434/434, gồm một ca bổ sung |
 | Đối chiếu đơn theo lô | 39/39 | Mẫu ngoại tuyến `6b8ffea1c`. Không dùng làm bằng chứng đã nối M3 |
 
-**Các lỗi còn thấy khi chạy rộng.** Hai ca chờ danh sách biểu tượng rỗng trong `manifest.ts` và một ca phát hiện thuộc tính kiểu trực tiếp trong `app/pwa-icon.png/route.tsx`. Đó là hai tệp đã sửa dở từ trước sóng này, ngoài phạm vi combo. Giữ nguyên cả tệp và điều kiện kiểm. Không cộng 180 ca vào 433, không cộng lại 28 ca combo trong lượt ghép.
+**Kết quả lúc ghép.** Hai ca chờ danh sách biểu tượng rỗng và một ca phát hiện kiểu nội tuyến trong đường dẫn tạo ảnh tạm. Đã xử lý riêng ở M12-221 bên dưới. Không cộng lại 180 ca QR vào bộ đầy đủ hoặc 28 ca combo vào lượt ghép.
 
 **Giới hạn bằng chứng.** Bộ thử ghép chạy nhiều tình huống với dữ liệu riêng. Luồng đơn M3 và thao tác trực tiếp ở thiết bị vẫn cần thử trên cùng bản. Chưa thấy đường giữ hay xuất túi combo trực tiếp trong luồng giữ hàng cho web. Không tự bổ sung đường bán mới. [Sóng 1](2026-12-19-song-1-truoc-phat-hanh.md) và [sóng 2](2026-12-19-song-2-han-lo-va-pilot.md) giữ bằng chứng từng phần.
 
@@ -79,3 +79,19 @@ Khi kiểm tên, phát hiện bộ lọc theo lớp chỉ lấy được một c
 | M2-T03 và M12-220, đơn liên quan | Phiên đối chiếu giữ phiếu riêng. Chờ phạm vi, cách phân loại và dữ liệu thực từ M3. Không lập phiếu trùng |
 
 Đã đọc lại M12-169 ở trạng thái Chờ review. Cần người kiểm độc lập ở cổng Nguy hiểm, CI cùng mã, đối chiếu máy in và thao tác xưởng, kho, M3 trước khi nghiệm thu. Xem [kế hoạch và các điều kiện](../ke-hoach/2026-12-19-sau-van-de-truoc-phat-hanh.md).
+
+## M12-221 — Đã sửa ba lỗi giao diện QR ngày 19/12
+
+Sau lượt ghép, Nguyễn Quốc Toàn giao kiểm ai đang sửa và xử lý ba lỗi nếu chưa ai nhận. Đã rà khóa, phiên liên quan và lịch sử Git. Hai tệp thử biểu tượng cài đặt có từ 26/11, chưa commit. Không thấy phiên khác đang sửa. Đã lưu nguyên bản hai tệp tại máy và kiểm lại SHA-256. Logo thật vẫn chờ duyệt theo D-m12-166.
+
+| Nội dung | Kết quả |
+|---|---|
+| Trước sửa | 430/433. Hai ca phát hiện hai ảnh tạm trong cấu hình cài đặt. Một ca phát hiện kiểu nội tuyến trong mã tạo ảnh. Bài kiểm bổ sung cũng phát hiện đường dẫn tạm |
+| Sau sửa `4886e7cb9` | 434/434 qua ở cả hai lượt Vitest trong môi trường chuẩn. Giữ nguyên ba điều kiện kiểm hiện có. Thêm một ca ngăn ảnh nháp được phục vụ riêng dù không khai báo trong cấu hình |
+| Kiểm kiểu và bản dựng | TypeScript và Next.js đạt. Đã dùng `next typegen` để sinh lại danh sách đường dẫn cục bộ còn trỏ tới tệp nháp từ 03/12 |
+| Kiểm HTTP bản dựng chạy riêng | Trang chính trả 200, có chính sách bảo mật nội dung và liên kết cấu hình. `/manifest.webmanifest` trả 200, đúng tên Truy xuất, ngôn ngữ Việt, danh sách biểu tượng rỗng. `/pwa-icon.png` và hai biến thể 192, 512 đều trả 404. Đã tắt tiến trình |
+| Theo dõi | Sổ tuần `e396ca1ba` chỉ ghi hai mục M12-221. Đọc lại Sheet khớp commit và trạng thái Hoàn thành. Chưa đẩy mã, chạy CI hay triển khai |
+
+Một lần chạy lại dùng nhầm địa chỉ API của bản dựng khiến sáu ca ảnh so sai địa chỉ. Chạy trong môi trường kiểm thử chuẩn đã qua cả sáu, giữ nguyên mã và các ca kiểm ảnh. Nhật ký nằm tại `.artifacts/m12-qr1912/` trong kho ứng dụng trên máy.
+
+Chưa thử cài trên điện thoại. Còn chờ logo thật 192×192 và 512×512. Việc mở QR khi mới tạo tệp in ở M12-169 vẫn chờ chốt riêng.
