@@ -2,11 +2,13 @@
 
 ## Ưu tiên 19/12/2026 · Sáu vấn đề trước phát hành
 
+**[Sóng 1 đã kiểm tại máy](ra-soat/2026-12-19-song-1-truoc-phat-hanh.md)** · 252/252 ca chọn lọc đạt. [Cách ly](wp/M12-CACH-LY-1912.md) `0503f171f` · [Đối soát mẫu](wp/M12-DOI-SOAT-1912.md) `46efae63c` · [Đổi hồ sơ xưởng](wp/BC10.md) `71f05f2e9`. Chưa đẩy mã, chưa triển khai.
+
 **M12 chưa đủ điều kiện mở bán.** Theo [QT-CHUNG-072 và 073](http://192.168.1.66/ssavigroup/quan-ly-he-thong/-/blob/a25e93fe91facb226e07f7075a970003666a4a83/nhat-ky-chung/HO-SO-CHUNG.md#L195-196), [điểm gần nhất](http://192.168.1.66/ssavigroup/quan-ly-he-thong/-/blob/a25e93fe91facb226e07f7075a970003666a4a83/nhat-ky-chung/kpi/diem/2026-12-18.json) là **57,2/100** ngày 18/12, ngưỡng 85. Chưa có lượt chấm mới. Phần bốn mã nhập ngoài ưu tiên cách ly và truy đơn theo lô. Phần cháo kiểm riêng ngày trên tem, hạn túi và duyệt Pilot. App xưởng sửa độc lập.
 
 **[Kế hoạch chi tiết, tiêu chí đạt và phạm vi từng gói](ke-hoach/2026-12-19-sau-van-de-truoc-phat-hanh.md)** · [Kiểm ngày 18/12](ra-soat/2026-12-18-audit-m12-kiem-tra-lai.md) · [WP14](../lead/ra-soat/2026-12-18-wp14-ket-qua.md) · [Điều phối chung](../lead/ke-hoach/2026-12-17-van-hanh-toan.md)
 
-Lúc 08h01 ngày 19/12, .99 chạy M12 `398df8a13` và M3 `426add084`. M12 trên GitLab .66 cùng SHA, CI 266 đạt bốn bước nhanh. Bản sửa WP14 về cách ly còn ở máy. Đã xác minh 12/28 ca trượt trước sửa, 41/41 đạt sau sửa. Thiếu kiểm đóng hồ sơ theo quy trình. Sheet lúc 07h58 có 219 dòng, gồm 55 mở, 49 chờ rà, 110 hoàn thành, 5 huỷ. M12-219 đang làm.
+Lúc 08h01 ngày 19/12, .99 chạy M12 `398df8a13` và M3 `426add084`. M12 trên GitLab .66 cùng SHA, CI 266 đạt bốn bước nhanh của bản đó. Đến 08h40, đã đọc lại Sheet 220 dòng. M12-203 và M12-219 đang làm, M12-220 chờ rà. Hai lần đóng hồ sơ qua API đã đạt tại máy. Chưa có CI của các commit mới.
 
 ### Tám tiêu chí M12 và việc còn thiếu
 
@@ -30,9 +32,9 @@ Bậc dưới đây theo [thang kiểm nội bộ](../../chung/CONG_PRODUCTION.m
 
 | Mục và bậc | Gói, tệp cần phối hợp | Bắt đầu khi | Đầu ra kiểm được | Mốc dự kiến |
 |---|---|---|---|---|
-| 2 · 50 cục bộ | M12-219, WP14 mục 10 · `EfInventoryRestrictionReader.cs` | Có bộ sửa đã ghim, không viết lại | Hồ sơ mở chặn nhả, đóng hợp lệ không giữ nhầm lô mới, kiểm C1–C7 | 21/12 · 4–6 giờ |
-| 3 · 30, có hai nguồn chưa nối | M12-211/216, M3-023 · phân tích thu hồi và sổ giữ M3 | Đối soát ngay, đổi nghiệp vụ sau khi duyệt | Có bảng dự kiến độc lập. Tìm đủ đơn theo từng lô hoặc chỉ rõ chỗ thiếu | Mẫu 21/12, ghép 24/12 · 16–26 giờ |
-| 6 · 40, tìm lại đúng nhưng đổi trực tiếp sai | M12-201/203 · `shopfloor-evidence-points.tsx` | Độc lập | 8 ca cơ sở đạt, chuyển đích không đổi nháp đã lưu, so tệp trên Android và Admin | Sửa 21/12, thử 22/12 · 5–8 giờ |
+| 2 · 50 cục bộ | M12-219, WP14 mục 10 · `EfInventoryRestrictionReader.cs` | Đã kiểm 51/51, gồm đóng hồ sơ qua API | Xác nhận vai duyệt, kiểm chéo với M3 và người dùng đúng quyền trên cùng bản | Đã kiểm cục bộ 19/12 |
+| 3 · 30, có hai nguồn chưa nối | M12-220, M12-211/216, M3-023 · phân tích thu hồi và sổ giữ M3 | Mẫu đạt 27/27. Phạm vi lô và cách xác định đơn chờ duyệt | Tìm đủ đơn theo từng lô hoặc chỉ rõ chỗ thiếu trên M3 và M12 | Mẫu 19/12, ghép sau duyệt |
+| 6 · 50 ở cấp thành phần | M12-201/203 · `shopfloor-evidence-points.tsx` | Đã kiểm 8/8 ca chính trong 164 ca liên quan | So tệp trên Android và Admin, giữ nháp, kiểm đúng quyền từng vai | Đã sửa 19/12, dự kiến thử 22/12 |
 | 1 · 40, tem có ngày nhưng kho lệch | M12-159 · cùng tệp kho với mục 2 | Sau khi nhận phần sửa mục 2 | H1–H6, tem, QR, giữ, xác nhận, xuất và tồn M3 khớp ngày của lô | 23/12 · 10–16 giờ |
 | 5 · 40, còn lọt P4 và P5 | M12-161 · `RecipePilotCommands.cs` và duyệt | Sau mục 6 trong cùng nhóm, độc lập về mã | P1–P5 đạt, đổi căn cứ sau khi trình phải bị phát hiện | 24/12 · 6–10 giờ |
 | 4 · 40, nháp có kiểm nhưng ký và đếm sai | M12-169 · `PackagingComboSlipSign.cs` | Có cách lấy ngày thống nhất từ mục 1 | Qua ngày không ký được, túi đã ký vẫn còn tồn vật lý nhưng bán được 0 | 24/12 hoặc sau khi đủ đầu vào · 6–10 giờ |
@@ -40,6 +42,8 @@ Bậc dưới đây theo [thang kiểm nội bộ](../../chung/CONG_PRODUCTION.m
 **A → B → C → D.** Từ bằng chứng 18/12, sóng 1 kiểm mục 2, dựng bảng mẫu mục 3 và tách hồ sơ mục 6. Sóng 2 xử lý 1, nối 3 sau duyệt và kiểm 5. Sóng 3 kiểm 4 rồi ghép. Nhóm kho đi 2 → 1 → 4. Nhóm nhập ngoài cần 2 và 3 cùng đạt. Dành 6–10 giờ kiểm ghép trong ngày 25–29/12, tổng 53–86 giờ công với ba nhóm. Ngày 30–31/12 dành kiểm lại. Khi thiếu thời gian, ưu tiên hai lô của bốn mã nhập ngoài. Mức tối thiểu hiện tại là **thử nội bộ có kiểm soát**, chưa có ngày mở bán.
 
 ### Cổng G1–G8 cho bản có đủ sáu thay đổi
+
+**Danh sách chờ kiểm độc lập ở cổng Nguy hiểm.** M12-219 phần cách ly và M12-203 phần BC10. Ghim cùng bản khi kiểm quyền, nhật ký, dữ liệu trước và sau, thao tác trên máy xưởng và Admin. M12-220 hiện chỉ có số liệu thử.
 
 | Cổng | Kết luận | Căn cứ cần bổ sung |
 |---|---|---|

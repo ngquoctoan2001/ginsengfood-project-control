@@ -1,6 +1,6 @@
 # M12 · Kế hoạch xử lý sáu vấn đề trước phát hành
 
-Nguyễn Quốc Toàn · 19/12/2026 · **Đề xuất để giao việc. Chưa đủ căn cứ mở bán.**
+Nguyễn Quốc Toàn · 19/12/2026 · **[Kết quả sóng 1 tại máy](../ra-soat/2026-12-19-song-1-truoc-phat-hanh.md). Chưa đủ căn cứ mở bán.**
 
 [Bảng sẵn sàng](../SAN_SANG.md) · [Báo cáo ngày 18/12](../ra-soat/2026-12-18-audit-m12.md) · [Dữ liệu từng tình huống](../ra-soat/2026-12-18-audit-m12-kiem-tra-lai.md) · [Kết quả WP14](../../lead/ra-soat/2026-12-18-wp14-ket-qua.md)
 
@@ -13,11 +13,11 @@ Nguyễn Quốc Toàn · 19/12/2026 · **Đề xuất để giao việc. Chưa �
 | Mục | Nguy cơ và bằng chứng | Trạng thái ngày 19/12 | Gói đã có để theo dõi |
 |---|---|---|---|
 | 1 · Hạn cháo | Cao. 4/6 tình huống lệch, một lần giữ được hàng sau hạn in | Cần sửa cách tra ngày và kiểm khi ghi | [WP-NSX-TEM-QR](../wp/WP-NSX-TEM-QR.md) · M12-159 |
-| 2 · Nhả cách ly | Cao. Từ 0 lên 8 hộp có thể bán khi hồ sơ còn mở | **WP14 đã sửa ở máy, 41/41 đạt**. Thiếu đóng hồ sơ qua nghiệp vụ và kiểm trên bản ghép | [WP14 mục 10](../../lead/wp/LEAD-WP14.md) · M12-219, M12-162 |
-| 3 · Đơn theo lô | Cao. Một nguồn đã xuất vẫn ra 0 ảnh hưởng, 0 cảnh báo thiếu dữ kiện | Cần nối nguồn M3 và chốt cách phân loại | M12-211, M12-216, M12-219 và M3-023 |
+| 2 · Nhả cách ly | Cao. Từ 0 lên 8 hộp có thể bán khi hồ sơ còn mở | `0503f171f` đạt 51/51 ca kho, đã đóng qua API. Chờ xác nhận vai duyệt và kiểm liên thông | [WP14 mục 10](../../lead/wp/LEAD-WP14.md) · M12-219, M12-162 |
+| 3 · Đơn theo lô | Cao. Một nguồn đã xuất vẫn ra 0 ảnh hưởng, 0 cảnh báo thiếu dữ kiện | Mẫu ngoại tuyến `46efae63c` đạt 27/27. Chờ duyệt phạm vi và cách phân loại, chưa nối M3 | [M12-220](../wp/M12-DOI-SOAT-1912.md), M12-211, M12-216, M12-219 và M3-023 |
 | 4 · Hạn combo | Cao. Sau hạn đầu tiên một ngày vẫn ký được và đếm bán được 1 túi | Cần kiểm khi ký và khi tính tồn tại thời điểm đọc | [WP-QT-QR](../wp/WP-QT-QR.md) · M12-169, M12-160 |
 | 5 · Chốt Pilot | Cao với đại trà. 2/5 tình huống lọt đến trạng thái chính thức khi giả lập nguồn phiếu | Cần kiểm lại số kg có căn cứ khi trình và duyệt | [WP-KQCT-PILOT](../wp/WP-KQCT-PILOT.md) · M12-161, M12-129 |
-| 6 · Đổi hồ sơ xưởng | Sai số liệu hồ sơ. 4/4 ca đổi trực tiếp trượt, 4/4 ca tìm lại đạt | Cần tách dữ liệu nhập theo hồ sơ trên điện thoại | [BC08 và BC10](2026-12-16-bang-chung-app-xuong-admin.md) · M12-201, M12-203 |
+| 6 · Đổi hồ sơ xưởng | Trước sửa trượt cả 4 ca đổi trực tiếp. Cả 4 ca tìm lại đạt | `71f05f2e9` đạt 8/8 ca chính trên thành phần. Chờ kiểm máy xưởng và Admin | [BC08 và BC10](2026-12-16-bang-chung-app-xuong-admin.md) · M12-201, M12-203 |
 
 Các mã việc dẫn tới phạm vi liên quan. Chưa đổi trạng thái trên Sheet. Các ca là thử nghiệm có kiểm soát. Chưa có bằng chứng giao hàng quá hạn cho khách, phát tán thông tin khách hoặc chuyển nhầm tệp thật tại xưởng.
 
@@ -67,7 +67,7 @@ Các mã việc dẫn tới phạm vi liên quan. Chưa đổi trạng thái tr�
 | Trả một phần hoặc toàn bộ | Giữ lịch sử giao, tách số đã trả, còn ngoài kho và chưa rõ | Gửi lại không nhân đôi. Trả phiếu A1 không làm mất phiếu A2 cùng lô |
 | Chỉ có lô sạch B hoặc chưa xuất | Loại khỏi đơn đã nhận của A | Không tác động B nếu quyết định chỉ gồm A. Cho phép kết luận 0 khi đối chiếu nguồn đầy đủ |
 
-**Bộ mẫu tối thiểu để kiểm độc lập.** Dùng hai lô A và B cùng mã. Đơn thử 01 đã giao 3 hộp, dòng phân bổ đầu là 1 hộp B, dòng thứ hai là 2 hộp A. Đã nhận lại 1 hộp A. Đơn 02 chỉ giữ 1 hộp A. Đơn 03 đã giao 2 hộp B. Khi xét riêng A, bảng đơn đã giao phải có đúng 01, ghi 2 hộp đã giao, 1 đã trả và 1 còn ngoài kho. Bảng chưa xuất chỉ có 02. Đơn 03 không xuất hiện. Bỏ dữ kiện giao của 01 rồi phục hồi, kết quả phải lần lượt báo thiếu nguồn và trở về đúng một dòng. Nhân mẫu cho bốn mã, thay phiên kênh và loại dòng quà. Đây là kịch bản đề xuất, chưa chạy.
+**Bộ mẫu tối thiểu để kiểm độc lập.** Dùng hai lô A và B cùng mã. Đơn thử 01 đã giao 3 hộp, dòng phân bổ đầu là 1 hộp B, dòng thứ hai là 2 hộp A. Đã nhận lại 1 hộp A. Đơn 02 chỉ giữ 1 hộp A. Đơn 03 đã giao 2 hộp B. Khi xét riêng A, bảng đơn đã giao phải có đúng 01, ghi 2 hộp đã giao, 1 đã trả và 1 còn ngoài kho. Bảng chưa xuất chỉ có 02. Đơn 03 không xuất hiện. Bỏ dữ kiện giao của 01 rồi phục hồi, kết quả phải lần lượt báo thiếu nguồn và trở về đúng một dòng. Nhân mẫu cho bốn mã, thay phiên kênh và loại dòng quà. Đã chạy ngoại tuyến ngày 19/12. Chưa thử trên dữ liệu liên thông M12 và M3.
 
 **Đạt khi** đối chứng danh sách dự kiến lập độc lập từ sổ kho và M3 với API và màn hình, khớp từng mã, dòng, lô, trạng thái và lượng. Thử cả bán lẻ, nhà phân phối, quà, giao một phần, thiếu nguồn, lặp sự kiện và khôi phục. Đặc biệt, WP14 đang xem cả lịch sử `TraceGapFlag` để quyết định giữ lô. Tách thiếu chứng cứ giao khỏi thiếu chứng cứ phạm vi lô. Thử lại sau khi bổ sung dữ liệu, đóng đúng thủ tục và nhập B mới. Kiểm rằng cảnh báo thiếu đơn cũ không làm giữ nhầm B và lịch sử A vẫn còn nguyên.
 
@@ -101,7 +101,7 @@ Các mốc dưới đây bám [kế hoạch vận hành](../../lead/ke-hoach/202
 
 | Sóng | Kho và ngày trên lô | Thu hồi và M3 | Xưởng và Pilot | Chuyển bước khi |
 |---|---|---|---|---|
-| 1 · Bắt đầu ngay sau khi giao | Mục 2, dùng bản WP14, kiểm đóng hồ sơ và ghi lại phiên bản đã qua kiểm, 4–6 giờ | Mục 3, lập bảng đối soát mẫu độc lập, kiểm hợp đồng, trình quy tắc, 4–6 giờ | Mục 6, tái hiện, tách dữ liệu và kiểm 8 ca chính, 5–8 giờ | Có bản sửa cách ly nhận diện được, bộ dữ liệu hai lô, đề xuất gửi duyệt và kết quả thành phần xưởng. Từng nhóm đi tiếp khi đủ đầu vào |
+| 1 · Đã kiểm cục bộ 19/12 | Mục 2, đã kiểm đóng hồ sơ và nhả hàng bằng API | Mục 3, đã có mẫu hai lô và kiểm hợp đồng. Giữ đề xuất chờ quyết định | Mục 6, đã tách dữ liệu và kiểm 8 ca chính | [Kết quả và hai việc cần chú Dũng chốt](../ra-soat/2026-12-19-song-1-truoc-phat-hanh.md). Chưa nghiệm thu chung |
 | 2 · Sau phần tương ứng của sóng 1 | Mục 1, đồng bộ ngày trên các đường đọc và ghi, 10–16 giờ | Mục 3, sau duyệt quy tắc và thống nhất nguồn, nối dữ liệu và màn hình, 12–20 giờ | Mục 5, đối chiếu phiếu thật trước khi chốt, 6–10 giờ | H1–H6, P1–P5 đạt tại máy. Hai lô, nhiều phân bổ và thiếu nguồn cho đúng kết quả |
 | 3 · Sau mục 1 | Mục 4, ký và tính tồn theo ngày, 6–10 giờ | Ghép lại mục 2 và 3, kiểm cả lô sạch và lô cũ | Thử thiết bị và Admin, kiểm hồ sơ ký đúng vai | Dành chung 6–10 giờ kiểm lại cả ba nhóm trên bản ứng viên, lưu bằng chứng và ghi phần chưa đạt |
 
