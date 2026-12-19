@@ -1,5 +1,9 @@
 # Sẵn sàng — M1–M2 Operational Core
 
+## 19/12 · [M12-225](wp/WP-BANG-1912.md)
+
+Bảng Admin theo D-m12-242 đã sửa trên máy. Chờ kiểm chéo các vai, độ rộng màn hình, mã thiếu khoá và CI cùng bản. Giữ điểm cũ đến khi nghiệm thu.
+
 ## 19/12 · [M12-224](wp/WP-NHATKY-1912.md)
 
 Đã tái hiện, bổ sung m³ và kiểm hai quyền xem trên máy thử. Ghi và đọc đúng một lần trên dữ liệu tách biệt. Chờ nhập trực tiếp thông tin riêng để hoàn tất tài khoản, kiểm chéo và kiểm trên bản chạy mới. [Bằng chứng](ra-soat/2026-12-19-loi-nhap.md).

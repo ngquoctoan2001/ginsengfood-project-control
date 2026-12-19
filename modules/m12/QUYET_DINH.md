@@ -253,3 +253,5 @@ D-m12-239 · 19/12 10h15 · Nguyễn Quốc Toàn giao “rà 3 lỗi giao diệ
 D-m12-240 · 19/12/2026 · Nguyễn Quốc Toàn yêu cầu bắt buộc trình bày nguyên liệu theo bốn nhóm như công thức ở tất cả các màn, kể cả phiếu theo dõi sơ chế. Hiện kg đã nhận theo từng nguyên liệu trên phiếu sơ chế. Bấm dòng hồ sơ có ngăn chi tiết dài thì vào trang có đường dẫn riêng theo ID. Áp dụng M12-223.
 
 D-m12-241 · 19/12/2026 · M12-224. Nguyễn Quốc Toàn chọn chỉ cấp cho vai Nhân viên vườn sâm quyền xem vùng trồng và xem hồ sơ nguồn gốc. Không ghi hoạt động thử lên lô đã nêu. Dùng dữ liệu tách biệt để kiểm thành công. Chọn người thực hiện từ danh sách. Khi nhập sai, thông báo nêu tên ô và lý do, dưới từng ô sai có hướng dẫn sửa.
+
+D-m12-242 · 19/12/2026 · M12-225. Nguyễn Quốc Toàn yêu cầu bỏ nút xem trùng khi bấm dòng mở trang hoặc ngăn chi tiết. Một thao tác thì bỏ cột riêng, nhiều thao tác thì giữ cột. Mã hồ sơ khác mở bằng liên kết. Thu gọn cột loại và hướng, giữ tên nguyên liệu và vật tư trên danh sách, tách rõ hạn dùng, nguồn, bút toán. Phiếu yêu cầu, xuất và nhận hiện lệnh sản xuất và mã SKU. Thay phần dòng phụ tại danh sách lô bao bì và kho nguyên liệu của D-m12-117.
