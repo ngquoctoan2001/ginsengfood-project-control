@@ -2,6 +2,8 @@
 
 ## Ưu tiên 19/12/2026 · Sáu vấn đề trước phát hành
 
+**[Rà sau ba sóng](ra-soat/2026-12-19-ra-lai-m12-sau-ba-song.md)** · [M12-222](wp/WP-M12-RA-1912.md) chờ rà. Bản tại máy `30a4a85d7` sửa thêm bảy nhóm và dọn cảnh báo, kiểm ghép 163/163, hợp đồng 65/65 và X01 đạt. Giữ năm việc chờ chú. Cần kiểm chéo, CI đúng bản và nghiệm thu vận hành. Chưa đẩy hoặc triển khai.
+
 **[Sóng 3 đã kiểm tại máy](ra-soat/2026-12-19-song-3-combo-va-kiem-ghep.md)** · [WP-QT-QR](wp/WP-QT-QR.md) chặn ký và loại túi hết hạn khỏi số bán được. Đã kiểm ghép 312/312 ca và 11/11 hợp đồng. Đối chứng riêng còn mốc xác nhận in. M12-221 đã sửa 3 lỗi giao diện QR tại `4886e7cb9`, kiểm lại 434/434 đạt. Đã đặt bốn phiếu Word để chú Dũng cho ý kiến. Chưa nghiệm thu chung.
 
 **[Sóng 2 đã kiểm tại máy](ra-soat/2026-12-19-song-2-han-lo-va-pilot.md)** · 964/964 ca chọn lọc đạt. Hạn lô `5be4ee554`. Pilot `54e3f019c` và `4ffffb830`. Chờ quyết định lô lịch sử, nhiều cỡ và phần nối đơn M3. Chưa triển khai.
@@ -194,7 +196,7 @@ Thao tác ghi trên `.99` đi từng lượt. Lab UAT, khôi phục thử và te
 | Ứng viên M3 lên `.99`, giữ hàng ≤ 24 giờ, ghim hợp đồng mới, chạy ca ghép có ID | Phúc | Ngay (G-003 trễ 4 ngày) | Chờ. |
 | Số Pilot theo máy sấy, giới hạn cấp đông, GTIN, tem thùng/túi combo, số máy sấy, quy trình chiết cao | Xưởng, R&D, Sang, Lan, Khánh | Trước buổi Pilot | Chờ. |
 | FRM-01 `DEM-01012027-000001` cho ca M12-145 | Trưởng ngày | Trước buổi Pilot | Chờ ký. |
-| Gán R-BOD/quyền khoá SKU cho tài khoản chú; m12.300 DASHBOARD_VIEW; m12.292 hotline/Zalo trang truy xuất | Toàn | Ngay | Chờ. |
+| Quyền R-BOD và khóa SKU cho tài khoản chú, m12.292 hotline và Zalo trang truy xuất | Nguyễn Quốc Toàn | Trước khi vận hành | Còn chờ. Mục m12.300 riêng đã cấp `DASHBOARD_VIEW` cho ba vai trên máy thử lúc 11h19 ngày [18/12](nhat-ky/2026-12-18.md). |
 | Nhận trực + mail cảnh báo; IP ổn định cho allowlist | Phúc | Trước ngày vận hành | Chờ. |
 | Cổng 80/HSTS, ngoại lệ hợp đồng triển khai, SEC-11 | Anh Tuấn, phiên lead, Toàn | Trước ngày vận hành | Chờ. |
 
