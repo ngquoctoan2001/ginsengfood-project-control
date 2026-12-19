@@ -1,5 +1,9 @@
 # Sẵn sàng — M1–M2 Operational Core
 
+## 19/12 · [M12-224](wp/WP-NHATKY-1912.md)
+
+Đã tái hiện, bổ sung m³ và kiểm hai quyền xem trên máy thử. Ghi và đọc đúng một lần trên dữ liệu tách biệt. Chờ nhập trực tiếp thông tin riêng để hoàn tất tài khoản, kiểm chéo và kiểm trên bản chạy mới. [Bằng chứng](ra-soat/2026-12-19-loi-nhap.md).
+
 ## 19/12 · [M12-223](wp/WP-NHOM-223.md)
 
 Đang xử lý D-m12-240. Kiểm tại máy theo bốn phần dữ liệu, luồng phiếu, sơ chế và các màn liên quan.
