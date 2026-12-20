@@ -31,6 +31,7 @@
 - Tracker: phiên chính chạy `node tools/task-tracker/sheet-sync.mjs log …` sau mỗi lệnh có chạm repo (subagent không chạy).
 - ID Sheet: M7-T001…M7-T175 = M7-(006+n) (T007 = M7-013); M7-T176…M7-T181 = M7-186…M7-191 (tạo 03/11/2026); gói WP06 M7-182, WP14 M7-183,
   WP15 M7-184, WP16 M7-185, WP17 M7-192, WP18 M7-193, WP19 M7-194; M7-T183…T186 = M7-199…202, T188 = M7-203, T189…T192 = M7-207…210 (07/11). T220 = M7-242, T221 = M7-243 (tạo 15/11); T190a = M7-244, T190b = M7-245 (16/11), T190c = M7-246 (17/11). Task, gói mới: `log --module M7 --title …` lấy số kế tiếp, ghi lại ở đây; ở máy Lead ghi Sheet cho commit .63 bằng `upsert` (không ghi tệp tuần trong repo).
+- M7-278 (20/12, D-m7-284) kiểm nguyên liệu và hướng dẫn pha Cháo Sâm theo QT-CHUNG-085 khi duyệt và xuất video. M7-273 kiểm giá theo ngữ cảnh. M7-274 kiểm liên kết M3.
 - Tracker local: giữ nguyên `tools/task-tracker/sheet.json` (ignore, đã bỏ khỏi git ở `056639b`, D-m7-051; máy khác pull sẽ mất tệp, phải tạo lại từ mẫu);
   mẫu `sheet.example.json` rỗng, hướng dẫn ở `tools/task-tracker/README.md`. Không đọc/chép/in cấu hình thật.
 - **D-m7-024: giữ token hiện tại.** Không tiếp tục thu hồi/xử lý finding lịch sử hoặc nhắc lại nếu Lead chưa yêu cầu mới.

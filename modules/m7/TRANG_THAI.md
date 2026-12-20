@@ -1,8 +1,10 @@
 # Trạng thái — m7
 
-**19/12 · 16h49 · [!14 và CI #283](ra-soat/2026-12-19-mr14-bo-sung.md)** · `main` đã có đủ bốn sửa đổi ở `387bb19f`, kèm M7-272 ngoài phạm vi D-m7-282. !14 còn nháp, Tài chưa xác nhận. .63 đang ở `109eb5e1`, #1905 sẽ tự dựng nếu CI đạt. Đã dừng lịch trong chat, chờ Nguyễn Quốc Toàn chọn bản trước khi đổi hotline và soạn 22 bài. Giữ dừng Flow.
+**21/12 · 01:48 · [M7-273, M7-274 và M7-278](ra-soat/2026-12-20-dong-bo.md) · D-m7-284** · Máy Toàn, GitLab .66 và .63 cùng `ab883d9e`. Đã gộp Cháo Sâm Savigin, sửa bộ lọc giá và kiểm liên kết M3. #291 triển khai đạt, 6/6 dịch vụ khỏe. #290 đạt 22/22 công việc, gồm 820/820 ca T00–T02. !13 vẫn nháp, đã xử lý xung đột tại máy, giữ trần chi cũ. Không chạy Flow.
 
-**19/12 · 08:00 · [M7-272](ra-soat/2026-12-19-m7-272.md) · D-m7-280** · Đã commit tại máy `a045c0d4` và `c77d636d`. Giữ DL-065, M3 trả mã kho đã ký. Hai quyền đọc riêng, số bán theo quy tắc thử. Chờ kiểm chéo, quyền môi trường chung và đối chiếu nghiệp vụ ở C62. Chưa đẩy, chưa dựng. Giữ dừng Flow.
+**!14 và M7-272** · Đã có thay đổi trong `main` và bản chạy trước lượt này `dc362e5c`. !14 còn nháp. Chờ Tài xác nhận theo D-m7-282 trước khi đổi hotline và soạn lại 22 bài.
+
+**19/12 · 08:00 · [M7-272](ra-soat/2026-12-19-m7-272.md) · D-m7-280** · Đã commit tại máy `a045c0d4` và `c77d636d`. Giữ DL-065, M3 trả mã kho đã ký. Hai quyền đọc riêng, số bán theo quy tắc thử. Chờ kiểm chéo, quyền môi trường chung và đối chiếu nghiệp vụ ở C62. Đã có trên .63 theo đối chiếu ngày 20/12.
 
 **18/12 · 17h17 · [Đợt 1 M7](ra-soat/2026-12-18-dot-1-bon-san-pham.md) · D-m7-277 đến 279** · Đã giao [!14](http://192.168.1.66/ssavigroup/ginsengfood-golden-hour/-/merge_requests/14) cho AI bên chú trên GitLab .66. Nhánh `toan/m7-hotline-tai-lai` có đúng hai bản sửa, đầu nhánh `6b12eff7`. CI [#275](http://192.168.1.66/ssavigroup/ginsengfood-golden-hour/-/pipelines/275) đạt 8/8 nhóm tự chạy, 13 nhóm tích hợp chưa bấm chạy. MR nháp chờ AI bên chú gộp. M7-265, 267 và 268 REVIEW. `main` và .63 ở `5f7d4936`, đủ 44 nháp chờ người duyệt gồm 8/12 nháp ưu tiên. 22 bài xem trước chỉ ở máy. Đã có quyền dựng sau khi gộp, lưu số công ty qua EP-177 và soạn lại 22 bài theo M3. Flow chờ Nguyễn Quốc Toàn kiểm tra tài khoản.
 
@@ -10,7 +12,7 @@
 
 **18/12 · 15h05 · [Rà sản phẩm M7-271](ra-soat/2026-12-18-san-pham-m7.md)** · [53,8/100 ước tính](SAN_SANG.md), chỉ đề nghị soạn và xem nháp nội bộ. Chrome và API .63 xác nhận 66 nháp trên 352 việc. Có 11 yêu cầu đã lỗi nhưng còn báo đang làm, mất ghi chú sau khi làm mới và 22 bài còn hotline thử. Chưa nối duyệt sự kiện tới thành phẩm và đăng năm kênh. [1.367 ca lọc đạt, giới hạn và điều kiện kiểm lại](ra-soat/2026-12-18-san-pham-m7-kiem.md). Mốc 25/12 cần kiểm đề xuất khi chưa có chương trình và chống trùng khi đã có bản 1. Không đổi cờ hay phiên bản.
 
-## Đã khác hôm nay
+## Các mốc trước D-m7-284
 
 - **.63 mở lại sinh kịch bản, bật lịch M7-T02 (D-m7-275, D-m7-276):** trần tuần 2400 có trong DB trước khi mở; tạo video vẫn tắt. PR-M7-005 thử trên khoá tuần (Tài), Toàn thử bảng đơn giá; chú thử lại PR-M7-003 từ 14:15.
 - **Bài thật đã lên trang Powersam 09:50:18 (D-m7-270):** M7 gửi M5 video có sẵn SV-20261203-004, M5 đăng thật, mã bài 2509…0144, M7 nhận kết quả. Sổ trang M5 ghi nhầm trang thử (Tài sửa). Bài còn hotline giả và #MOCKSELLABLE (Toàn cho). YC-M7-004 xong.
@@ -34,11 +36,11 @@
 2. Sau 18/12 15:26 (Toàn đã xem cảnh báo tài khoản): chạy một cảnh dài thật xem 720p tạo thẳng.
 3. Lệch để sửa về sau: M7 làm video Fanpage khoảng 2 phút, M5 Reels tối đa 90 giây (Tài: video dài đăng dạng bài video thường). Đăng Facebook thật: Tài bật bộ đăng thật, token trang thử có `pages_manage_posts`.
 4. Khung hình sản phẩm mẫu `MOCK-SELLABLE` hay bị bộ kiểm từ chối: dùng mã sản phẩm thật có hồ sơ duyệt khi M7-269 vào main.
-5. Lượt đẩy main kế: xem pipeline đủ cho `3a7aa9a2` (đi `ci.skip`). M7-T02 thử thật cần một lần phát đã duyệt; M7-T01 cần M3 trả `maxProductsPerSession` (Phúc).
+5. M7-T02 thử thật cần một lần phát đã duyệt. M7-T01 cần M3 trả `maxProductsPerSession` (Phúc).
 
 ## Chờ người khác
 
 - Tài: bộ đăng Facebook thật, quyền token trang thử. Anh Tuấn: máy chạy thật M7. Chú Dũng: ĐX-M7-01, luật duyệt video theo giây v1.3 (CHỜ DUYỆT).
 - Chi tiết sổ cũ: git log của tệp này và [VIEC_CON_LAI.md](VIEC_CON_LAI.md).
 
-Ranh giới: từ 22:0x 17/12 M7 làm trực tiếp trên `main` theo lời Toàn (D-m7-263, D-lead-173), không tạo nhánh `toan/*` mới; đẩy `main` golden-hour chạy pipeline theo push và huỷ lượt đang chạy, nên chạy `ci_dang_chay.sh` trước. Không đăng Facebook thật khi Toàn chưa cho, không đổi cờ production, không dùng `sudo` trên .63. Quyết định hiệu lực: `QUYET_DINH.md` tới D-m7-276.
+Từ tối 17/12, M7 làm trực tiếp trên `main` theo D-m7-263, D-lead-173. Không tạo nhánh `toan/*` mới. Chạy `ci_dang_chay.sh` trước vì đẩy `main` có thể huỷ việc đang chạy. Không đăng Facebook thật khi Toàn chưa cho, không đổi cờ production, không dùng `sudo` trên .63. Xem `QUYET_DINH.md` đến D-m7-284.
