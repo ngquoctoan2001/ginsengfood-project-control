@@ -1,5 +1,9 @@
 # Sẵn sàng — M1–M2 Operational Core
 
+## 21/12 · [M12-228](wp/WP-KIEM-NHAN-228.md)
+
+Theo D-m12-244, đã thêm tệp theo dòng kiểm nhận, giới hạn lượng đạt, tra hàng từng vị trí, phân công kiêm nhiệm, quyền song ngữ và sửa bố cục Admin. Năm commit đến `71a501564`, sổ tuần `eb9a4da98`. Đạt 10.276 ca tại máy, có kiểm nâng cấp và bảo vệ dữ liệu tự thêm trên PostgreSQL riêng. Chờ kiểm theo vai. Bao bì hiện theo lô riêng. Chưa đẩy hoặc triển khai trong lượt này.
+
 ## 21/12 · [M12-227](nhat-ky/2026-12-21.md)
 
 Đã kiểm tại máy đến `47118ec10`, sổ tuần `20725e5d6`. Theo D-m12-243, chỉ chia nguyên liệu theo công thức từng SKU. Năm bảng kho xếp mới nhất trước. Đã đổi biểu tượng menu và bố trí lại nhật ký lô trồng. Chờ kiểm theo vai trên bản được duyệt. Chưa đẩy mã hoặc thay đổi .99 trong lượt này.
