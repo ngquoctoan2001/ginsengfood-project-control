@@ -1,6 +1,6 @@
 # M12-228 · Kiểm nhận nguyên liệu, vị trí kho và phân công kiêm nhiệm
 
-Ngày 21/12/2026, theo [D-m12-244](../QUYET_DINH.md). Từ mốc `20725e5d6` trên `main`, đã kiểm tại máy. Sheet ở trạng thái **Chờ review**. Chưa đẩy mã, thay đổi dữ liệu dùng chung hoặc triển khai trong lượt này.
+Ngày 21/12/2026, theo [D-m12-244](../QUYET_DINH.md). Từ mốc `20725e5d6` trên `main`, đã kiểm tại máy. Sheet ở trạng thái **Chờ review**. Bản `edfe61279` đã lên .99 lúc 14:44 ngày 21/12 qua [pipeline 297](http://192.168.1.66/ssavigroup/ginsengfood-ops-core/-/pipelines/297). Còn kiểm theo vai.
 
 ## Thay đổi
 
@@ -42,10 +42,23 @@ dotnet test --logger "console;verbosity=normal" tests/backend/integration/Ginsen
 3. Tạo cặp bộ phận và chức danh thử. Kiêm nhiệm hai nơi, đổi vị trí chính rồi kiểm quyền trước và sau. Ngừng dùng một cặp và kiểm hồ sơ cũ vẫn đọc được.
 4. Mở hai trang đối soát, bảng nguyên liệu nhà cung cấp và phiếu KCS trên màn hình rộng và hẹp. So khoảng cách, chữ, ba liên kết KCS và nút quay về.
 
-Ảnh tại máy dùng dữ liệu mẫu. Các đường dẫn trên là nơi kiểm sau khi có bản được duyệt. Chưa xác nhận vận hành sau đăng nhập hoặc nghiệm thu.
+Ảnh tại máy dùng dữ liệu mẫu. Có thể dùng các đường dẫn trên để kiểm bản đã triển khai. Chưa xác nhận vận hành sau đăng nhập hoặc nghiệm thu.
 
 ## 21/12 · Lượt triển khai được giao cho đúng eb9a4da98
 
 Máy và GitLab cùng `eb9a4da98`. [Pipeline 295](http://192.168.1.66/ssavigroup/ginsengfood-ops-core/-/pipelines/295) được tạo trên đúng mã này. [Kiểm nguồn 1997](http://192.168.1.66/ssavigroup/ginsengfood-ops-core/-/jobs/1997) dừng do thiếu hồ sơ cho `NON_NULL_ADD` và `DATA_INSERT` của `20261221094000_StaffPositions`. Bước kiểm cơ sở dữ liệu và triển khai bị bỏ qua. Lúc 11 giờ 42, .99 vẫn có bốn dịch vụ khỏe ở `72b266e85` và chưa áp dụng migration mới.
 
 Tái hiện hai lỗi ở mốc so sánh `1b2edfbc5`. Bộ kiểm schema chọn lọc đạt 52/53, một ca R016 cùng nguyên nhân. EF không báo thay đổi mô hình ngoài migration. Đã thử riêng hồ sơ phân loại cùng danh mục 191 mục bằng công cụ kiểm thay đổi, đạt tại máy. Chưa đưa bản nháp vào kho mã. Cần xác nhận đổi SHA khi bổ sung hai tệp hồ sơ. Không thêm ngoại lệ hoặc thay đổi SQL.
+
+## 21/12 · Đã cập nhật máy thử theo yêu cầu tiếp tục triển khai
+
+Nguyễn Quốc Toàn duyệt bổ sung hai tệp và đưa bản mới nhất lên .99. Commit `e6b4f52a1` thêm hồ sơ vị trí công tác và cập nhật danh mục migration. Không đổi SQL hoặc miễn bước kiểm. Phép so với `1b2edfbc5` đã đạt, bộ kiểm cấu trúc đạt 53/53. Đã đẩy `main` lên GitLab .66 đến `edfe61279`, gồm nhật ký M12-229. [Lượt 296](http://192.168.1.66/ssavigroup/ginsengfood-ops-core/-/pipelines/296) đã hủy theo yêu cầu tạm dừng trước khi triển khai.
+
+Khi Nguyễn Quốc Toàn yêu cầu tiếp tục, [CI nhanh 297](http://192.168.1.66/ssavigroup/ginsengfood-ops-core/-/pipelines/297) trên cùng commit đạt cả bốn bước. [Kiểm nguồn](http://192.168.1.66/ssavigroup/ginsengfood-ops-core/-/jobs/2005), [kiểm dữ liệu](http://192.168.1.66/ssavigroup/ginsengfood-ops-core/-/jobs/2006), [dựng năm ảnh](http://192.168.1.66/ssavigroup/ginsengfood-ops-core/-/jobs/2007) và [triển khai](http://192.168.1.66/ssavigroup/ginsengfood-ops-core/-/jobs/2008) đều đạt.
+
+- Lúc 14:43 giờ Việt Nam, sao lưu trước nâng cấp thành công. Đã đối chiếu mã băm, dung lượng và 2.166 mục qua `pg_restore --list`. Chưa thử phục hồi từ bản này.
+- Lúc 14:44, .99 chuyển từ `72b266e85` sang `edfe61279`. API, Admin, trang QR và app xưởng cùng mã, đều khỏe và không khởi động lại. Hai đường kiểm sức khỏe trả 200.
+- Số migration từ 190 lên 191, mới nhất `20261221094000_StaffPositions`. Có 12 bộ phận, 24 cặp bộ phận và chức danh đang dùng. Mọi danh sách kiêm nhiệm đều là mảng JSON hợp lệ.
+- Có đủ tệp của sáu trang chi tiết trong bản Admin. Trang đăng nhập trả 200, năm đường dẫn danh sách khi chưa đăng nhập đều chuyển đến đó. Còn kiểm các bước nghiệp vụ theo vai nêu trên.
+
+Đã đọc lại Sheet M12-228 ở trạng thái Chờ review. Commit nhật ký `4c79a467b` giữ tại máy sau triển khai.
