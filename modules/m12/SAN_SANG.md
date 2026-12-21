@@ -1,5 +1,9 @@
 # Sẵn sàng — M1–M2 Operational Core
 
+## 21/12 · [M12-230](wp/WP-LINK-230.md)
+
+Admin giữ trang của liên kết Word khi đăng nhập. Đã kiểm tại máy với 52 địa chỉ trong hai phiếu M1, M2. Mã `ee8989f3a` đạt 236/236 ca liên quan, kiểm kiểu và build. Chờ rà độc lập, đưa lên máy thử khi được duyệt và kiểm chéo qua Word. Giữ nguyên mức sẵn sàng.
+
 ## 21/12 · [M12-228](wp/WP-KIEM-NHAN-228.md)
 
 Theo D-m12-244, đã thêm tệp theo dòng kiểm nhận, giới hạn lượng đạt, tra hàng từng vị trí, phân công kiêm nhiệm, quyền song ngữ và sửa bố cục Admin. Năm commit đến `71a501564`, sổ tuần `eb9a4da98`. Đạt 10.276 ca tại máy, có kiểm nâng cấp và bảo vệ dữ liệu tự thêm trên PostgreSQL riêng. Bổ sung hồ sơ migration ở `e6b4f52a1`, đạt 53/53 ca cấu trúc. GitLab .66 và .99 cùng `edfe61279` lúc 14:44, [CI nhanh 297](http://192.168.1.66/ssavigroup/ginsengfood-ops-core/-/pipelines/297) đạt 4/4. Còn kiểm theo vai. Bao bì hiện theo lô riêng.

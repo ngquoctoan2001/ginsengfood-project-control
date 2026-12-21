@@ -1,4 +1,5 @@
 # Trạng thái: m12
+**21/12 15:42 · [M12-230](wp/WP-LINK-230.md)** · Đã sửa tại máy việc mở liên kết M1, M2 qua đăng nhập. Mã `ee8989f3a`, nhật ký `943663f3c`. Đạt 236/236 ca và build. Chờ review, chưa lên .99.
 **21/12 14:44 · [M12-228](wp/WP-KIEM-NHAN-228.md)** · GitLab .66 `main` và .99 cùng `edfe61279`. [CI 297](http://192.168.1.66/ssavigroup/ginsengfood-ops-core/-/pipelines/297) đạt 4/4, sao lưu đã kiểm, 191 migration, bốn dịch vụ khỏe. Còn kiểm theo vai. Nhật ký `4c79a467b` chỉ ở máy.
 **21/12 13:32 · Xuất phiếu vận hành** · M12-229 đã kiểm đủ 49 mẫu Excel có gợi ý trong ô và danh sách chọn. PDF cũ giữ nguyên, bản in trực tiếp chờ đăng nhập Ops. Nhật ký `edfe61279` đã lên .66. [Nhật ký](nhat-ky/2026-12-21.md).
 **21/12 14:17 · [Kiểm thử HTML](nhat-ky/2026-12-21.md#kiem-thu-html)** · M1 có 176 mục, M2 có 150 mục. Kết quả và ý kiến của người kia hiện ngay dưới tên việc ở mọi bước sau khi nối thư mục chung. Đã kiểm giữ nguyên hai tệp kết quả M1. Chưa kiểm trên hai máy thật.
@@ -54,7 +55,6 @@ Sẵn sàng **53%** (chấm 09/12 11:2x bằng `/ke-hoach`, chưa chấm lại; 
 ## Còn lại theo SAN_SANG
 - Cổng bán M12–M3 chờ Phúc lên M3 (WP-NKB phía M12 xong). WP-NT2 tập huấn + nghiệm thu M12-010 (0/11 dòng, 0/3 chữ ký); 5 ca Android. WP-UAT-ME: 16 UI đạt, 1 lỗi, 7 API đạt, 19 một phần, 16 chặn, 50 chưa chạy.
 - Dashboard WP-DASH-A, UX123 đã lên `.99`, chưa ai xem bằng tài khoản thật (hồ sơ Chrome hết phiên ops). Còn: A10 thẻ việc app xưởng cần API thêm trường; dọn chỗ cũ gitlab.com 14/12.
-
 ## Nợ đã biết (không chặn bản tối thiểu)
 - `decimal?` C# xuất openapi thành `number` (không null). Nhắc duyệt số vận hành quá 2 ngày chỉ hiện khi đọc chuông; ADMIN_FULL huỷ được phiếu combo nháp.
 - QTM: duyệt hai lá bỏ kiểm tách người ở lá đầu (cổng vẫn chặn). Fixture còn COUNT/WEIGHT. 3 nợ S3, SEC-11, cổng 80/HSTS, quét image.
