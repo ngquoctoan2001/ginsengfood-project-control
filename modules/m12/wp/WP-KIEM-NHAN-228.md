@@ -43,3 +43,9 @@ dotnet test --logger "console;verbosity=normal" tests/backend/integration/Ginsen
 4. Mở hai trang đối soát, bảng nguyên liệu nhà cung cấp và phiếu KCS trên màn hình rộng và hẹp. So khoảng cách, chữ, ba liên kết KCS và nút quay về.
 
 Ảnh tại máy dùng dữ liệu mẫu. Các đường dẫn trên là nơi kiểm sau khi có bản được duyệt. Chưa xác nhận vận hành sau đăng nhập hoặc nghiệm thu.
+
+## 21/12 · Lượt triển khai được giao cho đúng eb9a4da98
+
+Máy và GitLab cùng `eb9a4da98`. [Pipeline 295](http://192.168.1.66/ssavigroup/ginsengfood-ops-core/-/pipelines/295) được tạo trên đúng mã này. [Kiểm nguồn 1997](http://192.168.1.66/ssavigroup/ginsengfood-ops-core/-/jobs/1997) dừng do thiếu hồ sơ cho `NON_NULL_ADD` và `DATA_INSERT` của `20261221094000_StaffPositions`. Bước kiểm cơ sở dữ liệu và triển khai bị bỏ qua. Lúc 11 giờ 42, .99 vẫn có bốn dịch vụ khỏe ở `72b266e85` và chưa áp dụng migration mới.
+
+Tái hiện hai lỗi ở mốc so sánh `1b2edfbc5`. Bộ kiểm schema chọn lọc đạt 52/53, một ca R016 cùng nguyên nhân. EF không báo thay đổi mô hình ngoài migration. Đã thử riêng hồ sơ phân loại cùng danh mục 191 mục bằng công cụ kiểm thay đổi, đạt tại máy. Chưa đưa bản nháp vào kho mã. Cần xác nhận đổi SHA khi bổ sung hai tệp hồ sơ. Không thêm ngoại lệ hoặc thay đổi SQL.
