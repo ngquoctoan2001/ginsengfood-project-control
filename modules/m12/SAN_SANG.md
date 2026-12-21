@@ -1,5 +1,9 @@
 # Sẵn sàng — M1–M2 Operational Core
 
+## 21/12 · [M12-227](nhat-ky/2026-12-21.md)
+
+Đã kiểm tại máy đến `47118ec10`, sổ tuần `20725e5d6`. Theo D-m12-243, chỉ chia nguyên liệu theo công thức từng SKU. Năm bảng kho xếp mới nhất trước. Đã đổi biểu tượng menu và bố trí lại nhật ký lô trồng. Chờ kiểm theo vai trên bản được duyệt. Chưa đẩy mã hoặc thay đổi .99 trong lượt này.
+
 ## 19/12 · M12-226
 
 Đã triển khai `72b266e85` lên .99 qua [pipeline 286](http://192.168.1.66/ssavigroup/ginsengfood-ops-core/-/pipelines/286). Máy thử đã có các phần dưới đây. Chưa nghiệm thu theo vai. Hai commit WP14 chỉ ở máy Toàn. [Chi tiết](nhat-ky/2026-12-19.md).

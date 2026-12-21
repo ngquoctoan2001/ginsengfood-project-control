@@ -2,7 +2,9 @@
 
 Nguyễn Quốc Toàn giao ngày 19/12/2026 theo D-m12-240. Kiểm trên máy cá nhân từ `f9ad49f04` đến `44fe0d429`. Checkout dùng chung với [M12-224](WP-NHATKY-1912.md) và [M12-225](WP-BANG-1912.md). Chưa có nghiệm thu trên bản chạy.
 
-## Cách đọc nguyên liệu
+> **Cập nhật 21/12 theo D-m12-243.** Chỉ dùng bốn nhóm cho công thức của SKU và các bước sản xuất theo công thức. Năm bảng tra cứu kho xếp theo thời gian, ngoài luồng này giữ thứ tự chứng từ hoặc nhóm nghiệp vụ riêng. Phần dưới ghi lại phạm vi ngày 19/12. [Thay đổi và cách kiểm](../nhat-ky/2026-12-21.md).
+
+## Cách đọc nguyên liệu ngày 19/12
 
 Dùng thứ tự **Thành phần riêng của SKU**, **Nền dinh dưỡng**, **Nước hầm, chiết xuất**, **Gia vị, tạo hương**. Hiện nhóm có dữ liệu. Danh sách phân trang từ máy chủ chia nhóm trên các dòng của trang đang xem. Lọc, sắp xếp và đổi trang không đổi mã dòng dùng để lưu hay xác nhận.
 
