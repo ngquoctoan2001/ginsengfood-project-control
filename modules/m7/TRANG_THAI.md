@@ -1,5 +1,19 @@
 # Trạng thái — m7
 
+**22/12 22:31 · Muse hết lượt video trong tuần** (câu Muse trả lời, đọc trong nhật ký máy dựng). Đã sửa và đưa lên .63 `ad53615e` (DL-494, pipeline 330): hết lượt ảnh chỉ làm cảnh đó chờ. Lượt đang giữ `01a29e41`: có clip cảnh 1–3; cảnh 4 còn 1–2 lần thử, cảnh 5–8 xếp hàng, cảnh 9 chờ lượt ảnh. `kill.video_jobs` BẬT (phiên bản 14). Chờ Toàn đăng nhập tài khoản Muse khác rồi tắt khoá chạy tiếp.
+
+**22/12 16:20 · Có clip Muse đầu tiên** (làm tay trên màn hình máy dựng, ngoài lượt chạy M7): ảnh mở đầu cảnh 1 + câu «US/Canada», 8 giây, 720×1280, không chữ; clip nằm trong đoạn chat Muse, chưa nhập vào M7 (cảnh 1 dài 12 giây, cần clip ≥ 10,2 giây). Câu trả lời lúc 15:46 là Muse bị chặn theo vùng, VPN bật lại thì làm được.
+
+**22/12 16:02 · Lượt 4 (Muse) dừng** vì kiểm khung hình cảnh 9 không đạt (`GH_KEYFRAME_CHECK_FAILED`, lần làm lại). Muse nhận cảnh 1 lúc 15:46, trả lời bằng chữ, 15 phút không có video (chưa đọc được nội dung); chưa từng có clip Muse. `kill.video_jobs` BẬT (phiên bản 8). `video.adapter_kind` vẫn `muse-browser` (D-m7-288). Chờ Toàn xem câu trả lời của Muse trên màn hình máy dựng (noVNC) rồi mới chạy lượt 5.
+
+**22/12 14:45 · Đang dựng video 60 giây, lượt 2** (D-m7-287) · SV-20261222-001. Lượt 1 hỏng ở TTS (284 từ, quá 75 giây), chưa gửi Flow; rút còn khoảng 228 từ (v3), lượt 2 TTS đạt 68,8 giây, dự tính 255–318 tín dụng, xong khoảng 16:12. `kill.video_jobs` còn TẮT, bật lại khi lượt xong. Loại mới kích hoạt thì tự ở trạng thái tắt, phải bật lại.
+
+**22/12 14:13 · Toàn cho mở tạo video** · `kill.video_jobs` TẮT (SC-175). Chưa tạo video: hai kịch bản cũ đã thử bị luật mới chấm Đỏ; loại video nào cũng tối thiểu 91 giây, khoảng 400 tín dụng Flow. Chờ Toàn chọn. Lượt tạm dừng cũ còn 12 bước PENDING, không tự chạy.
+
+**22/12 14:06 · .63 chạy `3019f155` (D-m7-286)** · Gồm Flow mỗi clip một lượt tạo, ba nhánh chú (lời pha cháo, thư viện Drive, trần 25 USD/tuần) và CI chỉ chạy khi bấm Run pipeline. Kiểm tại máy: Domain 9733, Contract 184, Architecture 1678, tích hợp liên quan 537, web 3341 đạt. Kiểm .63: ba dịch vụ healthy, `kill.video_jobs` bật, trần 2500. CHƯA CHẠY tạo video trên Flow thật; phần đã gộp chưa có người thử chéo trên màn.
+
+**22/12 · Flow dùng được (D-m7-285)** · Tạo tay trên tài khoản công ty một clip 5 giây 9:16 720p, 15 tín dụng, chỉ kèm ảnh khung Codex `m7-c9719571-c3-l1.png` (dự án «Tháng 12 17 - 15:25»): ra clip, không bị từ chối, chưa tải tệp. Worker M7 chưa thử lại, `kill.video_jobs` vẫn bật. M7-281 `927e5907` đã sửa: cảnh dài ghép từ các lượt tạo riêng, tạo thẳng 720p. Domain 1591, Contract 184, Architecture 1678, web 3335 đạt; worker 255/256, một bài bộ chọn ảnh đỏ trên Windows. CHƯA CHẠY trên Flow thật.
+
 **21/12 · 01:48 · [M7-273, M7-274 và M7-278](ra-soat/2026-12-20-dong-bo.md) · D-m7-284** · Máy Toàn, GitLab .66 và .63 cùng `ab883d9e`. Đã gộp Cháo Sâm Savigin, sửa bộ lọc giá và kiểm liên kết M3. #291 triển khai đạt, 6/6 dịch vụ khỏe. #290 đạt 22/22 công việc, gồm 820/820 ca T00–T02. !13 vẫn nháp, đã xử lý xung đột tại máy, giữ trần chi cũ. Không chạy Flow.
 
 **!14 và M7-272** · Đã có thay đổi trong `main` và bản chạy trước lượt này `dc362e5c`. !14 còn nháp. Chờ Tài xác nhận theo D-m7-282 trước khi đổi hotline và soạn lại 22 bài.

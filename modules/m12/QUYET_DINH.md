@@ -263,3 +263,11 @@ D-m12-244 · 21/12/2026 · M12-228. Nguyễn Quốc Toàn yêu cầu bổ sung t
 D-m12-245 · 21/12/2026 · M12-230. Nguyễn Quốc Toàn yêu cầu mở liên kết M1, M2 đúng trang khi đã đăng nhập và trở lại đúng trang vừa bấm sau khi đăng nhập. Giữ mã hồ sơ và bộ lọc, chỉ quay lại đường dẫn quản trị hợp lệ, giữ nguyên quyền xem và bước đổi mật khẩu bắt buộc. Đã sửa tại máy trong Admin `ee8989f3a`, A5 loại 2 vì liên quan đăng nhập. [Phiếu kiểm](wp/WP-LINK-230.md).
 
 D-m12-246 · 21/12/2026 16:26 · Nguyễn Quốc Toàn yêu cầu “sửa lại 4 sku A1, B1, C2, C3 trên ops thành thuần chay”. Thay phần chờ cập nhật danh mục trong D-m12-055. Cả 110 dòng đang dùng của bốn công thức G1 trên Ops đều không có lòng trắng trứng hoặc nguyên liệu được đánh dấu gốc động vật. Đổi đúng bốn mã gốc sang VEGAN theo OD-B12-04, giữ 15 mã cháo còn lại là SAVORY, giữ công thức và lịch sử. Nguyễn Quốc Toàn chọn đồng bộ cả nhãn truy xuất của bốn mã qua phiên bản mới trên Ops, giữ nguyên nội dung khác. Ghi ở [nhật ký](nhat-ky/2026-12-21.md). A5 loại 2.
+
+D-m12-247 · 22/12/2026 · Nguyễn Quốc Toàn yêu cầu “gộp chung 2 file này lại thành 1 … rà soát xem còn thiếu quy trình chức năng nào nữa không, để tôi vào nghiệm thu sau đó chú dũng vào nghiệm thu”. Một sổ chung M1–M2 thay hai sổ HTML ngày 21/12, gồm cả app xưởng và trang khách quét mã. Kết quả ghi vào thư mục `Ket-qua-M1-M2` cạnh sổ; kết quả cũ chỉ đọc. Phiếu Word từng module giữ nguyên. [Nhật ký](nhat-ky/2026-12-22.md)
+
+D-m12-248 · 22/12/2026 · Nguyễn Quốc Toàn chốt “Sửa ngay” nhóm lỗi làm kẹt hoặc sai số khi chạy mẻ thật, bán thật (M12-236). Mặc định kỹ thuật tự chọn: mẻ có hộp lẻ nhập kho theo hộp; mỗi hộp chỉ nhập một lần, theo hộp hoặc theo thùng; hạn dùng xét theo ngày Việt Nam. Hàng khách trả phải chờ KCS là luật nghiệp vụ, công tắc để tắt tới khi chú duyệt.
+
+D-m12-249 · 22/12/2026 · Nguyễn Quốc Toàn huỷ pipeline #315 và dặn «đợi m12 làm xong hết rồi tính tiếp. giờ máy .63 cũng đang m7 mà». Tạm không đưa bản mới M1–M2 lên .99; .99 giữ `c1b79e856`. D-lead-222 đã sửa CI ở `3adeffb2d`, chưa chạy thử trọn lượt. Trong lúc chờ không Run pipeline đường nhanh, vì lượt đó tự lên .99.
+
+D-m12-250 · 22/12/2026 · Nguyễn Quốc Toàn: «xem máy .63 .66 gì có đang trống không? trống thì deploy m12 lên đi.» Gỡ lệnh tạm giữ D-m12-249. Pipeline #316 (đường nhanh, `toan.it`, `9e3e08c22`) xong 14:49, `deploy-99` tự chạy, 4 container healthy.

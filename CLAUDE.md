@@ -161,8 +161,8 @@ Thay GitNexus (gỡ 01/12, D-lead-068). Mỗi repo module có đồ thị code d
 Mục tiêu: Toàn luôn biết từng người đang làm gì, tới đâu, trễ gì; luật nghiệp vụ được chú Dũng duyệt trước khi vận hành.
 - **Giao việc thẳng qua Zalo.** Mỗi việc giao có đúng một dòng trong sổ `modules/lead/viec-giao.md` (ai, việc, xong khi, hạn, trạng thái):
   Toàn nhắn phiên lead `/giao …` hoặc dán tin Zalo vừa gửi. **Sheet chỉ để các bạn tự ghi việc mình làm**, không giao việc trên Sheet.
-- **Bản tin sáng** 8:00 thứ 2–7 (tác vụ hẹn giờ `ban-tin-sang`, script `tools/ban_tin_sang.py`, lưu `modules/lead/ban-tin/<ngày>.md`).
-  Mỗi người một khối: việc giao và hạn; góp ý `GY-*` của chú còn mở; commit thật 24 giờ (mọi nhánh remote); Sheet (mở, quá hạn, chờ duyệt);
+- **Bản tin sáng: bỏ hẹn giờ từ 22/12 (D-lead-221).** Không còn tác vụ tự chạy 8:00; Toàn cần thì gọi `/tinh-hinh`, hoặc chạy tay script `tools/ban_tin_sang.py` (lưu `modules/lead/ban-tin/<ngày>.md`).
+  Nội dung bản tin khi chạy: mỗi người một khối: việc giao và hạn; góp ý `GY-*` của chú còn mở; commit thật 24 giờ (mọi nhánh remote); Sheet (mở, quá hạn, chờ duyệt);
   cờ im lặng 2 ngày; tin nhắc soạn sẵn cho việc trễ.
   Khối hồ sơ chú (D-lead-083) gồm tệp đổi 24 giờ và nhánh `chudung/*` chưa gộp. Mỗi nhánh ghi người review và số tệp còn khác nhánh chính.
   Tác vụ còn tóm tắt chú làm gì và chốt quy tắc nào, rồi đối chiếu quy tắc mới với code M1–M2, M7, M8. Hỏi giữa ngày: `/tinh-hinh`.
@@ -176,7 +176,7 @@ Mục tiêu: Toàn luôn biết từng người đang làm gì, tới đâu, tr�
   Góp ý `GY-*` trong `SO-GOP-Y.md` là việc chú giao, và chỉ chú chốt Xong.
 - **Ba mức quyết định:** luật nghiệp vụ → chú Dũng; phạm vi, mốc, người làm → Toàn; kỹ thuật → phiên tự chọn mặc định rồi ghi, không hỏi.
 - **Đưa bản lên máy thử** (D-lead-107) theo `quan-ly-he-thong/nhat-ky-chung/QUY-TAC-LAM-VIEC.md` v3.0. Kiểm ba vòng cùng SHA và duyệt trước với thay đổi rủi ro cao. Sau khi gộp, triển khai ngay khi đủ điều kiện. Hai lượt tự động 18:00 và 03:00 cho M1–M2, M7, M8 **tạm dừng từ 17/12** (D-lead-158) vì lệnh tự đẩy `main`, trái quy tắc 3.0; bật lại khi Toàn chốt cách deploy mới với chú. Tránh chạy trùng hoặc lùi đè bản đang thử. Giữ nguyên quy trình quét, sao lưu, kiểm sức khoẻ và cờ. Từ 15/12 bỏ chuyển tiếp B3: AI máy chú tự đưa bản lên máy thử của mọi kho qua GitLab, không chờ bài kiểm xanh (D-lead-134).
-- **Nhịp:** sáng đọc bản tin + gửi tin nhắc (~10 phút); thứ 6 họp 30 phút với chú (bảng việc, luật chờ duyệt, việc trễ); báo cáo tuần lấy số từ sổ việc giao + bản tin.
+- **Nhịp:** gửi tin nhắc khi có việc trễ (xem bằng `/tinh-hinh`); thứ 6 họp 30 phút với chú (bảng việc, luật chờ duyệt, việc trễ); báo cáo tuần lấy số từ sổ việc giao + bản tin.
 
 ## 10. Git công ty: GitLab .66 (D-lead-076…079, 083)
 

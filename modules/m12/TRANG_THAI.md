@@ -1,60 +1,50 @@
 # Trạng thái: m12
-**21/12 15:42 · [M12-230](wp/WP-LINK-230.md)** · Đã sửa tại máy việc mở liên kết M1, M2 qua đăng nhập. Mã `ee8989f3a`, nhật ký `943663f3c`. Đạt 236/236 ca và build. Chờ review, chưa lên .99.
-**21/12 14:44 · [M12-228](wp/WP-KIEM-NHAN-228.md)** · GitLab .66 `main` và .99 cùng `edfe61279`. [CI 297](http://192.168.1.66/ssavigroup/ginsengfood-ops-core/-/pipelines/297) đạt 4/4, sao lưu đã kiểm, 191 migration, bốn dịch vụ khỏe. Còn kiểm theo vai. Nhật ký `4c79a467b` chỉ ở máy.
-**21/12 13:32 · Xuất phiếu vận hành** · M12-229 đã kiểm đủ 49 mẫu Excel có gợi ý trong ô và danh sách chọn. PDF cũ giữ nguyên, bản in trực tiếp chờ đăng nhập Ops. Nhật ký `edfe61279` đã lên .66. [Nhật ký](nhat-ky/2026-12-21.md).
-**21/12 14:17 · [Kiểm thử HTML](nhat-ky/2026-12-21.md#kiem-thu-html)** · M1 có 176 mục, M2 có 150 mục. Kết quả và ý kiến của người kia hiện ngay dưới tên việc ở mọi bước sau khi nối thư mục chung. Đã kiểm giữ nguyên hai tệp kết quả M1. Chưa kiểm trên hai máy thật.
-**21/12 · [M12-227](nhat-ky/2026-12-21.md)** · D-m12-243 thu hẹp bốn nhóm theo công thức SKU. Đã sửa nhật ký lô trồng, menu và thứ tự kho trên `main` tại máy đến `20725e5d6`. Đạt 7.421 ca Admin, 1.967 app xưởng, 404 đơn vị và 9 tích hợp API. Sheet chờ review. Đã có trên .99 trong lượt M12-228.
-**19/12 22h24 · M12-226** · GitLab .66 `main` và .99 cùng `72b266e85`. [Pipeline 286](http://192.168.1.66/ssavigroup/ginsengfood-ops-core/-/pipelines/286) xanh 4/4. Bốn dịch vụ khỏe. 190 migration không đổi. [Hai commit WP14](../../hop-thu/m12-2026-12-19-ghep-wp14.md) **chỉ giữ tại máy** ở `b36442402`, `1b2edfbc5` theo lệnh riêng. Không đẩy hai commit này khi chưa có chỉ đạo mới. [Kết quả](nhat-ky/2026-12-19.md).
-[M12-223](wp/WP-NHOM-223.md) nguyên liệu, [M12-224](ra-soat/2026-12-19-loi-nhap.md) nhập liệu và [M12-225](wp/WP-BANG-1912.md) bảng Admin đã lên máy thử. Đủ 24 trang chi tiết. Đạt 1.141/1.141 quy tắc. Còn kiểm chéo, thử giao diện theo vai, hoàn tất thông tin tài khoản riêng và nghiệm thu. Một cảnh báo nhầm trong lịch sử .66 ở `0e9903ab5` chưa thêm ngoại lệ.
-**19/12 11h32 · [Rà M12 sau ba sóng](ra-soat/2026-12-19-ra-lai-m12-sau-ba-song.md)** · Bảy nhóm đã sửa và dọn hai cảnh báo đến `30a4a85d7`. Kiểm tại máy 14.115 ca đạt, gồm 163 ca ghép và X01. Sổ tuần `f9ad49f04`. M12-222 chờ rà. Giữ năm phiếu chờ chú. Chưa đẩy mã, chạy CI, triển khai hay nghiệm thu. [Sóng 3 và QR](ra-soat/2026-12-19-song-3-combo-va-kiem-ghep.md) · [Sóng 2](ra-soat/2026-12-19-song-2-han-lo-va-pilot.md) · [Sóng 1](ra-soat/2026-12-19-song-1-truoc-phat-hanh.md) · [Kế hoạch](ke-hoach/2026-12-19-sau-van-de-truoc-phat-hanh.md).
-**18/12 15:3x · `main` .66 = `398df8a13` = .99 (deploy nhanh #266 xong 15:30, 4 container khoẻ, busybox r35; trước đó #264 `22ff0b399` 14:02); m12.300 cấp trên DB .99 lúc 11:19.** Đã commit việc dở lead giao: WP10 `external_lot_delivery` + contracts `36d42b6` (`c3c0837b8`, đã lên .99, M3 !80 thử được), WP07 MISA `f1f775875`, WP08 `ba6f5c2b6`, K03 `aabdd330e`, sổ tuần `a46592b99`, ghim hợp đồng `398df8a13`; Governance 1096/1096. Kiểm độc lập ĐẠT hai nhóm loại 2 sáng nay (đột biến 9/9). Quy tắc 3.1: Tài thử chéo thay đổi do Toàn viết; mỗi ô kết quả phiếu kèm «— Ý kiến:» (D-lead-199). M3 trần 25 dòng (D-m34-196). M2-T03 thu hồi thử ([biên bản](ra-soat/2026-12-18_thu-hoi-thu-M2-T03.md)). [B7](ra-soat/2026-12-17_b7-ban-giao-m12.md). Tắt MaxAutoPrepare: xoá dòng `OperationalDb__MaxAutoPrepare` trong `.env` .99 rồi tạo lại `ops-core-api`. `SVC-M12-PERF` hết hạn 19/12 13:47.
-**16/12 · Đã sửa mã đồng bộ, chờ nghiệm thu.** [Kết quả theo 21 chức năng](ra-soat/2026-12-16-sua-bang-chung.md). Admin tải và đọc khớp 378/378 tệp ở 63 tổ hợp 1, 5 và 12 tệp. Trong đó 19 đường dựng dữ liệu và lưu tệp để kiểm đọc, T15/T16 tải qua HTTP. Bộ kiểm chọn lọc qua 42 tích hợp, 395 đơn vị máy chủ, 357 app xưởng và 163 Admin. Đã kiểm độc lập ba lỗi sau lượt sửa đầu. GitLab `main` có `c48360a19` lúc 15:26. Máy dùng chung còn `00156babd` lúc 15:27. Chưa chạy 63 ca từ thiết bị, phục hồi kho, CI cùng bản hoặc đầy đủ K08.
-**16/12 · BC00–BC12 · Chưa đạt nghiệm thu** · [Kết quả rà 5 mục](ra-soat/2026-12-16-m12-bc00-bc12.md) · [Chi tiết 21 chức năng và 20 điểm bổ sung](ra-soat/2026-12-16-m12-bc00-bc12-doi-chieu.md). GitLab có `890fe432b`, máy thử còn ở `00156babd` lúc 14 giờ 02. Kiểm 21/21 đường đọc bằng dữ liệu thử. Sheet đã ghi và đọc lại M12-194 đến M12-205, 12/12 Cần sửa. Ưu tiên T05, T06/T07, T15/T16 và quyền xem. Còn thiếu 63 ca xuyên suốt và nghiệm thu Android cùng Admin theo vai. M12-193 thuộc việc sửa chữ giao diện.
-Cập nhật thử xưởng 15/12/2026 (+07). Phiên M1–M2 Operational Core. **Cổng bán thật M12–M3 chưa đạt.** Các mốc lịch sử dưới đây giữ theo ngày ghi.
-Sẵn sàng **53%** (chấm 09/12 11:2x bằng `/ke-hoach`, chưa chấm lại; QĐ-6 lên `.99` không đổi bậc hạng mục nào). Chạy thật 30/11: ĐỎ.
-[Nhật ký 10/12](nhat-ky/2026-12-10.md) · [Đối chiếu quy tắc chú](ra-soat/2026-12-08-doi-chieu-quy-tac-chu-dung.md) · [Cổng QT](wp/WP-QT-CONG.md) · [Đường găng](SAN_SANG.md)
-## Mốc dữ liệu 10/12 14:1x (git 13:17; `.99` health đọc 14:08)
-- **Git:** ops-core máy `main 62e3d1e05` = `origin/main 9c6237819` + 1 commit chưa push (`62e3d1e05`: tệp luật `moc-lenh-moc-hang.md` sửa theo chú, D-m12-218; chỉ docs, không cần lên `.99`). gitlab.com `2352b16b4` (đứng từ 07/12). contracts `origin/main` = `52a95e1`. Hồ sơ chú `quan-ly-he-thong ca0611c` (pull 13:1x: không có gì mới từ 10:0x). Không khoá tệp nào.
-- **`.99` chạy `94ee7bb7d`** từ 10/12 09:1x (pipeline .66 [#79](http://192.168.1.66/ssavigroup/ginsengfood-ops-core/-/pipelines/79) rút gọn: build-images 1369 s, deploy-99 108 s; 4 container healthy; migration `20261209150000` đã áp; seed 02 hai lượt, cấp quyền ACTIVE 985 → 988). Chưa đọc lại `.99` từ 09:4x; chưa xem màn "Mốc hàng cho bán hàng" bằng trình duyệt; `.99` có 28 lệnh IN_PROGRESS, 0 mốc.
-- M12-221 đã tách nháp biểu tượng khỏi trang QR. Chờ logo được duyệt theo D-m12-166 và D-m12-239. Phần dở ngoài gói trong `docs/weekly-tracking/nguyen-quoc-toan.md` giữ nguyên. CI bộ đủ xanh gần nhất .66 #46 `cf3c277ee` (08/12); lịch đêm chưa tạo (m12.306 Toàn hoãn).
-## QĐ-6 mốc hàng theo SKU (D-m12-213/215/216/218) — phía kho XONG, đã lên `.99`
-- contracts `339af49`+`52a95e1`; ops-core `24a5a16aa` luật, `153a9c2ad` mốc theo lệnh + màn + quyền `PRODUCTION_AVAILABILITY_MILESTONE_SET` + migration, `94ee7bb7d` luật Toàn chốt. Đường đọc `GET /v1/skus/{skuId}/production-availability` (quyền `SKU_CATALOG_VIEW`); từ container caddy trả 403 `EXTERNAL_SOURCE_DENIED`, giống `/v1/skus`.
-- Toàn gửi Phúc, Tài hai tin + hai phiếu `ra-soat/2026-12-10_phieu-giao-viec_{Phuc,Tai}.md` lúc 09:5x, chưa kèm hạn. Phúc, Tài chưa báo gì; ghim contracts của repo bán hàng còn `1216e06`. Chờ Phúc báo cổng đọc mốc lên `dev`, rồi Toàn đặt một mốc thử trên `.99`.
-- 10:2x–10:4x Phúc hỏi 6 câu, Tài nêu 2 chỗ: soạn [trả lời Phúc](ra-soat/2026-12-10_tra-loi-giu-hang-dat-truoc_Phuc.md) và tin đính chính Tài (nhật ký 10/12). Bậc 1 sửa theo chú: chỉ cho đăng ký báo lại khi đã có lệnh (QT-CHUNG-028); giữ hàng 24 giờ/lượt, 48 giờ tổng, Phúc hạ web PT23H50M. Phúc đã làm theo (tin Phúc → Toàn, Toàn dán 14:0x): 12:48–12:50 hạ `OPS_CORE_ALLOCATION_MAX_HOLD` và `EXTEND_HOLD` = PT23H50M, `RECONCILE_PENDING_AGE` = PT25H, tự thêm `OPS_CORE_ALLOCATION_QUOTA_OPEN_WINDOW` = PT23H50M (đúng theo mã M3: phải bằng MAX_HOLD), tạo lại be, 13:48 kiểm lại nguyên; chưa có lượt giữ mới từ 07/12 20:19 nên chưa kiểm được đúng 23 giờ 50. Phúc xin tài khoản M12 riêng (m12.311). Tin đính chính Tài: chưa thấy ghi đã gửi.
-- **`/health/ready` M12 `.99` đọc 14:08 (chỉ đọc, qua ssh khoá): HTTP 200, tổng `DEGRADED` chỉ vì `MISA_SYNC` luôn `UNKNOWN` (`DEFERRED_BY_OWNER_ORDER`, hoãn D-m12-002, cố định trong `OperationalHealthCollector.cs:61`; mọi `UNKNOWN` kéo tổng xuống DEGRADED, `OperationalHealthEndpoints.cs:184`). API_PROCESS, DATABASE, EVIDENCE_STORAGE, OUTBOX_QUEUE, PRINTER_DEVICE đều HEALTHY (máy in 0 đăng ký vẫn xanh, `OutboxQueueHealthCheck.cs:119`).** Không phải lỗi.
-## Sóng 1 (D-m12-212, 09/12) — XONG, đã trên `main`
-- WP-HD48: contracts `8ca4e92`, ops-core `622622237` (mã `TOTAL_HOLD_CAP_REACHED`, sổ kho có `FINISHED_GOODS_COMBO_BAG`); tệp gửi Phúc [giữ hàng 24/48 giờ](ra-soat/2026-12-09_giu-hang-24-48-gio_Phuc.md).
-- WP-YC6: `7210473a6` YC-38/42/43; `17edefa40` YC-02/04/07 (migration `20261209130000`). Rà 2 nhánh chú 09/12 (D-m12-214 A): giữ `main`, lấy phần tốt ở `1d95fc5d5`; Toàn đóng 2 MR `chudung/m12-09122026-*` ([rà](ra-soat/2026-12-09-ra-nhanh-chu-yc6.md)), chưa thấy ghi đã đóng.
-- Sóng QT 14 gói (D-m12-202/203/207/208) + cổng V4 `08b399267` ĐẠT (integration 426/426, đột biến 10/10). Chưa chạy: Up/Down/Up trên PostgreSQL thật ngoài Testcontainers; màn thật trên `.99` bằng tài khoản từng vai.
+**22/12/2026 10:4x · Rà toàn bộ M1–M2 (chỉ đọc, chưa chạy build/test).** Nội dung cũ của tệp này xem lịch sử git trước 22/12 và [nhật ký](nhat-ky/).
 
-## Quy tắc chú mới (đọc 10/12, `HO-SO.md` tới M12-QT-027)
-- **M12-QT-027 (QĐ-9 A, chú 10/12 09:10, giao Toàn):** giữ phiếu kiểm tra thiết bị đầu lệnh (đang chặn bắt đầu); phiếu vệ sinh gắn mẻ + công đoạn, chỉ ghi nhận, không chặn. Máy chú ghi hiện trạng: phiếu vệ sinh chưa có cột mẻ, công đoạn (`20261130140500_EquipmentMaintenanceTickets.cs:57-74`). Chưa có tệp luật; làm trước mẻ bán hàng đầu tiên. Máy chú ghi người gõ là Toàn, chưa xác minh chú gõ.
-- QT-CHUNG-037: bán TPCN trước, cháo sâm chờ pilot; chưa đổi gì ở M1–M2. GY-M12-002 còn "Chờ chú duyệt"; GY-M12-003…008 đã giao, Toàn review.
+## Mức sẵn sàng
+- **58,1/100** theo điểm chính thức của chú (báo cáo 21/12), ngưỡng 85. Xây dựng 43,1/50 · máy thử 15/20 · chủ hệ thống thử 0/15 · nghiệm thu thật 0/15.
+- **53%** theo thang nội bộ H1–H10. Rà lại điều kiện từng hạng mục 22/12: chưa hạng mục nào đủ căn cứ lên bậc.
+- Làm hết phần mã và máy thử thì tối đa 70. Muốn tới 85 bắt buộc có phần chú thử. **Chưa đủ điều kiện mở bán.**
+- Tiến độ quy trình (không phải % sẵn sàng): Sheet 232 dòng, 111 Hoàn thành, 61 Chờ review, 36 Đang làm, 11 Chưa bắt đầu, 8 Bị chặn, 5 Hủy. Lead duyệt Đạt mới 20 dòng.
+
+## Mốc dữ liệu
+- ops-core `main` = .66 = `d6b85bca1` (22/12, chỉ đổi CI: hạn job dựng 120 phút, M12-237; ảnh nền .NET lấy từ kho .66, M12-238; lượt kiểm #321 đạt, `build-images` 53 phút, không đưa lên .99). `.99` chạy `9e3e08c22` từ 14:49 22/12 (pipeline #316 đường nhanh, `toan.it`, `deploy-99` tự chạy), 4 container healthy, ops.ginsengfood.vn trả 200. Gồm M1-07, M1-08, M1-09, PHIẾU 03, ô SKU, 16 phiếu PL, M12-236; không migration, CI bộ đủ chưa chạy. Đã xem trên màn đủ 33 loại phiếu ở `c1b79e856`; hai sửa mã ở phiếu 11 và phiếu chạy thử (`28487abe4`, `6632a9639`) chưa xem lại trên màn. `build-images` #316 mất 83 phút, hạn job 90.
+- CI bộ đủ xanh gần nhất là #133 `00156babd` (15/12). Từ đó 159 commit chỉ qua đường nhanh 4 bước (#297 xanh).
+- M3 `.99` = `426add084`. MR !80 của kho bán hàng (kiểm từng dòng, từng lô) còn mở.
+- **M12-236** `6542d31aa` (12:3x): sửa 8 lỗi làm kẹt hoặc sai số khi chạy mẻ thật, bán thật (đóng thiếu, hộp lẻ, nhiều lô bao bì, nhập trùng hộp và thùng, trả dư, hạn dùng theo giờ Việt Nam, hộp cuối, khách trả). Sửa nốt ca hộp cuối còn sót `9612fd2a9`. **Lên .99 lúc 14:49 22/12 (#316) theo lời Toàn**, chưa thử trên màn. Không migration.
+- M12-233 `b6ecdcf56` (ô SKU mọi phiếu, bỏ mã nguyên liệu, liên kết mã lô, bảng 4 nhóm) đã lên .99 lúc 12:25; khoá đã trả; `6ef4ffadc` thêm 16 phiếu PL vào trang Phiếu vận hành. Phiên lead `kpi1912-02` giữ sổ M2-T01.
+- Hai commit WP14 `b36442402`, `1b2edfbc5` từng dặn chỉ giữ tại máy (19/12) **đã nằm trên main .66 và trong bản .99** `edfe61279`.
+
+## Phiếu kiểm thử trên Y (lượt 2)
+- M1: đủ Xong 9/9. Đạt 03, 07. Chưa đạt 01, 02, 04, 05, 06, 08, 09. Mã của 08, 09 đã sửa trên main, chờ lên .99 rồi thử lại.
+- M2: Đạt 02, 03, 07, 08. Chưa thử được 01, 04, 05, 06, 09. Mới mục 07 tích Xong.
+- Chú chưa chấm mục nào ở cả hai phiếu. Sổ thử chung M1–M2 (375 việc, D-m12-247) chưa có ai thử hết.
+
+## Việc chặn
+- **Chú Dũng:** chấm hai phiếu; trả lời M12-159 hạn lô cũ, M12-161 cỡ gạo, M12-169 lúc mở QR túi, M12-219 người nhả cách ly, M2-T03 thu hồi theo lô; nghiệm thu M1-T01, M2-T01; duyệt 16 tệp luật còn CHỜ DUYỆT (mới: `hang-khach-tra-ve-kho.md`, công tắc đang tắt) và luật 5 của truy xuất công khai.
+- **Khánh (KCS):** ký phiếu 16 của hai mẻ thử thiết bị và lô `RLOT-22122026-000002`.
+- **Xưởng:** Pilot thật có máy sấy và công thức duyệt chính thức (`.99` chưa có bản nào), GTIN, quy cách thùng và túi combo, tem in thật, thiết bị Android.
+- **Kho bán hàng:** yêu cầu gộp số 98 (nhánh của chú, gồm cả !80) chặn giao đơn giữ mẻ bị thu hồi, đang chờ gộp. Tự báo kho khi khách trả: chưa viết, chờ chú chốt luật.
+- **Phúc:** !80 lên .99, mã ba đơn thử hai lô cho M2-09. **Kế toán, Tài:** ánh xạ 28 nguồn và thử MISA AMIS.
+- **AI máy chú:** chạy thu hồi thử GV-1712-TOAN-03, hạn 22/12 17:30, chưa thấy biên bản.
 
 ## Cần bạn quyết
-- **m12.309** · phần Phúc ĐÃ XONG (Phúc hạ 23 giờ 50 theo tin, 12:50). Còn lại: tin đính chính Tài (chỉ đăng ký báo lại khi có lệnh; phiếu 09:52 ghi nhầm "kể cả chưa có lệnh") đã gửi chưa? Đề xuất gửi hôm nay.
-- **m12.310** · làm WP-VS (M12-QT-027) bây giờ? A có, luật trước rồi code (đề xuất) · B để sau Pilot.
-- **[Thử xưởng 15–16/12](huong-dan/2026-12-12_kich-ban-claude-in-chrome-van-hanh-xuong.md)** · M12-190. Đã lên .99 lúc 03h30 ngày 16/12, `00156babd`, [CI 133 đạt 14/14](http://192.168.1.66/ssavigroup/ginsengfood-ops-core/-/pipelines/133). Bốn dịch vụ khoẻ, 190 migration. [18 lỗi trước và các ca bổ sung](wp/M12-UATFIX-1512.md) · [13 tình huống quản trị và kiểm lại](wp/M12-OPS-1512.md). Còn kiểm sau đăng nhập khi tiện ích ChatGPT nối lại với Chrome. Đối chiếu lại lệnh vệ sinh lỗi lúc 11h43 ngày 15/12, 28 việc cũ và nháp thiết bị của lệnh huỷ. Giữ nguyên 13 lệnh đã gửi và 1 cần xem lại, không gửi lại. Đọc CSDL sau khi nâng bản xác nhận B1 `PO-14122026-000004` đang mở, phiếu 11 `LSX-20261214-000001` chờ ký. [Nhật ký](nhat-ky/2026-12-16.md) · [Sổ tại máy](ra-soat/uat-chrome-1212/so-ket-qua.md).
-- **m12.316** · D-m12-222 chuyển L1-08 cho chú Dũng quyết việc tách người trong bảo dưỡng, xác minh nguồn gốc. Giữ quyền hiện tại.
-- **m12.317** · D-m12-223, M12-188/189. GitLab .66 main `c70c1a702` chứa L1-01 `1bf7d59fd` và L1-04 `5d86abb9e`. Chưa kiểm giao diện bản sửa. Quản trị .99 bản cũ vẫn hiện tài khoản cổng NCC khi gõ chuỗi không khớp ở bàn giao. App xưởng lọc đúng trong lượt 15/12.
-- **m12.318** · D-m12-224 Toàn tự lập NCC thử UAT-1212 kèm tài khoản cổng riêng. Chưa có lúc kiểm 14/12, còn chặn 2.6–2.7 và L13.
-- **Deploy tự động (D-lead-106):** lệnh `deploy/tu-dong/deploy_tu_dong.py` commit `5fca363a8` (24 test đạt, `--chi-kiem` chạy được); tác vụ 18:00/03:00 do phiên lead đặt. Chưa chạy thật: Ruby tạo pipeline + bấm deploy-99, push qua hook, kiểm sau deploy; không tự sao lưu DB (Anh Tuấn sao lưu 2:00). Từ nay m12 chỉ commit lên main, không tự deploy cuối ngày.
-- **Giao Tài nối thật M4 ↔ mốc hàng (12/12 16:3x, Toàn dặn không chờ):** phiếu `ra-soat/2026-12-12_phieu-giao-viec_Tai.md`; luật chú = QĐ-6 bốn bậc (QT-CHUNG-028, tệp luật BP `docs/quy-tac/m4-moc-hang-va-bao-lai.md`). Đã đọc `dev`: chat 4 bậc + chốt ngày xong trên dữ liệu mẫu; thiếu bộ nối thật cho `AiSkuProductionAvailabilityPort` đọc `OpsCoreProductionAvailabilityReadPort`, sửa kiểm môi trường mục 12, test. Toàn gửi Zalo cho Tài.
-- ~~WP-VS (M12-QT-027)~~ XONG 12/12 16:5x, commit `d13a82eed` trên main (chưa push): phiếu vệ sinh thiết bị thêm Mẻ + Công đoạn tuỳ chọn, chỉ ghi nhận; phiếu kiểm tra thiết bị đầu lệnh giữ nguyên. Migration `20261212090000_EquipmentCleaningBatchStage`, API lọc theo mẻ, ô trên màn, tệp luật "Chú duyệt 10/12". Test coder chạy: unit 108, integration 30, ApiContract 32, SchemaSmoke 64, Governance 9, vitest 46 đều đạt; em đọc diff backend + migration + luật. Chưa làm: ô lọc theo mẻ trên màn (API có rồi), lệnh sửa phiếu vệ sinh (hệ thống chưa có), hướng dẫn sử dụng. Lên .99 theo deploy tự động 18:00 (có migration mới).
-- **Việc lead giao 12/12 (làm sau nhập liệu lệnh thử):** M12-QT-027 phiếu vệ sinh gắn mẻ/công đoạn, M7-QT-004 đường đọc lịch sử sản xuất cho M7, HT-05 hai nhánh chú 09/12. Chi tiết: nhat-ky/2026-12-12.md.
-- m12.305 · đề xuất ĐÓNG: `.99` chỉ đọc 10/12 và Phúc xác nhận: 6 lượt giữ cuối 07/12 (~24,1 giờ), sau 07/12 20:19 không lượt nào nên chưa có 422; bản `94ee7bb7d` từ chối > 24 giờ; M3 đã hạ 23 giờ 50.
-- Còn mở: m12.306 Toàn hoãn bộ đủ CI + lịch đêm; m12.297 gửi chú tệp `ra-soat/2026-12-08_luat-cho-duyet_chu-Dung.md` (18 tệp luật, 12 câu), chưa thấy ghi đã gửi.
+- **m12.322** · Đã làm: `c1b79e856` lên .99 lúc 12:25 22/12 theo lời Toàn.
+- **m12.323** · Chạy CI bộ đủ một lần trên bản sắp lên (thay phần hoãn của m12.306)? A có, tối khi máy rảnh (đề xuất) · B tiếp tục hoãn.
+- **m12.324** · WP14 đã lên .66 và .99: A chấp nhận, bỏ dòng «giữ tại máy» (đề xuất) · B lập commit gỡ.
+- Còn mở từ trước: m12.297 gửi chú tệp luật; m12.309 tin đính chính cho Tài; m12.316 tách người bảo dưỡng (chú quyết); m12.317 xem lại L1-01, L1-04 trên màn; m12.318 nhà cung cấp thử UAT-1212.
 
-## Đang chờ
-- **Chữ giao diện dễ hiểu (M12-193, D-m12-227, D-m12-229): XONG mã, trên `.66` và `.99` 16/12** (`.99` chạy `1d4376d4d`, pipeline #155 đường nhanh, deploy-99 job 1222 xanh 22:01). Hai lượt rà: khoảng 3.770 câu thông báo, lý do, ghi chú, gợi ý ô ở admin, cổng nhà cung cấp, app xưởng, câu lỗi backend, rồi rà lại 137 phát hiện; dùng đúng nguyên liệu (sơ chế, chế biến) / vật tư (bao bì, film, hộp, túi) / nguyên vật liệu (cả hai). Chuẩn §4.2, §5.1 `docs/standards/ui-vietnamese-glossary.md`. Pipeline đủ #164 (`1d4376d4d`) bắt 2 bài quy tắc và 21 bài Integration còn kiểm câu cũ: đã sửa ở `845b52476`, `8fa3695ea` (chạy trên máy 6/6, 21/21, 343/343), chưa đẩy. Các bài còn đỏ của #164 (11 frontend, 16 quy tắc, 1 Integration) thuộc phần bằng chứng xưởng của Codex, [danh sách](ra-soat/2026-12-16_ci164-bai-do.md). Cần Toàn chọn 6 câu chữ: vai "Cần giám đốc duyệt", "Hàng đợi"/"Hàng chờ gửi", giữ "neo", "báo quản trị" ở cổng NCC, Bật/Tắt quy tắc cảnh báo, tab "Nguyên liệu" ở cổng NCC. Mua ngay + ảnh nguyên liệu (M12-192) XONG trên `.99` 16/12.
-- **Toàn:** đóng 2 MR chú; gán quyền khoá SKU + duyệt số vận hành cho tài khoản chú trên màn Vai/Quyền; m12.292 hotline/Zalo/mail trang truy xuất; đặt mốc thử `.99` khi Phúc báo.
-- **Chú Dũng:** duyệt 15 tệp luật CHỜ DUYỆT + 12 câu; P2 cao chiết; QĐ-1 tài khoản cổng NCC; HO-SO thêm ngoại lệ quản lý kinh doanh xem giá vốn.
-- **Phúc:** lên M3 bản `dev` (G-003 trễ), cổng đọc mốc (G-075), hạ giữ hàng ≤ 23 giờ 50, xử lý `TOTAL_HOLD_CAP_REACHED`, cấu hình nhắc giờ 24/đỏ giờ 40. **Tài:** chat theo mốc (G-076).
-- **Xưởng / R&D:** số Pilot theo máy sấy, giới hạn cấp đông theo SKU × máy, GTIN, mẫu tem thùng/túi combo, quy trình chiết cao.
+## Việc còn lại theo thứ tự
+1. Lên .99 bản mới (có M12-236), tạo vị trí chờ KCS kho nguyên liệu, chạy một mẻ số lẻ từ đầu tới cuối; thử lại M1-08, M1-09, PHIẾU 03; Tài thử chéo.
+2. Sửa M1-02 (nối thu hoạch → bàn giao → phiếu nhập), M1-04 (nhắc mức gạo chưa duyệt), M1-05 (liệt kê lô đang về), M1-06 (cột chờ kiểm, lời báo ký KCS). M1-01 sổ vùng trồng theo chậu mới có mẫu, chờ chú OK sửa.
+3. M2-07: ba góp ý lời báo và lỗi 404 khi nhả giữ. Tạo dữ liệu thử cho M2-01, 04, 05, 06, 09.
+4. QT-CHUNG-086 (chú 21/12): bỏ bột ngọt khỏi công thức cháo. Chưa thấy ghi nhận trong sổ m12.
+5. Các phiếu khác tự điền kết luận «đạt» khi để trống: chưa kiểm.
+6. Bằng chứng xưởng BC01–BC12: cả 12 dòng còn Cần sửa, thiếu 63 lượt trên Android thật.
+7. UAT 109 ca: 23 ca ghi đạt (07/12), chưa chạy lại. M12-010: 0/11 dòng, 0/3 chữ ký.
+8. MISA thật, dự báo theo số bán thật, in tem thật, diễn tập quay lui cả bản, người trực.
+9. Dọn Sheet: 61 dòng Chờ review và các dòng cũ còn ghi `.61`.
 
-## Còn lại theo SAN_SANG
-- Cổng bán M12–M3 chờ Phúc lên M3 (WP-NKB phía M12 xong). WP-NT2 tập huấn + nghiệm thu M12-010 (0/11 dòng, 0/3 chữ ký); 5 ca Android. WP-UAT-ME: 16 UI đạt, 1 lỗi, 7 API đạt, 19 một phần, 16 chặn, 50 chưa chạy.
-- Dashboard WP-DASH-A, UX123 đã lên `.99`, chưa ai xem bằng tài khoản thật (hồ sơ Chrome hết phiên ops). Còn: A10 thẻ việc app xưởng cần API thêm trường; dọn chỗ cũ gitlab.com 14/12.
-## Nợ đã biết (không chặn bản tối thiểu)
-- `decimal?` C# xuất openapi thành `number` (không null). Nhắc duyệt số vận hành quá 2 ngày chỉ hiện khi đọc chuông; ADMIN_FULL huỷ được phiếu combo nháp.
-- QTM: duyệt hai lá bỏ kiểm tách người ở lá đầu (cổng vẫn chặn). Fixture còn COUNT/WEIGHT. 3 nợ S3, SEC-11, cổng 80/HSTS, quét image.
+## Nợ đã biết
+- Governance 1138/1141 lúc 09:4x: 3 ca đỏ `TypeSizeBudget`, `OpenApiStatusEnum`, `ArchitectureBoundary`.
+- SEC-11 token Sheet, cổng 80/HSTS, quét ảnh/SBOM/DAST, ADMIN_FULL huỷ được phiếu combo nháp.

@@ -1,5 +1,7 @@
 # Trạng thái — m8
 
+**22/12 13:00** · `main` .66 = `6531de55`, **chưa lên .99**. Lượt nhanh M8 nay tự chạy `deploy_m8_99`, không còn nút ▶ (D-lead-222); chưa chạy thử trên pipeline thật. Toàn tự quyết lúc đưa lên (lead dừng lượt thử vì .63 nặng). Xem [nhật ký 22/12](nhat-ky/2026-12-22.md).
+
 **Đồng bộ `main` M8 ngày 19/12** · GitLab `.66` vẫn ở `785fefb8`. Bản tại máy `043b1b77` đi trước 6 commit, đã qua kiểm trước khi đẩy. QT-CHUNG-083 khóa đẩy thẳng. Chờ Nguyễn Quốc Toàn cho phép tạo nhánh trên `.66` và mở yêu cầu gộp cho AI máy chú. [Nhật ký](nhat-ky/2026-12-19.md#đồng-bộ-main-m8).
 
 **19/12/2026** · Đã sửa [V89 và V73](ra-soat/2026-12-19-v89-v73.md) trên M3 tại máy. Cặp cần kiểm là M3 `e40199ace` và M8 `043b1b77`. Lúc 10:13 trên .99 vẫn là M3 `426add084` và M8 `785fefb8`. Chưa chạy liên thông, chưa đẩy mã hoặc triển khai. [V31, V59 và M8-080 trước đó](ra-soat/2026-12-19-v31-v59-m8-080.md) · [Nhật ký](nhat-ky/2026-12-19.md). [Việc còn lại](VIEC_CON_LAI.md) · [Bàn giao B7](2026-12-17_ban-giao-B7-M8.md).

@@ -1,5 +1,9 @@
 # Sẵn sàng — M1–M2 Operational Core
 
+## 22/12 · Rà toàn bộ
+
+Điểm chính thức **58,1/100** (M1 59,2 · M2 64,2 · hai hạng mục chung 47,5). Thang nội bộ H1–H10 giữ **53%**: đối chiếu điều kiện lên bậc, chưa hạng mục nào đủ (chưa có Pilot do xưởng chạy, `.99` chưa có công thức chính thức, chưa có ca ghép M3 đúng cặp, CI bộ đủ dừng ở 15/12, M12-010 0/11). Phiếu lượt 2 trên Y: M1 2 Đạt, 7 Chưa đạt; M2 4 Đạt, 5 Chưa thử được. Chi tiết và việc còn lại ở [TRANG_THAI](TRANG_THAI.md).
+
 ## 21/12 · [M12-230](wp/WP-LINK-230.md)
 
 Admin giữ trang của liên kết Word khi đăng nhập. Đã kiểm tại máy với 52 địa chỉ trong hai phiếu M1, M2. Mã `ee8989f3a` đạt 236/236 ca liên quan, kiểm kiểu và build. Chờ rà độc lập, đưa lên máy thử khi được duyệt và kiểm chéo qua Word. Giữ nguyên mức sẵn sàng.
@@ -38,7 +42,7 @@ D-m12-240 đã có trên GitLab .66. Đã ghép nhóm công thức, lượng th�
 
 **[Sóng 1 đã kiểm tại máy](ra-soat/2026-12-19-song-1-truoc-phat-hanh.md)** · 252/252 ca chọn lọc đạt. [Cách ly](wp/M12-CACH-LY-1912.md) `0503f171f` · [Đối soát mẫu](wp/M12-DOI-SOAT-1912.md) `46efae63c` · [Đổi hồ sơ xưởng](wp/BC10.md) `71f05f2e9`. Chưa đẩy mã, chưa triển khai.
 
-**M12 chưa đủ điều kiện mở bán.** Theo [QT-CHUNG-072 và 073](http://192.168.1.66/ssavigroup/quan-ly-he-thong/-/blob/a25e93fe91facb226e07f7075a970003666a4a83/nhat-ky-chung/HO-SO-CHUNG.md#L195-196), [điểm gần nhất](http://192.168.1.66/ssavigroup/quan-ly-he-thong/-/blob/a25e93fe91facb226e07f7075a970003666a4a83/nhat-ky-chung/kpi/diem/2026-12-18.json) là **57,2/100** ngày 18/12, ngưỡng 85. Chưa có lượt chấm mới. Phần bốn mã nhập ngoài ưu tiên cách ly và truy đơn theo lô. Phần cháo kiểm riêng ngày trên tem, hạn túi và duyệt Pilot. App xưởng sửa độc lập.
+**M12 chưa đủ điều kiện mở bán.** Theo [QT-CHUNG-072 và 073](http://192.168.1.66/ssavigroup/quan-ly-he-thong/-/blob/a25e93fe91facb226e07f7075a970003666a4a83/nhat-ky-chung/HO-SO-CHUNG.md#L195-196), [điểm gần nhất](http://192.168.1.66/ssavigroup/quan-ly-he-thong/-/blob/a25e93fe91facb226e07f7075a970003666a4a83/nhat-ky-chung/kpi/diem/2026-12-18.json) là **58,1/100** ngày 21/12 (`bao-cao-tien-do/2026-12-21.md` kho hồ sơ chú; 18/12 là 57,2), ngưỡng 85. Phần bốn mã nhập ngoài ưu tiên cách ly và truy đơn theo lô. Phần cháo kiểm riêng ngày trên tem, hạn túi và duyệt Pilot. App xưởng sửa độc lập.
 
 **[Kế hoạch chi tiết, tiêu chí đạt và phạm vi từng gói](ke-hoach/2026-12-19-sau-van-de-truoc-phat-hanh.md)** · [Kiểm ngày 18/12](ra-soat/2026-12-18-audit-m12-kiem-tra-lai.md) · [WP14](../lead/ra-soat/2026-12-18-wp14-ket-qua.md) · [Điều phối chung](../lead/ke-hoach/2026-12-17-van-hanh-toan.md)
 
@@ -53,12 +57,12 @@ Giữ nguyên cách tính của lần chấm. Tám tiêu chí cùng trọng số
 | M1-T01 · Truy nguồn | 12,5 | 50 + 20 | 70 | Mục 1, 3 và 6. Truy cả hai chiều từ lô, kiểm đúng hồ sơ nhận ảnh |
 | M1-T02 · Nhu cầu ròng | 12,5 | 27,5 + 10 | 37,5 | K08. Đối chiếu nhu cầu với đơn thật theo phạm vi được duyệt, ngoài sáu mục |
 | M1-T03 · Công thức Pilot | 12,5 | 50 + 20 | 70 | Mục 5. Khoảng kg chỉ dựa trên hồ sơ đủ điều kiện |
-| M2-T01 · Thiết bị và KCS | 12,5 | 42,5 + 20 | 62,5 | Mục 6 và K06. Thử bằng đúng vai trên thiết bị và Admin |
+| M2-T01 · Thiết bị và KCS | 12,5 | 50 + 20 | 70 | Mục 6 và K06. Thử bằng đúng vai trên thiết bị và Admin |
 | M2-T02 · Quyết toán và chặn lô | 12,5 | 42,5 + 20 | 62,5 | Mục 1, 2 và K08. So lượng, hạn, hao hụt và quyền nhả lô |
 | M2-T03 · Thu hồi | 12,5 | 50 + 10 | 60 | Mục 2 và 3. [Hai tham chiếu gắn tay](ra-soat/2026-12-18_thu-hoi-thu-M2-T03.md) chưa chứng minh tự tìm đơn nhập ngoài |
 | HM-M12-01 · MISA | 12,5 | 25 + 10 | 35 | K07, WP07. Đối chiếu AMIS, số chứng từ và tiền, ngoài sáu mục |
 | HM-M12-02 · Combo và QR | 12,5 | 50 + 10 | 60 | Mục 4 và K08. Chặn túi hết hạn, in và quét thực tế |
-| **Tổng** | **100** | **42,2 + 15** | **57,2** | **Chưa có điểm nghiệm thu** |
+| **Tổng** | **100** | **43,1 + 15** | **58,1** | **Chưa có điểm nghiệm thu** |
 
 ### Gói xử lý và đường găng
 
