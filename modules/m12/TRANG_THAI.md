@@ -1,4 +1,5 @@
 # Trạng thái: m12
+**23/12/2026 07:5x · Rà cách chia nhóm nguyên liệu, chỉ đọc** ([báo cáo](ra-soat/2026-12-23-ra-soat-nhom-nguyen-lieu.md)). Các số khác bên dưới là của 22/12.
 **22/12/2026 10:4x · Rà toàn bộ M1–M2 (chỉ đọc, chưa chạy build/test).** Nội dung cũ của tệp này xem lịch sử git trước 22/12 và [nhật ký](nhat-ky/).
 
 ## Mức sẵn sàng
@@ -8,6 +9,7 @@
 - Tiến độ quy trình (không phải % sẵn sàng): Sheet 232 dòng, 111 Hoàn thành, 61 Chờ review, 36 Đang làm, 11 Chưa bắt đầu, 8 Bị chặn, 5 Hủy. Lead duyệt Đạt mới 20 dòng.
 
 ## Mốc dữ liệu
+- 23/12: ops-core `main` = .66 = `18133f8db`; `.99` vẫn `9e3e08c22`. 10 tệp giao diện đang sửa dở của phiên khác, không đụng. Hai nhánh mới của chú: `chudung/m12-22122026-nhat-ky-cham-soc-theo-chau`, `chudung/m12-22122026-tach-nhom-chau`.
 - ops-core `main` = .66 = `d6b85bca1` (22/12, chỉ đổi CI: hạn job dựng 120 phút, M12-237; ảnh nền .NET lấy từ kho .66, M12-238; lượt kiểm #321 đạt, `build-images` 53 phút, không đưa lên .99). `.99` chạy `9e3e08c22` từ 14:49 22/12 (pipeline #316 đường nhanh, `toan.it`, `deploy-99` tự chạy), 4 container healthy, ops.ginsengfood.vn trả 200. Gồm M1-07, M1-08, M1-09, PHIẾU 03, ô SKU, 16 phiếu PL, M12-236; không migration, CI bộ đủ chưa chạy. Đã xem trên màn đủ 33 loại phiếu ở `c1b79e856`; hai sửa mã ở phiếu 11 và phiếu chạy thử (`28487abe4`, `6632a9639`) chưa xem lại trên màn. `build-images` #316 mất 83 phút, hạn job 90.
 - CI bộ đủ xanh gần nhất là #133 `00156babd` (15/12). Từ đó 159 commit chỉ qua đường nhanh 4 bước (#297 xanh).
 - M3 `.99` = `426add084`. MR !80 của kho bán hàng (kiểm từng dòng, từng lô) còn mở.
@@ -29,7 +31,10 @@
 - **AI máy chú:** chạy thu hồi thử GV-1712-TOAN-03, hạn 22/12 17:30, chưa thấy biên bản.
 
 ## Cần bạn quyết
-- **m12.322** · Đã làm: `c1b79e856` lên .99 lúc 12:25 22/12 theo lời Toàn.
+- **m12.325** · Tên nhóm A1: A «Dược liệu, thành phần riêng» (đề xuất) · B giữ «Thành phần riêng của SKU» · C «Quân – Thần – Tá – Sứ».
+- **m12.326** · Sửa tên và màn hình: A đợt 1 và 2 (đề xuất) · B chỉ đợt 1.
+- **m12.327** · Tỏi nướng, rễ cần tây về A3 theo V1.2, gộp bốn chỗ tính làm một, sửa dữ liệu `.99`: A có (đề xuất) · B giữ A2.
+- **m12.328** · Tên cho khách xem: A giữ «Quân thần tá sứ», hỏi chú (đề xuất) · B đổi theo tên nội bộ.
 - **m12.323** · Chạy CI bộ đủ một lần trên bản sắp lên (thay phần hoãn của m12.306)? A có, tối khi máy rảnh (đề xuất) · B tiếp tục hoãn.
 - **m12.324** · WP14 đã lên .66 và .99: A chấp nhận, bỏ dòng «giữ tại máy» (đề xuất) · B lập commit gỡ.
 - Còn mở từ trước: m12.297 gửi chú tệp luật; m12.309 tin đính chính cho Tài; m12.316 tách người bảo dưỡng (chú quyết); m12.317 xem lại L1-01, L1-04 trên màn; m12.318 nhà cung cấp thử UAT-1212.
