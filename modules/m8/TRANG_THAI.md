@@ -1,6 +1,6 @@
 # Trạng thái — m8
 
-**23/12 10:26** · Mốc: `main` ivr máy `7f30b555`, .66 `3135dacb` (chưa lên .99); .99 M8 `07a10eca`, M3 `8b817ba62`, M1–M2 `9e3e08c2`.
+**23/12 10:26** · Mốc: `main` ivr máy `930b444f`, .66 `3135dacb` (chưa lên .99); .99 M8 `07a10eca`, M3 `8b817ba62`, M1–M2 `9e3e08c2`.
 
 **Điểm máy chú 69,2, code 95%** (bản chấm 08:03): M8-T01 70 · M8-T02 60 · M8-T03 77,5. Kế hoạch [SAN_SANG.md](SAN_SANG.md) (65 năng lực, 23 màn, F1–F10, bảng nghiệm thu G1).
 - **5% còn lại không phải viết mã:** chỉ là «1p» của M8-T03. Bài kiểm CHT-47 đã có (`fa961e9db`, 1/1 đạt 23/12); máy chú ghi nhận thì M8 lên 71,7.
@@ -22,6 +22,7 @@
 
 - **Một phiên M8** (D-m8-227, 12:5x): phiên «kiểm ivr lên .99…» đã bàn giao 13:5x (ghi chú chung `m8-ban-giao-F3-F5-F10.md`). Xong task thì commit tại máy; đẩy, gộp, deploy khi Toàn kêu. Kế hoạch việc còn lại: [ke-hoach/2026-12-23-viec-con-lai.md](ke-hoach/2026-12-23-viec-con-lai.md).
 - **F3** xong tại máy: nhánh hẹp BP `toan/m8-f3-tong-dai` `47804c97d` (8 commit trên `dev` `e00df9b2e`; bốn bản sửa tổng đài, ghim M8-080, chứng cứ gửi quà V535_1, sửa màn F5). Kiểm 301/301 lớp đỏ do máy chạy lại đạt, giao diện 2173 bài, gitleaks sạch, ghép `dev` không xung đột. `toandeptrai` `e6dd2d824` (giữ kho cả đơn V535_2). Chưa đẩy.
+- **F6** xong tại máy (ivr `17de244a`): lớp phủ cảnh báo `deploy/m8/canh-bao/`, chưa bật trên .99; gửi thư khi có người nhận. Bộ kiểm 116 thao tác xanh lại (`7f30b555`).
 - **F7** (Toàn 10:5x, D-m8-225): M8 `3135dacb` đã đẩy .66, chưa lên .99 (có migration bảng mới `ivr_gift_notice_policy`, triển khai khi Toàn kêu). Chính sách báo quà sửa qua `GET/PUT /v1/ivr/order-confirmation/gift-notice-policy`; báo cáo lọc tuần, năm. Phía bán hàng: phiên m34 làm tám mục (mục 1–2 viết xong 11:22). Rủi ro: bước oasdiff breaking trên CI có thể đỏ vì thêm giá trị enum; bộ hành vi API đủ 116 thao tác chưa chạy.
 
 - **Kịch bản nghiệm thu M8-T01 cho chú** (D-m8-223): liên kết mở thử 11:07, đặt lên Y 11:07:58 (mã băm khớp); AI máy chú nhận 11:46, chờ chú chọn tự thử hay giao AI.
