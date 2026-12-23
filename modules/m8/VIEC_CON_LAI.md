@@ -1,5 +1,9 @@
 # M8 — Theo dõi việc còn lại
 
+**Kế hoạch hoàn thiện M8 (23/12):** [SAN_SANG.md](SAN_SANG.md): bảng năng lực, màn hình, kết nối, gói F1–F10. Tệp này tiếp tục theo dõi việc V.
+
+**23/12 08:43 · V76/V78 báo quà:** cờ M8 `Ivr:GiftNotice:Enabled` đã bật trên .99 (D-m8-222). Kế tiếp đề xuất: kịch bản `SCRIPT-GIFT-NOTICE` và bộ tiếng ba đoạn báo quà trên .99 (Toàn duyệt), Phúc bật cờ M3, rồi Toàn thử E08 (SAN_SANG G1).
+
 **Đồng bộ `main` M8 ngày 19/12** · GitLab `.66` vẫn ở `785fefb8`. Bản tại máy `043b1b77` đi trước 6 commit, đã qua kiểm trước khi đẩy. QT-CHUNG-083 khóa đẩy thẳng. Chờ Nguyễn Quốc Toàn cho phép tạo nhánh trên `.66` và mở yêu cầu gộp cho AI máy chú. [Nhật ký](nhat-ky/2026-12-19.md#đồng-bộ-main-m8).
 
 **19/12/2026** · Đã sửa [V89 và V73](ra-soat/2026-12-19-v89-v73.md) trên M3 tại máy. Cặp cần kiểm là M3 `e40199ace` và M8 `043b1b77`. Lúc 10:13 trên .99 vẫn là M3 `426add084` và M8 `785fefb8`. Chưa chạy liên thông, chưa đẩy mã hoặc triển khai. [V31, V59 và M8-080 trước đó](ra-soat/2026-12-19-v31-v59-m8-080.md) · [Nhật ký](nhat-ky/2026-12-19.md). Trần ngày 5.000 lượt và 300.000 giây. [CI đầy đủ 270](http://192.168.1.66/ssavigroup/ginsengfood-ivr/-/pipelines/270) thành công trên 785fefb8, đủ tám bước bắt buộc. Ảnh phụ lỗi ở bước cho phép lỗi. W-0663 đã sửa tại máy, chưa kiểm GitLab trên bản mới. Bước triển khai vẫn thủ công.
@@ -71,6 +75,9 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 | 2 | V78 | Báo quà: bank mới 531 đoạn (`38d9ac8e…`, manifest sau duyệt `121df5a7…`): 522 đoạn trùng từng byte bank .99, 9 đoạn báo quà mới. Toàn nghe duyệt 17/12 08:52, `CLIP_BANK_PASS`, đã chép lên .99 ở `du-lieu/bank-v78-20261217` (chỉ đọc). | khi bật cờ | Còn: chuyển .99 sang bank mới (ghim ManifestSha256 api, worker, Asterisk) cùng lúc bật cờ, sau khi chú duyệt câu báo quà. Hồ sơ: `ra-soat/2026-12-17-v78-bank/` (không vào git) |
 | 3 | V76 | Báo quà: Mock 62/62 IT + 160/160 UT trên `428ddb0e`; lab Asterisk 22.10.1 thật: cúp giữa câu ra `failed`, nghe hết ra `done`, M8 ghi đúng ([biên bản](ra-soat/2026-12-17-v76-lab-ari-cup-giua-cau.md)) | trước khi mở cờ | Cần thử chéo V89 trên đúng cặp. Còn kịch bản `SCRIPT-GIFT-NOTICE` duyệt hai người thật trên .99; luồng trọn M8 lab cần bộ model VieNeu đã kiểm trên máy Toàn |
 | 4 | V77 | Báo quà: verifier độc lập. Vòng 1 (`428ddb0e`) CẦN SỬA hai lỗi; W-0650 `10a4f06b` + `b8cc9486`: cờ tắt ở worker dừng cuộc đã xếp hàng (IT-GIFT-CALL-12), test ARI giữ `PlayedToEnd` (UT-AST-GIFT-PLAYED-01/02). Vòng 2 ĐẠT phần logic, ba việc nhỏ đã sửa. | trước khi bật cờ | Đã duyệt miệng theo D-m8-214. Chờ V89, bộ âm V78 và điều kiện bật cờ đồng bộ. W-0655 xử lý nghe hết rồi cúp. Nhánh failed trước HangupRequest cần mẫu thực tế theo B7. |
+| 5 | V90 | F5 23/12 · Báo động đơn hết hạn: đơn đã huỷ vẫn báo «cần gọi lại… giữ hàng giữ tiền» (`GF9GSVCAS8GJ8PXQ82HM`, `GFS5TSSTEN9J6JW2CXSQ`); câu đầu khối còn theo luật cũ «giữ 24 giờ và tổng đài tự gọi lại» | trước khi giao người khác xem màn | Đã sửa BP `a0df72fbd` (nằm trong nhánh hẹp `toan/m8-f3-tong-dai` `47804c97d`). Chưa đẩy, chưa lên .99 |
+| 6 | V91 | F5 23/12 · Cài đặt Giờ Vàng không ghi lịch gọi lại chỉ áp đơn theo luật cũ | cùng F7 | m34 đã sửa chữ, commit BP `ca54c06f9` (F7, yêu cầu gộp riêng). Chưa đẩy |
+| 7 | V92, V94, V95, V96 | F5 23/12 · Đơn thu tiền khi giao vẫn hiện câu về thanh toán thành công; số giám sát không có đơn vị; thời gian tới kết quả hiện giây thô; cụm tên địa bàn mở đầu bằng dấu phẩy | theo chuyến lên .99 kế tiếp | Đã sửa BP `484e48568`, nằm trong nhánh hẹp `toan/m8-f3-tong-dai` `47804c97d` (503 bài giao diện IVR đạt, lint sạch). Chưa đẩy, chưa lên .99, chưa xem trên màn |
 
 ## B. Chờ Toàn (một lời hoặc một buổi của Toàn)
 
@@ -159,6 +166,7 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 
 | Mã | Việc | Xong | Bằng chứng |
 |---|---|---|---|
+| V93 | F5 23/12 · Tên có chữ SIM trên màn: không sửa mã. Kênh đã có tên dễ đọc (V86), mã kênh giữ làm khoá lịch sử lượt gọi và cước; `SIM_GATEWAY` là giá trị cấu hình M8 | 23/12 | `IvrChannelsScreen.tsx` |
 | V87 | Hai bài kiểm Unicode báo quà W-0649 | 19/12 đối chiếu | Sửa tại `99fbbcb1`, đã có trong `785fefb8`. [Pipeline đầy đủ 270](ra-soat/2026-12-18-kiem-m8-080-v62-v73.md) qua bước dotnet. Không dùng thay cho CI của bản mới. |
 | V83 | Bốn mục đo đường .64 trên màn Giám sát .99 (ARI, MEDIA_RECEIVER, MEDIA_PENDING, CERT_VM) mất mẫu từ 08/12 | 16/12 | W-0645 `f1395332` ghi lý do từng mục UNKNOWN (12 mã, `NOT_CONFIGURED` cho BACKUP, DELETION_LEDGER, CA_RECOVERY), lên .99 `8be42a07` qua pipeline 157 (D-m8-205). Log ra `TLS_CERT_INVALID`: `l34-input/ari-tls` của ops-agent còn cặp CA 15/10, cầu ARI đã đổi cặp mới ở V55 (08/12). Đã sao lưu bộ cũ và chép bộ `du-lieu/ari/tls` vào; bốn mục OK từ 22:05:57. Không đổi .64 |
 | V84 | Cảnh báo chứng chỉ client đường ARI (CERT_APP) còn 27,8 ngày | 16/12 | Không cần cấp lại: cảnh báo đọc chứng chỉ cũ trong `l34-input`, cầu ARI đã chạy chứng chỉ V55 hạn 08/03/2027. Sau khi chép bộ mới (V83) CERT_APP và CERT_VM còn khoảng 81,7 ngày. Lần cấp lại tới (trước 08/03/2027, cảnh báo tự bật dưới 30 ngày) phải chép cả `du-lieu/ari/tls` lẫn `du-lieu/l34-input/ari-tls` |
