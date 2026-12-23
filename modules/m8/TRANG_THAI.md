@@ -1,6 +1,6 @@
 # Trạng thái — m8
 
-**23/12 10:26** · Mốc: `main` ivr máy `930b444f`, .66 `3135dacb` (chưa lên .99); .99 M8 `07a10eca`, M3 `8b817ba62`, M1–M2 `9e3e08c2`.
+**23/12 10:26** · Mốc: `main` ivr .66 = máy = `dab973b2`; **.99 M8 `dab973b2` từ 18:52 23/12** (pipeline 337, toan.it, web); .99 M8 `07a10eca`, M3 `8b817ba62`, M1–M2 `9e3e08c2`.
 
 **Điểm máy chú 69,2, code 95%** (bản chấm 08:03): M8-T01 70 · M8-T02 60 · M8-T03 77,5. Kế hoạch [SAN_SANG.md](SAN_SANG.md) (65 năng lực, 23 màn, F1–F10, bảng nghiệm thu G1).
 - **5% còn lại không phải viết mã:** chỉ là «1p» của M8-T03. Bài kiểm CHT-47 đã có (`fa961e9db`, 1/1 đạt 23/12); máy chú ghi nhận thì M8 lên 71,7.
@@ -19,6 +19,8 @@
 - Gọi thật, thêm số thử: hoãn tới khi có giấy định danh và hợp đồng Viettel, VNPT (D-m8-217, D-m8-221).
 
 ## Đang dở
+
+- **Tối 23/12 sau mất điện chiều:** pipeline 335 hỏng vì mất điện (runner .63 `gitlab-runner-63` không tự lên, đã bật lại 18:30); pipeline 337 deploy `dab973b2` đạt. .99: migration GiftNoticePolicy, FourEyesSettingInCode đã chạy; `Ivr__FourEyes__SecondPersonRequired=false` (lớp phủ `noi-m3/compose.mot-nguoi-duyet.yml`); `REAL_CUSTOMER_CALL_ALLOWED=NO`. Giờ Vàng bản 3 (V62) ACTIVE 19:0x (toan.it duyệt và áp dụng qua API, bản 2 ngừng). Bán hàng .99: F4 `APP_IVRADMIN_PRIVILEGEDUSERID=390` (toan.it), F10 `IVR_PAID_FIRST_ZERO_REVIEW=true` (lớp phủ `compose.ivr-dac-quyen.yml`, `compose.ivr-luat-chu.yml`). F9 quay lui, chờ làm cùng .64. F6 chờ Toàn quyết ảnh có 7 HIGH. Bộ điều khiển ARI `AwaitingIsolation` chờ Toàn kiểm kênh .64.
 
 - **Một phiên M8** (D-m8-227, 12:5x): phiên «kiểm ivr lên .99…» đã bàn giao 13:5x (ghi chú chung `m8-ban-giao-F3-F5-F10.md`). Xong task thì commit tại máy; đẩy, gộp, deploy khi Toàn kêu. Kế hoạch việc còn lại: [ke-hoach/2026-12-23-viec-con-lai.md](ke-hoach/2026-12-23-viec-con-lai.md).
 - **F3** xong tại máy: nhánh hẹp BP `toan/m8-f3-tong-dai` `47804c97d` (8 commit trên `dev` `e00df9b2e`; bốn bản sửa tổng đài, ghim M8-080, chứng cứ gửi quà V535_1, sửa màn F5). Kiểm 301/301 lớp đỏ do máy chạy lại đạt, giao diện 2173 bài, gitleaks sạch, ghép `dev` không xung đột. `toandeptrai` `e6dd2d824` (giữ kho cả đơn V535_2). Chưa đẩy.
