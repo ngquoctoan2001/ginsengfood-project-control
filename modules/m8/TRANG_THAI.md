@@ -36,7 +36,7 @@
 ## Cần Toàn
 
 - G1: chọn T01-2 tính bằng chứng `GFN5W7CASL9TGPG2NH8T` (08:14) hay thử lại bằng đơn mới. Chưa ghi Word.
-- F9: đăng nhập quản trị bán hàng để xem màn báo quà trên .99. Nói với chú bỏ `may-thu` (QĐ-203 máy chú đang đề xuất giữ). `dev` lên .99: sửa hai lỗi chat của !115, !127 trước hay lên luôn. F6: chọn chờ bản sửa hay bật luôn.
+- F9: đăng nhập quản trị bán hàng để xem màn báo quà trên .99. Nói với chú bỏ `may-thu` (QĐ-203 máy chú đang đề xuất giữ). `dev` lên .99: **chờ Toàn kêu**; trước đó kiểm thứ tự migration với máy chú (V534_1 đến V534_4, V535 phải vào trước hoặc đổi số, xem nhật ký 24/12), sửa hai lỗi chat của !115, !127. F6: chọn chờ bản sửa hay bật luôn.
 - V53: điền phiếu so bảng kê MobiFone. B7: xác nhận thời điểm nhận mã và người thử chéo.
 
 [Việc còn lại](VIEC_CON_LAI.md) · [Nhật ký 24/12](nhat-ky/2026-12-24.md) · [Quyết định](QUYET_DINH.md)
