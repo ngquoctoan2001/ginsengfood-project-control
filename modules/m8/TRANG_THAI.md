@@ -6,7 +6,7 @@
 - **5% còn lại không phải viết mã:** chỉ là «1p» của M8-T03. Bài kiểm CHT-47 đã có (`fa961e9db`, 1/1 đạt 23/12); máy chú ghi nhận thì M8 lên 71,7.
 - Toàn thử G1 lượt 1 (10:05–10:15 23/12, [kết quả](SAN_SANG.md) cột cuối G1): Đạt T01-3, T01-4, T01-5 (xem lại), T02-1, T02-3; T01-2 Đạt phần chặn, chưa thử xác nhận đơn còn giữ; T01-1 Chưa đạt phần giữ (trần 48 giờ); T02-2 chưa thử đúng bước; E08-1, E08-3 chưa thử được (F9). Máy thử M8-T02 lên 20 khi đường báo quà chạy (F9) → 85.
 
-**Báo quà (D-m8-222, D-m8-230):** cờ M8 và cờ M3 đều BẬT trên .99, kịch bản `v1-gift-notice` đã duyệt, bộ tiếng 531 đoạn ở .64 và .99. Gọi thật vẫn NO, chỉ 2 số thử. Còn thử bằng một đơn biếu mới (E08-1, E08-3). [Kết quả](ra-soat/2026-12-23-bao-qua/ket-qua.md) (ngoài git).
+**Báo quà (D-m8-222, D-m8-230):** cờ M8 và cờ M3 đều BẬT trên .99, kịch bản `v1-gift-notice` đã duyệt, bộ tiếng 531 đoạn ở .64 và .99. Gọi thật vẫn NO, chỉ 2 số thử. **E08-1 Đạt 24/12** (`GFFHRE7VYVVLDBJAAP7C`); E08-3 chờ kho xác nhận phiếu trước 10:36 và xem kết quả sau 10:46 25/12. [Kết quả](ra-soat/2026-12-23-bao-qua/ket-qua.md) (ngoài git).
 
 **Chú duyệt cả sáu tệp luật 23/12** (D-m8-224; ivr `b73bb8ce` đã đẩy .66). Cấu hình .99: 24/7 bản 3 và Giờ Vàng bản 3 (V62, ACTIVE từ 23/12) đúng luật. Phần chú muốn cấu hình được trên màn mà còn ở cấu hình máy hoặc cứng trong mã: công tắc đơn đã trả bấm 0 hai lần, mốc 48 giờ và 6 ngày (M3); đơn biếu thu tiền khi giao, lịch và chặn trả trước của báo quà (M3, M8); màn tạo, duyệt kịch bản và bộ tiếng (M8). Ghi ở mục «Ảnh hưởng» từng tệp luật.
 
@@ -28,7 +28,7 @@
 - **F7** (Toàn 10:5x, D-m8-225): M8 `3135dacb` đã đẩy .66, chưa lên .99 (có migration bảng mới `ivr_gift_notice_policy`, triển khai khi Toàn kêu). Chính sách báo quà sửa qua `GET/PUT /v1/ivr/order-confirmation/gift-notice-policy`; báo cáo lọc tuần, năm. Phía bán hàng: phiên m34 làm tám mục (mục 1–2 viết xong 11:22). Rủi ro: bước oasdiff breaking trên CI có thể đỏ vì thêm giá trị enum; bộ hành vi API đủ 116 thao tác chưa chạy.
 
 - **Kịch bản nghiệm thu M8-T01 cho chú** (D-m8-223): liên kết mở thử 11:07, đặt lên Y 11:07:58 (mã băm khớp); AI máy chú nhận 11:46, chờ chú chọn tự thử hay giao AI.
-- **F9 báo quà:** phần máy xong 24/12; chờ Toàn đặt đơn biếu mới.
+- **F9 báo quà:** E08-1 Đạt; còn E08-3 (25/12) và ghi phiếu M8.
 - **Bốn bản sửa M3 cho M8** (V31, V59, V89, V73) chỉ ở `toandeptrai`, chưa vào `dev` (F3, AI máy chú gộp).
 - **M8-080** bộ đọc kết quả hai kiểu, chờ cặp .99 để kiểm liên thông.
 - **V53** M8 và CDR .64 khớp 2/2, chờ Toàn so bảng kê MobiFone.
@@ -38,7 +38,7 @@
 
 - Báo máy chú bài kiểm CHT-47 đã có (M8-T03 «1p» → «1»): ghi chú trên Y hoặc lượt mới phiếu M8.
 - G1: chọn T01-2 tính bằng chứng `GFN5W7CASL9TGPG2NH8T` (08:14) hay thử lại bằng đơn mới; xem trang đơn của khách cho T02-2. Chưa ghi Word.
-- F9: đặt một đơn biếu mới, trả VNPAY bằng thẻ thử, gửi mã `GF…`. F6: chọn chờ bản sửa hay bật luôn.
+- F9: xác nhận phiếu `ALLOC-24122026-000001` trước 10:36 25/12; xem trang khách của đơn (T02-2). F6: chọn chờ bản sửa hay bật luôn.
 - V53: điền phiếu so bảng kê MobiFone. B7: xác nhận thời điểm nhận mã và người thử chéo.
 
 [Việc còn lại](VIEC_CON_LAI.md) · [Nhật ký 24/12](nhat-ky/2026-12-24.md) · [Quyết định](QUYET_DINH.md)
