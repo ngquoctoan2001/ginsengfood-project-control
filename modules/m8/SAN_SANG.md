@@ -11,7 +11,7 @@ A: 65 dòng — XONG 2 · THỬ 35 · CHỜ 16 · MÃ 6 · HOÃN 6. B: 23 màn, 
 | Phần | Hiện | Đủ khi | Bằng chứng có sẵn / việc còn | Ai |
 |---|---|---|---|---|
 | Xây dựng M8-T03 = toàn bộ 5% | 42,5 (mức «1» + «1p») | 50 | Bài kiểm `M8_T03_CHT47_…` trên `main` ops-core `fa961e9db` (đã nằm trong bản .99), chạy lại 23/12: 1/1 đạt. Máy chú chỉ cần đổi «1p» thành «1» | Toàn báo máy chú |
-| Máy thử M8-T02 | 10 (cờ tắt) | 20 | Cờ M8 đã bật. Còn: kịch bản `SCRIPT-GIFT-NOTICE` và bộ tiếng có ba đoạn báo quà trên .99, rồi Phúc bật `APP_IVR_GIFT_NOTICE_ENABLED` | Toàn duyệt kịch bản; Phúc |
+| Máy thử M8-T02 | 10 (chờ đơn biếu mới) | 20 | Hai cờ, kịch bản, bộ tiếng đã có trên .99 (24/12, D-m8-230). Còn: một đơn biếu mới đi hết đường | Toàn đặt đơn |
 | Máy thử M8-T01, T03 | 20 | 20 | Rủi ro: máy chú ghi «giả lập», áp đúng chữ thì còn 10 tới khi gọi thật | gọi thật (hoãn) |
 | Thử Đạt M8-T01, T02 | 0 | 15 mỗi mục | Toàn thử theo G1, ghi phiếu M8 | Toàn |
 | E2E-08 | 52,5 (42,5/10/0) | 85 | Như M8-T02, thêm E08 ở G1 | Phúc, Toàn |
@@ -91,7 +91,7 @@ Theo dõi việc V: [VIEC_CON_LAI.md](VIEC_CON_LAI.md). Bằng chứng KPI: [ban
 | A38 | THỬ | M8-T02: đơn biếu đã trả online không bị gọi xác nhận | QT-35; CHT-01 | Đủ | OrderIvrCheckoutBridgePrepaidGiftTest, OrderIvrPrepaidGiftPostgresTest | Từ 01/12 chưa có đơn biếu | CHƯA THAO TÁC | Toàn | chưa | Đơn biếu trả VNPAY thử (F2) | — |
 | A39 | THỬ | Đơn biếu chưa trả vẫn gọi người mua | QT-35 | Đủ | unpaidGiftIsCalled… | Chưa thử | CHƯA THAO TÁC | Toàn | chưa | F2 | — |
 | A40 | THỬ | Danh sách đơn biếu cần gọi người nhận, có trạng thái báo quà | QT-35; M3-QT-056 | Đủ (trạng thái theo kết quả M8; chưa thấy nút nhân viên tự đánh dấu) | OrderGiftRecipientNoticePostgresTest | Chưa xem | N04 CHƯA THAO TÁC | Toàn | chưa | Xem sau khi có đơn biếu; hỏi Phúc về dấu tay | Phúc (dấu tay) |
-| A41 | CHỜ | Gọi người nhận báo quà, chỉ đơn đã trả online; đơn thu tiền khi giao thì không (chú duyệt 23/12; chính sách sửa qua API quản trị M8 `3135dacb`, COD cần kịch bản riêng; màn bán hàng giao m34) | M8-QT-001; QT-80; E2E-08 | Đủ; V89 ở nhánh toandeptrai | GiftNoticeIntakeTests, GiftNoticeCallTests | Cờ M8 bật 23/12 (D-m8-222), cờ M3 tắt. Yêu cầu giả 08:44: COD bị từ chối `GIFT_NOTICE_REQUIRES_PREPAID`, trả online bị từ chối `IVR_SCRIPT_NOT_APPROVED` (chưa có kịch bản báo quà); bộ tiếng 531 đoạn chưa chuyển | CHƯA THAO TÁC | Toàn | chưa | F3, F9 | chú; Phúc |
+| A41 | CHỜ | Gọi người nhận báo quà, chỉ đơn đã trả online; đơn thu tiền khi giao thì không (chú duyệt 23/12; chính sách sửa qua API quản trị M8 `3135dacb`, COD cần kịch bản riêng; màn bán hàng giao m34) | M8-QT-001; QT-80; E2E-08 | Đủ; V89 ở nhánh toandeptrai | GiftNoticeIntakeTests, GiftNoticeCallTests | Cờ M8 bật 23/12 (D-m8-222), cờ M3 bật 24/12 (D-m8-230). Yêu cầu giả 08:44 23/12: COD bị từ chối `GIFT_NOTICE_REQUIRES_PREPAID`, trả online bị từ chối `IVR_SCRIPT_NOT_APPROVED` (lúc đó chưa có kịch bản); 24/12 kịch bản đã duyệt, bộ tiếng 531 đoạn chạy | CHƯA THAO TÁC | Toàn | chưa | F3; đơn biếu mới | Toàn |
 | A42 | CHỜ | Câu báo quà đúng chữ chú, không phím, không đổi đơn; 2 lượt trong 24 giờ, không được thì gọi tay | L-QUA | Đủ; chú duyệt 23/12; số lượt, khoảng cách, hạn sửa qua API quản trị M8 `3135dacb` | GiftNoticeCallTests | Chưa thử | CHƯA THAO TÁC | chú | chưa | Chú chốt ba ý (F9) | chú |
 
 ### 7. Nhà mạng và cước
@@ -174,7 +174,7 @@ Mọi màn IVR mở bằng quyền `IVR.VIEW`. «Đã làm» lấy từ nhật k
 | M3→M8 thu hồi cuộc gọi (`:revoke`) | M3 · Phúc | Thật | TaskRevocationApiTests; M3 IvrTaskRevocationHttpClientTest | 14/11 (bản cũ) | Mình: F3 (V31, V59) |
 | M8→M3 kết quả cuộc gọi (12 loại) | M3 · Phúc | Thật | CallbackDelivery*; M3 OrderIvrCallback* | Một phần: xác nhận, huỷ, không nghe, hết hạn, gửi lặp. Chưa thấy: bấm sai, quá tải, chặn vận hành, số sai, báo quà | Mình: thử các loại còn lại khi mô phỏng được · M3: V59 |
 | M3→M8 đọc kết quả (`GET …/result`) | M3 · Phúc | .99 có bản mới, `dev` chưa | TaskResultReadApiTests, Draft55ContractTests; M3 IvrTaskResultHttpClientTest | Chưa thấy ca riêng (M8-080) | Mình: thử M8-080 trên cặp đang chạy · M3: đưa vào `dev` |
-| M3→M8 gọi báo quà và kết quả | M3 · Phúc | M8 bật (23/12), M3 tắt | GiftNotice*; M3 OrderGiftRecipientNotice* | Chưa; yêu cầu giả gửi thẳng M8 23/12 08:44 | Chú duyệt · mình F9 (kịch bản, bộ tiếng) · Phúc bật cờ M3 |
+| M3→M8 gọi báo quà và kết quả | M3 · Phúc | M8 bật (23/12), M3 bật (24/12) | GiftNotice*; M3 OrderGiftRecipientNotice* | Một phần: `GFEFLSEAUNU6VRH8G2SR` 24/12 08:21 M8 nhận, dừng ở đoạn tiếng | Toàn đặt một đơn biếu mới |
 | Màn quản trị M3 → API quản trị M8 | M3 · Phúc | Thật, môi trường pilot | AdminContractParityTests; M3 IvrContractPinTest | Đọc: có. Ghi: một phần (mục B) | Mình: F4, F5 |
 | Token và khoá ký hai chiều | M3 · Phúc | Thật | bài Auth; M3 Jwks* | Có | Không |
 | M8 → Asterisk .64 → MobiFone | Máy .64 · Toàn (sudo), Anh Tuấn (máy) | Thật trong danh sách thử | AsteriskAri*, telephony-vm | Hai cuộc 01/12 | Chứng chỉ đường nối hết 08/03/2027 (cảnh báo tự bật dưới 30 ngày) |
@@ -191,7 +191,7 @@ Mọi màn IVR mở bằng quyền `IVR.VIEW`. «Đã làm» lấy từ nhật k
 | Việc | Đang thế nào | Cần làm, điều kiện |
 |---|---|---|
 | Gọi khách thật | `REAL_CUSTOMER_CALL_ALLOWED=NO`, cờ pilot tắt | Giữ tắt. Bật là quyết định phát hành riêng |
-| Báo quà | M8 `Ivr:GiftNotice:Enabled` BẬT từ 08:43 23/12 (lớp phủ `noi-m3/compose.bao-qua.yml` trong `LOP_PHU`, D-m8-222). M3 `APP_IVR_GIFT_NOTICE_ENABLED` tắt (Phúc). Chưa có kịch bản báo quà trên .99 | Kịch bản và bộ tiếng (F9), rồi Phúc bật cờ M3. Luật chờ chú duyệt. Tắt M8: bỏ dòng lớp phủ khỏi `LOP_PHU`, tạo lại api, worker |
+| Báo quà | M8 `Ivr:GiftNotice:Enabled` BẬT từ 08:43 23/12 (lớp phủ `noi-m3/compose.bao-qua.yml` trong `LOP_PHU`, D-m8-222). M3 `APP_IVR_GIFT_NOTICE_ENABLED` BẬT từ 08:20 24/12 (`.env` bán hàng, D-m8-230). Kịch bản `v1-gift-notice` đã duyệt, bộ tiếng 531 đoạn | Thử bằng đơn biếu mới. Chú duyệt luật 23/12. Tắt M3: đặt cờ về `false`, tạo lại be. Tắt M8: bỏ dòng lớp phủ khỏi `LOP_PHU`, tạo lại api, worker |
 | Miễn gọi QĐ-13 A, bấm 0 đơn đã trả, gọi lại sáng Giờ Vàng | Đều tắt | Sau khi chú chốt (F10) |
 | Chia tuyến nhiều nhà mạng | Tắt | Khi có tuyến thứ hai và chú duyệt |
 | Tài khoản đặc quyền IVR | Chưa đặt | Toàn chọn tài khoản (F4) |
@@ -208,10 +208,10 @@ Mọi màn IVR mở bằng quyền `IVR.VIEW`. «Đã làm» lấy từ nhật k
 |---|---|---|
 | Chú | **Đã duyệt cả sáu tệp luật 23/12** (D-m8-224, ivr `b73bb8ce`). Còn: 455 tên phường xã của lời thoại | A21 |
 | Phúc (hoặc Toàn đăng nhập tài khoản Phúc IT như 16/12) | Duyệt Giờ Vàng bản 3 (mẫu V62, gửi duyệt 10:35 23/12); sau đó Toàn bấm Áp dụng | A09, A10, A11 |
-| Phúc | Bật trên .99 công tắc M3 đơn đã trả bấm 0 hai lần mới huỷ (`IVR_PAID_FIRST_ZERO_REVIEW`, chú duyệt 23/12) | A25, A36 |
+| Phúc | Xong 23/12: công tắc M3 đơn đã trả bấm 0 hai lần mới huỷ (`IVR_PAID_FIRST_ZERO_REVIEW`) đã bật trên .99 | A25, A36 |
 | Chú | QĐ-13 A thay hay cộng với miễn theo hạng; giấy giọng đọc, PIA | A02, A23 |
 | AI máy chú | Gộp bốn bản sửa M3 vào `dev`; ghi bài kiểm CHT-47 vào thước | A07, A34, A65, A32 |
-| Phúc | Đăng nhập duyệt luật bằng tài khoản mình; bật cờ M3 khi chú duyệt; duyệt phiếu mở lô; nhận cảnh báo | A57, A41, A59, A60 |
+| Phúc | Đăng nhập duyệt luật bằng tài khoản mình; giữ cờ báo quà M3 khi đưa bản mới (Toàn đã báo 24/12); duyệt phiếu mở lô; nhận cảnh báo | A57, A41, A59, A60 |
 | Phúc | Nút nhân viên tự đánh dấu đã gọi người nhận (nếu cần) | A40 |
 | Tài | VNPAY cho chuỗi E2E-02 | E2E-02 |
 | Cơ quan cấp, Viettel, VNPT | Giấy định danh tên, hợp đồng, đầu số, giá | A48, A44 và các dòng HOÃN |
@@ -231,7 +231,7 @@ Gói phải viết hoặc gộp mã (F3, F6, F7) chưa mở làm tới khi Toàn
 | F6 · Cảnh báo có người nhận (23/12: lớp phủ `canh-bao` xong ivr `17de244a`, chưa bật) | A60 | Mã: ngay. Gửi thư: khi có người nhận | 10 luật SLO nạp có số đo, một cảnh báo thử tới hộp thư, có xác nhận và hết cảnh báo | Có (M8) |
 | F7 · Phần còn thiếu trên giao diện (thêm yêu cầu chú 23/12: mọi số, công tắc của luật cấu hình được trên màn). 23/12: phía M8 xong `3135dacb` (báo quà, lọc tuần, năm); phía bán hàng phiên m34 làm tám mục | A56, A22, A16, A25, A36, A41, A42 | Lọc tuần, năm: ngay. Kịch bản, khung gọi lại: khi Toàn quyết | S05 lọc được tuần, năm; màn soạn và duyệt kịch bản chạy trên .99, có bài kiểm; khung gọi lại còn một nơi sửa | Có (M3, M8) |
 | F8 · Diễn tập vận hành | A58, A59, A62 | Dừng khẩn: ngay. Mở lô và lùi: khi Phúc duyệt phiếu. Triển khai: khi Toàn kêu | Biên bản dừng và mở, lùi giữ giờ bấm, một lượt nhanh | Có |
-| F9 · Báo quà chạy thử | A41, A42, A40 | Cờ M8 đã bật (Toàn ra lệnh 23/12). Kịch bản và bộ tiếng: khi Toàn duyệt nội dung (thử nội bộ một người duyệt đủ, D-m8-181). Chú duyệt tệp luật trước gọi thật | Kịch bản `SCRIPT-GIFT-NOTICE` `v1-gift-notice` được duyệt trên .99, bộ tiếng có ba đoạn báo quà, Phúc bật cờ M3; Toàn thử E2E-08 Đạt | Có (dữ liệu .99, cờ M3) |
+| F9 · Báo quà chạy thử | A41, A42, A40 | Phần máy xong 24/12 (D-m8-230): hai cờ, kịch bản, bộ tiếng | Toàn thử E2E-08 Đạt bằng một đơn biếu mới | Có (dữ liệu .99, cờ M3) |
 | F10 · Luật theo lời chú | A10, A11, A25, A02, A36, A09, A17, A44, A57 | Chú chốt | Luật trên .99 đúng câu chú chốt, mô phỏng khớp, người thứ hai tự duyệt | Tuỳ (luật áp trên màn; sửa mã thì có) |
 
 Nợ nhỏ trong mã, không chặn gói nào: 4 ghi chú `shortcut:` trong kho ivr (xem tại mã). Sổ `docs/06-tracking` của ivr đứng ở 02/11, cập nhật khi đóng F5.
