@@ -36,7 +36,7 @@
 ## Cần Toàn
 
 - G1: chọn T01-2 tính bằng chứng `GFN5W7CASL9TGPG2NH8T` (08:14) hay thử lại bằng đơn mới. Chưa ghi Word.
-- F9: cho sửa màn báo quà ở Danh sách xác nhận (bán hàng) hay chưa. F6: chọn chờ bản sửa hay bật luôn.
+- F9: kêu đẩy bản sửa màn báo quà (BP `ce49f5c93`, `toandeptrai`; cần nhánh hẹp và yêu cầu gộp vào `dev`). F6: chọn chờ bản sửa hay bật luôn.
 - V53: điền phiếu so bảng kê MobiFone. B7: xác nhận thời điểm nhận mã và người thử chéo.
 
 [Việc còn lại](VIEC_CON_LAI.md) · [Nhật ký 24/12](nhat-ky/2026-12-24.md) · [Quyết định](QUYET_DINH.md)
