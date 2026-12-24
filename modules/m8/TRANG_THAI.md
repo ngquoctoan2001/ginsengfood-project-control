@@ -1,6 +1,6 @@
 # Trạng thái — m8
 
-**24/12 23:58** · Mốc: `main` ivr .66 = máy = **.99 M8 `a2ae15a1`** từ 23:55 24/12 (pipeline 364, toan.it, đường nhanh; lùi về `c9979f87`), gồm gọi xác minh chủ số (!2), công tắc TẮT (D-m8-237). .99 M3 `c9a7f17d` từ 23:04 (máy chú, có V535). BP `dev` = `toandeptrai` = `d6041cd7e` (!133), chưa lên .99; chỉ dùng `dev`, bỏ `may-thu` (D-m8-235).
+**24/12 23:58** · Mốc: `main` ivr .66 = máy = **.99 M8 `a2ae15a1`** từ 23:55 24/12 (pipeline 364, toan.it, đường nhanh; lùi về `c9979f87`), gồm gọi xác minh chủ số (!2), công tắc TẮT (D-m8-237). .99 M3 `b964fc1e` từ 23:36 (máy chú, có V535). BP `dev` = `toandeptrai` = `d6041cd7e` (!133), chưa lên .99; chỉ dùng `dev`, bỏ `may-thu` (D-m8-235).
 
 **M8-T01 Toàn chốt Đạt 24/12 (D-m8-236)**, đã ghi phiếu và nhờ máy chú chấm lại 22:11; tính được thì M8-T01 85, M8 khoảng 80 (M8-T02 còn bước 8 ngày 25/12). **Điểm máy chú 71,7, code 100%** (bản 18:24 23/12): M8-T01 70 · M8-T02 60 · M8-T03 85. Lên 80 khi máy chú tính phần báo quà vừa thử. Kế hoạch [SAN_SANG.md](SAN_SANG.md) (65 năng lực, 23 màn, F1–F10, bảng nghiệm thu G1).
 - Toàn thử G1 lượt 1 (10:05–10:15 23/12, [kết quả](SAN_SANG.md) cột cuối G1): Đạt T01-3, T01-4, T01-5 (xem lại), T02-1, T02-3; T01-2 Đạt phần chặn, chưa thử xác nhận đơn còn giữ; T01-1 Chưa đạt phần giữ (trần 48 giờ); T02-2 Đạt 24/12; E08-1, E08-3 chưa thử được (F9). Máy thử M8-T02 lên 20 khi đường báo quà chạy (F9) → 85.
