@@ -1,12 +1,12 @@
 # Trạng thái — m7
 
+**24/12 07:25 · .63 chạy `5e4f4d35` (D-m7-296)** · Pipeline #340 đường nhanh xong 07:25 (19 phút 39 giây), chạy bằng tài khoản `root` trên Chrome, do Nguyễn Quốc Toàn kêu. Gồm code tới `40a80760` (DL-495…500). Sao lưu DB trước deploy `~/m7-drive/luu/m7-db-pre-tu-dong-20261224-070605-…dump`; migration `_L1_ClaimKindStoryScience` đã chạy. Ba dịch vụ healthy, web 200, API không lỗi 5 phút đầu. Công tắc giữ nguyên: `kill.video_jobs` BẬT (v14), vòng sự kiện tắt, M3 giả lập, đọc M6 tắt, lịch kiểm lại bật. #339 trước đó bị rào «đang dựng video» chặn (máy không đổi) vì lượt `01a29e41` còn RUNNING: đã **Tạm dừng** lượt này (PAUSED, 23 bước xong giữ nguyên, 11 chờ). Chạy tiếp: tắt `kill.video_jobs` rồi bấm «Tiếp tục» trên trang lượt. Chưa thử lượt mới trên giao diện (G1); m7.364 còn chờ Toàn.
+
 **23/12 18:42 · Phần code còn lại của kế hoạch 23/12 đã xong, đã lên .66** (D-m7-289…295) · `main` .66 = `5e4f4d35` (code tới `40a80760`): `a3bb92c9` (DL-497, DL-498), `5173ed01` (DL-499, M6 tắt), `40a80760` (DL-500, sửa theo lượt kiểm cuối). Thử chéo bằng agent kiểm thử: T01 ĐẠT; lượt kiểm cuối Domain 9767, kiến trúc 1678, hợp đồng 184, bộ câu mẫu 2192 đạt; 6 đột biến sống đã có ca bắt, còn 2 nhẹ; bộ tích hợp đủ CHƯA CHẠY XONG (mất điện giờ thứ ba), nhóm liên quan đạt. Ghi chú nhờ máy chú chấm lại đã đặt trên Y 18:42 (chưa thấy máy chú nhận). **Chưa lên .63** (máy vẫn `ad53615e`); chờ Toàn kêu deploy và trả lời m7.364. `kill.video_jobs` BẬT (đọc sáng 23/12). Đã có một video thử bằng Blender (Cháo Sâm, 36 giây), chờ Toàn xem.
 
 **23/12 15:36 · Đã gộp nhánh cuối của chú vào `main`, đã lên .66** (`main` = .66 = `3ec396ef`, gộp ở `e01d8e98`: nút «Yêu cầu sửa video» trên trang phim mẫu và bộ nhận tại máy, từ `1a732b6f`). **Chưa lên .63.** Không còn nhánh `chudung/*` nào của M7 chưa gộp. Không migration, không đụng máy chủ. Gửi sửa bằng Codex thật CHƯA CHẠY, máy chú chờ hạn mức 27/12. Sheet M7-284.
 
 **22/12 22:31 · Muse hết lượt video trong tuần** (câu Muse trả lời, đọc trong nhật ký máy dựng). Đã sửa và đưa lên .63 `ad53615e` (DL-494, pipeline 330): hết lượt ảnh chỉ làm cảnh đó chờ. Lượt đang giữ `01a29e41`: có clip cảnh 1–3; cảnh 4 còn 1–2 lần thử, cảnh 5–8 xếp hàng, cảnh 9 chờ lượt ảnh. `kill.video_jobs` BẬT (phiên bản 14). Chờ Toàn đăng nhập tài khoản Muse khác rồi tắt khoá chạy tiếp.
-
-**22/12 16:20 · Có clip Muse đầu tiên** (làm tay trên màn hình máy dựng, ngoài lượt chạy M7): ảnh mở đầu cảnh 1 + câu «US/Canada», 8 giây, 720×1280, không chữ; clip nằm trong đoạn chat Muse, chưa nhập vào M7 (cảnh 1 dài 12 giây, cần clip ≥ 10,2 giây). Câu trả lời lúc 15:46 là Muse bị chặn theo vùng, VPN bật lại thì làm được.
 
 **22/12 14:06 · .63 chạy `3019f155` (D-m7-286)** · Gồm Flow mỗi clip một lượt tạo, ba nhánh chú (lời pha cháo, thư viện Drive, trần 25 USD/tuần) và CI chỉ chạy khi bấm Run pipeline. Kiểm tại máy: Domain 9733, Contract 184, Architecture 1678, tích hợp liên quan 537, web 3341 đạt. Kiểm .63: ba dịch vụ healthy, `kill.video_jobs` bật, trần 2500. CHƯA CHẠY tạo video trên Flow thật; phần đã gộp chưa có người thử chéo trên màn.
 
@@ -55,4 +55,4 @@
 - Tài: bộ đăng Facebook thật, quyền token trang thử. Anh Tuấn: máy chạy thật M7. Chú Dũng: ĐX-M7-01, luật duyệt video theo giây v1.3 (CHỜ DUYỆT).
 - Chi tiết sổ cũ: git log của tệp này và [VIEC_CON_LAI.md](VIEC_CON_LAI.md).
 
-Từ tối 17/12, M7 làm trực tiếp trên `main` theo D-m7-263, D-lead-173. Không tạo nhánh `toan/*` mới. Chạy `ci_dang_chay.sh` trước vì đẩy `main` có thể huỷ việc đang chạy. Không đăng Facebook thật khi Toàn chưa cho, không đổi cờ production, không dùng `sudo` trên .63. Xem `QUYET_DINH.md` đến D-m7-295.
+Từ tối 17/12, M7 làm trực tiếp trên `main` theo D-m7-263, D-lead-173. Không tạo nhánh `toan/*` mới. Chạy `ci_dang_chay.sh` trước vì đẩy `main` có thể huỷ việc đang chạy. Không đăng Facebook thật khi Toàn chưa cho, không đổi cờ production, không dùng `sudo` trên .63. Xem `QUYET_DINH.md` đến D-m7-296.

@@ -1,6 +1,6 @@
 # Sẵn sàng — M7 Video Giờ Vàng · Kế hoạch hoàn thiện tới khi đưa chú nghiệm thu
 
-**23/12/2026 · Toàn duyệt 10:2x (D-m7-289…295); phần code máy Toàn viết đã xong, đã lên .66 (`main` `40a80760`), chưa lên .63** · Theo [khuôn 23/12](../lead/ke-hoach/2026-12-23-khuon-ke-hoach-hoan-thien.md). Thước máy chú chấm 08:03 ngày 23/12: M7 **46,9/100**, phần code 36,9/50 (**73,75 %**), E2E-05 38,3. Bản trước (18/12, 53,8 theo thang dự án) ở Git `6d7651b:modules/m7/SAN_SANG.md`. Bằng chứng đầu vào: [bang-chung.md 23/12](ra-soat/2026-12-23-kpi/bang-chung.md) (ngoài git) của phiên m7 cũ. Phiên đó xác nhận chưa viết nháp kế hoạch nào.
+**23/12/2026 · Toàn duyệt 10:2x (D-m7-289…295); phần code máy Toàn viết đã xong, đã lên .66 (`main` `40a80760`) và .63 (`5e4f4d35`, 24/12 07:25, D-m7-296)** · Theo [khuôn 23/12](../lead/ke-hoach/2026-12-23-khuon-ke-hoach-hoan-thien.md). Thước máy chú chấm 08:03 ngày 23/12: M7 **46,9/100**, phần code 36,9/50 (**73,75 %**), E2E-05 38,3. Bản trước (18/12, 53,8 theo thang dự án) ở Git `6d7651b:modules/m7/SAN_SANG.md`. Bằng chứng đầu vào: [bang-chung.md 23/12](ra-soat/2026-12-23-kpi/bang-chung.md) (ngoài git) của phiên m7 cũ. Phiên đó xác nhận chưa viết nháp kế hoạch nào.
 
 **Đích:** (1) code mức 1, nằm trên `main` và có bài kiểm tự động; (2) chạy thật trên .63, nối thật M3 và M2 trên .99, M5 và M6 trên .98, M4 trên .99; cờ nào giữ tắt thì ghi lý do; (3) mọi màn Studio vận hành thử bằng dữ liệu thử, có bằng chứng; (4) Toàn thử Đạt trên phiếu kiểm thử M7 trên Y. Đạt đủ bốn điều mới đưa chú thử và nghiệm thu.
 
@@ -158,7 +158,7 @@ Chưa có hợp đồng M7 hiện hành trong `ginsengfood-contracts`. Thả `ho
 
 ## F. Gói việc theo thứ tự làm
 
-**Code phải viết: đã xong 23/12, đã lên .66 (`main` `40a80760`), chưa lên .63** (D-m7-289; agent kiểm thử độc lập chấm, [thu-cheo.md](ra-soat/2026-12-23-kpi/thu-cheo.md)).
+**Code phải viết: đã xong 23/12, đã lên .66 (`main` `40a80760`), .63 chạy `5e4f4d35` từ 24/12 07:25 (#340)** (D-m7-289; agent kiểm thử độc lập chấm, [thu-cheo.md](ra-soat/2026-12-23-kpi/thu-cheo.md)).
 - **C1** `a3bb92c9`: `compose.yaml` truyền `M7_M6READ__ENABLED`, `M7_M6READ__CLIENTIDS`; bài compose; env-reference 2.98.
 - **C2** `a3bb92c9`: ca API EP-123 «Viện Pasteur kiểm nghiệm» bị 422, «ôn thi đại học» lưu được.
 - **C3** `a3bb92c9`: sáu ca phiên M3 dời giờ, huỷ, đóng ở lần kiểm theo lịch.
@@ -171,7 +171,7 @@ Chưa có hợp đồng M7 hiện hành trong `ginsengfood-contracts`. Thả `ho
 | Gói | Mã A | Bắt đầu khi | Xong khi | Lên máy thử |
 |---|---|---|---|---|
 | **G0** Ghi nhận phần đã xong | A1, A8, A10, A11, A14 | Xong code và đẩy .66 (D-m7-294) | Đã điền mục «Bài kiểm đã chạy» trong bang-chung bằng lượt kiểm cục bộ trên `2c414d40`. Ghi chú đối chiếu đã đặt vào thư mục Toàn trên Y (D-lead-210). Máy chú chấm lại: T03 `["1","1"]`, T01 có `nkt_thu`, HM theo m7.358, E2E-05 M7 → M5 lên «1» | Không |
-| **G1** Bản mới lên .63, Toàn thử lượt mới trên giao diện | A3, A7, A8, A10, A11 | Toàn kêu deploy (D-m7-293), `ci_dang_chay.sh` báo RẢNH, phiên video thử đồng ý | .63 chạy `2c414d40` hoặc mới hơn, công tắc giữ nguyên. Phiếu Y có lượt mới: T01 đủ năm mẫu, T03 chặn và cho qua đúng, hồ sơ sản phẩm có đề xuất, thiếu nguồn bị báo, kích hoạt bằng vai AP; mỗi bước có link và giờ | Có |
+| **G1** Bản mới lên .63, Toàn thử lượt mới trên giao diện | A3, A7, A8, A10, A11 | Toàn kêu deploy (D-m7-293), `ci_dang_chay.sh` báo RẢNH, phiên video thử đồng ý | .63 chạy `2c414d40` hoặc mới hơn, công tắc giữ nguyên (**đạt 24/12: `5e4f4d35`, #340**). Phiếu Y có lượt mới: T01 đủ năm mẫu, T03 chặn và cho qua đúng, hồ sơ sản phẩm có đề xuất, thiếu nguồn bị báo, kích hoạt bằng vai AP; mỗi bước có link và giờ | Có |
 | **G2** Nối thật M3, M2, M1 (phiên, trần, số bán, còn bán được) | A2, A5, A20, A21, C6 | Phần yêu cầu gộp (m34) và `SVC-M7` (m12) làm ngay; đổi cờ khi .99 đã có `e2e37d3df` | Cờ trên .63 ở `real`. M7 đọc phiên thật có `maxProductsPerSession` do M3 trả. Gọi `availability/check` lên .99 trả 200. Log và ảnh màn có trong `ra-soat/`. Ghi chú «nối giả lập» trên thước hết đúng | Có (đổi env, tạo lại dịch vụ) |
 | **G3** Lần phát đầu tiên, lịch kiểm lại chạy thật | A4, A5, A6 | Sau G2 và m7.364 (cách làm master thử: code không có đường gắn video có sẵn vào đoạn; `kill.video_jobs` chặn worker ghép) | Một lần phát trên .63 gắn phiên M3 thật. Chạy đủ T60, T10, quét cuối và có bản ghi. Đổi giá thử trên M3 .99 thì lần phát bị chặn `GH_OFFER_CHANGED`. Khoá bán thử bên M2 thì cũng bị chặn. T02 lên 20 điểm máy thử và chuyển chú thử | Có |
 | **G4** Câu duyệt cho từng mã | A9, A12 | Khi chú chỉ định người duyệt (CHT-14) và trả lời CHT-42 | Hồ sơ của đủ số mã chú chốt ở trạng thái đang dùng; mỗi câu có người duyệt và giờ; kịch bản chỉ chọn được câu đang dùng | Có (dữ liệu, không đổi bản) |
