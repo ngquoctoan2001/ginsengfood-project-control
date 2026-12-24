@@ -13,7 +13,7 @@ A: 65 dòng — XONG 2 · THỬ 35 · CHỜ 16 · MÃ 6 · HOÃN 6. B: 23 màn, 
 | Xây dựng M8-T03 = toàn bộ 5% | 42,5 (mức «1» + «1p») | 50 | Bài kiểm `M8_T03_CHT47_…` trên `main` ops-core `fa961e9db` (đã nằm trong bản .99), chạy lại 23/12: 1/1 đạt. Máy chú chỉ cần đổi «1p» thành «1» | Toàn báo máy chú |
 | Máy thử M8-T02 | 10 (đủ bằng chứng lên 20, chờ máy chú chấm) | 20 | Đơn biếu `GFFHRE7VYVVLDBJAAP7C` đi hết đường 24/12 (E08-1 Đạt). T02-1, T02-2, T02-3 Đạt, còn E08-3 (25/12). Đã ghi phiếu M8 trên Y 11:08 24/12, chờ máy chú chấm lại | máy chú |
 | Máy thử M8-T01, T03 | 20 | 20 | Rủi ro: máy chú ghi «giả lập», áp đúng chữ thì còn 10 tới khi gọi thật | gọi thật (hoãn) |
-| Thử Đạt M8-T01, T02 | 0 | 15 mỗi mục | Toàn thử theo G1, ghi phiếu M8 | Toàn |
+| Thử Đạt M8-T01, T02 | T01: Toàn chốt Đạt 24/12, chờ máy chú chấm. T02: 0 | 15 mỗi mục | T01 ghi phiếu M8 bước 9–14. T02 còn bước 8 sau 10:46 25/12 | máy chú; Toàn |
 | E2E-08 | 52,5 (42,5/10/0) | 85 | Như M8-T02, thêm E08 ở G1 | Phúc, Toàn |
 
 Theo dõi việc V: [VIEC_CON_LAI.md](VIEC_CON_LAI.md). Bằng chứng KPI: [bang-chung.md](ra-soat/2026-12-23-kpi/bang-chung.md) (ngoài git).
@@ -75,7 +75,7 @@ Theo dõi việc V: [VIEC_CON_LAI.md](VIEC_CON_LAI.md). Bằng chứng KPI: [ban
 
 | Mã | TT | Năng lực | Nguồn | Code | Bài kiểm tự động | Máy thử .99 | Thao tác trên giao diện | Loại thử | Phiếu | Còn phải làm | Chặn bởi |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| A30 | THỬ | M8-T01: xác nhận, giữ, nhả, huỷ, không nghe máy | KPI M8-T01; BG 359 | Đủ | OrderIvrCallback*Test, CallbackDeliveryTests | Cuộc mô phỏng | N01 huỷ do nhân viên 4 lần (03/12) | Toàn | chưa | Đủ 5 tình huống ở mục G (F2) | — |
+| A30 | THỬ | M8-T01: xác nhận, giữ, nhả, huỷ, không nghe máy | KPI M8-T01; BG 359 | Đủ | OrderIvrCallback*Test, CallbackDeliveryTests | Cuộc mô phỏng, bộ thử riêng 19/12 (bấm 1), 24/12 (bấm 0, không nghe máy) | N01 huỷ do nhân viên 4 lần (03/12) | Toàn | **Đạt 24/12** (D-m8-236) | Bấm phím từ điện thoại thật | gọi thật |
 | A31 | THỬ | Nhân viên xử lý đơn chờ: xác nhận, không xác nhận, gọi lại bằng IVR | L-KQ 22; D-m12-169 | Đủ | bài OrderIvrRecall (M3) | 6 đơn đang chờ | Xác nhận, Gọi lại CHƯA THAO TÁC | Toàn | chưa | F2 | — |
 | A32 | XONG | M8-T03: kết quả gửi lặp không xuất kho hai lần | KPI M8-T03; CHT-47 | Đủ (fa961e9db) | M8_T03_CHT47_…; OrderIvrCallbackPostgresTest | 19/12, 21/12 | Phiếu L1 bước 3 | Toàn | L1 Đạt | Máy chú ghi bài kiểm (F1) | AI máy chú |
 | A33 | XONG | Hết giờ gọi không coi là đồng ý, không tự xuất hàng | Phiếu L1 bước 1 | Đủ | bài Callbacks | 19/12 | Phiếu L1 | Toàn | L1 Đạt | — | — |
