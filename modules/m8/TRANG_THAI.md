@@ -1,6 +1,6 @@
 # Trạng thái — m8
 
-**24/12 16:10** · Mốc: `main` ivr .66 = máy = `c9979f87`; **.99 M8 `c9979f87` từ 10:39 24/12** (pipeline 343, toan.it, web); .99 M3 `08c782dad` từ 13:19 24/12 (pipeline 345, `dev`, đường nhanh; lùi về `ada6e4c29`). BP `dev` = `toandeptrai` = `d6041cd7e` (!133), chưa lên .99; chỉ dùng `dev`, bỏ `may-thu` (D-m8-235).
+**24/12 21:50** · Mốc: `main` ivr .66 = máy = `c9979f87`; **.99 M8 `c9979f87` từ 10:39 24/12** (pipeline 343, toan.it, web); .99 M3 `87c6b9f7` (máy chú đưa lên từ `may-thu` tối 24/12, gồm `08c782dad`). BP `dev` = `toandeptrai` = `d6041cd7e` (!133), chưa lên .99; chỉ dùng `dev`, bỏ `may-thu` (D-m8-235).
 
 **Điểm máy chú 71,7, code 100%** (bản 18:24 23/12): M8-T01 70 · M8-T02 60 · M8-T03 85. Lên 80 khi máy chú tính phần báo quà vừa thử. Kế hoạch [SAN_SANG.md](SAN_SANG.md) (65 năng lực, 23 màn, F1–F10, bảng nghiệm thu G1).
 - Toàn thử G1 lượt 1 (10:05–10:15 23/12, [kết quả](SAN_SANG.md) cột cuối G1): Đạt T01-3, T01-4, T01-5 (xem lại), T02-1, T02-3; T01-2 Đạt phần chặn, chưa thử xác nhận đơn còn giữ; T01-1 Chưa đạt phần giữ (trần 48 giờ); T02-2 Đạt 24/12; E08-1, E08-3 chưa thử được (F9). Máy thử M8-T02 lên 20 khi đường báo quà chạy (F9) → 85.
@@ -35,8 +35,9 @@
 
 ## Cần Toàn
 
+- **M8-T01: chốt Đạt hay Chưa đạt** sau lượt mô phỏng bấm 0 và không nghe máy 21:30–21:47 24/12 (`ra-soat/2026-12-24-bam-0/`, ngoài git). Chốt xong phiên mới điền Word và đặt ghi chú xin chấm lại (70 → 85).
 - G1: chọn T01-2 tính bằng chứng `GFN5W7CASL9TGPG2NH8T` (08:14) hay thử lại bằng đơn mới. Chưa ghi Word.
-- F9: đăng nhập quản trị bán hàng để xem màn báo quà trên .99. Nói với chú bỏ `may-thu` (QĐ-203 máy chú đang đề xuất giữ). `dev` lên .99: **chờ Toàn kêu**; trước đó kiểm thứ tự migration với máy chú (V534_1 đến V534_4, V535 phải vào trước hoặc đổi số, xem nhật ký 24/12), sửa hai lỗi chat của !115, !127. F6: chọn chờ bản sửa hay bật luôn.
+- F9: đăng nhập quản trị bán hàng để xem màn báo quà trên .99. Nói với chú bỏ `may-thu` (QĐ-203 máy chú đang đề xuất giữ). `dev` lên .99: **chờ Toàn kêu**; trước đó kiểm thứ tự migration với máy chú (V534_1 đến V534_4 đã vào .99; còn V535 phải vào trước V535_1 hoặc đổi số, xem nhật ký 24/12), sửa hai lỗi chat của !115, !127. F6: chọn chờ bản sửa hay bật luôn.
 - V53: điền phiếu so bảng kê MobiFone. B7: xác nhận thời điểm nhận mã và người thử chéo.
 
 [Việc còn lại](VIEC_CON_LAI.md) · [Nhật ký 24/12](nhat-ky/2026-12-24.md) · [Quyết định](QUYET_DINH.md)
