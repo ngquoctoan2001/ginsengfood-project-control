@@ -36,7 +36,7 @@
 ## Cần Toàn
 
 - G1: chọn T01-2 tính bằng chứng `GFN5W7CASL9TGPG2NH8T` (08:14) hay thử lại bằng đơn mới. Chưa ghi Word.
-- F9: đăng nhập quản trị bán hàng để xem màn báo quà trên .99; cho báo máy chú là `dev` đã gộp `may-thu` hay không. F6: chọn chờ bản sửa hay bật luôn.
+- F9: đăng nhập quản trị bán hàng để xem màn báo quà trên .99. F6: chọn chờ bản sửa hay bật luôn.
 - V53: điền phiếu so bảng kê MobiFone. B7: xác nhận thời điểm nhận mã và người thử chéo.
 
 [Việc còn lại](VIEC_CON_LAI.md) · [Nhật ký 24/12](nhat-ky/2026-12-24.md) · [Quyết định](QUYET_DINH.md)
