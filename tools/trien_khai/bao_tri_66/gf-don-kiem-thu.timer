@@ -1,0 +1,11 @@
+[Unit]
+Description=Clean idle build output four times a day (D-lead-234)
+
+[Timer]
+# 05:50 sau kiểm đêm, 23:50 trước kiểm đêm, thêm hai lượt ban ngày.
+OnCalendar=*-*-* 05,11,17,23:50:00 Asia/Ho_Chi_Minh
+Persistent=false
+Unit=gf-don-kiem-thu.service
+
+[Install]
+WantedBy=timers.target

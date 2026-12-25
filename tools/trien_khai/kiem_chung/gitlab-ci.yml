@@ -1,0 +1,150 @@
+# Hàng đợi bài kiểm chung (kho ssavigroup/kiem-chung trên GitLab .66). Bản gốc: Project Control tools/trien_khai/kiem_chung/gitlab-ci.yml
+# Chạy: Run pipeline trên main, hoặc API POST /projects/<id>/pipeline, với biến:
+#   BAN = mã commit đủ 40 ký tự, đã đẩy lên GitLab
+#   BO  = một hay nhiều chữ: platform ai integ fe (trọn bộ: "platform ai integ fe")
+#   LOP = tên lớp kiểm máy chủ, cách nhau dấu phẩy (dùng thay BO khi chỉ cần vài bài; có sẵn cơ sở dữ liệu tạm)
+# Lệnh kiểm giữ đúng .gitlab-ci.yml của kho bán hàng. Kho này không có khoá triển khai, không đưa bản lên máy nào.
+# Nhãn máy: kiem = máy nào cũng chạy được, kiem-db = cần Docker bên trong (chỉ .63).
+workflow:
+  name: "Kiểm $BAN · $BO$LOP"
+  auto_cancel:
+    on_new_commit: none
+  rules:
+    - if: '$CI_PIPELINE_SOURCE =~ /^(web|api)$/ && $BAN =~ /^[0-9a-f]{40}$/ && ($BO || $LOP)'
+    - when: never
+
+stages: [kiem]
+
+variables:
+  KHO: ginsengfood-business-platform
+  GIT_STRATEGY: none
+
+.lay-ma: &lay_ma
+  # Nhường máy cho việc dựng và đưa bản: chỉ bắt đầu khi tải 5 phút dưới 20 và RAM còn từ 12 GB (số của cả máy, không phải của job).
+  - |
+    for i in $(seq 1 241); do
+      tai=$(awk '{print int($2)}' /proc/loadavg); ram=$(awk '/^MemAvailable/{print int($2/1048576)}' /proc/meminfo)
+      if [ "$tai" -lt 20 ] && [ "$ram" -ge 12 ]; then echo "Máy rảnh: tải $tai, RAM còn $ram GB"; break; fi
+      [ "$i" -lt 241 ] || { echo "CHƯA CHẠY: chờ 2 giờ mà máy vẫn bận (tải $tai, RAM còn $ram GB)"; exit 75; }
+      [ $((i % 10)) -ne 1 ] || echo "$(date +%H:%M) máy bận (tải $tai, RAM còn $ram GB), đang chờ"
+      sleep 30
+    done
+  - apt-get update -qq && apt-get install -y -qq --no-install-recommends git python3 curl ca-certificates > /dev/null
+  - rm -rf ma && git init -q ma && cd ma
+  - (umask 077; printf 'machine 192.168.1.66 login gitlab-ci-token password %s\n' "$CI_JOB_TOKEN" > "$HOME/.netrc")
+  - git fetch -q --depth 50 "http://192.168.1.66/ssavigroup/${KHO}.git" "$BAN"
+  - git checkout -q --detach FETCH_HEAD && test "$(git rev-parse HEAD)" = "$BAN"
+  - echo "MA $BAN · $(nproc) nhân · $(cat /sys/fs/cgroup/memory.max) byte RAM"
+
+.may-chu:
+  stage: kiem
+  image: eclipse-temurin:21-jdk
+  tags: [kiem]
+  timeout: 5h
+  variables:
+    JAVA_TOOL_OPTIONS: "-XX:MaxRAMPercentage=65"
+    MAVEN_OPTS: "-Xmx512m -Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository"
+    TACH: "-Dmaven.compiler.fork=true -Dmaven.compiler.maxmem=2560m"
+    CHUNG: "-Duser.timezone=Asia/Ho_Chi_Minh -Dmaven.test.redirectTestOutputToFile=true"
+  cache:
+    key: maven
+    paths: [.m2/repository]
+  before_script:
+    - *lay_ma
+    - cd back-end && chmod +x ./mvnw
+  artifacts: &ket_qua
+    when: always
+    paths: [ma/back-end/target/surefire-reports/]
+    exclude: [ma/back-end/target/surefire-reports/*-output.txt]
+    reports:
+      junit: ma/back-end/target/surefire-reports/TEST-*.xml
+    expire_in: 3 days
+
+platform:
+  extends: .may-chu
+  rules:
+    - if: '$BO =~ /\bplatform\b/'
+  script:
+    - python3 scripts/ci/docker_tests.py --check
+    - cat ci/docker-tests.txt ci/shard-ai.txt > /tmp/bo.txt
+    - ./mvnw -B -ntp -fae test -P ci-unit $TACH $CHUNG -Dci.perf.factor=4 -Dsurefire.reportNameSuffix=fast-platform -Dsurefire.excludesFile=/tmp/bo.txt
+
+ai:
+  extends: .may-chu
+  rules:
+    - if: '$BO =~ /\bai\b/'
+  parallel:
+    matrix:
+      - PHAN: ["1", "2", "3", "4"]
+  script:
+    - (cd src/test/java && find . -path '*/project/ai/*' \( -name 'Test*.java' -o -name '*Test.java' -o -name '*Tests.java' -o -name '*TestCase.java' \)) | sed 's|^\./||' | LC_ALL=C sort > /tmp/ai.txt
+    - grep -Ev '^[[:space:]]*(#|$)' ci/docker-tests.txt | sed 's|^[*][*]/||' | LC_ALL=C sort > /tmp/docker.txt
+    - LC_ALL=C comm -23 /tmp/ai.txt /tmp/docker.txt | awk -v k="$PHAN" 'NR % 4 == k % 4' > /tmp/lop.txt
+    - test -s /tmp/lop.txt && echo "PHAN $PHAN/4 · $(wc -l < /tmp/lop.txt) lớp"
+    - ./mvnw -B -ntp -fae test -P ci-unit $TACH $CHUNG -Dci.perf.factor=4 -Dsurefire.reportNameSuffix=fast-ai-$PHAN -Dsurefire.includesFile=/tmp/lop.txt -Dsurefire.excludesFile=ci/docker-tests.txt
+
+.co-so-du-lieu:
+  extends: .may-chu
+  tags: [kiem-db]
+  services:
+    - docker:27-dind
+  variables:
+    DOCKER_HOST: tcp://docker:2375
+    DOCKER_TLS_CERTDIR: ""
+    TESTCONTAINERS_HOST_OVERRIDE: docker
+    TESTCONTAINERS_CHECKS_DISABLE: "true"
+    JAVA_TOOL_OPTIONS: "-XX:MaxRAMPercentage=55 -Dspring.test.context.cache.maxSize=8"
+  before_script:
+    - *lay_ma
+    - curl -fsS --retry 10 --retry-delay 3 --retry-connrefused http://docker:2375/_ping
+    - cd back-end && chmod +x ./mvnw
+
+integ:
+  extends: .co-so-du-lieu
+  rules:
+    - if: '$BO =~ /\binteg\b/'
+  parallel:
+    matrix:
+      - PHAN: ["1", "2", "3", "4"]
+  script:
+    - grep -Ev '^[[:space:]]*(#|$)' ci/docker-tests.txt | awk -v k="$PHAN" 'NR % 4 == k % 4' > /tmp/lop.txt
+    - test -s /tmp/lop.txt && echo "PHAN $PHAN/4 · $(wc -l < /tmp/lop.txt) lớp"
+    - ./mvnw -B -ntp -fae test -P ci-integration $TACH $CHUNG -Dsurefire.reportNameSuffix=integration-$PHAN -Dci.docker.includesFile=/tmp/lop.txt
+
+lop:
+  extends: .co-so-du-lieu
+  rules:
+    - if: '$LOP'
+  script:
+    - |
+      : > /tmp/lop.txt
+      for l in $(printf '%s' "$LOP" | tr ',' ' '); do
+        printf '%s' "$l" | grep -Eqx '[A-Za-z0-9_]+' || { echo "Tên lớp sai: $l"; exit 1; }
+        t=$(cd src/test/java && find . -name "$l.java" | sed 's|^\./||'); test -n "$t" || { echo "Không có lớp $l ở bản này"; exit 1; }
+        printf '**/%s\n' $t >> /tmp/lop.txt
+      done
+      echo "$(wc -l < /tmp/lop.txt) lớp"
+    - ./mvnw -B -ntp -fae test -P ci-integration $TACH $CHUNG -Dsurefire.reportNameSuffix=lop -Dci.docker.includesFile=/tmp/lop.txt
+
+fe:
+  stage: kiem
+  image: node:22
+  tags: [kiem]
+  timeout: 4h
+  rules:
+    - if: '$BO =~ /\bfe\b/'
+  variables:
+    NEXT_TELEMETRY_DISABLED: "1"
+    NEXT_PUBLIC_API_BASE_URL: http://localhost:8080
+  cache:
+    key: pnpm
+    paths: [.pnpm-store]
+  before_script:
+    - *lay_ma
+    - corepack enable && corepack prepare pnpm@11.3.0 --activate
+    - pnpm config set store-dir "$CI_PROJECT_DIR/.pnpm-store"
+    - cd front-end && pnpm install --frozen-lockfile
+  script:
+    - pnpm lint
+    - pnpm test:run --maxWorkers=4 --silent=passed-only --testTimeout=45000
+    - pnpm exec tsc --noEmit -p tsconfig.json

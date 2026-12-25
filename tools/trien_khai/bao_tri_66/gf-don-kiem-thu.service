@@ -1,0 +1,18 @@
+[Unit]
+Description=Clean idle build output in /data/kiem-thu-chudung (D-lead-234)
+After=docker.service
+ConditionPathIsDirectory=/data/kiem-thu-chudung
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -IB /usr/local/sbin/gf-don-kiem-thu --apply
+TimeoutStartSec=3h
+Nice=15
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/data/kiem-thu-chudung
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
