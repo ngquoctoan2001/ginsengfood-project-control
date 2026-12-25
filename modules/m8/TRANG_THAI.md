@@ -35,7 +35,7 @@
 
 ## Cần Toàn
 
-- **Nghe duyệt bản «Quý khách»** (5 đoạn giọng Bắc) và nhờ chú Dũng xác nhận chữ (D-m8-242), rồi kêu đẩy và lên .99 ([kế hoạch](ke-hoach/2026-12-25-truoc-khi-bat-xac-minh-so.md), bước A xong tại máy: ivr `196c3d03`, bán hàng `42225f40f`).
+- **Nhờ chú Dũng xác nhận chữ «Quý khách»** (D-m8-242; bộ tiếng Toàn đã duyệt, D-m8-243), rồi kêu đẩy và lên .99 ([kế hoạch](ke-hoach/2026-12-25-truoc-khi-bat-xac-minh-so.md), bước A xong tại máy: ivr `196c3d03`, bán hàng `42225f40f`).
 
 - G1: chọn T01-2 tính bằng chứng `GFN5W7CASL9TGPG2NH8T` (08:14) hay thử lại bằng đơn mới. Chưa ghi Word.
 - F9: đăng nhập quản trị bán hàng để xem màn báo quà trên .99. Nói với chú bỏ `may-thu` (QĐ-203 máy chú đang đề xuất giữ). `dev` lên .99: **chờ Toàn kêu**; trước đó kiểm thứ tự migration với máy chú (V534_1 đến V534_4 đã vào .99; V535 vào 23:04 24/12, không còn vướng số V535_1, V535_2, V538), sửa hai lỗi chat của !115, !127. F6: chọn chờ bản sửa hay bật luôn.

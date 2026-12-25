@@ -108,3 +108,4 @@ Chưa cần chốt bây giờ: giờ lên .99 (bước B) và lúc bật.
 - **A5:** ghi chú trên Y 10:15 báo máy chú bỏ phần M8; gửi mã bản nhờ rà chéo khi Toàn cho đẩy.
 - 25/12 11:27–12:0x · **Toàn nghe và cho đổi câu (D-m8-242):** «Quý khách» thay «Anh/Chị», giọng miền Bắc cho mọi cuộc gọi không phải xác nhận đơn, gồm cả báo quà đang chạy. Dựng lại bộ 543 đoạn (`edf6d0e4…`): 522 đoạn của cuộc xác nhận đơn trùng từng byte, 21 đoạn mới. Trang nghe: `ra-soat/2026-12-25-truoc-khi-bat/nghe-quy-khach/` (5 đoạn). Bộ `0690c28a…` bỏ. Chờ: Toàn nghe duyệt, **chú Dũng xác nhận chữ**.
 - Bước B thêm một điều kiện: báo quà đổi câu cùng lượt, trong lúc đổi tổng đài từ chối yêu cầu báo quà mới, nên phải chọn lúc không có đơn biếu chờ gửi.
+- 25/12 12:42 · **Toàn duyệt bản «Quý khách» (D-m8-243).** Bộ `edf6d0e4…` đã ghi duyệt, cổng kiểm bộ tiếng đạt 543 đoạn. Lệnh đổi bộ tiếng ở .99 và .64 đã điền mã băm, chưa chạy, chưa chép tệp lên máy nào. Còn chờ: chú Dũng xác nhận chữ, rồi Toàn kêu bước B.
