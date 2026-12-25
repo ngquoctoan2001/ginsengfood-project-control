@@ -1,6 +1,6 @@
 # M8 · Sáu việc trước khi bật cuộc gọi xác minh chủ số · 25/12/2026
 
-Toàn 25/12: «tiến hành lên kế hoạch để» làm sáu việc còn lại. Tệp này là kế hoạch, **chưa làm bước nào**.
+Toàn 25/12: «tiến hành lên kế hoạch để» làm sáu việc còn lại. **Tình trạng 25/12 11:0x: bước A xong tại máy, trừ phần Toàn nghe duyệt 12 đoạn tiếng và máy chú rà chéo. Bước B, C chưa làm.**
 Căn cứ: M3-QT-088, M8-QT-002, M8-QT-003, D-m8-237, [biên bản rà !2](../ra-soat/2026-12-24-ra-mr2-xac-minh-so/ra-an-toan.md) (ngoài git).
 
 **Xong khi:** .99 đủ cả sáu việc, công tắc vẫn TẮT, thử giả lập đạt, chỉ còn chờ Toàn nói «bật».
@@ -25,7 +25,7 @@ Bước A làm song song, không đụng bản đang chạy. Bước B gom một
 
 | Điểm | Sửa gì | Xong khi |
 |---|---|---|
-| N1 · phần 20% chưa tính cuộc đang gọi | `PhoneCheckDailyShare.cs`: mỗi cuộc đang chờ hoặc đang gọi giữ chỗ số giây dài nhất của một cuộc (máy chú tính khoảng 105 giây, tính lại từ mã khi làm) | Trần 100 cuộc/300 giây, 5 kênh, 30 yêu cầu cùng lúc: phần xác minh vượt nhiều nhất một cuộc, đơn thường vẫn gọi |
+| N1 · phần 20% chưa tính cuộc đang gọi | `PhoneCheckDailyShare.cs`: mỗi cuộc đang chờ hoặc đang gọi giữ chỗ 105 giây (cuộc dài nhất: ba câu của giọng Nam 25 giây, chờ tối đa 10 giây trước mỗi phím, hai lượt bốn phím) | Trần 100 cuộc/300 giây, 5 kênh, 30 yêu cầu cùng lúc: phần xác minh vượt nhiều nhất một cuộc, đơn thường vẫn gọi |
 | N2 · hết hạn chờ khoá lượt không để lại dấu | `DispatchTurn.TakeAsync` trả rỗng thì ghi một dòng cảnh báo và một bộ đếm, không kèm số điện thoại | Giữ khoá quá hạn thì thấy đúng một dòng và bộ đếm tăng |
 | N3 · khoá kẹt làm các tiến trình nối đuôi | Giảm hạn chờ khoá lượt từ 2 giây xuống khoảng 0,25 giây | Sáu tiến trình cùng lúc, khoá bị giữ: tất cả nhận đơn trong khoảng 2 giây (nay 12 giây) |
 | N4 · câu đếm quét cả bảng | Migration thêm một chỉ mục chỉ gồm việc xác minh số | Kế hoạch truy vấn dùng chỉ mục; bản cũ vẫn chạy trên lược đồ mới |
@@ -37,7 +37,7 @@ Bước A làm song song, không đụng bản đang chạy. Bước B gom một
 - Đơn hàng và báo quà không đổi.
 - Sửa kèm: `retention.md`, `DF-07`, `05-retention-and-privacy.md`, danh mục dữ liệu cá nhân, giá trị Helm.
 - Xong khi: việc xác minh đóng 31 ngày mất số điện thoại, số che và khoá đếm; việc đóng 29 ngày, đơn đóng 31 ngày và việc đang mở giữ nguyên.
-- Con số 30 cần chú chốt trước khi bật (m8.188), không chặn việc viết mã.
+- Chú Dũng đã chốt 30 ngày (D-m8-239).
 
 ### A3 · Dựng bốn câu tiếng (việc 2)
 
@@ -75,9 +75,11 @@ Dùng bộ mô phỏng tách riêng, đi qua đúng cấu hình cầu mới: b�
 
 - **`dev` chưa có phần M3 của tính năng này.** Nó chỉ nằm ở bản .99 đang chạy (`b964fc1e2`). Đưa `dev` lên .99 trước khi gộp bản đó thì tính năng mất và CSDL có V535 mà mã không có. Đã nằm trong ghi chú Toàn gửi máy chú 08:12.
 - Bốn lỗi nhỏ ở màn đăng ký của M3 (hai nút dính nhau, con trỏ nhảy, nút Google giữ mã đồng ý cũ, câu báo khi rớt mạng): máy chú làm.
-- Khách thật: hai người khác nhau ký kịch bản, giấy tên định danh và hợp đồng nhà mạng.
+- Khách thật: giấy tên định danh và hợp đồng nhà mạng (kịch bản chỉ cần một người ký, D-m8-240).
 
-## Cần Toàn chốt
+## Toàn đã chốt 25/12
+
+m8.187 A (D-m8-238) · m8.188 30 ngày, chú chốt (D-m8-239) · m8.189 một người ký, áp cho mọi việc duyệt của M8 (D-m8-240). Bảng dưới là câu hỏi lúc trình.
 
 | Mã | Câu hỏi | Đề xuất | Nếu chọn khác |
 |---|---|---|---|
@@ -99,3 +101,8 @@ Chưa cần chốt bây giờ: giờ lên .99 (bước B) và lúc bật.
 ## Nhật ký thực hiện
 
 - 25/12 10:0x · Lập kế hoạch. Chưa sửa mã, chưa đụng .99, .64.
+- 25/12 10:07–11:0x · **A1, A2 xong:** ivr `6b52a576`, `196c3d03` tại máy, chưa đẩy. Migration `20261225031556_OneApproverAndPhoneCheckIndex` chỉ nới. Đơn vị 3.895, hợp đồng 78, tích hợp nhóm liên quan đạt; tháo từng phần sửa thì đúng bài đó đỏ (sáu tiến trình khi khoá kẹt: 12,7 giây trước, dưới 8 giây sau).
+- **Một người ký (D-m8-240)** làm cùng lượt: kịch bản, nhà mạng thêm vào cài đặt có sẵn. Bán hàng `42225f40f` trên `toandeptrai`, tại máy: màn Nhà mạng cho người gửi tự duyệt.
+- **A3 xong phần máy:** dựng 543 đoạn trên .99 trong 14 phút (10:18–10:32), 531 đoạn cũ trùng từng byte, 12 đoạn mới không bị máy gắn cờ; đã xoá container tạm, đóng đường nối. Bộ `0690c28a…`, chờ Toàn nghe. Trang nghe: `ra-soat/2026-12-25-truoc-khi-bat/nghe-12-doan/` (ngoài git).
+- **A4 xong:** bốn lệnh và thứ tự ở `ra-soat/2026-12-25-truoc-khi-bat/buoc-B.md`; lệnh thêm cấu hình bán hàng đã chạy thử trên bản sao ba tệp của .99.
+- **A5:** ghi chú trên Y 10:15 báo máy chú bỏ phần M8; gửi mã bản nhờ rà chéo khi Toàn cho đẩy.
