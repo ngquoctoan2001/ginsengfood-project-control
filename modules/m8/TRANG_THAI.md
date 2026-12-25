@@ -35,6 +35,8 @@
 
 ## Cần Toàn
 
+- **m8.187–189 (25/12):** sáu việc trước khi bật gọi xác minh chủ số: ai sửa N1–N4 và thời hạn giữ số, số ngày giữ (chú chốt), ký kịch bản. [Kế hoạch](ke-hoach/2026-12-25-truoc-khi-bat-xac-minh-so.md).
+
 - G1: chọn T01-2 tính bằng chứng `GFN5W7CASL9TGPG2NH8T` (08:14) hay thử lại bằng đơn mới. Chưa ghi Word.
 - F9: đăng nhập quản trị bán hàng để xem màn báo quà trên .99. Nói với chú bỏ `may-thu` (QĐ-203 máy chú đang đề xuất giữ). `dev` lên .99: **chờ Toàn kêu**; trước đó kiểm thứ tự migration với máy chú (V534_1 đến V534_4 đã vào .99; V535 vào 23:04 24/12, không còn vướng số V535_1, V535_2, V538), sửa hai lỗi chat của !115, !127. F6: chọn chờ bản sửa hay bật luôn.
 - V53: điền phiếu so bảng kê MobiFone. B7: xác nhận thời điểm nhận mã và người thử chéo.
