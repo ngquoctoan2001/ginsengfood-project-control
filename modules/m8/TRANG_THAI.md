@@ -35,7 +35,7 @@
 
 ## Cần Toàn
 
-- **Bật gọi xác minh số** khi muốn thử: đủ sáu việc từ 17:10 25/12 (M8 `9af59566` trên .99, bộ tiếng .99 và .64 đã đổi, hai kịch bản đã ký, giả lập 20/20). Công tắc vẫn TẮT, chờ Toàn nói «bật»
+- **Thử gọi xác minh số bằng điện thoại**: đã BẬT trên .99 từ 17:15 25/12 (D-m8-246), giả lập 20/20, chưa có cuộc thật nào. Bản sửa nhỏ `59f126c5` (giữ chỗ 145 giây) nằm tại máy, đi cùng lượt sau, không gấp
 
 - G1: chọn T01-2 tính bằng chứng `GFN5W7CASL9TGPG2NH8T` (08:14) hay thử lại bằng đơn mới. Chưa ghi Word.
 - F9: đăng nhập quản trị bán hàng để xem màn báo quà trên .99. Nói với chú bỏ `may-thu` (QĐ-203 máy chú đang đề xuất giữ). `dev` lên .99: **chờ Toàn kêu**; trước đó kiểm thứ tự migration với máy chú (V534_1 đến V534_4 đã vào .99; V535 vào 23:04 24/12, không còn vướng số V535_1, V535_2, V538), sửa hai lỗi chat của !115, !127. F6: chọn chờ bản sửa hay bật luôn.
