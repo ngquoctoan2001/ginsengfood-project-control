@@ -35,7 +35,7 @@
 
 ## Cần Toàn
 
-- **Đổi bộ tiếng ở .64** (Toàn gõ lệnh): .99 đã dùng bộ mới từ 15:59 25/12, chưa đổi thì tổng đài chưa gọi được cuộc nào. .99 chạy `9af59566` từ 16:53, hai kịch bản đã ký, giả lập xác minh số 20/20; công tắc vẫn TẮT, chờ Toàn nói «bật» ([kế hoạch](ke-hoach/2026-12-25-truoc-khi-bat-xac-minh-so.md), bước A xong tại máy: ivr `196c3d03`, bán hàng `42225f40f`).
+- **Bật gọi xác minh số** khi muốn thử: đủ sáu việc từ 17:10 25/12 (M8 `9af59566` trên .99, bộ tiếng .99 và .64 đã đổi, hai kịch bản đã ký, giả lập 20/20). Công tắc vẫn TẮT, chờ Toàn nói «bật»
 
 - G1: chọn T01-2 tính bằng chứng `GFN5W7CASL9TGPG2NH8T` (08:14) hay thử lại bằng đơn mới. Chưa ghi Word.
 - F9: đăng nhập quản trị bán hàng để xem màn báo quà trên .99. Nói với chú bỏ `may-thu` (QĐ-203 máy chú đang đề xuất giữ). `dev` lên .99: **chờ Toàn kêu**; trước đó kiểm thứ tự migration với máy chú (V534_1 đến V534_4 đã vào .99; V535 vào 23:04 24/12, không còn vướng số V535_1, V535_2, V538), sửa hai lỗi chat của !115, !127. F6: chọn chờ bản sửa hay bật luôn.

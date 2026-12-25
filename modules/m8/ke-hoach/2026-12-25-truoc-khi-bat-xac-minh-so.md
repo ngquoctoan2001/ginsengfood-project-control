@@ -112,3 +112,4 @@ Chưa cần chốt bây giờ: giờ lên .99 (bước B) và lúc bật.
 - 25/12 12:44 · **Chú Dũng đồng ý chữ «Quý khách» (D-m8-244).** Bước B chỉ còn chờ Toàn kêu. Xem trước lúc 12:43 (chỉ đọc): .99 không có lượt đưa bản nào, 0 thông báo báo quà đang chờ gửi, 0 việc gọi đang chạy; máy .63 đang bận (đủ 4 việc, 9 việc xếp hàng) nên chưa dựng được bản mới.
 - 25/12 16:15 · **Bước B chạy được phần lớn:** M8 `b678d4fb` trên .99, bộ tiếng .99 đã đổi, cấu hình bán hàng và cầu xong. Còn: Toàn đổi bộ tiếng ở .64; đẩy và đưa lên `9af59566` (một người ký kịch bản trên CSDL thật) rồi ký hai kịch bản; gọi thử giả lập.
 - 25/12 17:06 · **Bước B và C xong, trừ .64.** .99 chạy M8 `9af59566`, hai kịch bản đã ký, cầu và cấu hình bán hàng xong, giả lập 20/20. Chờ Toàn gõ lệnh đổi bộ tiếng trên .64; sau đó đủ sáu việc, công tắc vẫn TẮT, chờ Toàn nói «bật».
+- 25/12 17:10 · **Đủ sáu việc.** .64 đã đổi bộ tiếng. Công tắc vẫn TẮT, chờ Toàn nói «bật».
