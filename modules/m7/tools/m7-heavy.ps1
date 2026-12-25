@@ -22,7 +22,8 @@ param(
     [int]$MaxSlotWaitMin = 60,
     [int]$MinFreeGb = 3,
     [int]$MaxTimeWait = 4000,
-    [int]$MaxResourceWaitMin = 10
+    [int]$MaxResourceWaitMin = 10,
+    [ValidateSet('BelowNormal', 'Normal')][string]$Priority = 'BelowNormal'  # Normal: luot ngan duoi 10 phut (lien_quan.py), de khoi bi phien khac chen het CPU
 )
 
 $ErrorActionPreference = 'Stop'
@@ -81,10 +82,10 @@ try {
         Start-Sleep -Seconds 30
     }
 
-    (Get-Process -Id $PID).PriorityClass = 'BelowNormal'
+    (Get-Process -Id $PID).PriorityClass = $Priority
     $env:MSBUILDDISABLENODEREUSE = '1'
     $env:DOTNET_CLI_USE_MSBUILD_SERVER = '0'
-    Say "Chay [$Label] o cho $slot (uu tien BelowNormal): $Command"
+    Say "Chay [$Label] o cho $slot (uu tien $Priority): $Command"
     $global:LASTEXITCODE = 0
     Invoke-Expression $Command
     $code = $LASTEXITCODE

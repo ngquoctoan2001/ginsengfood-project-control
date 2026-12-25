@@ -17,10 +17,10 @@ pwsh -NoProfile -File "C:\Projects\Project Control\modules\m7\tools\m7-heavy.ps1
 
 ## 2. Giảm việc lặp
 
-- **Coder:** chỉ chạy lớp test của chính task, cộng tối đa MỘT lô lân cận khoảng 150 ca (chọn lớp mà tệp dùng chung đã sửa chạm tới). Lô lân cận lớn (hàng trăm ca, 30 phút) để verifier, và bộ đủ một lần cuối sóng (D-lead-030).
+- **Coder:** chỉ chạy các bài liên quan tới phần mình sửa, một lần: `python tools/ci/lien_quan.py <commit gốc> --chay` qua cửa, thêm `-Priority Normal` khi lượt dưới 10 phút (D-m7-305). Không có bộ đủ cuối sóng.
 - **Đột biến:** coder tối đa **8** (logic rủi ro nhất, ghi rõ hành vi nào CHƯA có đột biến chứng minh); verifier tối đa **20** (chọn chỗ coder chưa đột biến). Mỗi lần khôi phục tệp phải làm mới mtime và đối chiếu sha256.
 - **Dựng:** `--no-incremental` chỉ ở lượt build đầu và lượt build cuối; giữa các lượt dùng build tăng dần.
-- **Verifier:** tập Integration gọn theo tệp mà patch chạm; nêu lý do chọn tập. Không chạy bộ đủ.
+- **Verifier:** chỉ mở cho đăng nhập, phân quyền, tiền, xoá dữ liệu thật; tìm đường lách bằng bài mới, hạn 45 phút, không chạy lại bài đã xanh của người viết.
 
 ## 3. Việc không nằm trên đường găng Mốc 1 thì xếp sau
 

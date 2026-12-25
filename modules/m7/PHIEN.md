@@ -45,11 +45,14 @@
 - Tài liệu: `python docs/_tools/check_docs.py` · `python docs/_tools/gen_traceability.py --check`.
 - Khung T002 (theo README): `dotnet tool restore` → `dotnet restore --locked-mode` → `dotnet build -c Release --no-restore`
   → `dotnet test -c Release --no-build` → `dotnet format --verify-no-changes`. Không chạy build đồng thời trên checkout này.
-- **CI bật trên GitLab .66 (D-m7-221, DL-440, thay D-m7-023/D-m7-067/DL-093).** `.gitlab-ci.yml` chạy mỗi push `main`, bấm tay, lịch:
-  validate (bộ test `tools/ci`, docs, traceability, format, build Release) · unit-tests 5 dự án (chạy bằng người dùng `app`, không root) · integration-tests
-  (runner `ginsengfood-docker` trên .63, dind riêng của job, cũng chạy bằng `app`, không chạm Studio) · web (typecheck, lint, prettier, vitest, build, npm audit) · security
-  (source, gitleaks cả lịch sử, SBOM, NuGet audit, giấy phép, qua `tools/ci/gitlab_steps.py`). Không job nào deploy hay gọi dịch vụ trả phí.
-  Đọc pipeline: script `/tmp/doc_ci66.rb` của lead trên .66 (project 5), 5–10 phút một lần. `.github/workflows/ci.yml` vẫn khoá; không gọi `run-ci.ps1`.
+- **Sửa gì kiểm đó (D-m7-305, DL-507, 25/12/2026; thay D-m7-145 và phần «bộ đủ mỗi đêm» của D-m7-148).** Sửa xong chạy một lần, tại máy, đúng các bài liên quan:
+  `pwsh -NoProfile -File modules/m7/tools/m7-heavy.ps1 -Label lien-quan -Priority Normal -Command 'python C:/Projects/ginsengfood-golden-hour-video/tools/ci/lien_quan.py <commit gốc> --chay'`.
+  Bài đã xanh mà mã không đổi thì không chạy lại ở đâu nữa (máy, .66, agent). Bộ đủ trên .66 tốn hơn 8 giờ máy một lượt: chỉ khi Toàn kêu, hoặc một lượt trước khi chạy thật, ban đêm, lúc .63 và .66 rảnh.
+  Agent kiểm độc lập: một lượt cho đăng nhập, phân quyền, tiền, xoá dữ liệu thật; giao đúng việc tìm đường lách, hạn 45 phút, không chạy lại bộ cũ.
+- **CI trên GitLab .66 (D-m7-221, DL-440, D-lead-222, thay D-m7-023/D-m7-067/DL-093).** Đẩy `main` không tạo pipeline; chỉ bấm Run pipeline mới chạy. `M7_FAST_DEPLOY=true` là đường lên .63, không kèm bài kiểm.
+  Pipeline đủ gồm: validate (bộ test `tools/ci`, docs, traceability, format, build Release) · unit-tests 5 dự án (người dùng `app`, không root) · 13 nhóm integration-tests
+  (runner `ginsengfood-docker` trên .63, dind riêng của job) · web · security (source, gitleaks cả lịch sử, SBOM, NuGet audit, giấy phép) và tự lên .63 ở cuối, trừ khi truyền `M7_CD_FROM_MAIN=false`.
+  `.github/workflows/ci.yml` vẫn khoá; không gọi `run-ci.ps1`.
   Bước `secrets`: token Sheet thật trong lịch sử (`sheet.json`, commit `f4fcdcc6` 30/10) được miễn đúng commit + đường dẫn ở `tools/ci/gitleaks.toml`
   (D-m7-222, DL-442); bộ quét vẫn tắt `.gitleaksignore`. Job `integration-tests` không bị huỷ khi có push mới; runner .63 dùng chung 3 chỗ nên có thể chờ lâu.
   Finding lịch sử tracker còn mở theo lượt kiểm trước; phần cấu hình đã ĐẠT 17 kiểm độc lập, không đồng nghĩa credential đã thu hồi.
@@ -57,11 +60,11 @@
 ## Chạy song song: chỉ nhánh `main`, sửa thẳng checkout chính (D-m7-013, D-lead-063)
 
 Lead chốt 01/11/2026: M7 chỉ làm trên **một nhánh `main`** — không nhánh tính năng, không worktree `_wt`, không PR. Mọi subagent làm trong
-checkout chính (trên .63: `~/dev/ginsengfood-golden-hour-video`), không commit; phiên chính commit theo đường dẫn sau khi coder chạy test lọc và phiên chính đọc diff (kiểm nhẹ D-lead-064, D-m7-148: không verifier từng gói; vùng Nguy hiểm ghi danh sách cổng, verifier một vòng 25–27/11); push khi Lead bảo (bộ đủ đêm xanh thì tự push, D-m7-145).
+checkout chính (trên .63: `~/dev/ginsengfood-golden-hour-video`), không commit; phiên chính commit theo đường dẫn sau khi coder chạy test lọc và phiên chính đọc diff (kiểm theo D-m7-305 ở mục Lệnh); push theo D-lead-173 khi Lead bảo.
 Task code (.NET, web) chạy **lần lượt**; song song chỉ khi tệp tách hẳn và không cùng build (ví dụ một task tài liệu ‖ một task code).
 Nhiều làn code (D-m7-056; D-lead-063 thay cách cũ): các làn cùng sửa checkout chính, mỗi làn khai khoá riêng bằng `tools/khoa_tep.py`, phiên chính commit theo đường dẫn; không clone, không `_wt`. Hai làn không cùng giữ tệp nóng. D-m7-067/m7.117 duyệt kế hoạch Mốc 2 có 4 làn .NET + 1 web + 1 tài liệu, làm cả Chủ nhật; số tác nhân chạy thật phải theo tài nguyên máy và số suất công cụ. Trên máy đang thiếu RAM, giữ tối đa 3 tác nhân nặng tới khi đủ tài nguyên.
 Tệp nóng `.sln`, `Directory.Packages.props`, DbContext + migration, `Contracts`, lockfile: một task tại một thời điểm.
-Trên .63 (nơi duy nhất sửa mã M7, D-m7-147): khoá tệp bằng `python3 ~/m7-drive/khoa_tep.py` (kho `~/m7-drive/khoa-tep`, chép từ `tools/khoa_tep.py`); bộ kiểm đủ ("CI lâu lâu") chạy trong checkout chính bằng `~/m7-drive/bo-du-tai-cho.sh` dưới `@bo-kiem-du`, do `kiem-dem.sh` gọi mỗi đêm 01:30, không bắt phiên dừng sửa; đỏ ghi `~/m7-drive/bo-du-moi-nhat.txt`, sửa trong ngày (D-m7-148); `vong-lap.sh` nối lượt.
+Trên .63 (nơi duy nhất sửa mã M7, D-m7-147): khoá tệp bằng `python3 ~/m7-drive/khoa_tep.py` (kho `~/m7-drive/khoa-tep`, chép từ `tools/khoa_tep.py`); không còn lượt bộ đủ ban đêm (kiểm 25/12: .63 không có lịch nào của M7).
 
 ## Tài nguyên máy (D-m7-079, 13/11/2026)
 

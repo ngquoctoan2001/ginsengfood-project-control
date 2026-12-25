@@ -1,6 +1,6 @@
 # Trạng thái — m7
 
-**25/12 08:0x · Đã lập kế hoạch đăng nhập M7, chưa viết code (D-m7-303)** · Tài khoản riêng của M7, một vai; vào bằng mật khẩu hoặc mã gửi mail công ty; quên mật khẩu tự đặt lại; màn Quản trị › Tài khoản; đóng lối vào không mật khẩu. Phiếu kỹ thuật [M7-WP64](wp/M7-WP64.md); bản có hình màn: `ra-soat/2026-12-25-dang-nhap/2026-12-25_ke-hoach-dang-nhap-m7.html`. Đã đo: container `m7-api` trên .63 ra được máy thư công ty cổng 465, 587. Chờ Toàn: m7.370.
+**25/12 14:0x · Đăng nhập M7 xong, đã sửa hết lỗi lượt kiểm độc lập tìm ra, `main` .66 = `7a7aa64f`, CHƯA lên .63 (D-m7-304, DL-506)** · Tài khoản riêng của M7, một vai: vào bằng mật khẩu hoặc mã gửi mail công ty, quên mật khẩu tự đặt lại, màn Quản trị › Tài khoản. Kiểm độc lập (`1ade5f45`): sáu lỗi, một nặng (khoá rồi mà phiên vẫn sống khi trình duyệt còn phiên người khác); đã sửa ở `8ad642bd`, có bài giữ. Bấm thử trên trình duyệt 25/25 là ở `1ade5f45`, chưa bấm lại sau khi sửa. **Cách kiểm mới (D-m7-305): sửa gì kiểm đó**, `tools/ci/lien_quan.py`; lượt đủ #373 đã dừng ở 14/21 nhóm đạt. **Đừng bấm deploy M7 lúc này:** .63 còn cấu hình đăng nhập cũ, bản mới sẽ dừng trước khi đụng container và để lại mốc dở phải gỡ tay. Chờ Toàn nạp mật khẩu hộp thư và ngồi máy. Cách lên máy: [M7-WP64](wp/M7-WP64.md) mục 7.
 
 **25/12 05:1x · Bốn việc sửa giao diện và rút bước duyệt đã vào `main` và lên .63 bản `d57e9a78` (D-m7-302, DL-502…DL-505)** · Lượt đủ #365 (`489d1546`): 11/13 nhóm tích hợp, năm nhóm đơn vị, định dạng, bảo mật đạt; sáu bài đỏ (bốn giao diện, hai tích hợp) đã sửa, chạy lại đạt, trong đó một lỗi thật: hộp chọn ảnh nhân vật mất điều kiện không có người thật. Web 3555/3555. Deploy nhanh #367 (`535b53c5`, 04:40), #368 (`d57e9a78`). Không migration, cờ và công tắc giữ nguyên, `kill.video_jobs` vẫn BẬT. Mở 130 đường trên .63: 0 lỗi API. Chưa chạy lại trọn bộ trên đúng bản cuối. Báo cáo có ô đánh dấu: `ra-soat/2026-12-24-ui/2026-12-24_ra-giao-dien-m7.html`. **Giữ ngoài:** nhãn «Bản thử» (đảo lại commit `5b350f72` khi chú ký), lịch tự cất bảng (tắt).
 
@@ -40,7 +40,7 @@
 
 ## Cần Toàn quyết
 
-- **m7.370** duyệt kế hoạch đăng nhập (WP64): làm code trên `main`, đẩy .66, lên .63 lúc Toàn ngồi máy (thêm bảng, đổi cấu hình đăng nhập). Toàn nạp mật khẩu hộp thư gửi mã trước khi lên.
+- **Lên .63 bản đăng nhập** (đã duyệt, chờ Toàn hai việc): (1) nạp hộp thư gửi mã, lúc nào cũng được: `pwsh -NoProfile -File "C:\Projects\Project Control\modules\m7\wp\chuan-bi-mail-63.ps1"`; (2) nói «lên .63» khi Toàn ngồi máy, khoảng 20 phút.
 - **m7.366** bật lịch tự cất bảng của phiên đã qua trên .63 (`M7_BOARD__SCHEDULEENABLED`; hai việc quét cũ chạy theo). Đề xuất: bật. **m7.367** xin chú ký nhãn «Bản thử» và báo chú M7 tạm một vai, ai có tài khoản cũng duyệt được (thay phần quyền mới, vai «Pháp chế, KCS»). **m7.368** làm lát L7 Biến thể. **m7.369** cho gắn ảnh vào mã kho thật (chữ thường), cần migration.
 - Còn mở từ trước: m7.307, m7.309, m7.310, m7.311, m7.324 (tài khoản Flow), m7.326, m7.342.
 
@@ -57,4 +57,4 @@
 - Tài: bộ đăng Facebook thật, quyền token trang thử. Anh Tuấn: máy chạy thật M7. Chú Dũng: ĐX-M7-01, luật duyệt video theo giây v1.3 (CHỜ DUYỆT).
 - Chi tiết sổ cũ: git log của tệp này và [VIEC_CON_LAI.md](VIEC_CON_LAI.md).
 
-Từ tối 17/12, M7 làm trực tiếp trên `main` theo D-m7-263, D-lead-173. Không tạo nhánh `toan/*` mới. Chạy `ci_dang_chay.sh` trước vì đẩy `main` có thể huỷ việc đang chạy. Không đăng Facebook thật khi Toàn chưa cho, không đổi cờ production, không dùng `sudo` trên .63. Xem `QUYET_DINH.md` đến D-m7-303.
+Từ tối 17/12, M7 làm trực tiếp trên `main` theo D-m7-263, D-lead-173. Không tạo nhánh `toan/*` mới. Chạy `ci_dang_chay.sh` trước vì đẩy `main` có thể huỷ việc đang chạy. Không đăng Facebook thật khi Toàn chưa cho, không đổi cờ production, không dùng `sudo` trên .63. Xem `QUYET_DINH.md` đến D-m7-304.
