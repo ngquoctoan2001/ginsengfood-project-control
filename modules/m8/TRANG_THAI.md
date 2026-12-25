@@ -5,7 +5,7 @@
 **M8-T01 Toàn chốt Đạt 24/12 (D-m8-236)**, đã ghi phiếu và nhờ máy chú chấm lại 22:11; tính được thì M8-T01 85, M8 khoảng 80 (M8-T02 còn bước 8 ngày 25/12). **Điểm máy chú 71,7, code 100%** (bản 18:24 23/12): M8-T01 70 · M8-T02 60 · M8-T03 85. Lên 80 khi máy chú tính phần báo quà vừa thử. Kế hoạch [SAN_SANG.md](SAN_SANG.md) (65 năng lực, 23 màn, F1–F10, bảng nghiệm thu G1).
 - Toàn thử G1 lượt 1 (10:05–10:15 23/12, [kết quả](SAN_SANG.md) cột cuối G1): Đạt T01-3, T01-4, T01-5 (xem lại), T02-1, T02-3; T01-2 Đạt phần chặn, chưa thử xác nhận đơn còn giữ; T01-1 Chưa đạt phần giữ (trần 48 giờ); T02-2 Đạt 24/12; E08-1, E08-3 chưa thử được (F9). Máy thử M8-T02 lên 20 khi đường báo quà chạy (F9) → 85.
 
-**Báo quà (D-m8-222, D-m8-230):** cờ M8 và cờ M3 đều BẬT trên .99, kịch bản `v1-gift-notice` đã duyệt, bộ tiếng 531 đoạn ở .64 và .99. Gọi thật vẫn NO, chỉ 2 số thử. **E08-1 Đạt 24/12** (`GFFHRE7VYVVLDBJAAP7C`); phiếu kho đã xác nhận 10:51; E08-3 xem kết quả sau 10:46 25/12. [Kết quả](ra-soat/2026-12-23-bao-qua/ket-qua.md) (ngoài git).
+**Báo quà (D-m8-222, D-m8-230):** cờ M8 và cờ M3 đều BẬT trên .99, kịch bản `v1-gift-notice` đã duyệt, bộ tiếng 531 đoạn ở .64 và .99. Gọi thật vẫn NO, chỉ 2 số thử. **E08-1 Đạt 24/12** (`GFFHRE7VYVVLDBJAAP7C`); phiếu kho đã xác nhận 10:51; E08-3 Đạt 25/12, phiếu M8 đủ bước 4–8. [Kết quả](ra-soat/2026-12-23-bao-qua/ket-qua.md) (ngoài git).
 
 **Chú duyệt cả sáu tệp luật 23/12** (D-m8-224; ivr `b73bb8ce` đã đẩy .66). Cấu hình .99: 24/7 bản 3 và Giờ Vàng bản 3 (V62, ACTIVE từ 23/12) đúng luật. Phần chú muốn cấu hình được trên màn mà còn ở cấu hình máy hoặc cứng trong mã: công tắc đơn đã trả bấm 0 hai lần, mốc 48 giờ và 6 ngày (M3); đơn biếu thu tiền khi giao, lịch và chặn trả trước của báo quà (M3, M8); màn tạo, duyệt kịch bản và bộ tiếng (M8). Ghi ở mục «Ảnh hưởng» từng tệp luật.
 
@@ -36,7 +36,6 @@
 ## Cần Toàn
 
 - **Nghe duyệt 12 đoạn tiếng** xác minh số, rồi kêu đẩy và lên .99 ([kế hoạch](ke-hoach/2026-12-25-truoc-khi-bat-xac-minh-so.md), bước A xong tại máy: ivr `196c3d03`, bán hàng `42225f40f`).
-- **Chốt M8-T02 bước 8 (E08-3):** đề xuất Đạt, xem [nhật ký 25/12](nhat-ky/2026-12-25.md).
 
 - G1: chọn T01-2 tính bằng chứng `GFN5W7CASL9TGPG2NH8T` (08:14) hay thử lại bằng đơn mới. Chưa ghi Word.
 - F9: đăng nhập quản trị bán hàng để xem màn báo quà trên .99. Nói với chú bỏ `may-thu` (QĐ-203 máy chú đang đề xuất giữ). `dev` lên .99: **chờ Toàn kêu**; trước đó kiểm thứ tự migration với máy chú (V534_1 đến V534_4 đã vào .99; V535 vào 23:04 24/12, không còn vướng số V535_1, V535_2, V538), sửa hai lỗi chat của !115, !127. F6: chọn chờ bản sửa hay bật luôn.
