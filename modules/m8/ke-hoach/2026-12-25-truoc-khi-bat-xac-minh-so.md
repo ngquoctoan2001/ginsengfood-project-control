@@ -106,3 +106,5 @@ Chưa cần chốt bây giờ: giờ lên .99 (bước B) và lúc bật.
 - **A3 xong phần máy:** dựng 543 đoạn trên .99 trong 14 phút (10:18–10:32), 531 đoạn cũ trùng từng byte, 12 đoạn mới không bị máy gắn cờ; đã xoá container tạm, đóng đường nối. Bộ `0690c28a…`, chờ Toàn nghe. Trang nghe: `ra-soat/2026-12-25-truoc-khi-bat/nghe-12-doan/` (ngoài git).
 - **A4 xong:** bốn lệnh và thứ tự ở `ra-soat/2026-12-25-truoc-khi-bat/buoc-B.md`; lệnh thêm cấu hình bán hàng đã chạy thử trên bản sao ba tệp của .99.
 - **A5:** ghi chú trên Y 10:15 báo máy chú bỏ phần M8; gửi mã bản nhờ rà chéo khi Toàn cho đẩy.
+- 25/12 11:27–12:0x · **Toàn nghe và cho đổi câu (D-m8-242):** «Quý khách» thay «Anh/Chị», giọng miền Bắc cho mọi cuộc gọi không phải xác nhận đơn, gồm cả báo quà đang chạy. Dựng lại bộ 543 đoạn (`edf6d0e4…`): 522 đoạn của cuộc xác nhận đơn trùng từng byte, 21 đoạn mới. Trang nghe: `ra-soat/2026-12-25-truoc-khi-bat/nghe-quy-khach/` (5 đoạn). Bộ `0690c28a…` bỏ. Chờ: Toàn nghe duyệt, **chú Dũng xác nhận chữ**.
+- Bước B thêm một điều kiện: báo quà đổi câu cùng lượt, trong lúc đổi tổng đài từ chối yêu cầu báo quà mới, nên phải chọn lúc không có đơn biếu chờ gửi.
