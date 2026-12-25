@@ -1,5 +1,7 @@
 # Trạng thái — m7
 
+**25/12 08:0x · Đã lập kế hoạch đăng nhập M7, chưa viết code (D-m7-303)** · Tài khoản riêng của M7, một vai; vào bằng mật khẩu hoặc mã gửi mail công ty; quên mật khẩu tự đặt lại; màn Quản trị › Tài khoản; đóng lối vào không mật khẩu. Phiếu kỹ thuật [M7-WP64](wp/M7-WP64.md); bản có hình màn: `ra-soat/2026-12-25-dang-nhap/2026-12-25_ke-hoach-dang-nhap-m7.html`. Đã đo: container `m7-api` trên .63 ra được máy thư công ty cổng 465, 587. Chờ Toàn: m7.370.
+
 **25/12 05:1x · Bốn việc sửa giao diện và rút bước duyệt đã vào `main` và lên .63 bản `d57e9a78` (D-m7-302, DL-502…DL-505)** · Lượt đủ #365 (`489d1546`): 11/13 nhóm tích hợp, năm nhóm đơn vị, định dạng, bảo mật đạt; sáu bài đỏ (bốn giao diện, hai tích hợp) đã sửa, chạy lại đạt, trong đó một lỗi thật: hộp chọn ảnh nhân vật mất điều kiện không có người thật. Web 3555/3555. Deploy nhanh #367 (`535b53c5`, 04:40), #368 (`d57e9a78`). Không migration, cờ và công tắc giữ nguyên, `kill.video_jobs` vẫn BẬT. Mở 130 đường trên .63: 0 lỗi API. Chưa chạy lại trọn bộ trên đúng bản cuối. Báo cáo có ô đánh dấu: `ra-soat/2026-12-24-ui/2026-12-24_ra-giao-dien-m7.html`. **Giữ ngoài:** nhãn «Bản thử» (đảo lại commit `5b350f72` khi chú ký), lịch tự cất bảng (tắt).
 
 **24/12 10:57 · .63 chạy `1932705a` (D-m7-298): cháo sâm chỉ nêu công dụng, số liệu có trong thư viện câu đã duyệt (D-m7-297, DL-501)** · Pipeline #344 đường nhanh 13 phút 38 giây, `root` trên Chrome, Nguyễn Quốc Toàn kêu. Sao lưu `m7-db-pre-tu-dong-20261224-104437-…dump`. Ba dịch vụ healthy, web 200, API 0 lỗi; `kill.video_jobs` BẬT v14, cờ khác giữ nguyên, lượt `01a29e41` vẫn PAUSED. Đi thử T03 trên màn: 5 câu phải chặn bị chặn, 2 câu đời thường qua. Bốn lượt kiểm độc lập, lượt cuối đạt; câu mẫu 2275, quy tắc 9778, kiến trúc 1678, tích hợp liên quan 1004; 1.234 câu thật không bị chặn oan. Không migration. Sheet M7-285 REVIEW. Toàn chốt T03 Đạt 11:02; ghi chú xin máy chú chấm lại, nhắc chú thử lại đã đặt trên Y. Còn G1: HM-M7-01. Cần hỏi chú «bổ dưỡng», «giàu dinh dưỡng» có tính là công dụng không (đang cho qua). Lượt `01a29e41` Tạm dừng từ 24/12 (23 bước xong, 11 chờ): tắt `kill.video_jobs` rồi bấm «Tiếp tục» để chạy tiếp. T01 Toàn thử Đạt 08:09–08:11, chờ máy chú chấm. m7.364 còn chờ Toàn.
@@ -22,8 +24,6 @@
 
 **18/12 · 17h17 · [Đợt 1 M7](ra-soat/2026-12-18-dot-1-bon-san-pham.md) · D-m7-277 đến 279** · Đã giao [!14](http://192.168.1.66/ssavigroup/ginsengfood-golden-hour/-/merge_requests/14) cho AI bên chú trên GitLab .66. Nhánh `toan/m7-hotline-tai-lai` có đúng hai bản sửa, đầu nhánh `6b12eff7`. CI [#275](http://192.168.1.66/ssavigroup/ginsengfood-golden-hour/-/pipelines/275) đạt 8/8 nhóm tự chạy, 13 nhóm tích hợp chưa bấm chạy. MR nháp chờ AI bên chú gộp. M7-265, 267 và 268 REVIEW. `main` và .63 ở `5f7d4936`, đủ 44 nháp chờ người duyệt gồm 8/12 nháp ưu tiên. 22 bài xem trước chỉ ở máy. Đã có quyền dựng sau khi gộp, lưu số công ty qua EP-177 và soạn lại 22 bài theo M3. Flow chờ Nguyễn Quốc Toàn kiểm tra tài khoản.
 
-**18/12/2026 · 14h45 · D-m7-256…276.** GitLab .66 `main` `3a7aa9a2` (M7-T01, DL-491 trần 24 USD/tuần, MR !12, M7-T02 compose). .63 chạy `3a7aa9a2` (đường nhanh #268, 14:41): sinh kịch bản MỞ từ 14:15:44, tạo video và vòng sự kiện TẮT, lịch kiểm lại lần phát BẬT. Checkout Windows ở `main` `3a7aa9a2`.
-
 **18/12 · 15h05 · [Rà sản phẩm M7-271](ra-soat/2026-12-18-san-pham-m7.md)** · [53,8/100 ước tính](SAN_SANG.md), chỉ đề nghị soạn và xem nháp nội bộ. Chrome và API .63 xác nhận 66 nháp trên 352 việc. Có 11 yêu cầu đã lỗi nhưng còn báo đang làm, mất ghi chú sau khi làm mới và 22 bài còn hotline thử. Chưa nối duyệt sự kiện tới thành phẩm và đăng năm kênh. [1.367 ca lọc đạt, giới hạn và điều kiện kiểm lại](ra-soat/2026-12-18-san-pham-m7-kiem.md). Mốc 25/12 cần kiểm đề xuất khi chưa có chương trình và chống trùng khi đã có bản 1. Không đổi cờ hay phiên bản.
 
 ## Các mốc trước D-m7-284
@@ -37,11 +37,11 @@
 - **Dừng tạo video, sinh kịch bản trên .63 (D-m7-265, D-lead-175), tới khi Toàn cho chạy lại:** `kill.ai_generation`, `kill.video_jobs` BẬT (EP-179 v2, 22:32); `M7_EVENTPROGRAM__LOOPENABLED=false` (m7-worker tạo lại 22:33). Cách bật lại: `~/m7-drive/dung-tao-video-1712/GHI-CHU.txt` trên .63. Sau deploy phải kiểm lại vẫn tắt.
 - **YC-M7-004 xong (D-m7-264):** việc 1 (M3 → M7) và việc 2 (M7 → M5) đạt. Bài thử `chp_m7HgYCTVsFquIFoZeXyXvX` (video SV-20261203-004, 127 giây) M5 nhận 21:52, phiên M7 duyệt theo lời Toàn 22:12, M5 đăng lên trang thử «Sâm & Sức Khoẻ» bằng bộ đăng Facebook **giả lập** (chạy thật M5 tắt) và báo kết quả về M7 (`PUBLISHED`). Trần Reels M5 đã trả về 90 giây. Phiếu Word tích «Xong – gửi AI», số Zalo đã điền, bản lưu ở «Đã xong».
 - **Sửa 720p đã vào `main` (D-m7-263):** [MR !9](http://192.168.1.66/ssavigroup/ginsengfood-golden-hour/-/merge_requests/9) gộp bằng `f3e36e96`. Cảnh quá 15 giây tạo thẳng 720p, tải bản gốc (DL-488). CHƯA CHẠY: Flow 720p thật. .63 đã trả về `UPSCALE_720P` (D-m7-266).
-- **Cắt video 84 giây không gắn được (D-m7-260):** rào toàn vẹn M7 không cho đổi tệp của video đã duyệt. Bản cắt ở `~/m7-drive/cat-video-m5-1712/` trên .63.
 
 ## Cần Toàn quyết
 
-- **m7.366** bật lịch tự cất bảng của phiên đã qua trên .63 (`M7_BOARD__SCHEDULEENABLED`; hai việc quét cũ chạy theo). Đề xuất: bật. **m7.367** trình chú quyền mới (người duyệt tự tạo và cho dùng cấu hình; vai «Pháp chế, KCS» chưa gán ai) và nhãn «Bản thử». **m7.368** làm lát L7 Biến thể. **m7.369** cho gắn ảnh vào mã kho thật (chữ thường), cần migration.
+- **m7.370** duyệt kế hoạch đăng nhập (WP64): làm code trên `main`, đẩy .66, lên .63 lúc Toàn ngồi máy (thêm bảng, đổi cấu hình đăng nhập). Toàn nạp mật khẩu hộp thư gửi mã trước khi lên.
+- **m7.366** bật lịch tự cất bảng của phiên đã qua trên .63 (`M7_BOARD__SCHEDULEENABLED`; hai việc quét cũ chạy theo). Đề xuất: bật. **m7.367** xin chú ký nhãn «Bản thử» và báo chú M7 tạm một vai, ai có tài khoản cũng duyệt được (thay phần quyền mới, vai «Pháp chế, KCS»). **m7.368** làm lát L7 Biến thể. **m7.369** cho gắn ảnh vào mã kho thật (chữ thường), cần migration.
 - Còn mở từ trước: m7.307, m7.309, m7.310, m7.311, m7.324 (tài khoản Flow), m7.326, m7.342.
 
 ## Việc kế
@@ -57,4 +57,4 @@
 - Tài: bộ đăng Facebook thật, quyền token trang thử. Anh Tuấn: máy chạy thật M7. Chú Dũng: ĐX-M7-01, luật duyệt video theo giây v1.3 (CHỜ DUYỆT).
 - Chi tiết sổ cũ: git log của tệp này và [VIEC_CON_LAI.md](VIEC_CON_LAI.md).
 
-Từ tối 17/12, M7 làm trực tiếp trên `main` theo D-m7-263, D-lead-173. Không tạo nhánh `toan/*` mới. Chạy `ci_dang_chay.sh` trước vì đẩy `main` có thể huỷ việc đang chạy. Không đăng Facebook thật khi Toàn chưa cho, không đổi cờ production, không dùng `sudo` trên .63. Xem `QUYET_DINH.md` đến D-m7-298.
+Từ tối 17/12, M7 làm trực tiếp trên `main` theo D-m7-263, D-lead-173. Không tạo nhánh `toan/*` mới. Chạy `ci_dang_chay.sh` trước vì đẩy `main` có thể huỷ việc đang chạy. Không đăng Facebook thật khi Toàn chưa cho, không đổi cờ production, không dùng `sudo` trên .63. Xem `QUYET_DINH.md` đến D-m7-303.
