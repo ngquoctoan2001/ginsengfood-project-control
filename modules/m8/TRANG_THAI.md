@@ -35,6 +35,10 @@
 
 ## Cần Toàn
 
+- **m8.190 · Bật gọi đơn Giờ Vàng trên .99:** đang bị M8 từ chối vì bán hàng không gửi giờ kết thúc phiên (thiếu `IVR_DECEMBER_CONFIRMATION_POLICY=true`). Đề xuất bật; giả lập 26/12 đạt cả Giờ Vàng lẫn 24/7. Bán hàng ngắt khoảng một phút.
+- **Đẩy `cef73444`** (CI xanh lại: `governance`, `security_scan`) khi Toàn kêu. Trọn bộ kiểm đang chạy ở lượt 454.
+- **Gửi Phúc bộ thử chéo** T01–T03: `ra-soat/2026-12-26-bon-ca-thu/2026-12-26_task_Phuc.md` (ngoài git).
+
 - **Gọi xác minh số** BẬT trên .99 từ 17:15 25/12 (D-m8-246), giả lập 20/20. Gọi vào điện thoại thật vẫn hoãn (D-m8-217, D-m8-221): số Toàn không có trong 2 số thử (kiểm lại 26/12), gọi sẽ bị chặn `DESTINATION_NOT_IN_PILOT`. Bản nhỏ `59f126c5` đã có trên .66, chưa lên .99, không gấp. QĐ-239 A: chú duyệt chữ «Quý khách» 18:57 25/12
 
 - G1: chọn T01-2 tính bằng chứng `GFN5W7CASL9TGPG2NH8T` (08:14) hay thử lại bằng đơn mới. Chưa ghi Word.
