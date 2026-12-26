@@ -14,7 +14,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 GOC = "/data/kiem-thu-chudung"
 SO = GOC + "/don-dinh-ky.log"
-IT_CHO = 80 * 2**30  # /data trống dưới mức này thì rút ngắn thời gian để yên
+IT_CHO = 80 * 2**30  # ổ chứa khu kiểm (/data2 từ 25/12) trống dưới mức này thì rút ngắn thời gian để yên
 GIO = 3600
 MAVEN = ("classes", "test-classes", "generated-sources", "generated-test-sources", "maven-status")
 KHONG_VAO = {".git", "src", "docs", "contracts", "tests", "public", "database", ".m2", ".cache", ".nuget", ".npm", ".pnpm-store"}
@@ -119,7 +119,7 @@ def main():
         dong.append(p)
     sau = shutil.disk_usage(GOC).free
     tom = (f"{time.strftime('%d/%m/%Y %H:%M', time.gmtime(time.time() + 7 * GIO))} | {'ĐÃ XOÁ' if that else 'CHẠY THỬ'} "
-           f"{len(dong)} thư mục build để yên từ {nghi // GIO} giờ | /data trống {trong >> 30} → {sau >> 30} GB")
+           f"{len(dong)} thư mục build để yên từ {nghi // GIO} giờ | ổ khu kiểm trống {trong >> 30} → {sau >> 30} GB")
     print(tom)
     if that and dong:
         with open(SO, "a", encoding="utf-8") as f:

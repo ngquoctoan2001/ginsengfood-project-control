@@ -1,6 +1,6 @@
 # Trạng thái — m34
 
-**23/12/2026, 15:05** · `dev` = `may-thu` = .99 = `8b817ba62` · `toandeptrai` = .66 = `09be9fc98` (đã gồm `dev`). Nội dung cũ của tệp này (14/12) xem lịch sử git. [Nhật ký](nhat-ky/2026-12-23.md) · [Việc còn lại](VIEC_CON_LAI.md) (bản 16/12, chưa làm mới).
+**26/12/2026, 08:00** · `dev` = `toandeptrai` = .66 = `c081cb6e8` (D-m34-206, có đủ bản .99 và code của Phúc, Tài; phần tiền chờ chú thử) · .99 = `72e95031a`, chờ Toàn kêu mới đưa `dev` lên. Các mục dưới còn theo ngày 23/12, mới hơn xem [nhật ký 26/12](nhat-ky/2026-12-26.md) và [25/12](nhat-ky/2026-12-25.md). Nội dung cũ của tệp này (14/12) xem lịch sử git. [Nhật ký](nhat-ky/2026-12-23.md) · [Việc còn lại](VIEC_CON_LAI.md) (bản 16/12, chưa làm mới).
 Sẵn sàng theo thang nội bộ: **46%**, chấm 01/12, chưa chấm lại. Điểm máy chú 22/12: M3 46,8, ngưỡng 85. **Chưa đủ điều kiện mở bán.**
 
 ## Mốc dữ liệu

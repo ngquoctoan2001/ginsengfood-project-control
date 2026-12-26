@@ -83,7 +83,7 @@ so với mốc SHA đã lưu). Mẫu sẵn sàng, phiếu gói việc, rà soát
   Không còn luật "ask" (Lead bỏ 14/11, các phiên chạy bypass): máy không hiện hộp hỏi duyệt lệnh nữa; không thêm lại luật "ask".
 - Không force-push, `reset --hard`, `clean -fdx`, xoá nhánh, rebase nhánh chung, sửa lịch sử.
 - Máy chủ hiện hành: **.99** nhà máy + bán hàng (M1–M2, M3, M4, M9, app M8), **.98** marketing (M5 + M6), **.64** Asterisk. Xem [bảng máy](chung/MAY_CHU.md).
-  M3 ↔ M8 kiểm trên **.99** (D-lead-065). .99 giữ nguyên dev/test; bản chính thức sẽ lên máy mới Anh Tuấn dựng, cài sạch (D-lead-105).
+  M3 ↔ M8 kiểm trên **.99** (D-lead-065). .99 và .98 giữ nguyên dev/test (.98 có tên miền công khai chỉ để Meta duyệt); M5, M6 gộp vào `main` rồi lên .98 thử như .99, không dùng `may-thu` (D-lead-237); bản chính thức sẽ lên máy mới Anh Tuấn dựng, cài sạch (D-lead-105).
 - **Mọi trang và module hiện chỉ đang dev/test** (ginsengfood.vn, ops.ginsengfood.vn, mọi tên miền và máy của M1–M9): chưa công khai,
   chưa marketing, chưa có khách thật (Lead chốt lần cuối 28/11, D-lead-066). Lỗi trên đó là lỗi thử, không phải sự cố khách: không đòi
   tắt nối, rollback hay sửa "gấp", không đẩy thành câu hỏi khẩn cho Lead; sửa theo nhịp thường, việc chỉ cần khi có khách thật thì tự chọn
