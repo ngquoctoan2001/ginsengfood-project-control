@@ -35,8 +35,8 @@
 
 ## Cần Toàn
 
-- **m8.190 · Bật gọi đơn Giờ Vàng trên .99:** đang bị M8 từ chối vì bán hàng không gửi giờ kết thúc phiên (thiếu `IVR_DECEMBER_CONFIRMATION_POLICY=true`). Đề xuất bật; giả lập 26/12 đạt cả Giờ Vàng lẫn 24/7. Bán hàng ngắt khoảng một phút.
-- **Đẩy `cef73444`** (CI xanh lại: `governance`, `security_scan`) khi Toàn kêu. Trọn bộ kiểm đang chạy ở lượt 454.
+- **m8.190 · Bật gọi đơn Giờ Vàng trên .99:** đang bị M8 từ chối vì bán hàng không gửi giờ kết thúc phiên (thiếu `IVR_DECEMBER_CONFIRMATION_POLICY=true`). **Đề xuất mới 26/12 10:4x: CHƯA bật**, chờ bản có sửa MC13: đơn Giờ Vàng quá hạn gọi lần đầu 60 phút vẫn bị tính là đang nợ một cuộc, nên với 1 kênh thì đơn 24/7 chờ khung không được mở (đã đọc mã `59f126c5`, chưa dựng ca thử).
+- **Đẩy `main` kho ivr:** nhóm phiên `m8rs/…` đang sửa 150 mục rà soát ngay trên `main`, nên chờ nhóm xong rồi đẩy một lượt (có sẵn `cef73444` làm CI xanh lại). Trọn bộ .NET lượt 454 trên `59f126c5`: 6.098 bài, 0 lỗi. `gate-sweep` của `governance` CHƯA CHẠY.
 - **Gửi Phúc bộ thử chéo** T01–T03: `ra-soat/2026-12-26-bon-ca-thu/2026-12-26_task_Phuc.md` (ngoài git).
 
 - **Gọi xác minh số** BẬT trên .99 từ 17:15 25/12 (D-m8-246), giả lập 20/20. Gọi vào điện thoại thật vẫn hoãn (D-m8-217, D-m8-221): số Toàn không có trong 2 số thử (kiểm lại 26/12), gọi sẽ bị chặn `DESTINATION_NOT_IN_PILOT`. Bản nhỏ `59f126c5` đã có trên .66, chưa lên .99, không gấp. QĐ-239 A: chú duyệt chữ «Quý khách» 18:57 25/12
