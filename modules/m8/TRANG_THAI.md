@@ -35,7 +35,7 @@
 
 ## Cần Toàn
 
-- **Thử gọi xác minh số bằng điện thoại**: đã BẬT trên .99 từ 17:15 25/12 (D-m8-246), giả lập 20/20, chưa có cuộc thật nào. Bản sửa nhỏ `59f126c5` (giữ chỗ 145 giây) nằm tại máy, đi cùng lượt sau, không gấp
+- **Gọi xác minh số** BẬT trên .99 từ 17:15 25/12 (D-m8-246), giả lập 20/20. Gọi vào điện thoại thật vẫn hoãn (D-m8-217, D-m8-221): số Toàn không có trong 2 số thử (kiểm lại 26/12), gọi sẽ bị chặn `DESTINATION_NOT_IN_PILOT`. Bản nhỏ `59f126c5` đã có trên .66, chưa lên .99, không gấp. QĐ-239 A: chú duyệt chữ «Quý khách» 18:57 25/12
 
 - G1: chọn T01-2 tính bằng chứng `GFN5W7CASL9TGPG2NH8T` (08:14) hay thử lại bằng đơn mới. Chưa ghi Word.
 - F9: đăng nhập quản trị bán hàng để xem màn báo quà trên .99. Nói với chú bỏ `may-thu` (QĐ-203 máy chú đang đề xuất giữ). `dev` lên .99: **chờ Toàn kêu**; trước đó kiểm thứ tự migration với máy chú (V534_1 đến V534_4 đã vào .99; V535 vào 23:04 24/12, không còn vướng số V535_1, V535_2, V538), sửa hai lỗi chat của !115, !127. F6: chọn chờ bản sửa hay bật luôn.
