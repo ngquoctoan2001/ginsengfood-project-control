@@ -17,7 +17,7 @@ cổng vào, cổng LAN, ai gọi ai, lịch cắt: `modules/lead/may-chu/2026-1
 | Dọn khu kiểm .66 (D-lead-234, 25/12) | `gf-don-kiem-thu.timer` trên .66, chương trình `/usr/local/sbin/gf-don-kiem-thu` | — | 05:50, 11:50, 17:50, 23:50 giờ Việt Nam. Chỉ xoá `node_modules`, `.next`, đồ biên dịch Maven để yên từ 24 giờ trong `/data/kiem-thu-chudung` (ổ khu kiểm trống dưới 80 GB thì từ 12 giờ). Giữ mã nguồn, `.git`, báo cáo, tệp số đo. Tệp `GIU-LAI` thì bỏ qua. Nhật ký `/data/kiem-thu-chudung/don-dinh-ky.log`. Bản gốc `tools/trien_khai/bao_tri_66/gf_don_kiem_thu.py`; chạy không có `--apply` thì chỉ liệt kê |
 | Số đo máy (YC-HT-002, 15/12) | Prometheus `gf-prometheus` trên .66, `http://192.168.1.66:9095` (chỉ đọc, giữ 30 ngày, cấu hình `tools/trien_khai/bao_tri_66/do_may/prometheus.yml`); `127.0.0.1:9090` của .66 là Prometheus riêng của GitLab | — | node_exporter `:9100`: .99, .98, .63 container `gf-node-exporter` (gắn / chỉ đọc); .64 `prometheus-node-exporter` apt; .66 của GitLab `127.0.0.1:9100`. Dọn .66: `gf-ci-cache.timer` phút 40 mỗi giờ, dọn khi `/data` trống < 60 GB (D-lead-133) |
 
-Máy video (M7) và máy chính thức mới: Anh Tuấn chưa giao.
+Máy video (M7): PC riêng có card RX 6700 XT, Anh Tuấn đang chờ đem card về, chưa có ngày (D-lead-246); trong lúc chờ M7 ở .63. Máy chính thức mới: Anh Tuấn chưa giao.
 
 ## Môi trường kiểm M3 ↔ M8
 

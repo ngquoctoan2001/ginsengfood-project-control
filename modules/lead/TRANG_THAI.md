@@ -43,3 +43,8 @@ Yêu cầu gộp mở trên .66 lúc 15:05: golden-hour !8, ivr !1 (của Toàn)
 - Token trang thử M5 thiếu `pages_manage_posts`; đăng thật chờ Toàn cho phép. Zalo `appsecret_proof`: AI máy chú sửa `cong-cu/zalo_zns.py`.
 - 24/12: xoá volume và ảnh của cụm thử `m7trial3e1821d9` trên .66 (đã dừng 16:18 17/12, lệnh trong ghi chú lead-phieu). - Principal đo SVC-M12-PERF hết hạn 19/12 13:47. YC-HT-005 runner .63 đo ba ngày, đạt thì lên 5.
 - Chưa commit trong Project Control: `CLAUDE.md`, `chung/THOI_QUEN.md`, `modules/lead/QUYET_DINH.md`, ra-soát luật 3.0, bàn giao, tệp này. Quét bí mật trước khi đẩy.
+- **Thư mục của Toàn trên Y (26/12 14:15), còn ba việc chưa xong, không gửi thêm qua máy chú (D-lead-242):**
+  1. M5 theo QĐ-308 B: chưa có mã bản đạt. AI bên chú rà lần đầu chưa đạt (ba kiểu câu lọt), đã vá, đang rà và kiểm lại lúc 13:1x. Xong khi: chú duyệt trên .98. Bước tiếp: có mã bản đạt thì trình Toàn trước khi đưa nhánh lên .98.
+  2. M7-T03, bảy câu quảng cáo: Toàn đã thử Đạt 24/12, chú chưa thử. Xong khi: chú thử và nói Đạt.
+  3. Ảnh thật bốn thực phẩm chức năng vào M7 (QĐ-313 A, M7-QT-026): chưa nạp ảnh nào. AI bên chú sửa cho M7 nhận mã có dấu «/» trước. Xong khi: đủ bốn sản phẩm có ảnh trên .63.
+- **26/12 14:55 · Quyền đẩy .66 của Toàn, Phúc, Tài đang khoá (QĐ-331 B).** Các phiên không đẩy, gộp hay deploy được; commit giữ ở máy. Muốn mở thì Toàn nói với chú, không đi đường vòng. Lịch M5, M6 lên .98 đang tắt.

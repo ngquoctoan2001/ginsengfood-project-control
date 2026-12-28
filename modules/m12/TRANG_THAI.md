@@ -47,7 +47,7 @@
 1. Lên .99 bản mới (có M12-236), tạo vị trí chờ KCS kho nguyên liệu, chạy một mẻ số lẻ từ đầu tới cuối; thử lại M1-08, M1-09, PHIẾU 03; Tài thử chéo.
 2. Sửa M1-02 (nối thu hoạch → bàn giao → phiếu nhập), M1-04 (nhắc mức gạo chưa duyệt), M1-05 (liệt kê lô đang về), M1-06 (cột chờ kiểm, lời báo ký KCS). M1-01 sổ vùng trồng theo chậu mới có mẫu, chờ chú OK sửa.
 3. M2-07: ba góp ý lời báo và lỗi 404 khi nhả giữ. Tạo dữ liệu thử cho M2-01, 04, 05, 06, 09.
-4. QT-CHUNG-086 (chú 21/12): bỏ bột ngọt khỏi công thức cháo. Chưa thấy ghi nhận trong sổ m12.
+4. QT-CHUNG-086 bỏ mì chính (D-m12-286, 287): .99 đã sang G2 cho 19 món, nguyên liệu ngừng dùng, 4 lệnh thử đã huỷ (không còn nháp phiếu 11, 12, 13 mở từ `PO-23122026-000002…4`); mã `440ae3338` chưa đẩy. tồn mì chính về 0. Còn: hai phiếu 24 Ghi giảm tồn kho tự sinh chờ làm; xưởng nấu thử G2, chú duyệt; lỗi màn công thức làm rơi % dự phòng nếm thử đã sửa ở máy (`0537a3946`), .99 vẫn còn lỗi tới khi lên bản mới.
 5. Các phiếu khác tự điền kết luận «đạt» khi để trống: chưa kiểm.
 6. Bằng chứng xưởng BC01–BC12: cả 12 dòng còn Cần sửa, thiếu 63 lượt trên Android thật.
 7. UAT 109 ca: 23 ca ghi đạt (07/12), chưa chạy lại. M12-010: 0/11 dòng, 0/3 chữ ký.
