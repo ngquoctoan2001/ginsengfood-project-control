@@ -15,7 +15,7 @@
 - Đơn thử: khối chờ nhân viên còn 3 đơn, không đơn nào còn hàng giữ (`GFPJJ8HZNLRNWJW8K22W`, `GFW48FQGVGBDCJBG4EKR` kho tự nhả vì trần 48 giờ; `E8894…` trước khi nối kho). Toàn huỷ `GF9GSVCAS8GJ8PXQ82HM`, `GFS5TSSTEN9J6JW2CXSQ` lúc 10:09. Đơn biếu trả online `GFEFLSEAUNU6VRH8G2SR` 10:12.
 - **Trần giữ 48 giờ chạm cả đơn đã trả:** `GFLMVM9KQCRDBQR4DC9X`, `GF6GKXCYECHCLNPY2ZYU` (trả online, đã xác nhận 18/12) kho tự nhả 20/12; ba đơn trả online 22–23/12 còn «Đã giữ hàng», hết hạn 08:19–10:03 24/12 nếu kho chưa xác nhận phiếu. Thuộc m12 và bán hàng, báo lead 23/12.
 - .64 tổng đài bản `a1ee1ee7` (đổi bộ tiếng 08:11 24/12). Chứng chỉ ARI tới 08/03/2027.
-- Gọi thật, thêm số thử: hoãn tới khi có giấy định danh và hợp đồng Viettel, VNPT (D-m8-217, D-m8-221).
+- Gọi thật, thêm số thử: giấy định danh đã về 29/12; còn chờ hợp đồng Viettel, VNPT (D-m8-217, D-m8-221).
 
 ## Đang dở
 
@@ -35,6 +35,7 @@
 
 ## Cần Toàn
 
+- **m8.205 · Ký thêm Viettel theo báo giá đầu số cố định?** Bản so sánh 29/12 (Word, HTML) ở `ra-soat/2026-12-29-so-sanh-cuoc/` (ngoài git, có nội dung hợp đồng). Đề xuất: ký, giữ MobiFone cho khách MobiFone; hỏi lại Viettel và MobiFone các câu ở mục 6 trước khi ký.
 - **m8.190 · Bật gọi đơn Giờ Vàng trên .99:** đang bị M8 từ chối vì bán hàng không gửi giờ kết thúc phiên (thiếu `IVR_DECEMBER_CONFIRMATION_POLICY=true`). **Đề xuất mới 26/12 10:4x: CHƯA bật**, chờ bản có sửa MC13: đơn Giờ Vàng quá hạn gọi lần đầu 60 phút vẫn bị tính là đang nợ một cuộc, nên với 1 kênh thì đơn 24/7 chờ khung không được mở (đã đọc mã `59f126c5`, chưa dựng ca thử).
 - **Đẩy .66 đang khoá** từ 14:55 26/12 (QĐ-331 B của chú). Đợt sửa 150 mục giữ ở máy; .66 vẫn `b567d49ea`, .99 vẫn `9af59566`. Kiểm xong hết thì Toàn xin chú mở cho đúng lượt M8 (D-m8-248).
 - **m8.204 · Lượt đầu giữ PostgreSQL 16, đổi 18 làm riêng?** Bên chú nêu là điều kiện; m8.197 đang gộp một lần dừng. Đề xuất: theo bên chú.

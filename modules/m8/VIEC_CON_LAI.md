@@ -24,8 +24,8 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 
 | Nhóm | Việc | Ai / chờ gì |
 |---|---|---|
-| **1. Code xong, chờ môi trường hoặc người thử** | Gọi thật: V57 bấm 1, V13 E01–E10 trên .99, V37 tải qua nhà mạng, YC-M8-002 việc 2 (số của chú, lệnh `~/m8_them_so.py` sẵn) | Hoãn tới khi có giấy tên định danh (V33, khoảng 21–22/12) rồi hợp đồng Viettel/VNPT (D-m8-217); hiện không có số MobiFone để thử |
-| | V82 tuyến Viettel/VNPT (mã đã lên .99, chia tuyến tắt) | Nhà mạng gửi cấu hình; Toàn sudo .64 |
+| **1. Code xong, chờ môi trường hoặc người thử** | Gọi thật: V57 bấm 1, V13 E01–E10 trên .99, V37 tải qua nhà mạng, YC-M8-002 việc 2 (số của chú, lệnh `~/m8_them_so.py` sẵn) | Giấy tên định danh đã có (V33, 29/12); còn chờ hợp đồng Viettel/VNPT (D-m8-217); hiện không có số MobiFone để thử |
+| | V82 tuyến Viettel/VNPT (mã đã lên .99, chia tuyến tắt) | Đã so cước MobiFone và Viettel 29/12, chờ Toàn chọn (m8.205); rồi nhà mạng gửi cấu hình; Toàn sudo .64 |
 | | Báo quà V76/V77/V78: mã, bank 531 đoạn đã duyệt, chú duyệt miệng GY-M8-003 | Chuyển bank và bật cờ khi Toàn cho, gọi thật theo lịch trên |
 | | V53 đối soát cước, V54 diễn tập mở theo danh sách và lùi, V26 khôi phục và tắt khẩn, V43 nghe giọng, V41 đọc V39, V11 đơn chỉ email | Toàn ngồi máy |
 | | V59 giữ hàng, V73 miễn gọi, V86 nhãn màn, M8-080 cổng hợp đồng, ghim draft.54 R6 | m12, m34, Phúc |
@@ -109,7 +109,6 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 | 6 | V36 | Sao lưu ra ngoài máy (.99 hiện chỉ tự sao lưu trên chính nó) | Anh Tuấn, Toàn | — | GÁC tới trước chạy thật (D-lead-099, D-m8-190); sao lưu đêm trên .99 và khôi phục thử giữ như cũ |
 | 7 | V31 | Khách tự hủy, bảng Điều kiện gửi đơn và nghiệm thu trên .99 | M3 / Phúc | Khi có đúng cặp bản | Đã sửa M3 `496f9ac74` và kiểm tại máy. Chờ kiểm trên .99. |
 | 8 | V56 | Ghi ngoại lệ nhiều container của M8 vào `MODULE_DEPLOY_CONTRACT.md` | phiên lead | không gấp | CHỜ (`hop-thu/lead-2026-12-01-m8-ngoai-le-nhieu-container.md`) |
-| 9 | V33 | Giấy chứng nhận tên định danh SSAVIGROUP | cơ quan cấp gửi giấy chính thức | khoảng 22/12 | Thủ tục xong (Cục An ninh mạng phê duyệt 14/12, Toàn xác nhận 15/12), chờ giấy chính thức. MobiFone đang chạy; đã liên hệ Viettel và VNPT, chờ báo giá (V82) |
 | 10 | V59 | Đối chiếu hạn xác nhận, giữ và nhả từng lô khi gọi lại, thu hồi, bấm 1, gửi lặp và nhân viên xử lý | M12, M3 / Phúc, M8 | Khi có đúng cặp bản | Đã sửa M3 `8552bf61b`. Chờ kiểm đến sổ M12. Không dùng tiêu chí cũ giữ hơn 48 giờ. |
 | 11 | V72 | Chú chốt: CC-04, CHT-22/CC-05, CHT-01 (biếu), "nghe không bấm", gắn định nghĩa "New" vào luật gọi, nút START-OFF (M9-QT-034) có dừng gọi lại IVR không, chốt Xong GY-M8-001/002, 455 phường/xã và lời thoại ba miền | chú Dũng (qua Toàn, m8.176) | buổi thứ 6 | CHỜ; [báo cáo rà 09/12](ra-soat/2026-12-09-quy-tac-chu/doi-chieu.md) |
 | 12 | V73 | M3/M4/M12 cùng kiểm miễn gọi theo QĐ-13 A, GIFT_ONLINE, tin báo hủy, hiệu lực M3-QT-036, thu hồi trùng lúc bấm 1 và trần giữ hàng. Thêm ca số tự khai, bốn lượt khác kết quả, địa chỉ cũ, chuông duyệt và xác minh số. | m34, Phúc, Tài, m12 | trước khi bật luật tương ứng | [Điều kiện tái hiện và nhánh cần ghép](ra-soat/2026-12-14-quy-tac-tu-12-12.md). |
@@ -166,6 +165,7 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 
 | Mã | Việc | Xong | Bằng chứng |
 |---|---|---|---|
+| V33 | Giấy chứng nhận tên định danh SSAVIGROUP | 29/12 | Toàn báo giấy đã về (29/12). Phiên chưa xem bản giấy |
 | V93 | F5 23/12 · Tên có chữ SIM trên màn: không sửa mã. Kênh đã có tên dễ đọc (V86), mã kênh giữ làm khoá lịch sử lượt gọi và cước; `SIM_GATEWAY` là giá trị cấu hình M8 | 23/12 | `IvrChannelsScreen.tsx` |
 | V87 | Hai bài kiểm Unicode báo quà W-0649 | 19/12 đối chiếu | Sửa tại `99fbbcb1`, đã có trong `785fefb8`. [Pipeline đầy đủ 270](ra-soat/2026-12-18-kiem-m8-080-v62-v73.md) qua bước dotnet. Không dùng thay cho CI của bản mới. |
 | V83 | Bốn mục đo đường .64 trên màn Giám sát .99 (ARI, MEDIA_RECEIVER, MEDIA_PENDING, CERT_VM) mất mẫu từ 08/12 | 16/12 | W-0645 `f1395332` ghi lý do từng mục UNKNOWN (12 mã, `NOT_CONFIGURED` cho BACKUP, DELETION_LEDGER, CA_RECOVERY), lên .99 `8be42a07` qua pipeline 157 (D-m8-205). Log ra `TLS_CERT_INVALID`: `l34-input/ari-tls` của ops-agent còn cặp CA 15/10, cầu ARI đã đổi cặp mới ở V55 (08/12). Đã sao lưu bộ cũ và chép bộ `du-lieu/ari/tls` vào; bốn mục OK từ 22:05:57. Không đổi .64 |

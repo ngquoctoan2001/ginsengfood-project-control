@@ -103,7 +103,7 @@ Theo dõi việc V: [VIEC_CON_LAI.md](VIEC_CON_LAI.md). Bằng chứng KPI: [ban
 | A45 | THỬ | Màn nhà mạng: tuyến, kết nối, đầu số, bảng giá, cách chọn (sửa và duyệt) | L-NM 19; V82 | Đủ | Draft54ContractTests | MobiFone đang dùng, hai mạng chưa ký | S15 mới gỡ đầu số 16/12 | Toàn | chưa | Thử bằng dữ liệu giả rồi trả lại (F5) | — |
 | A46 | THỬ | Cước từng cuộc, báo cáo tháng, đối chiếu bảng kê nhà mạng | L-NM 18, 20; V53 | Đủ | bài đối chiếu CDR | CDR đã khớp 2/2 cuộc 01/12 | S15 đọc cước 16/12 | Toàn | chưa | Toàn điền phiếu so bảng kê MobiFone (V53) | Toàn |
 | A47 | THỬ | Trần 5.000 lượt và 300.000 giây mỗi ngày, chạm thì tự dừng, người mở lại | L-GOI 22–23 | Đủ | bài DailyDialBudget | Trần 5.000 và 300.000 từ 18/12 | S06 sửa 28/11, 18/12; mở lại CHƯA | Toàn | chưa | Thử trần nhỏ, mở lại, trả số cũ (F4, F5) | F4 |
-| A48 | CHỜ | Hiện tên SSAVIGROUP, gọi ngoại mạng; thêm Viettel, VNPT | HS 45; X-02, V33 | Không phải mã | — | Chưa | — | Toàn | chưa | Giấy định danh và hợp đồng | cơ quan cấp; nhà mạng |
+| A48 | CHỜ | Hiện tên SSAVIGROUP, gọi ngoại mạng; thêm Viettel, VNPT | HS 45; X-02, V33 | Không phải mã | — | Chưa | — | Toàn | chưa | Giấy định danh đã có 29/12; còn hợp đồng Viettel, VNPT | Toàn; nhà mạng |
 
 ### 8. Quản trị, quyền, báo cáo, điều khiển
 
