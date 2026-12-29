@@ -35,7 +35,7 @@
 
 ## Cần Toàn
 
-- **m8.205 · Ký thêm Viettel theo báo giá đầu số cố định?** Bản so sánh 29/12 (Word, HTML) ở `ra-soat/2026-12-29-so-sanh-cuoc/` (ngoài git, có nội dung hợp đồng). Đề xuất: ký, giữ MobiFone cho khách MobiFone; hỏi lại Viettel và MobiFone các câu ở mục 6 trước khi ký.
+- **m8.205 · Chọn hai nhà mạng nào (D-m8-250)?** Bản so sánh 29/12 (Word, HTML, có cả VNPT) ở `ra-soat/2026-12-29-so-sanh-cuoc/` (ngoài git, có nội dung hợp đồng). Đề xuất: MobiFone và Viettel số cố định, khách VinaPhone và mạng khác gọi qua Viettel. VNPT chưa có báo giá, giá tìm trên mạng đắt hơn Viettel cả hai chiều. Hỏi lại các câu ở mục 6 trước khi ký.
 - **m8.190 · Bật gọi đơn Giờ Vàng trên .99:** đang bị M8 từ chối vì bán hàng không gửi giờ kết thúc phiên (thiếu `IVR_DECEMBER_CONFIRMATION_POLICY=true`). **Đề xuất mới 26/12 10:4x: CHƯA bật**, chờ bản có sửa MC13: đơn Giờ Vàng quá hạn gọi lần đầu 60 phút vẫn bị tính là đang nợ một cuộc, nên với 1 kênh thì đơn 24/7 chờ khung không được mở (đã đọc mã `59f126c5`, chưa dựng ca thử).
 - **Đẩy .66 đang khoá** từ 14:55 26/12 (QĐ-331 B của chú). Đợt sửa 150 mục giữ ở máy; .66 vẫn `b567d49ea`, .99 vẫn `9af59566`. Kiểm xong hết thì Toàn xin chú mở cho đúng lượt M8 (D-m8-248).
 - **m8.204 · Lượt đầu giữ PostgreSQL 16, đổi 18 làm riêng?** Bên chú nêu là điều kiện; m8.197 đang gộp một lần dừng. Đề xuất: theo bên chú.

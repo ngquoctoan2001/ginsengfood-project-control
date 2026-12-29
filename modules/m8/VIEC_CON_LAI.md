@@ -25,7 +25,7 @@ Repo công khai: không ghi số điện thoại, email, mật khẩu, IP nhà m
 | Nhóm | Việc | Ai / chờ gì |
 |---|---|---|
 | **1. Code xong, chờ môi trường hoặc người thử** | Gọi thật: V57 bấm 1, V13 E01–E10 trên .99, V37 tải qua nhà mạng, YC-M8-002 việc 2 (số của chú, lệnh `~/m8_them_so.py` sẵn) | Giấy tên định danh đã có (V33, 29/12); còn chờ hợp đồng Viettel/VNPT (D-m8-217); hiện không có số MobiFone để thử |
-| | V82 tuyến Viettel/VNPT (mã đã lên .99, chia tuyến tắt) | Đã so cước MobiFone và Viettel 29/12, chờ Toàn chọn (m8.205); rồi nhà mạng gửi cấu hình; Toàn sudo .64 |
+| | V82 tuyến Viettel/VNPT (mã đã lên .99, chia tuyến tắt) | Đã so cước MobiFone, Viettel, VNPT 29/12; Toàn chỉ dùng hai nhà mạng (D-m8-250), chờ chọn cặp (m8.205); rồi nhà mạng gửi cấu hình; Toàn sudo .64 |
 | | Báo quà V76/V77/V78: mã, bank 531 đoạn đã duyệt, chú duyệt miệng GY-M8-003 | Chuyển bank và bật cờ khi Toàn cho, gọi thật theo lịch trên |
 | | V53 đối soát cước, V54 diễn tập mở theo danh sách và lùi, V26 khôi phục và tắt khẩn, V43 nghe giọng, V41 đọc V39, V11 đơn chỉ email | Toàn ngồi máy |
 | | V59 giữ hàng, V73 miễn gọi, V86 nhãn màn, M8-080 cổng hợp đồng, ghim draft.54 R6 | m12, m34, Phúc |
