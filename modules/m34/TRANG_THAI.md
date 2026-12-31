@@ -1,5 +1,9 @@
 # Trạng thái — m34
 
+**31/12/2026, 14:2x** · Rà chỗ dùng SMS và Zalo ZNS cho Toàn đăng ký brandname: [bảng](ra-soat/2026-12-31-sms-va-zns.md). Mã xác minh trên .99 đi thật qua ZNS (nhận 8, trượt 2 vì không có Zalo); chưa chỗ nào gửi SMS; tin chăm sóc khách tắt và thiếu bộ nối Zalo. `dev` vẫn `c081cb6e8`, .99 = `100370a27` (30/12, nằm trong `may-thu` `2cf279a3f`). `M4-PLAN` lấy bản mới lỗi. [Nhật ký](nhat-ky/2026-12-31.md).
+
+**29/12/2026, 07:51** · Đã chụp hai bộ giao diện thành Word cho Toàn xem: khách chưa đăng nhập (74 màn, còn ba biểu mẫu đăng ký chưa chụp) và nhà khởi nghiệp (37 màn). Từ 26/12 chỉ có quyền xem ở .66 (D-m34-209): không đẩy, không gộp, không deploy. `toandeptrai` ở máy trước remote 19 commit. [Nhật ký 29/12](nhat-ky/2026-12-29.md) · [28/12](nhat-ky/2026-12-28.md).
+
 **26/12/2026, 14:02** · .99 = `ce798e2e9` (máy chú, 13:57, V540.2), trên nền `dev` `c081cb6e8`. `dev` thiếu 16 commit của .99 nên không đưa `dev` lên .99. `toandeptrai` có thêm phần M8, V539_2 phải đổi số. Phần tiền chờ chú thử. Các mục dưới còn theo ngày 23/12, mới hơn xem [nhật ký 26/12](nhat-ky/2026-12-26.md) và [25/12](nhat-ky/2026-12-25.md). Nội dung cũ của tệp này (14/12) xem lịch sử git. [Nhật ký](nhat-ky/2026-12-23.md) · [Việc còn lại](VIEC_CON_LAI.md) (bản 16/12, chưa làm mới).
 Sẵn sàng theo thang nội bộ: **46%**, chấm 01/12, chưa chấm lại. Điểm máy chú 22/12: M3 46,8, ngưỡng 85. **Chưa đủ điều kiện mở bán.**
 
@@ -31,6 +35,8 @@ Sẵn sàng theo thang nội bộ: **46%**, chấm 01/12, chưa chấm lại. Đ
 
 ## Câu chờ Toàn
 - m34.191: ĐÃ LÀM theo D-m34-201.
+- **m34.193** · SMS brandname (cần lời chú, vì QT-CHUNG-064 ghi không ký, QT-CHUNG-120 lại muốn có SMS): A ký loại chăm sóc khách hàng, chỉ dùng khi số không có Zalo (đề xuất) · B chỉ Zalo, số không có Zalo thì gọi hotline.
+- **m34.194** · Tên hiện trên tin: A GINSENGFOOD (đề xuất) · B SSAVIGROUP, đúng giấy định danh đang có.
 - **m34.192** · Hai phiên m34 cùng mở: A phiên cũ làm tiếp F7, phiên này rà và theo dõi (đề xuất) · B dồn hết về phiên này.
 - Còn từ 14/12, chưa rõ còn cần: m34.183 (nghiệm thu bản tối thiểu), m34.180 (gỡ khối by-code cổng 80).
 

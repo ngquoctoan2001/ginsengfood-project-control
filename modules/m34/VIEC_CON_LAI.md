@@ -26,6 +26,7 @@ Lên .99 phía M3/M4 chỉ Phúc (D-lead-060). Hệ thống đang dev/test, chư
 
 | # | Mã | Việc | Toàn cần làm | Hạn | Ghi chú |
 |---|---|---|---|---|---|
+| 0 | V83 | Mã xác minh: gửi Zalo trước, số không có Zalo thì SMS brandname | chốt m34.193, m34.194; xin báo giá; ký; sau đó mới sửa mã | sau khi ký | `ra-soat/2026-12-31-sms-va-zns.md` mục 5 |
 | 1 | V14 | Quyền hàng chờ nhân viên: người trực là Toàn + Phúc | gán `ORDER.IVR_HOLD.STAFF_OVERRIDE` (+ `IVR.VIEW`) cho Phúc; Phúc gán lại cho Toàn kèm `IVR.DANGER`, `IVR.AUDIT`, `IVR.EXPORT` | 02/12 | Máy chặn tự cấp quyền nên gán chéo. Hướng dẫn bên dưới |
 | 2 | V15 | Hai đơn thử trọn vòng: hàng chờ nhân viên xác nhận/huỷ, khách bấm 1 thì xác nhận | bấm thử 606 Xác nhận, 607 Gọi lại bằng IVR, 608 Không xác nhận; sau lượt .99 đặt 1 đơn bấm 1 | 02/12, 04/12 | ĐANG LÀM: 606 không nghe → hàng chờ, 610 bấm 0 → huỷ (đạt 01/12); 611 bấm 1 → ngoại lệ (V49, V52). = m8 V11 |
 | 3 | V16 | Phiếu nghiệm thu NT-99 | chạy phần chạy được trên bản hiện tại (~2 giờ), phần còn lại sau lượt .99 (~1 giờ) | 03/12 | D-m34-165. A2 ĐẠT 01/12; bảng phần nào chạy được ở `ra-soat/2026-12-02-tong-hop-cho-toan.md` §4 |
