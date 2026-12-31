@@ -92,4 +92,4 @@ Hai lượt, đều CẦN SỬA, đã sửa hết lỗi nặng và vừa. Chi ti
 Kẽ còn lại, đã ghi trong luật: một quản trị đặt lại mật khẩu người khác hoặc tạo tài khoản ban giám đốc rồi chờ quá 24 giờ mới dùng tài khoản đó.
 
 ## Bước kế tiếp chính xác
-Toàn xem phần luật thêm sau khi kiểm → trình chú tệp luật → chú duyệt và mở quyền đẩy → Toàn nói đưa lên thì mới đẩy và lên .99, chạy migration rồi seed 02.
+Toàn đã chốt giữ hai luật thêm sau khi kiểm (D-m12-293). Trình chú tệp luật → chú duyệt và mở quyền đẩy → kiểm độc lập hẹp phần sửa cuối, chạy lại bộ đủ, bấm lại màn thật → Toàn nói đưa lên thì mới đẩy và lên .99, chạy migration rồi seed 02.
