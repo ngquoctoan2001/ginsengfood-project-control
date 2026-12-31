@@ -36,7 +36,7 @@ Sẵn sàng theo thang nội bộ: **46%**, chấm 01/12, chưa chấm lại. Đ
 ## Câu chờ Toàn
 - m34.191: ĐÃ LÀM theo D-m34-201.
 - **m34.193** · SMS brandname (cần lời chú, vì QT-CHUNG-064 ghi không ký, QT-CHUNG-120 lại muốn có SMS): A ký loại chăm sóc khách hàng, chỉ dùng khi số không có Zalo (đề xuất) · B chỉ Zalo, số không có Zalo thì gọi hotline.
-- **m34.194** · Tên hiện trên tin: A GINSENGFOOD (đề xuất) · B SSAVIGROUP, đúng giấy định danh đang có.
+- m34.194: ĐÃ CHỐT, tên hiện trên tin là SSAVIGROUP (D-m34-210). Lời 11 tin SMS ở `ra-soat/2026-12-31-loi-tin-sms/`, chờ chú xem chỗ rút ngắn.
 - **m34.192** · Hai phiên m34 cùng mở: A phiên cũ làm tiếp F7, phiên này rà và theo dõi (đề xuất) · B dồn hết về phiên này.
 - Còn từ 14/12, chưa rõ còn cần: m34.183 (nghiệm thu bản tối thiểu), m34.180 (gỡ khối by-code cổng 80).
 
