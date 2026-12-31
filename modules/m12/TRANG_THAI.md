@@ -1,4 +1,5 @@
 # Trạng thái: m12
+**31/12/2026 · Quyền riêng từng người và duyệt vai quản trị: đã làm xong tại máy, kiểm độc lập hai lượt, đã sửa hết lỗi nặng và vừa** (D-m12-292, [WP-QUYEN-RIENG](wp/WP-QUYEN-RIENG.md), [nhật ký](nhat-ky/2026-12-31.md)). ops-core `main` tại máy hơn .66 37 commit, mã cuối `698f6cd8c`, 1 migration. **Chưa đẩy, chưa lên .99**: không có công tắc, lên là áp dụng luôn, nên chú phải duyệt luật trước.
 **29/12/2026 14:21 · M1–M2 tại máy** (D-m12-288 đến D-m12-290). `main` ở `9be05c976`, hơn mốc .66 `372a4fc0a` 25 commit. E đạt 23/23 ca cũ, nhóm G1 đạt 304/304. Đã sửa chọn nhóm SKU nhập ngoài. Bấm tại máy đạt 19/19 qua hai lượt, 15 điểm trên `c4eae30c0` và 4 điểm trên bản sửa. Dữ liệu bổ sung là mô phỏng. Chưa làm thu hồi theo lô ngoài. KCS khách trả vẫn tắt. Đã dọn bản thử. Chưa đẩy, chưa lên .99, chưa nghiệm thu. [Kết quả và giới hạn kiểm](nhat-ky/2026-12-29.md).
 **25/12/2026 13:5x · Việc 3, 4, 5 đã xong trên nhánh, chờ Toàn xem** (D-m12-263, D-m12-265). Nhánh `toan/m12-bay-phieu` = `465bf9b11`, chứa cả việc 3 (`toan/m12-gop-man`), việc 4 (`toan/m12-rut-phieu`). **Chưa gộp, chưa đẩy, chưa lên .99, chưa trình chú**: Toàn thấy oke hết mới trình. Việc 5: bảy phiếu là cửa chính (Sản xuất › Mẻ và bảy phiếu), bước nào cũng kèm được ảnh, «Việc của tôi» nhắc cả việc phải làm. Bản tại máy đã tắt 13:53 để kho về `main` cho nhóm backend (D-m12-269); xem lại thì đổi kho về nhánh này rồi chạy ba lệnh ghi ở nhật ký 25/12. **Chờ Toàn:** xem việc 5; ai ở xưởng cầm giấy làm thử một mẻ (m12.2); bốn điểm quyền và cách tính tồn ở nhật ký 25/12. **Chờ chú (sau khi Toàn cho trình):** bản trình `ra-soat/2026-12-24-ui/trinh-chu/` còn viết theo việc 4, phải sửa trước. Khi lên .99: chạy lại seed 02, 21; tìm phiếu sấy đã kẹt; khai máy cấp đông, mẫu in hộp và thùng; báo Phúc cảnh báo tồn sẽ mang số bán được xét lúc xem.
 **23/12/2026 14:1x · Đã gộp hai nhánh 22/12 của chú vào `main`, đã đẩy .66** (`main` = .66 = `c42fe3b5b`, gộp ở `4d492adba`: tách nhóm, mã chậu, nhật ký và truy vết theo chậu; 2 migration `20261222152000`, `20261222190000`). **Chưa lên .99.** Còn một lỗi truy vết chờ bản sửa của máy chú. Đã có dữ liệu mới thì không lùi ứng dụng về bản trước.
@@ -6,7 +7,6 @@
 **23/12/2026 07:5x · Rà cách chia nhóm nguyên liệu, chỉ đọc** ([báo cáo](ra-soat/2026-12-23-ra-soat-nhom-nguyen-lieu.md)). Các số khác bên dưới là của 22/12.
 **22/12/2026 10:4x · Rà toàn bộ M1–M2 (chỉ đọc, chưa chạy build/test).** Nội dung cũ của tệp này xem lịch sử git trước 22/12 và [nhật ký](nhat-ky/).
 **23/12/2026 09:0x · Tài liệu hướng dẫn thử phiếu** đã có trên Google Drive công ty: Bước 0, 33 phiếu, 16 phiếu PL, mỗi phiếu có ô góp ý ba màu cho Toàn, Khánh, chú. Viết theo màn `.99` (`9e3e08c22`). Ô góp ý của Toàn đã ghi đủ 51 mục trên Google Docs (12:05). Còn chờ Khánh, chú ghi; 16 phiếu PL đề nghị chia lại ba nhóm, chờ Toàn quyết.
-
 ## Mức sẵn sàng
 - **58,1/100** theo điểm chính thức của chú (báo cáo 21/12), ngưỡng 85. Xây dựng 43,1/50 · máy thử 15/20 · chủ hệ thống thử 0/15 · nghiệm thu thật 0/15.
 - **53%** theo thang nội bộ H1–H10. Rà lại điều kiện từng hạng mục 22/12: chưa hạng mục nào đủ căn cứ lên bậc.
@@ -56,5 +56,5 @@
 9. Dọn Sheet: 61 dòng Chờ review và các dòng cũ còn ghi `.61`.
 
 ## Nợ đã biết
-- Màn Gán quyền không lưu được vai đang giữ `DISPOSAL_REQUEST_QA_REVIEW` (R-QC-RAW đã thấy; theo seed còn R-QA-REL, R-QC-PROD) vì mã thiếu trong danh mục thao tác. Sửa xong thì chuyển quyền xem phiếu nhập của Khánh từ R-TRACE về R-QC-RAW (D-m12-259).
+- Màn Gán quyền không lưu được vai đang giữ `DISPOSAL_REQUEST_QA_REVIEW`: đã sửa ở máy cùng gói quyền riêng (đọc danh mục quyền chung), .99 còn lỗi tới khi lên bản mới. Lên xong thì chuyển quyền xem phiếu nhập của Khánh từ R-TRACE về R-QC-RAW (D-m12-259).
 - SEC-11 token Sheet, cổng 80/HSTS, quét ảnh/SBOM/DAST, ADMIN_FULL huỷ được phiếu combo nháp.
