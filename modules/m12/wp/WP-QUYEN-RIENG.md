@@ -1,6 +1,6 @@
 # WP-QUYEN-RIENG — Quyền riêng từng người ở M1–M2, theo cách của M3
 
-Trạng thái: XONG tại máy cả 7 gói (`cb7d97400`…`698f6cd8c`, 11 commit mã và luật), chưa đẩy, chưa lên .99, Toàn chốt luật, không chờ chú duyệt (D-m12-292 đến D-m12-294) · Mức: Nguy hiểm (phân quyền) · Giao: D-m12-291, 31/12/2026
+Trạng thái: XONG tại máy cả 7 gói và kiểm cuối (`cb7d97400`…`2f92dffe4`), chưa đẩy, chưa lên .99, Toàn chốt luật, không chờ chú duyệt (D-m12-292 đến D-m12-294) · Mức: Nguy hiểm (phân quyền) · Giao: D-m12-291, 31/12/2026
 Chỗ làm: checkout chính `ginsengfood-ops-core`, nhánh `main` · Base lúc khảo sát: `9be05c976` (hơn .66 25 commit) · Mẫu M3: `toandeptrai` `44c29df0b`, chỉ đọc
 Ngoài phạm vi: đăng nhập chung, menu chung, màn cấp quyền chung (Toàn chưa chốt).
 
@@ -87,9 +87,11 @@ Thứ tự: 0 → 1 → 2 → (3 song song 4) → 5 → 6. Gói 1 và 5 không c
 - Vận hành trên .99 chỉ sau khi Toàn nói đưa lên (D-m12-294).
 
 ## Kết quả kiểm độc lập
-Hai lượt, đều CẦN SỬA, đã sửa hết lỗi nặng và vừa. Chi tiết và số bài kiểm ở [nhật ký](../nhat-ky/2026-12-31.md). Phần sửa cuối (`8058765f0`, `698f6cd8c`) chưa có lượt kiểm độc lập thứ ba.
+Ba lượt, đều CẦN SỬA, đã sửa hết lỗi nặng và vừa. Lượt 1 và 2 ở [nhật ký 31/12](../nhat-ky/2026-12-31.md); lượt 3 (không lỗi nặng, hai lỗi vừa) và bộ kiểm đủ ở [nhật ký 01/01](../nhat-ky/2027-01-01.md). Phần sửa sau lượt 3 (`d16620465`, `2f92dffe4`) có bài riêng và qua bộ kiểm đủ, không nhờ thêm lượt 4.
 
 Kẽ còn lại, đã ghi trong luật: một quản trị đặt lại mật khẩu người khác hoặc tạo tài khoản ban giám đốc rồi chờ quá 24 giờ mới dùng tài khoản đó.
 
+Bỏ qua có chủ ý: lần bị chốt 24 giờ chặn chưa ghi vào nhật ký. Người khác bấm «đăng xuất mọi máy» cũng làm chủ tài khoản bị chốt 24 giờ. Màn 375 px: nút Phê duyệt, Từ chối ở trang chi tiết bị đè chữ, lỗi có sẵn.
+
 ## Bước kế tiếp chính xác
-Toàn đã chốt giữ hai luật thêm sau khi kiểm (D-m12-293). Không chờ chú duyệt (D-m12-294). Kiểm độc lập hẹp phần sửa cuối, chạy lại bộ đủ, bấm lại màn thật → mở quyền đẩy .66 → Toàn nói đưa lên thì mới đẩy và lên .99, chạy migration rồi seed 02.
+Mở quyền đẩy .66 → Toàn nói đưa lên → đẩy `main`, lên .99, chạy migration `20261231130000_UserDirectPermission` rồi dữ liệu nền (ảnh nạp tự chạy hai lượt) → mở màn Người dùng trên .99 xem khối Quyền riêng, thử gửi và duyệt một yêu cầu vai quản trị bằng hai tài khoản, xem thư báo có tới không.
